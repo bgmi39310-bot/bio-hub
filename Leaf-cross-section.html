@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leaf Cross-Section (पत्ती की अनुप्रस्थ काट) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #4ade80; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 8px #facc15) drop-shadow(0 0 4px #16a34a);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #4ade80;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Leaf Cross-Section (पत्ती की अनुप्रस्थ काट)</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 650" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="cuticleGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+      <linearGradient id="epiGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f0fdf4"/>
+        <stop offset="100%" stop-color="#bbf7d0"/>
+      </linearGradient>
+      <linearGradient id="palisadeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#15803d"/>
+      </linearGradient>
+      <radialGradient id="spongyGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#86efac"/>
+        <stop offset="100%" stop-color="#16a34a"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Background Interior Cavity (Air Spaces) -->
+    <rect class="organelle" data-part="airspace" x="235" y="135" width="630" height="380" rx="8" fill="#f0f9ff" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- 1. Waxy Cuticle (Top layer) -->
+    <rect class="organelle" data-part="cuticle" x="235" y="122" width="630" height="18" rx="4" fill="url(#cuticleGrad)" stroke="#a16207" stroke-width="2"/>
+
+    <!-- 2. Upper Epidermis (Row of brick-like cells) -->
+    <g id="upper-epi" class="organelle" data-part="upper-epi"></g>
+
+    <!-- 3. Palisade Mesophyll (Tall column cells with chloroplasts) -->
+    <g id="palisade-layer" class="organelle" data-part="palisade"></g>
+
+    <!-- 4. Spongy Mesophyll (Rounded irregular cells with air spaces) -->
+    <g id="spongy-layer" class="organelle" data-part="spongy"></g>
+
+    <!-- 5. Vascular Bundle (Vein in center-right) -->
+    <g class="organelle" data-part="vascular">
+      <!-- Bundle Sheath Ring -->
+      <circle cx="565" cy="345" r="76" fill="#fef9c3" stroke="#ca8a04" stroke-width="5" stroke-dasharray="18 4"/>
+    </g>
+
+    <!-- 6. Xylem (Top half of Vascular Bundle - thick red/pink tubes) -->
+    <g class="organelle" data-part="xylem" fill="#fb7185" stroke="#881337" stroke-width="2.5">
+      <circle cx="545" cy="316" r="16"/>
+      <circle cx="585" cy="316" r="16"/>
+      <circle cx="565" cy="296" r="13"/>
+      <circle cx="534" cy="338" r="11"/>
+      <circle cx="596" cy="338" r="11"/>
+    </g>
+
+    <!-- 7. Phloem (Bottom half of Vascular Bundle - smaller blue cells) -->
+    <g class="organelle" data-part="phloem" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2">
+      <circle cx="542" cy="368" r="9"/>
+      <circle cx="564" cy="365" r="9"/>
+      <circle cx="586" cy="368" r="9"/>
+      <circle cx="552" cy="388" r="8"/>
+      <circle cx="576" cy="388" r="8"/>
+      <circle cx="564" cy="404" r="7"/>
+    </g>
+
+    <!-- 8. Lower Epidermis (with gap for Stomata) -->
+    <g id="lower-epi" class="organelle" data-part="lower-epi"></g>
+
+    <!-- 9. Stomata & Guard Cells (2 pores in lower epidermis) -->
+    <g class="organelle" data-part="stomata">
+      <!-- Left Stoma (Open) -->
+      <ellipse cx="422" cy="500" rx="14" ry="20" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+      <ellipse cx="458" cy="500" rx="14" ry="20" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+      <ellipse cx="440" cy="500" rx="6" ry="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <!-- Right Stoma (Open) -->
+      <ellipse cx="702" cy="500" rx="14" ry="20" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+      <ellipse cx="738" cy="500" rx="14" ry="20" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+      <ellipse cx="720" cy="500" rx="6" ry="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+    </g>
+
+    <!-- Bottom Waxy Cuticle strips -->
+    <g class="organelle" data-part="cuticle" fill="url(#cuticleGrad)" stroke="#a16207" stroke-width="1.5">
+      <rect x="235" y="514" width="182" height="10" rx="3"/>
+      <rect x="466" y="514" width="228" height="10" rx="3"/>
+      <rect x="748" y="514" width="117" height="10" rx="3"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Cuticle -->
+      <g class="label-group" data-part="cuticle">
+        <polyline class="leader-line" points="255,126 195,90 175,90"/>
+        <circle class="leader-dot" cx="255" cy="126" r="3.5"/>
+        <text x="168" y="86" text-anchor="end" class="label-en">Waxy Cuticle</text>
+        <text x="168" y="101" text-anchor="end" class="label-hi">मोमी क्यूटिकल (उपत्वचा)</text>
+      </g>
+      <!-- Upper Epidermis -->
+      <g class="label-group" data-part="upper-epi">
+        <polyline class="leader-line" points="255,160 195,160 175,160"/>
+        <circle class="leader-dot" cx="255" cy="160" r="3.5"/>
+        <text x="168" y="156" text-anchor="end" class="label-en">Upper Epidermis</text>
+        <text x="168" y="171" text-anchor="end" class="label-hi">ऊपरी बाह्यत्वचा</text>
+      </g>
+      <!-- Palisade Mesophyll -->
+      <g class="label-group" data-part="palisade">
+        <polyline class="leader-line" points="255,235 195,235 175,235"/>
+        <circle class="leader-dot" cx="255" cy="235" r="3.5"/>
+        <text x="168" y="231" text-anchor="end" class="label-en">Palisade Mesophyll</text>
+        <text x="168" y="246" text-anchor="end" class="label-hi">खंभ मृदूतक</text>
+      </g>
+      <!-- Spongy Mesophyll -->
+      <g class="label-group" data-part="spongy">
+        <polyline class="leader-line" points="285,355 195,355 175,355"/>
+        <circle class="leader-dot" cx="285" cy="355" r="3.5"/>
+        <text x="168" y="351" text-anchor="end" class="label-en">Spongy Mesophyll</text>
+        <text x="168" y="366" text-anchor="end" class="label-hi">स्पंजी मृदूतक</text>
+      </g>
+      <!-- Air Spaces -->
+      <g class="label-group" data-part="airspace">
+        <polyline class="leader-line" points="355,442 195,442 175,442"/>
+        <circle class="leader-dot" cx="355" cy="442" r="3.5"/>
+        <text x="168" y="438" text-anchor="end" class="label-en">Air Spaces</text>
+        <text x="168" y="453" text-anchor="end" class="label-hi">वायु अवकाश</text>
+      </g>
+      <!-- Lower Epidermis -->
+      <g class="label-group" data-part="lower-epi">
+        <polyline class="leader-line" points="265,500 195,525 175,525"/>
+        <circle class="leader-dot" cx="265" cy="500" r="3.5"/>
+        <text x="168" y="521" text-anchor="end" class="label-en">Lower Epidermis</text>
+        <text x="168" y="536" text-anchor="end" class="label-hi">निचली बाह्यत्वचा</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Vascular Bundle -->
+      <g class="label-group" data-part="vascular">
+        <polyline class="leader-line" points="638,318 895,215 925,215"/>
+        <circle class="leader-dot" cx="638" cy="318" r="3.5"/>
+        <text x="932" y="211" text-anchor="start" class="label-en">Vascular Bundle (Vein)</text>
+        <text x="932" y="226" text-anchor="start" class="label-hi">संवहन बंडल (शिरा)</text>
+      </g>
+      <!-- Xylem -->
+      <g class="label-group" data-part="xylem">
+        <polyline class="leader-line" points="598,316 895,305 925,305"/>
+        <circle class="leader-dot" cx="598" cy="316" r="3.5"/>
+        <text x="932" y="301" text-anchor="start" class="label-en">Xylem (Water)</text>
+        <text x="932" y="316" text-anchor="start" class="label-hi">जाइलम (जल संवहन)</text>
+      </g>
+      <!-- Phloem -->
+      <g class="label-group" data-part="phloem">
+        <polyline class="leader-line" points="592,374 895,392 925,392"/>
+        <circle class="leader-dot" cx="592" cy="374" r="3.5"/>
+        <text x="932" y="388" text-anchor="start" class="label-en">Phloem (Food)</text>
+        <text x="932" y="403" text-anchor="start" class="label-hi">फ्लोएम (भोजन संवहन)</text>
+      </g>
+      <!-- Stomata & Guard Cells -->
+      <g class="label-group" data-part="stomata">
+        <polyline class="leader-line" points="738,505 895,525 925,525"/>
+        <circle class="leader-dot" cx="738" cy="505" r="3.5"/>
+        <text x="932" y="521" text-anchor="start" class="label-en">Stomata &amp; Guard Cells</text>
+        <text x="932" y="536" text-anchor="start" class="label-hi">रंध्र व द्वार कोशिकाएँ</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.</p>
+</div>
+
+<script>
+const ns = "http://www.w3.org/2000/svg";
+
+// 1. Upper Epidermis cells
+const upperEpi = document.getElementById('upper-epi');
+for (let x = 235; x < 865; x += 45) {
+  const rect = document.createElementNS(ns, 'rect');
+  rect.setAttribute('x', x);
+  rect.setAttribute('y', 140);
+  rect.setAttribute('width', 45);
+  rect.setAttribute('height', 38);
+  rect.setAttribute('rx', 5);
+  rect.setAttribute('fill', 'url(#epiGrad)');
+  rect.setAttribute('stroke', '#15803d');
+  rect.setAttribute('stroke-width', '2');
+  upperEpi.appendChild(rect);
+}
+
+// 2. Palisade Mesophyll tall cells + chloroplasts inside
+const palisade = document.getElementById('palisade-layer');
+for (let x = 240; x < 860; x += 38) {
+  const r = document.createElementNS(ns, 'rect');
+  r.setAttribute('x', x);
+  r.setAttribute('y', 180);
+  r.setAttribute('width', 34);
+  r.setAttribute('height', 102);
+  r.setAttribute('rx', 12);
+  r.setAttribute('fill', 'url(#palisadeGrad)');
+  r.setAttribute('stroke', '#052e16');
+  r.setAttribute('stroke-width', '1.8');
+  palisade.appendChild(r);
+
+  // Chloroplast dots inside each palisade cell
+  [[x+10, 198], [x+23, 212], [x+11, 234], [x+22, 250], [x+12, 266]].forEach(([cx, cy]) => {
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', cx);
+    c.setAttribute('cy', cy);
+    c.setAttribute('r', 3.5);
+    c.setAttribute('fill', '#14532d');
+    palisade.appendChild(c);
+  });
+}
+
+// 3. Spongy Mesophyll irregular circles (avoiding Vascular Bundle center 565,345)
+const spongy = document.getElementById('spongy-layer');
+const spongyCoords = [
+  [275, 325], [335, 315], [395, 328], [452, 312], [295, 382], [358, 378], [420, 392], [312, 435], [398, 442],
+  [678, 315], [738, 325], [798, 318], [835, 368], [768, 378], [702, 388], [672, 432], [755, 438], [818, 432]
+];
+spongyCoords.forEach(([cx, cy]) => {
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('cx', cx);
+  c.setAttribute('cy', cy);
+  c.setAttribute('r', 24);
+  c.setAttribute('fill', 'url(#spongyGrad)');
+  c.setAttribute('stroke', '#14532d');
+  c.setAttribute('stroke-width', '1.8');
+  spongy.appendChild(c);
+
+  const d1 = document.createElementNS(ns, 'circle');
+  d1.setAttribute('cx', cx - 7); d1.setAttribute('cy', cy - 5); d1.setAttribute('r', 3.5); d1.setAttribute('fill', '#052e16');
+  spongy.appendChild(d1);
+  const d2 = document.createElementNS(ns, 'circle');
+  d2.setAttribute('cx', cx + 8); d2.setAttribute('cy', cy + 6); d2.setAttribute('r', 3.5); d2.setAttribute('fill', '#052e16');
+  spongy.appendChild(d2);
+});
+
+// 4. Lower Epidermis cells (skip gaps around x=422-458 and x=702-738 for stomata)
+const lowerEpi = document.getElementById('lower-epi');
+for (let x = 235; x < 865; x += 45) {
+  if ((x >= 405 && x <= 455) || (x >= 685 && x <= 735)) continue;
+  const rect = document.createElementNS(ns, 'rect');
+  rect.setAttribute('x', x);
+  rect.setAttribute('y', 478);
+  rect.setAttribute('width', 45);
+  rect.setAttribute('height', 36);
+  rect.setAttribute('rx', 5);
+  rect.setAttribute('fill', 'url(#epiGrad)');
+  rect.setAttribute('stroke', '#15803d');
+  rect.setAttribute('stroke-width', '2');
+  lowerEpi.appendChild(rect);
+}
+
+const INFO = {
+  cuticle: { en: "Waxy Cuticle", hi: "मोमी क्यूटिकल (उपत्वचा)", desc: "Patti ke upar aur niche bani mom (wax) ki parat jo pani ke nuksan (water loss/evaporation) ko rokti hai." },
+  "upper-epi": { en: "Upper Epidermis", hi: "ऊपरी बाह्यत्वचा", desc: "Transparent cells ki ek parat jo andar ke tissues ki suraksha karti hai aur sunlight ko andar aane deti hai." },
+  palisade: { en: "Palisade Mesophyll", hi: "खंभ मृदूतक", desc: "Lambe, khade cells jinmein sabse zyada Chloroplasts hote hain. Yahin sabse zyada photosynthesis hota hai." },
+  spongy: { en: "Spongy Mesophyll", hi: "स्पंजी मृदूतक", desc: "Dheele-dhale gol cells jinke beech mein badi air spaces hoti hain taaki gases (CO₂ aur O₂) aasani se aa-ja sakein." },
+  airspace: { en: "Air Spaces", hi: "वायु अवकाश", desc: "Spongy cells ke beech ki khali jagah jo stomata ke zariye gas exchange mein madad karti hai." },
+  vascular: { en: "Vascular Bundle (Vein)", hi: "संवहन बंडल (शिरा)", desc: "Xylem aur Phloem ka group jo patti ko majbooti deta hai aur pani/bhojan ka transport karta hai." },
+  xylem: { en: "Xylem", hi: "जाइलम (जल संवहन)", desc: "Jadon (roots) se pani aur minerals ko patti tak pahunchane wali moti naliyan." },
+  phloem: { en: "Phloem", hi: "फ्लोएम (भोजन संवहन)", desc: "Patti mein bane bhojan (glucose/sucrose) ko paudhe ke baaki hisson tak bhejne wali naliyan." },
+  "lower-epi": { en: "Lower Epidermis", hi: "निचली बाह्यत्वचा", desc: "Patti ki nichli suraksha parat jismein gas exchange ke liye Stomata paaye jaate hain." },
+  stomata: { en: "Stomata & Guard Cells", hi: "रंध्र व द्वार कोशिकाएँ", desc: "Chhote chhed (stomata) jinse CO₂ andar aati hai aur O₂ व water vapour bahar jaate hain. Guard cells inhe kholne-band karne ka kaam karti hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
