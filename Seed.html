@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seed Structure (Dicot & Monocot) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #facc15; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ca8a04; border-color: #facc15; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #a16207; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 8px #facc15) drop-shadow(0 0 4px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #facc15;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #facc15; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Seed Structure (Dicot vs Monocot)</h1>
+    <p>द्विबीजपत्री (सेम/चना) व एकबीजपत्री (मक्का) बीज — click karke highlight karein</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 640" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dicotCoat" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#d97706"/>
+        <stop offset="100%" stop-color="#78350f"/>
+      </linearGradient>
+      <radialGradient id="cotyGrad" cx="45%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="100%" stop-color="#fde047"/>
+      </radialGradient>
+      <linearGradient id="endoGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef3c7"/>
+        <stop offset="100%" stop-color="#fcd34d"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Titles -->
+    <text x="320" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">DICOT SEED (द्विबीजपत्री बीज)</text>
+    <text x="320" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#a16207">Example: Bean / Gram (सेम / चना)</text>
+
+    <text x="780" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">MONOCOT SEED (एकबीजपत्री बीज)</text>
+    <text x="780" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#0369a1">Example: Maize / Corn (मक्का)</text>
+
+    <!-- ================= LEFT: DICOT SEED (Bean Cut-open) ================= -->
+    <g id="dicot-seed">
+      <!-- 1. Seed Coat (Testa) -->
+      <path class="organelle" data-part="seedcoat"
+        d="M 330,150 C 205,155 180,275 215,380 C 245,470 345,515 415,445 C 460,400 455,325 415,285 C 445,235 425,148 330,150 Z"
+        fill="url(#dicotCoat)" stroke="#451a03" stroke-width="5"/>
+
+      <!-- 2. Cotyledons (Fleshy food storage) -->
+      <path class="organelle" data-part="cotyledon"
+        d="M 328,166 C 222,170 198,275 230,372 C 258,452 344,492 402,432 C 442,392 438,328 400,290 C 428,242 410,164 328,166 Z"
+        fill="url(#cotyGrad)" stroke="#a16207" stroke-width="2.5"/>
+
+      <!-- 3. Plumule (Embryonic shoot with tiny leaves) -->
+      <g class="organelle" data-part="plumule">
+        <path d="M 360,295 C 335,270 315,248 320,230 C 338,236 355,258 368,285 Z"
+              fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+        <path d="M 364,295 C 350,262 345,236 358,220 C 372,235 378,262 374,292 Z"
+              fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+      </g>
+
+      <!-- 4. Radicle (Embryonic root pointing down) -->
+      <path class="organelle" data-part="radicle"
+        d="M 360,295 C 375,315 395,332 412,355 C 392,365 372,342 352,310 Z"
+        fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+    </g>
+
+    <!-- ================= RIGHT: MONOCOT SEED (Maize L.S.) ================= -->
+    <g id="monocot-seed">
+      <!-- 1. Outer Seed Coat & Pericarp fused -->
+      <path class="organelle" data-part="seedcoat"
+        d="M 650,180 C 655,145 905,145 910,180 C 920,290 885,435 815,492 C 785,515 745,515 715,492 C 645,435 640,290 650,180 Z"
+        fill="url(#dicotCoat)" stroke="#451a03" stroke-width="5"/>
+
+      <!-- 2. Aleurone Layer (Protein-rich border around Endosperm) -->
+      <path class="organelle" data-part="aleurone"
+        d="M 664,186 C 668,160 892,160 896,186 C 902,250 892,310 878,348 C 805,315 735,310 668,345 C 656,295 656,240 664,186 Z"
+        fill="#a855f7" stroke="#581c87" stroke-width="2.5"/>
+
+      <!-- 3. Endosperm (Large upper food storage) -->
+      <path class="organelle" data-part="endosperm"
+        d="M 674,192 C 678,172 882,172 886,192 C 890,248 880,300 868,334 C 805,302 738,298 678,330 C 668,285 668,238 674,192 Z"
+        fill="url(#endoGrad)" stroke="#d97706" stroke-width="2"/>
+
+      <!-- 4. Scutellum (Single shield-shaped Cotyledon) -->
+      <path class="organelle" data-part="scutellum"
+        d="M 668,348 C 735,312 805,318 875,352 C 858,418 832,462 806,482 C 780,500 750,500 724,482 C 692,456 676,408 668,348 Z"
+        fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+
+      <!-- 5. Coleoptile (Protective sheath around Plumule) -->
+      <path class="organelle" data-part="coleoptile"
+        d="M 738,395 C 728,358 742,328 765,332 C 784,335 792,364 778,398 Z"
+        fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/>
+
+      <!-- 6. Plumule inside Coleoptile -->
+      <path class="organelle" data-part="plumule"
+        d="M 754,392 C 748,368 754,346 765,342 C 774,348 776,370 768,392 Z"
+        fill="#16a34a" stroke="#052e16" stroke-width="1.5"/>
+
+      <!-- 7. Coleorhiza (Protective sheath around Radicle) -->
+      <path class="organelle" data-part="coleorhiza"
+        d="M 744,412 C 736,445 752,478 772,482 C 792,486 804,452 790,415 Z"
+        fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+
+      <!-- 8. Radicle inside Coleorhiza -->
+      <path class="organelle" data-part="radicle"
+        d="M 758,414 C 756,438 764,462 772,468 C 782,462 784,438 778,414 Z"
+        fill="#ea580c" stroke="#7c2d12" stroke-width="1.5"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT LABELS (Dicot) -->
+      <g class="label-group" data-part="seedcoat">
+        <polyline class="leader-line" points="222,205 140,155 110,155"/>
+        <circle class="leader-dot" cx="222" cy="205" r="3.5"/>
+        <text x="102" y="151" text-anchor="end" class="label-en">Seed Coat (Testa)</text>
+        <text x="102" y="166" text-anchor="end" class="label-hi">बीजावरण</text>
+      </g>
+      <g class="label-group" data-part="cotyledon">
+        <polyline class="leader-line" points="235,315 140,315 110,315"/>
+        <circle class="leader-dot" cx="235" cy="315" r="3.5"/>
+        <text x="102" y="311" text-anchor="end" class="label-en">Cotyledon (2)</text>
+        <text x="102" y="326" text-anchor="end" class="label-hi">बीजपत्र (भोजन संग्रह)</text>
+      </g>
+      <g class="label-group" data-part="radicle">
+        <polyline class="leader-line" points="392,348 220,525 180,525"/>
+        <circle class="leader-dot" cx="392" cy="348" r="3.5"/>
+        <text x="172" y="521" text-anchor="end" class="label-en">Radicle (Future Root)</text>
+        <text x="172" y="536" text-anchor="end" class="label-hi">मूलांकुर (जड़)</text>
+      </g>
+      <g class="label-group" data-part="plumule">
+        <polyline class="leader-line" points="355,245 480,145"/>
+        <circle class="leader-dot" cx="355" cy="245" r="3.5"/>
+        <text x="530" y="138" text-anchor="middle" class="label-en">Plumule (Future Shoot)</text>
+        <text x="530" y="153" text-anchor="middle" class="label-hi">प्रांकुर (तना व पत्ती)</text>
+      </g>
+
+      <!-- RIGHT LABELS (Monocot) -->
+      <g class="label-group" data-part="aleurone">
+        <polyline class="leader-line" points="892,195 945,155 960,155"/>
+        <circle class="leader-dot" cx="892" cy="195" r="3.5"/>
+        <text x="968" y="151" text-anchor="start" class="label-en">Aleurone Layer</text>
+        <text x="968" y="166" text-anchor="start" class="label-hi">एल्यूरोन परत</text>
+      </g>
+      <g class="label-group" data-part="endosperm">
+        <polyline class="leader-line" points="835,240 945,240 960,240"/>
+        <circle class="leader-dot" cx="835" cy="240" r="3.5"/>
+        <text x="968" y="236" text-anchor="start" class="label-en">Endosperm</text>
+        <text x="968" y="251" text-anchor="start" class="label-hi">भ्रूणपोष</text>
+      </g>
+      <g class="label-group" data-part="coleoptile">
+        <polyline class="leader-line" points="780,355 945,335 960,335"/>
+        <circle class="leader-dot" cx="780" cy="355" r="3.5"/>
+        <text x="968" y="331" text-anchor="start" class="label-en">Coleoptile</text>
+        <text x="968" y="346" text-anchor="start" class="label-hi">प्रांकुर चोल</text>
+      </g>
+      <g class="label-group" data-part="scutellum">
+        <polyline class="leader-line" points="852,405 945,425 960,425"/>
+        <circle class="leader-dot" cx="852" cy="405" r="3.5"/>
+        <text x="968" y="421" text-anchor="start" class="label-en">Scutellum (1 Cotyledon)</text>
+        <text x="968" y="436" text-anchor="start" class="label-hi">स्कुटेलम (बीजपत्र)</text>
+      </g>
+      <g class="label-group" data-part="coleorhiza">
+        <polyline class="leader-line" points="786,460 945,515 960,515"/>
+        <circle class="leader-dot" cx="786" cy="460" r="3.5"/>
+        <text x="968" y="511" text-anchor="start" class="label-en">Coleorhiza</text>
+        <text x="968" y="526" text-anchor="start" class="label-hi">मूलांकुर चोल</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur Dicot व Monocot dono mein antar dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  seedcoat: { en: "Seed Coat / Testa", hi: "बीजावरण", desc: "Beej ki sabse bahari majboot parat jo andar ke embryo (भ्रूण) ko suraksha deti hai." },
+  cotyledon: { en: "Cotyledons (2 in Dicot)", hi: "बीजपत्र", desc: "Dicot seed (jaise chana/sem) mein do mote cotyledons hote hain jo naye paudhe ke liye bhojan store karte hain." },
+  scutellum: { en: "Scutellum (1 in Monocot)", hi: "स्कुटेलम", desc: "Monocot seed (jaise makka) ka ek bada, shield ke aakar ka cotyledon jo endosperm se bhojan sokhkar embryo ko deta hai." },
+  endosperm: { en: "Endosperm", hi: "भ्रूणपोष", desc: "Monocot seed ka bada starch-bhara hissa jo seed germination ke dauran bhojan (nutrition) deta hai." },
+  aleurone: { en: "Aleurone Layer", hi: "एल्यूरोन परत", desc: "Endosperm ke bahar maujood protein se bharpoor khas layer." },
+  plumule: { en: "Plumule (Future Shoot)", hi: "प्रांकुर", desc: "Embryo ka wo hissa jo aage chalkar paudhe ka tana (stem) aur pattiyan (leaves) banata hai." },
+  radicle: { en: "Radicle (Future Root)", hi: "मूलांकुर", desc: "Embryo ka wo hissa jo aage chalkar zameen ke andar jad (root) banata hai." },
+  coleoptile: { en: "Coleoptile", hi: "प्रांकुर चोल", desc: "Monocot seed mein Plumule ko dhakkar rakhne wali suraksha parat (sheath)." },
+  coleorhiza: { en: "Coleorhiza", hi: "मूलांकुर चोल", desc: "Monocot seed mein Radicle ko dhakkar rakhne wali suraksha parat (sheath)." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur Dicot व Monocot dono mein antar dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
