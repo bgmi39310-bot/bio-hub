@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Blood Cells (मानव रक्त कणिकाएँ) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #f87171; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #dc2626; border-color: #f87171; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #b91c1c; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #dc2626);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #f87171; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Blood Cells (मानव रक्त कणिकाएँ) — RBC, WBC &amp; Platelets</h1>
+    <p>Kisi bhi blood cell ya naam par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="plasmaBg" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#fefce8"/>
+        <stop offset="70%" stop-color="#fef3c7"/>
+        <stop offset="100%" stop-color="#fde68a"/>
+      </radialGradient>
+      <radialGradient id="rbcGrad" cx="45%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#fca5a5"/>
+        <stop offset="45%" stop-color="#ef4444"/>
+        <stop offset="100%" stop-color="#991b1b"/>
+      </radialGradient>
+      <radialGradient id="wbcCyto" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#f8fafc"/>
+        <stop offset="65%" stop-color="#e0f2fe"/>
+        <stop offset="100%" stop-color="#bae6fd"/>
+      </radialGradient>
+      <linearGradient id="nucPurple" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#581c87"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Section Header Banner -->
+    <text x="550" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      BLOOD COMPOSITION: Plasma (55%) + Formed Elements / Blood Cells (45%)
+    </text>
+
+    <!-- 1. Plasma (Microscopic Blood Smear / Vessel Backdrop) -->
+    <rect class="organelle" data-part="plasma"
+      x="235" y="68" width="630" height="530" rx="48"
+      fill="url(#plasmaBg)" stroke="#d97706" stroke-width="5"/>
+
+    <!-- Subtle Category Dividers inside Smear -->
+    <line x1="255" y1="290" x2="845" y2="290" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.55" pointer-events="none"/>
+    <text x="550" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309" pointer-events="none">RBCs &amp; PLATELETS (लाल रक्त कणिकाएँ व प्लेटलेट्स)</text>
+    <text x="550" y="315" text-anchor="middle" font-size="12" font-weight="800" fill="#6b21a8" pointer-events="none">WHITE BLOOD CELLS / LEUKOCYTES (श्वेत रक्त कणिकाएँ — 5 Types)</text>
+
+    <!-- ================= TOP HALF: RBC & PLATELETS ================= -->
+    <!-- 2. Red Blood Cells (Erythrocytes - Biconcave Discs, No Nucleus) -->
+    <g class="organelle" data-part="rbc">
+      <!-- Front View RBC 1 -->
+      <circle cx="355" cy="185" r="46" fill="url(#rbcGrad)" stroke="#7f1d1d" stroke-width="3"/>
+      <circle cx="355" cy="185" r="21" fill="#f87171" opacity="0.65"/>
+      <!-- Front View RBC 2 -->
+      <circle cx="465" cy="212" r="42" fill="url(#rbcGrad)" stroke="#7f1d1d" stroke-width="3"/>
+      <circle cx="465" cy="212" r="18" fill="#f87171" opacity="0.65"/>
+      <!-- Side View RBC (Dumbbell / Biconcave Profile) -->
+      <path d="M 432,126 C 455,112 485,112 508,126 C 516,132 516,144 508,150 C 485,164 455,164 432,150 C 424,144 424,132 432,126 Z"
+            fill="url(#rbcGrad)" stroke="#7f1d1d" stroke-width="2.5"/>
+      <path d="M 448,138 Q 470,146 492,138" fill="none" stroke="#fecaca" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 3. Platelets (Thrombocytes - Tiny irregular cell fragments) -->
+    <g class="organelle" data-part="platelets" fill="#c084fc" stroke="#6b21a8" stroke-width="2.2">
+      <path d="M 642,155 L 658,144 L 672,158 L 664,174 L 646,170 Z"/>
+      <path d="M 702,145 L 722,138 L 732,154 L 716,166 L 700,158 Z"/>
+      <path d="M 672,198 L 690,188 L 704,202 L 694,220 L 675,214 Z"/>
+      <path d="M 744,185 L 762,178 L 772,196 L 756,208 L 740,198 Z"/>
+      <path d="M 622,212 L 638,205 L 648,220 L 634,232 L 620,224 Z"/>
+      <!-- Tiny granules inside platelets -->
+      <g fill="#581c87" stroke="none">
+        <circle cx="656" cy="158" r="2.5"/><circle cx="715" cy="152" r="2.5"/><circle cx="688" cy="204" r="2.5"/>
+        <circle cx="755" cy="193" r="2.5"/><circle cx="634" cy="218" r="2.5"/>
+      </g>
+    </g>
+
+    <!-- ================= BOTTOM HALF: 5 TYPES OF WBCs ================= -->
+    <!-- 4. Neutrophil (Multi-lobed nucleus: 3-5 lobes connected by thin strands) -->
+    <g class="organelle" data-part="neutrophil">
+      <circle cx="332" cy="400" r="48" fill="url(#wbcCyto)" stroke="#0369a1" stroke-width="3"/>
+      <!-- 4-lobed Nucleus -->
+      <path d="M 306,386 C 296,374 314,362 324,376 L 334,380 C 344,366 364,376 354,392 L 348,402 C 362,412 350,432 334,422 L 324,414 C 312,428 294,414 308,400 Z"
+            fill="url(#nucPurple)" stroke="#3b0764" stroke-width="2"/>
+      <!-- Fine pale granules -->
+      <g fill="#64748b" opacity="0.55">
+        <circle cx="312" cy="426" r="2"/><circle cx="352" cy="368" r="2"/><circle cx="364" cy="404" r="2"/>
+        <circle cx="298" cy="396" r="2"/><circle cx="335" cy="434" r="2"/>
+      </g>
+      <text x="332" y="466" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Neutrophil</text>
+    </g>
+
+    <!-- 5. Lymphocyte (Very large round nucleus filling most of the cell) -->
+    <g class="organelle" data-part="lymphocyte">
+      <circle cx="485" cy="400" r="44" fill="url(#wbcCyto)" stroke="#0369a1" stroke-width="3"/>
+      <circle cx="485" cy="400" r="33" fill="url(#nucPurple)" stroke="#3b0764" stroke-width="2.5"/>
+      <text x="485" y="466" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Lymphocyte</text>
+    </g>
+
+    <!-- 6. Monocyte (Largest WBC with Kidney / Bean-shaped nucleus) -->
+    <g class="organelle" data-part="monocyte">
+      <circle cx="642" cy="400" r="54" fill="url(#wbcCyto)" stroke="#0369a1" stroke-width="3"/>
+      <!-- Kidney-shaped Nucleus -->
+      <path d="M 618,370 C 648,358 678,378 674,408 C 670,436 638,444 616,428 C 602,418 614,405 628,402 C 638,400 638,392 628,390 C 614,386 604,376 618,370 Z"
+            fill="url(#nucPurple)" stroke="#3b0764" stroke-width="2.2"/>
+      <text x="642" y="472" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Monocyte</text>
+    </g>
+
+    <!-- 7. Eosinophil (Bilobed nucleus + Reddish-orange granules) -->
+    <g class="organelle" data-part="eosinophil">
+      <circle cx="412" cy="528" r="45" fill="#fff1f2" stroke="#be185d" stroke-width="3"/>
+      <!-- Reddish-orange cytoplasmic granules -->
+      <g fill="#f97316" opacity="0.75">
+        <circle cx="385" cy="508" r="3.2"/><circle cx="438" cy="505" r="3.2"/><circle cx="382" cy="542" r="3.2"/>
+        <circle cx="442" cy="546" r="3.2"/><circle cx="412" cy="558" r="3.2"/><circle cx="412" cy="496" r="3.2"/>
+      </g>
+      <!-- Bilobed (Spectacle-shaped) Nucleus -->
+      <path d="M 390,515 C 378,515 376,542 392,542 C 402,542 404,530 412,530 C 420,530 422,542 432,542 C 448,542 446,515 434,515 C 424,515 420,524 412,524 C 404,524 400,515 390,515 Z"
+            fill="url(#nucPurple)" stroke="#3b0764" stroke-width="2"/>
+      <text x="412" y="588" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Eosinophil</text>
+    </g>
+
+    <!-- 8. Basophil (S-shaped nucleus covered with dark blue/purple granules) -->
+    <g class="organelle" data-part="basophil">
+      <circle cx="768" cy="515" r="45" fill="#ede9fe" stroke="#5b21b6" stroke-width="3"/>
+      <!-- S-shaped Nucleus -->
+      <path d="M 748,496 C 772,486 792,502 768,515 C 744,528 764,544 788,534"
+            fill="none" stroke="#6b21a8" stroke-width="14" stroke-linecap="round"/>
+      <!-- Heavy Dark Blue/Purple Granules -->
+      <g fill="#1e1b4b">
+        <circle cx="745" cy="502" r="4.5"/><circle cx="762" cy="492" r="4.5"/><circle cx="785" cy="498" r="4.5"/>
+        <circle cx="742" cy="524" r="4.5"/><circle cx="768" cy="516" r="5"/><circle cx="792" cy="520" r="4.5"/>
+        <circle cx="756" cy="538" r="4.5"/><circle cx="780" cy="540" r="4.5"/><circle cx="768" cy="532" r="4"/>
+      </g>
+      <text x="768" y="576" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Basophil</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Plasma -->
+      <g class="label-group" data-part="plasma">
+        <polyline class="leader-line" points="245,112 195,112 175,112"/>
+        <circle class="leader-dot" cx="245" cy="112" r="3.5"/>
+        <text x="168" y="108" text-anchor="end" class="label-en">Plasma (55% Liquid)</text>
+        <text x="168" y="123" text-anchor="end" class="label-hi">प्लाज़्मा (तरल भाग)</text>
+      </g>
+      <!-- RBC -->
+      <g class="label-group" data-part="rbc">
+        <polyline class="leader-line" points="310,185 195,215 175,215"/>
+        <circle class="leader-dot" cx="310" cy="185" r="3.5"/>
+        <text x="168" y="211" text-anchor="end" class="label-en">RBC (Erythrocytes)</text>
+        <text x="168" y="226" text-anchor="end" class="label-hi">लाल रक्त कणिकाएँ</text>
+      </g>
+      <!-- Neutrophil -->
+      <g class="label-group" data-part="neutrophil">
+        <polyline class="leader-line" points="286,400 195,380 175,380"/>
+        <circle class="leader-dot" cx="286" cy="400" r="3.5"/>
+        <text x="168" y="376" text-anchor="end" class="label-en">Neutrophil (60–65%)</text>
+        <text x="168" y="391" text-anchor="end" class="label-hi">न्यूट्रोफिल (जीवाणु भक्षक)</text>
+      </g>
+      <!-- Eosinophil -->
+      <g class="label-group" data-part="eosinophil">
+        <polyline class="leader-line" points="368,528 195,528 175,528"/>
+        <circle class="leader-dot" cx="368" cy="528" r="3.5"/>
+        <text x="168" y="524" text-anchor="end" class="label-en">Eosinophil (2–3%)</text>
+        <text x="168" y="539" text-anchor="end" class="label-hi">इओसिनोफिल (एलर्जी)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Platelets -->
+      <g class="label-group" data-part="platelets">
+        <polyline class="leader-line" points="768,188 895,165 920,165"/>
+        <circle class="leader-dot" cx="768" cy="188" r="3.5"/>
+        <text x="928" y="161" text-anchor="start" class="label-en">Platelets (Thrombocytes)</text>
+        <text x="928" y="176" text-anchor="start" class="label-hi">प्लेटलेट्स (रक्त का थक्का)</text>
+      </g>
+      <!-- Monocyte -->
+      <g class="label-group" data-part="monocyte">
+        <polyline class="leader-line" points="694,385 895,355 920,355"/>
+        <circle class="leader-dot" cx="694" cy="385" r="3.5"/>
+        <text x="928" y="351" text-anchor="start" class="label-en">Monocyte (Largest WBC)</text>
+        <text x="928" y="366" text-anchor="start" class="label-hi">मोनोसाइट (वृक्काकार केंद्रक)</text>
+      </g>
+      <!-- Basophil -->
+      <g class="label-group" data-part="basophil">
+        <polyline class="leader-line" points="812,515 895,515 920,515"/>
+        <circle class="leader-dot" cx="812" cy="515" r="3.5"/>
+        <text x="928" y="511" text-anchor="start" class="label-en">Basophil (0.5–1%)</text>
+        <text x="928" y="526" text-anchor="start" class="label-hi">बेसोफिल (हिस्टामाइन)</text>
+      </g>
+      <!-- Lymphocyte -->
+      <g class="label-group" data-part="lymphocyte">
+        <polyline class="leader-line" points="518,430 612,575 612,625"/>
+        <circle class="leader-dot" cx="518" cy="430" r="3.5"/>
+        <text x="612" y="642" text-anchor="middle" class="label-en">Lymphocyte (20–25% • B &amp; T Cells)</text>
+        <text x="612" y="656" text-anchor="middle" class="label-hi">लिम्फोसाइट (एंटीबॉडी निर्माण)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any blood cell or name above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी रक्त कणिका या नाम पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uski blood cell glow/highlight ho jayegi aur uske exam-important facts yahan dikhenge.</p>
+</div>
+
+<script>
+const INFO = {
+  plasma: { en: "Blood Plasma (55% of Blood)", hi: "प्लाज़्मा (रक्त का तरल भाग)", desc: "Halke peele rang ka fluid jismein 90–92% pani aur 6–8% proteins (Fibrinogen, Globulin, Albumin) hote hain. Ye hormones, nutrients aur waste ko transport karta hai." },
+  rbc: { en: "Red Blood Cells / Erythrocytes (RBC)", hi: "लाल रक्त कणिकाएँ", desc: "Biconcave (उभयावतल) aakar, **bina Nucleus** ke. Inmein **Haemoglobin (Fe)** hota hai jo Oxygen (O₂) le jaata hai. Jeevan kaal: **120 din**, kabristan: **Spleen (प्लीहा)**." },
+  platelets: { en: "Platelets / Thrombocytes", hi: "प्लेटलेट्स / बिम्बाणु", desc: "Bone marrow ke Megakaryocytes se bane chhote tukde. Chot lagne par **Blood Clotting (रक्त का थक्का जमाना)** mein mukhya bhoomika nibhate hain. Jeevan kaal: 7–10 din." },
+  neutrophil: { en: "Neutrophil (60–65% of WBCs)", hi: "न्यूट्रोफिल", desc: "Sabse adhik sankhya mein paayi jane wali WBC. Ye **Phagocytosis (भक्षण)** dwara bacteria aur germs ko turant nasht karti hai." },
+  lymphocyte: { en: "Lymphocyte (20–25% of WBCs)", hi: "लिम्फोसाइट", desc: "Iske do prakar (**B-cells aur T-cells**) hote hain jo **Antibodies** banakar shareer ki **Immunity (रोग प्रतिरोधक क्षमता)** badhate hain." },
+  monocyte: { en: "Monocyte (6–8% of WBCs)", hi: "मोनोसाइट", desc: "Aakar mein **sabse badi WBC (Largest WBC)**, jiska nucleus kidney/bean ke aakar ka hota hai. Ye tissues mein jaakar Macrophage bankar germs khati hai." },
+  eosinophil: { en: "Eosinophil (2–3% of WBCs)", hi: "इओसिनोफिल", desc: "Bilobed nucleus wali WBC jo **Allergic reactions** ko control karti hai aur parasitic infections (क्रीमि संक्रमण) se ladti hai." },
+  basophil: { en: "Basophil (0.5–1% of WBCs)", hi: "बेसोफिल", desc: "Sabse kam sankhya mein paayi jane wali WBC. Ye **Histamine, Serotonin aur Heparin** release karti hai aur inflammatory reactions mein hissa leti hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any blood cell or name above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी रक्त कणिका या नाम पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uski blood cell glow/highlight ho jayegi aur uske exam-important facts yahan dikhenge.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
