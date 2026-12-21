@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Skeletal System (मानव कंकाल तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Skeletal System (मानव कंकाल तंत्र — 206 हड्डियाँ)</h1>
+    <p>Axial (80) + Appendicular (126) — Kisi bhi haddi ya naam par click karein</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 760" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fefce8"/>
+        <stop offset="55%" stop-color="#f5f5dc"/>
+        <stop offset="100%" stop-color="#d6d3d1"/>
+      </linearGradient>
+      <linearGradient id="boneDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e7e5e4"/>
+        <stop offset="100%" stop-color="#a8a29e"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Subtle Ground Shadow -->
+    <ellipse cx="550" cy="735" rx="115" ry="12" fill="#0f172a" opacity="0.1"/>
+
+    <!-- 1. Vertebral Column / Spine (Neck down to Pelvis) -->
+    <g class="organelle" data-part="spine" fill="url(#boneDark)" stroke="#57534e" stroke-width="2">
+      <!-- Cervical & Thoracic & Lumbar vertebrae stack -->
+      <rect x="539" y="148" width="22" height="12" rx="3"/>
+      <rect x="538" y="162" width="24" height="12" rx="3"/>
+      <rect x="538" y="176" width="24" height="13" rx="3"/>
+      <rect x="537" y="191" width="26" height="14" rx="3"/>
+      <rect x="537" y="207" width="26" height="14" rx="3"/>
+      <rect x="537" y="223" width="26" height="14" rx="3"/>
+      <rect x="537" y="239" width="26" height="14" rx="3"/>
+      <rect x="537" y="255" width="26" height="14" rx="3"/>
+      <rect x="537" y="271" width="26" height="14" rx="3"/>
+      <rect x="536" y="287" width="28" height="15" rx="3"/>
+      <rect x="535" y="304" width="30" height="16" rx="4"/>
+      <rect x="535" y="322" width="30" height="16" rx="4"/>
+      <rect x="534" y="340" width="32" height="16" rx="4"/>
+      <rect x="534" y="358" width="32" height="16" rx="4"/>
+    </g>
+
+    <!-- 2. Skull (Cranium & Mandible) -->
+    <g class="organelle" data-part="skull">
+      <!-- Cranium -->
+      <path d="M 550,42 C 510,42 492,72 496,105 C 498,122 508,132 515,136 L 518,148 C 528,156 572,156 582,148 L 585,136 C 592,132 602,122 604,105 C 608,72 590,42 550,42 Z"
+            fill="url(#boneGrad)" stroke="#44403c" stroke-width="3"/>
+      <!-- Eye Sockets -->
+      <ellipse cx="531" cy="98" rx="12" ry="10" fill="#334155"/>
+      <ellipse cx="569" cy="98" rx="12" ry="10" fill="#334155"/>
+      <!-- Nasal Cavity -->
+      <path d="M 550,106 L 544,120 L 556,120 Z" fill="#334155"/>
+      <!-- Teeth / Jawline -->
+      <path d="M 526,132 L 574,132 M 534,128 L 534,137 M 544,128 L 544,137 M 556,128 L 556,137 M 566,128 L 566,137"
+            stroke="#57534e" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- 3. Clavicle & Scapula (Shoulder Girdle) -->
+    <g class="organelle" data-part="clavicle" fill="url(#boneGrad)" stroke="#44403c" stroke-width="2.5">
+      <!-- Scapulae (Shoulder Blades behind ribs) -->
+      <path d="M 480,185 L 448,195 L 468,248 L 495,222 Z" fill="url(#boneDark)"/>
+      <path d="M 620,185 L 652,195 L 632,248 L 605,222 Z" fill="url(#boneDark)"/>
+      <!-- Left & Right Clavicles (Collarbones) -->
+      <path d="M 544,182 Q 498,172 456,188" fill="none" stroke="#44403c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 544,182 Q 498,172 456,188" fill="none" stroke="#fefce8" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 556,182 Q 602,172 644,188" fill="none" stroke="#44403c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 556,182 Q 602,172 644,188" fill="none" stroke="#fefce8" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 4. Rib Cage (12 Pairs of Ribs) -->
+    <g class="organelle" data-part="ribs" fill="none" stroke="#57534e" stroke-linecap="round">
+      <!-- Left Ribs (Viewer's Left) -->
+      <path d="M 538,198 C 482,192 465,212 478,225 C 492,235 520,224 538,216" stroke-width="7"/>
+      <path d="M 538,216 C 472,210 458,232 472,246 C 488,256 518,244 538,236" stroke-width="7"/>
+      <path d="M 538,234 C 466,228 452,252 468,266 C 486,276 518,264 538,254" stroke-width="7"/>
+      <path d="M 538,252 C 464,248 452,272 470,286 C 488,296 518,282 538,272" stroke-width="7"/>
+      <path d="M 538,270 C 468,268 458,292 478,305 C 494,314 520,300 538,288" stroke-width="6.5"/>
+      <path d="M 538,288 C 478,290 472,312 492,322" stroke-width="6"/>
+      <!-- Right Ribs (Viewer's Right) -->
+      <path d="M 562,198 C 618,192 635,212 622,225 C 608,235 580,224 562,216" stroke-width="7"/>
+      <path d="M 562,216 C 628,210 642,232 628,246 C 612,256 582,244 562,236" stroke-width="7"/>
+      <path d="M 562,234 C 634,228 648,252 632,266 C 614,276 582,264 562,254" stroke-width="7"/>
+      <path d="M 562,252 C 636,248 648,272 630,286 C 612,296 582,282 562,272" stroke-width="7"/>
+      <path d="M 562,270 C 632,268 642,292 622,305 C 606,314 580,300 562,288" stroke-width="6.5"/>
+      <path d="M 562,288 C 622,290 628,312 608,322" stroke-width="6"/>
+
+      <!-- Inner bright bone highlight on ribs -->
+      <g stroke="#fefce8" stroke-width="3.5">
+        <path d="M 538,198 C 482,192 465,212 478,225 C 492,235 520,224 538,216"/>
+        <path d="M 538,216 C 472,210 458,232 472,246 C 488,256 518,244 538,236"/>
+        <path d="M 538,234 C 466,228 452,252 468,266 C 486,276 518,264 538,254"/>
+        <path d="M 538,252 C 464,248 452,272 470,286 C 488,296 518,282 538,272"/>
+        <path d="M 538,270 C 468,268 458,292 478,305 C 494,314 520,300 538,288"/>
+        <path d="M 538,288 C 478,290 472,312 492,322"/>
+        <path d="M 562,198 C 618,192 635,212 622,225 C 608,235 580,224 562,216"/>
+        <path d="M 562,216 C 628,210 642,232 628,246 C 612,256 582,244 562,236"/>
+        <path d="M 562,234 C 634,228 648,252 632,266 C 614,276 582,264 562,254"/>
+        <path d="M 562,252 C 636,248 648,272 630,286 C 612,296 582,282 562,272"/>
+        <path d="M 562,270 C 632,268 642,292 622,305 C 606,314 580,300 562,288"/>
+        <path d="M 562,288 C 622,290 628,312 608,322"/>
+      </g>
+    </g>
+
+    <!-- 5. Sternum (Breastbone in center of chest) -->
+    <path class="organelle" data-part="sternum"
+      d="M 538,185 L 562,185 L 558,205 L 557,278 L 550,295 L 543,278 L 542,205 Z"
+      fill="url(#boneGrad)" stroke="#44403c" stroke-width="2.5"/>
+
+    <!-- 6. Humerus (Upper Arm Bones - Left & Right) -->
+    <g class="organelle" data-part="humerus" fill="url(#boneGrad)" stroke="#44403c" stroke-width="2.5">
+      <!-- Viewer's Left Humerus -->
+      <path d="M 448,195 C 436,195 432,208 438,218 L 418,315 C 412,322 418,332 428,332 C 438,332 442,322 436,314 L 456,216 C 462,206 458,195 448,195 Z"/>
+      <!-- Viewer's Right Humerus -->
+      <path d="M 652,195 C 664,195 668,208 662,218 L 682,315 C 688,322 682,332 672,332 C 662,332 658,322 664,314 L 644,216 C 638,206 642,195 652,195 Z"/>
+    </g>
+
+    <!-- 7. Radius & Ulna (Forearm Bones + Hands) -->
+    <g class="organelle" data-part="forearm" fill="url(#boneGrad)" stroke="#44403c" stroke-width="2.2">
+      <!-- Viewer's Left Forearm (Radius outer, Ulna inner) -->
+      <path d="M 418,332 L 392,430 L 401,432 L 426,334 Z"/>
+      <path d="M 432,334 L 410,432 L 418,434 L 438,336 Z"/>
+      <!-- Left Hand -->
+      <path d="M 390,432 L 420,434 L 415,472 L 406,472 L 408,452 L 402,475 L 394,474 L 396,452 L 386,470 L 380,466 Z" fill="url(#boneDark)"/>
+
+      <!-- Viewer's Right Forearm -->
+      <path d="M 682,332 L 708,430 L 699,432 L 674,334 Z"/>
+      <path d="M 668,334 L 690,432 L 682,434 L 662,336 Z"/>
+      <!-- Right Hand -->
+      <path d="M 710,432 L 680,434 L 685,472 L 694,472 L 692,452 L 698,475 L 706,474 L 704,452 L 714,470 L 720,466 Z" fill="url(#boneDark)"/>
+    </g>
+
+    <!-- 8. Pelvic Girdle / Pelvis (Hip Bone) -->
+    <g class="organelle" data-part="pelvis" fill="url(#boneGrad)" stroke="#44403c" stroke-width="2.8">
+      <path d="M 550,372 C 525,372 505,355 480,368 C 462,378 468,412 485,432 C 500,448 525,446 538,428 L 550,425 L 562,428 C 575,446 600,448 615,432 C 632,412 638,378 620,368 C 595,355 575,372 550,372 Z"/>
+      <!-- Obturator openings -->
+      <ellipse cx="515" cy="418" rx="12" ry="10" fill="#ffffff" stroke="#57534e" stroke-width="2"/>
+      <ellipse cx="585" cy="418" rx="12" ry="10" fill="#ffffff" stroke="#57534e" stroke-width="2"/>
+    </g>
+
+    <!-- 9. Femur (Thigh Bones - Longest & Strongest Bone) -->
+    <g class="organelle" data-part="femur" fill="url(#boneGrad)" stroke="#44403c" stroke-width="2.8">
+      <!-- Viewer's Left Femur -->
+      <path d="M 498,422 C 482,422 478,438 486,448 L 494,552 C 486,562 492,575 506,575 C 518,575 524,562 516,552 L 508,446 C 514,436 510,422 498,422 Z"/>
+      <!-- Viewer's Right Femur -->
+      <path d="M 602,422 C 618,422 622,438 614,448 L 606,552 C 614,562 608,575 594,575 C 582,575 576,562 584,552 L 592,446 C 586,436 590,422 602,422 Z"/>
+    </g>
+
+    <!-- 10. Patella (Kneecap), Tibia & Fibula (Lower Leg + Feet) -->
+    <g class="organelle" data-part="lowerleg" fill="url(#boneGrad)" stroke="#44403c" stroke-width="2.4">
+      <!-- Patellae (Kneecaps) -->
+      <ellipse cx="505" cy="568" rx="11" ry="13" fill="#fef08a" stroke="#854d0e" stroke-width="2"/>
+      <ellipse cx="595" cy="568" rx="11" ry="13" fill="#fef08a" stroke="#854d0e" stroke-width="2"/>
+
+      <!-- Left Tibia (thicker inner) & Fibula (thinner outer) -->
+      <path d="M 502,580 L 516,580 L 514,700 L 500,700 Z"/>
+      <path d="M 492,584 L 498,584 L 496,698 L 490,698 Z" fill="url(#boneDark)"/>
+      <!-- Left Foot -->
+      <path d="M 492,700 L 516,700 L 518,724 L 474,724 C 474,712 482,704 492,700 Z" fill="url(#boneDark)"/>
+
+      <!-- Right Tibia & Fibula -->
+      <path d="M 584,580 L 598,580 L 600,700 L 586,700 Z"/>
+      <path d="M 602,584 L 608,584 L 610,698 L 604,698 Z" fill="url(#boneDark)"/>
+      <!-- Right Foot -->
+      <path d="M 584,700 L 608,700 C 618,704 626,712 626,724 L 582,724 Z" fill="url(#boneDark)"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Skull -->
+      <g class="label-group" data-part="skull">
+        <polyline class="leader-line" points="498,88 295,88 245,88"/>
+        <circle class="leader-dot" cx="498" cy="88" r="3.5"/>
+        <text x="238" y="84" text-anchor="end" class="label-en">Skull (Cranium &amp; Mandible)</text>
+        <text x="238" y="99" text-anchor="end" class="label-hi">खोपड़ी (कपाल व जबड़ा)</text>
+      </g>
+      <!-- Clavicle & Scapula -->
+      <g class="label-group" data-part="clavicle">
+        <polyline class="leader-line" points="482,182 295,182 245,182"/>
+        <circle class="leader-dot" cx="482" cy="182" r="3.5"/>
+        <text x="238" y="178" text-anchor="end" class="label-en">Clavicle &amp; Scapula</text>
+        <text x="238" y="193" text-anchor="end" class="label-hi">हँसुली (कॉलरबोन) व कंधा</text>
+      </g>
+      <!-- Humerus -->
+      <g class="label-group" data-part="humerus">
+        <polyline class="leader-line" points="434,272 295,272 245,272"/>
+        <circle class="leader-dot" cx="434" cy="272" r="3.5"/>
+        <text x="238" y="268" text-anchor="end" class="label-en">Humerus (Upper Arm)</text>
+        <text x="238" y="283" text-anchor="end" class="label-hi">प्रगंडिका (ऊपरी बाँह)</text>
+      </g>
+      <!-- Radius & Ulna -->
+      <g class="label-group" data-part="forearm">
+        <polyline class="leader-line" points="406,385 295,385 245,385"/>
+        <circle class="leader-dot" cx="406" cy="385" r="3.5"/>
+        <text x="238" y="381" text-anchor="end" class="label-en">Radius &amp; Ulna (Forearm)</text>
+        <text x="238" y="396" text-anchor="end" class="label-hi">रेडियस व अल्ना (अग्रबाहु)</text>
+      </g>
+      <!-- Femur -->
+      <g class="label-group" data-part="femur">
+        <polyline class="leader-line" points="494,495 295,495 245,495"/>
+        <circle class="leader-dot" cx="494" cy="495" r="3.5"/>
+        <text x="238" y="491" text-anchor="end" class="label-en">Femur (Longest Bone)</text>
+        <text x="238" y="506" text-anchor="end" class="label-hi">जांघ की हड्डी (फीमर)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Sternum -->
+      <g class="label-group" data-part="sternum">
+        <polyline class="leader-line" points="555,212 795,145 845,145"/>
+        <circle class="leader-dot" cx="555" cy="212" r="3.5"/>
+        <text x="852" y="141" text-anchor="start" class="label-en">Sternum (Breastbone)</text>
+        <text x="852" y="156" text-anchor="start" class="label-hi">उरोस्थि (छाती की हड्डी)</text>
+      </g>
+      <!-- Rib Cage -->
+      <g class="label-group" data-part="ribs">
+        <polyline class="leader-line" points="632,252 795,245 845,245"/>
+        <circle class="leader-dot" cx="632" cy="252" r="3.5"/>
+        <text x="852" y="241" text-anchor="start" class="label-en">Rib Cage (12 Pairs)</text>
+        <text x="852" y="256" text-anchor="start" class="label-hi">पसली पिंजर (24 पसलियाँ)</text>
+      </g>
+      <!-- Vertebral Column -->
+      <g class="label-group" data-part="spine">
+        <polyline class="leader-line" points="562,332 795,332 845,332"/>
+        <circle class="leader-dot" cx="562" cy="332" r="3.5"/>
+        <text x="852" y="328" text-anchor="start" class="label-en">Vertebral Column (Spine)</text>
+        <text x="852" y="343" text-anchor="start" class="label-hi">मेरुदंड (रीढ़ की हड्डी)</text>
+      </g>
+      <!-- Pelvic Girdle -->
+      <g class="label-group" data-part="pelvis">
+        <polyline class="leader-line" points="622,405 795,425 845,425"/>
+        <circle class="leader-dot" cx="622" cy="405" r="3.5"/>
+        <text x="852" y="421" text-anchor="start" class="label-en">Pelvic Girdle (Pelvis)</text>
+        <text x="852" y="436" text-anchor="start" class="label-hi">श्रोणि मेखला (कूल्हे की हड्डी)</text>
+      </g>
+      <!-- Patella, Tibia & Fibula -->
+      <g class="label-group" data-part="lowerleg">
+        <polyline class="leader-line" points="606,625 795,625 845,625"/>
+        <circle class="leader-dot" cx="606" cy="625" r="3.5"/>
+        <text x="852" y="621" text-anchor="start" class="label-en">Patella, Tibia &amp; Fibula</text>
+        <text x="852" y="636" text-anchor="start" class="label-hi">पटेला (घुटना), टिबिया व फिबुला</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any bone or name above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी हड्डी या नाम पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uski haddi glow/highlight ho jayegi aur usse jude exam facts yahan dikhenge.</p>
+</div>
+
+<script>
+const INFO = {
+  skull: { en: "Skull (Cranium & Facial Bones)", hi: "खोपड़ी (कपाल व चेहरा)", desc: "Kul **22 haddiyan** (8 Cranial + 14 Facial). Ye Brain ko suraksha deti hai. **Mandible (निचला जबड़ा)** khopdi ki ekmatra chalne wali (movable) haddi hai." },
+  clavicle: { en: "Clavicle & Scapula (Pectoral Girdle)", hi: "हँसुली (कॉलरबोन) व कंधे की हड्डी", desc: "Clavicle ko **Collarbone / Beauty Bone** bhi kehte hain. Ye dono haddiyan milkar haathon ko axial skeleton se jodti hain." },
+  sternum: { en: "Sternum (Breastbone)", hi: "उरोस्थि (छाती की हड्डी)", desc: "Chaati ke bilkul beech mein sthit chapti haddi jo saamne se pasliyon (ribs) ko jodkar heart aur lungs ki suraksha karti hai." },
+  ribs: { en: "Rib Cage (12 Pairs = 24 Ribs)", hi: "पसली पिंजर", desc: "Heart aur Lungs ki suraksha karta hai. Pehli 7 jodi **True Ribs**, 8–10 **False Ribs**, aur 11–12 **Floating Ribs** kehlati hain." },
+  spine: { en: "Vertebral Column (Spine / Backbone)", hi: "मेरुदंड (रीढ़ की हड्डी)", desc: "Adult mein **26 haddiyan** (bachchon mein 33). Ye shareer ko seedha khada rakhti hai aur andar **Spinal Cord** ki suraksha karti hai." },
+  humerus: { en: "Humerus (Upper Arm Bone)", hi: "प्रगंडिका (ऊपरी बाँह की हड्डी)", desc: "Kandhe (shoulder) se kohni (elbow) tak ki lambi haddi jo haath ko ghumane mein madad karti hai." },
+  forearm: { en: "Radius & Ulna (Forearm)", hi: "रेडियस व अल्ना (अग्रबाहु)", desc: "Kohni se kalai (wrist) tak ki do haddiyan—**Radius** angoothe ki taraf aur **Ulna** chhoti ungli ki taraf hoti hai." },
+  pelvis: { en: "Pelvic Girdle (Hip Bone)", hi: "श्रोणि मेखला (कूल्हे की हड्डी)", desc: "Do Coxal bones se bani majboot sanrachna jo upari shareer ka bhaar (weight) pairon tak transfer karti hai." },
+  femur: { en: "Femur (Thigh Bone)", hi: "जांघ की हड्डी (फीमर)", desc: "Manav shareer ki **sabse lambi aur sabse majboot haddi (Longest & Strongest Bone)** jo chalne-daudne mein mukhya bhoomika nibhati hai." },
+  lowerleg: { en: "Patella, Tibia & Fibula", hi: "पटेला (घुटना), टिबिया व फिबुला", desc: "**Patella** ghutne ki katori (kneecap) hai. **Tibia** (shin bone) mukhya bhaar uthati hai aur **Fibula** uske bagal mein patli sahayak haddi hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any bone or name above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी हड्डी या नाम पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uski haddi glow/highlight ho jayegi aur usse jude exam facts yahan dikhenge.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
