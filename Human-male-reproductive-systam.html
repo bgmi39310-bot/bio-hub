@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Male Reproductive System (नर जनन तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Male Reproductive System (मानव नर जनन तंत्र) — Sagittal View</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bladderGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+      <linearGradient id="prostateGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#c4b5fd"/>
+        <stop offset="100%" stop-color="#7c3aed"/>
+      </linearGradient>
+      <linearGradient id="vesicleGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#86efac"/>
+        <stop offset="100%" stop-color="#16a34a"/>
+      </linearGradient>
+      <radialGradient id="testisGrad" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="60%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0369a1"/>
+      </radialGradient>
+      <linearGradient id="penisGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fed7aa"/>
+        <stop offset="55%" stop-color="#fdba74"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Subtle Pelvis Background Reference -->
+    <path d="M 410,95 L 725,95 L 725,380 C 725,445 675,480 615,480 L 580,580 L 420,580 L 410,360 Z"
+          fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" pointer-events="none"/>
+
+    <!-- 1. Urinary Bladder (Top-Center Balloon) -->
+    <path class="organelle" data-part="bladder"
+      d="M 465,168 C 465,112 605,112 605,168 C 605,222 575,260 535,272 C 495,260 465,222 465,168 Z"
+      fill="url(#bladderGrad)" stroke="#a16207" stroke-width="3.5"/>
+
+    <!-- 2. Seminal Vesicle (Behind Bladder on Right) -->
+    <path class="organelle" data-part="vesicle"
+      d="M 612,175 C 645,158 678,185 662,225 C 648,258 615,272 588,285 L 578,270 C 602,250 618,225 612,175 Z"
+      fill="url(#vesicleGrad)" stroke="#14532d" stroke-width="2.8"/>
+
+    <!-- 3. Prostate Gland (Chestnut-shaped gland below Bladder) -->
+    <path class="organelle" data-part="prostate"
+      d="M 500,268 C 520,256 565,256 588,272 C 600,295 592,332 560,342 C 525,346 495,322 500,268 Z"
+      fill="url(#prostateGrad)" stroke="#4c1d95" stroke-width="3"/>
+
+    <!-- 4. Bulbourethral / Cowper's Gland (Pea-sized gland below Prostate) -->
+    <circle class="organelle" data-part="cowper"
+      cx="566" cy="364" r="13"
+      fill="#f43f5e" stroke="#881337" stroke-width="2.5"/>
+
+    <!-- 5. Penis (External organ extending down-left) -->
+    <path class="organelle" data-part="penis"
+      d="M 488,332 C 442,355 392,415 365,495 C 355,522 378,548 408,538 C 442,525 468,452 515,388 L 535,346 Z"
+      fill="url(#penisGrad)" stroke="#9a3412" stroke-width="3.5"/>
+
+    <!-- 6. Urethra (Long tube from Bladder through Prostate & Penis) -->
+    <path class="organelle" data-part="urethra"
+      d="M 536,265 L 536,335 C 536,368 485,380 448,425 C 415,465 398,505 384,532"
+      fill="none" stroke="#0284c7" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 536,265 L 536,335 C 536,368 485,380 448,425 C 415,465 398,505 384,532"
+      fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" pointer-events="none"/>
+
+    <!-- 7. Scrotum (Outer protective pouch holding Testis) -->
+    <path class="organelle" data-part="scrotum"
+      d="M 482,422 C 468,478 468,545 505,578 C 542,610 605,602 622,555 C 638,510 622,455 595,418 Z"
+      fill="#ffedd5" stroke="#c2410c" stroke-width="4"/>
+
+    <!-- 8. Testis (Oval organ inside Scrotum) -->
+    <g class="organelle" data-part="testis">
+      <ellipse cx="542" cy="518" rx="42" ry="54" transform="rotate(-12 542 518)"
+               fill="url(#testisGrad)" stroke="#0c4a6e" stroke-width="3"/>
+      <!-- Lobules hint -->
+      <path d="M 522,482 L 548,512 M 515,518 L 548,520 M 525,552 L 552,532" stroke="#e0f2fe" stroke-width="2" opacity="0.7"/>
+    </g>
+
+    <!-- 9. Epididymis (Coiled comma-shaped tube capping back/top of Testis) -->
+    <path class="organelle" data-part="epididymis"
+      d="M 522,462 C 555,445 598,468 598,515 C 598,552 575,575 552,575 C 568,552 575,522 570,492 C 565,472 542,468 522,462 Z"
+      fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>
+
+    <!-- 10. Vas Deferens (Long muscular sperm duct looping over Bladder) -->
+    <path class="organelle" data-part="vas-deferens"
+      d="M 578,562 C 622,525 632,420 620,320 C 608,225 588,108 532,102 C 475,96 445,145 452,215 C 458,255 510,275 568,282"
+      fill="none" stroke="#dc2626" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M 578,562 C 622,525 632,420 620,320 C 608,225 588,108 532,102 C 475,96 445,145 452,215 C 458,255 510,275 568,282"
+      fill="none" stroke="#fecaca" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Urinary Bladder -->
+      <g class="label-group" data-part="bladder">
+        <polyline class="leader-line" points="485,155 290,115 245,115"/>
+        <circle class="leader-dot" cx="485" cy="155" r="3.5"/>
+        <text x="238" y="111" text-anchor="end" class="label-en">Urinary Bladder</text>
+        <text x="238" y="126" text-anchor="end" class="label-hi">मूत्राशय</text>
+      </g>
+      <!-- Vas Deferens -->
+      <g class="label-group" data-part="vas-deferens">
+        <polyline class="leader-line" points="452,210 290,210 245,210"/>
+        <circle class="leader-dot" cx="452" cy="210" r="3.5"/>
+        <text x="238" y="206" text-anchor="end" class="label-en">Vas Deferens (Sperm Duct)</text>
+        <text x="238" y="221" text-anchor="end" class="label-hi">शुक्रवाहिका</text>
+      </g>
+      <!-- Urethra -->
+      <g class="label-group" data-part="urethra">
+        <polyline class="leader-line" points="448,425 290,345 245,345"/>
+        <circle class="leader-dot" cx="448" cy="425" r="3.5"/>
+        <text x="238" y="341" text-anchor="end" class="label-en">Urethra</text>
+        <text x="238" y="356" text-anchor="end" class="label-hi">मूत्रमार्ग (शुक्र व मूत्र नली)</text>
+      </g>
+      <!-- Penis -->
+      <g class="label-group" data-part="penis">
+        <polyline class="leader-line" points="388,485 290,485 245,485"/>
+        <circle class="leader-dot" cx="388" cy="485" r="3.5"/>
+        <text x="238" y="481" text-anchor="end" class="label-en">Penis</text>
+        <text x="238" y="496" text-anchor="end" class="label-hi">शिश्न</text>
+      </g>
+      <!-- Scrotum -->
+      <g class="label-group" data-part="scrotum">
+        <polyline class="leader-line" points="498,572 290,580 245,580"/>
+        <circle class="leader-dot" cx="498" cy="572" r="3.5"/>
+        <text x="238" y="576" text-anchor="end" class="label-en">Scrotum</text>
+        <text x="238" y="591" text-anchor="end" class="label-hi">वृषण कोष</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Seminal Vesicle -->
+      <g class="label-group" data-part="vesicle">
+        <polyline class="leader-line" points="658,195 795,150 845,150"/>
+        <circle class="leader-dot" cx="658" cy="195" r="3.5"/>
+        <text x="852" y="146" text-anchor="start" class="label-en">Seminal Vesicle</text>
+        <text x="852" y="161" text-anchor="start" class="label-hi">शुक्राशय</text>
+      </g>
+      <!-- Prostate Gland -->
+      <g class="label-group" data-part="prostate">
+        <polyline class="leader-line" points="588,295 795,265 845,265"/>
+        <circle class="leader-dot" cx="588" cy="295" r="3.5"/>
+        <text x="852" y="261" text-anchor="start" class="label-en">Prostate Gland</text>
+        <text x="852" y="276" text-anchor="start" class="label-hi">प्रोस्टेट (पुरःस्थ) ग्रंथि</text>
+      </g>
+      <!-- Cowper's Gland -->
+      <g class="label-group" data-part="cowper">
+        <polyline class="leader-line" points="578,364 795,364 845,364"/>
+        <circle class="leader-dot" cx="578" cy="364" r="3.5"/>
+        <text x="852" y="360" text-anchor="start" class="label-en">Bulbourethral (Cowper's) Gland</text>
+        <text x="852" y="375" text-anchor="start" class="label-hi">बल्बोयूरेथ्रल (काउपर) ग्रंथि</text>
+      </g>
+      <!-- Epididymis -->
+      <g class="label-group" data-part="epididymis">
+        <polyline class="leader-line" points="596,492 795,465 845,465"/>
+        <circle class="leader-dot" cx="596" cy="492" r="3.5"/>
+        <text x="852" y="461" text-anchor="start" class="label-en">Epididymis</text>
+        <text x="852" y="476" text-anchor="start" class="label-hi">अधिवृषण</text>
+      </g>
+      <!-- Testis -->
+      <g class="label-group" data-part="testis">
+        <polyline class="leader-line" points="562,550 795,565 845,565"/>
+        <circle class="leader-dot" cx="562" cy="550" r="3.5"/>
+        <text x="852" y="561" text-anchor="start" class="label-en">Testis (Primary Sex Organ)</text>
+        <text x="852" y="576" text-anchor="start" class="label-hi">वृषण (शुक्राणु व टेस्टोस्टेरोन)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  testis: { en: "Testis (Plural: Testes)", hi: "वृषण", desc: "Primary male sex organ jo **Sperms (शुक्राणु)** aur **Testosterone** hormone banata hai." },
+  scrotum: { en: "Scrotum", hi: "वृषण कोष", desc: "Shareer ke bahar sthit thaili jo testes ka temperature body temperature se **2°C–2.5°C kam** rakhti hai—ye sperm banne ke liye zaroori hai." },
+  epididymis: { en: "Epididymis", hi: "अधिवृषण", desc: "Testis ke upar lipti lambi nali jahan sperms temporarily store hote hain aur mature (परिपक्व) hote hain." },
+  "vas-deferens": { en: "Vas Deferens (Sperm Duct)", hi: "शुक्रवाहिका", desc: "Lambi muscular nali jo mature sperms ko Epididymis se upar le jaakar Urethra tak pahunchati hai." },
+  vesicle: { en: "Seminal Vesicle", hi: "शुक्राशय", desc: "Fructose-rich fluid banati hai jo sperms ko tairne ke liye **energy (ऊर्जा)** deta hai aur semen ka bada hissa banata hai." },
+  prostate: { en: "Prostate Gland", hi: "प्रोस्टेट (पुरःस्थ) ग्रंथि", desc: "Alkaline (क्षारीय) fluid banati hai jo sperms ko poshan deta hai aur unhe active rakhta hai." },
+  cowper: { en: "Bulbourethral (Cowper's) Gland", hi: "बल्बोयूरेथ्रल (काउपर) ग्रंथि", desc: "Lubricating mucus release karti hai aur urethra ki acidity ko neutralize karti hai." },
+  bladder: { en: "Urinary Bladder", hi: "मूत्राशय", desc: "Kidney se aaye urine (मूत्र) ko temporarily store karta hai." },
+  urethra: { en: "Urethra", hi: "मूत्रमार्ग", desc: "Purushon mein ye **Urine aur Semen (वीर्य)** dono ke bahar nikalne ka common rasta (urinogenital duct) hai." },
+  penis: { en: "Penis", hi: "शिश्न", desc: "External copulatory organ jo sperms ko female reproductive tract mein pahunchane aur urine bahar nikalne ka kaam karta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
