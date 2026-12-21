@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Brain (मानव मस्तिष्क) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #f472b6; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #db2777; border-color: #f472b6; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #be185d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #db2777);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #f472b6;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #f472b6; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Brain (मानव मस्तिष्क) — Sagittal Section</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cerebrumGrad" cx="45%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fce7f3"/>
+        <stop offset="55%" stop-color="#f9a8d4"/>
+        <stop offset="100%" stop-color="#db2777"/>
+      </radialGradient>
+      <linearGradient id="callosumGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="100%" stop-color="#fde047"/>
+      </linearGradient>
+      <radialGradient id="cerebellumGrad" cx="40%" cy="40%" r="65%">
+        <stop offset="0%" stop-color="#c4b5fd"/>
+        <stop offset="65%" stop-color="#8b5cf6"/>
+        <stop offset="100%" stop-color="#5b21b6"/>
+      </radialGradient>
+      <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fed7aa"/>
+        <stop offset="50%" stop-color="#fb923c"/>
+        <stop offset="100%" stop-color="#c2410c"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 1. Cerebrum (Large folded outer dome) -->
+    <g class="organelle" data-part="cerebrum">
+      <path d="M 325,355 C 295,290 315,175 415,122 C 505,74 645,82 725,148 C 795,205 802,315 745,382 C 705,425 635,418 595,388 C 545,350 475,385 415,388 C 365,390 340,382 325,355 Z"
+            fill="url(#cerebrumGrad)" stroke="#9d174d" stroke-width="4.5"/>
+      <!-- Gyri & Sulci (Brain Folds) -->
+      <g fill="none" stroke="#be185d" stroke-width="3" stroke-linecap="round" opacity="0.7">
+        <path d="M 355,260 Q 390,225 430,248 T 495,215"/>
+        <path d="M 385,180 Q 435,145 485,172 T 565,132"/>
+        <path d="M 520,115 Q 585,105 625,145 T 695,165"/>
+        <path d="M 620,180 Q 675,165 715,215 T 745,285"/>
+        <path d="M 655,260 Q 705,275 725,330"/>
+        <path d="M 350,325 Q 395,305 435,332"/>
+        <path d="M 465,165 Q 515,195 575,175"/>
+      </g>
+    </g>
+
+    <!-- 2. Corpus Callosum (C-shaped white matter bridge) -->
+    <path class="organelle" data-part="callosum"
+      d="M 435,285 C 440,215 545,192 632,235 C 655,248 665,278 648,290 C 632,300 618,280 605,270 C 545,232 478,248 468,295 C 462,315 432,310 435,285 Z"
+      fill="url(#callosumGrad)" stroke="#a16207" stroke-width="3"/>
+
+    <!-- 3. Thalamus (Egg-shaped relay station in center) -->
+    <ellipse class="organelle" data-part="thalamus"
+      cx="555" cy="308" rx="46" ry="28" transform="rotate(-10 555 308)"
+      fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+
+    <!-- 4. Hypothalamus (Funnel-shaped region below Thalamus) -->
+    <path class="organelle" data-part="hypothalamus"
+      d="M 498,325 L 542,338 L 522,378 L 490,362 Z"
+      fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
+
+    <!-- 5. Pituitary Gland (Pea-sized hanging gland) -->
+    <g class="organelle" data-part="pituitary">
+      <line x1="505" y1="368" x2="494" y2="395" stroke="#15803d" stroke-width="4"/>
+      <circle cx="490" cy="406" r="16" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+    </g>
+
+    <!-- 6. Midbrain (Upper Brainstem) -->
+    <path class="organelle" data-part="midbrain"
+      d="M 548,338 L 598,342 L 588,392 L 542,386 Z"
+      fill="#fbbf24" stroke="#92400e" stroke-width="2.5"/>
+
+    <!-- 7. Pons (Rounded bulge in front of Brainstem) -->
+    <path class="organelle" data-part="pons"
+      d="M 542,386 C 510,398 508,452 544,468 L 586,462 L 588,392 Z"
+      fill="url(#stemGrad)" stroke="#9a3412" stroke-width="2.5"/>
+
+    <!-- 8. Medulla Oblongata (Lower Brainstem) -->
+    <path class="organelle" data-part="medulla"
+      d="M 544,468 L 586,462 L 592,542 L 552,545 Z"
+      fill="#fdba74" stroke="#9a3412" stroke-width="2.5"/>
+
+    <!-- 9. Spinal Cord (Continuing downward) -->
+    <path class="organelle" data-part="spinal"
+      d="M 552,545 L 592,542 L 598,620 L 558,620 Z"
+      fill="#fef08a" stroke="#854d0e" stroke-width="2.5"/>
+
+    <!-- 10. Cerebellum (Back-bottom lobed structure with Arbor Vitae) -->
+    <g class="organelle" data-part="cerebellum">
+      <path d="M 596,386 C 655,365 735,388 738,448 C 742,508 672,535 612,508 C 588,496 584,435 596,386 Z"
+            fill="url(#cerebellumGrad)" stroke="#4c1d95" stroke-width="3.5"/>
+      <!-- Arbor Vitae (Tree-like white branches inside Cerebellum) -->
+      <g fill="none" stroke="#ede9fe" stroke-width="3" stroke-linecap="round">
+        <path d="M 605,448 L 665,442"/>
+        <path d="M 628,446 L 655,406"/>
+        <path d="M 648,444 L 698,418"/>
+        <path d="M 642,445 L 692,472"/>
+        <path d="M 622,448 L 648,488"/>
+      </g>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Cerebrum -->
+      <g class="label-group" data-part="cerebrum">
+        <polyline class="leader-line" points="385,152 265,105 220,105"/>
+        <circle class="leader-dot" cx="385" cy="152" r="3.5"/>
+        <text x="212" y="101" text-anchor="end" class="label-en">Cerebrum</text>
+        <text x="212" y="116" text-anchor="end" class="label-hi">प्रमस्तिष्क (सेरिब्रम)</text>
+      </g>
+      <!-- Corpus Callosum -->
+      <g class="label-group" data-part="callosum">
+        <polyline class="leader-line" points="468,238 265,215 220,215"/>
+        <circle class="leader-dot" cx="468" cy="238" r="3.5"/>
+        <text x="212" y="211" text-anchor="end" class="label-en">Corpus Callosum</text>
+        <text x="212" y="226" text-anchor="end" class="label-hi">कॉर्पस कैलोसम</text>
+      </g>
+      <!-- Hypothalamus -->
+      <g class="label-group" data-part="hypothalamus">
+        <polyline class="leader-line" points="498,350 265,335 220,335"/>
+        <circle class="leader-dot" cx="498" cy="350" r="3.5"/>
+        <text x="212" y="331" text-anchor="end" class="label-en">Hypothalamus</text>
+        <text x="212" y="346" text-anchor="end" class="label-hi">हाइपोथैलेमस</text>
+      </g>
+      <!-- Pituitary Gland -->
+      <g class="label-group" data-part="pituitary">
+        <polyline class="leader-line" points="476,408 265,425 220,425"/>
+        <circle class="leader-dot" cx="476" cy="408" r="3.5"/>
+        <text x="212" y="421" text-anchor="end" class="label-en">Pituitary Gland</text>
+        <text x="212" y="436" text-anchor="end" class="label-hi">पीयूष ग्रंथि (मास्टर ग्रंथि)</text>
+      </g>
+      <!-- Pons -->
+      <g class="label-group" data-part="pons">
+        <polyline class="leader-line" points="520,442 265,515 220,515"/>
+        <circle class="leader-dot" cx="520" cy="442" r="3.5"/>
+        <text x="212" y="511" text-anchor="end" class="label-en">Pons</text>
+        <text x="212" y="526" text-anchor="end" class="label-hi">पॉन्स</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Thalamus -->
+      <g class="label-group" data-part="thalamus">
+        <polyline class="leader-line" points="585,295 825,135 865,135"/>
+        <circle class="leader-dot" cx="585" cy="295" r="3.5"/>
+        <text x="872" y="131" text-anchor="start" class="label-en">Thalamus</text>
+        <text x="872" y="146" text-anchor="start" class="label-hi">थैलेमस</text>
+      </g>
+      <!-- Midbrain -->
+      <g class="label-group" data-part="midbrain">
+        <polyline class="leader-line" points="588,365 825,245 865,245"/>
+        <circle class="leader-dot" cx="588" cy="365" r="3.5"/>
+        <text x="872" y="241" text-anchor="start" class="label-en">Midbrain</text>
+        <text x="872" y="256" text-anchor="start" class="label-hi">मध्यमस्तिष्क</text>
+      </g>
+      <!-- Cerebellum -->
+      <g class="label-group" data-part="cerebellum">
+        <polyline class="leader-line" points="725,442 825,415 865,415"/>
+        <circle class="leader-dot" cx="725" cy="442" r="3.5"/>
+        <text x="872" y="411" text-anchor="start" class="label-en">Cerebellum</text>
+        <text x="872" y="426" text-anchor="start" class="label-hi">अनुमस्तिष्क (संतुलन)</text>
+      </g>
+      <!-- Medulla Oblongata -->
+      <g class="label-group" data-part="medulla">
+        <polyline class="leader-line" points="588,510 825,510 865,510"/>
+        <circle class="leader-dot" cx="588" cy="510" r="3.5"/>
+        <text x="872" y="506" text-anchor="start" class="label-en">Medulla Oblongata</text>
+        <text x="872" y="521" text-anchor="start" class="label-hi">मेडुला ऑब्लांगेटा</text>
+      </g>
+      <!-- Spinal Cord -->
+      <g class="label-group" data-part="spinal">
+        <polyline class="leader-line" points="592,585 825,590 865,590"/>
+        <circle class="leader-dot" cx="592" cy="585" r="3.5"/>
+        <text x="872" y="586" text-anchor="start" class="label-en">Spinal Cord</text>
+        <text x="872" y="601" text-anchor="start" class="label-hi">मेरुरज्जु</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  cerebrum: { en: "Cerebrum", hi: "प्रमस्तिष्क (सेरिब्रम)", desc: "Brain ka sabse bada hissa—sochne, samajhne, yaad rakhne (memory), bhasha aur voluntary actions ko control karta hai." },
+  callosum: { en: "Corpus Callosum", hi: "कॉर्पस कैलोसम", desc: "Nerve fibers ka mota band jo brain ke Left aur Right hemispheres ko aapas mein jodta hai." },
+  thalamus: { en: "Thalamus", hi: "थैलेमस", desc: "Relay station ki tarah kaam karta hai—shareer se aane wale sensory signals (dard, garmi, thand) ko Cerebrum tak bhejta hai." },
+  hypothalamus: { en: "Hypothalamus", hi: "हाइपोथैलेमस", desc: "Bhookh, pyaas, shareer ka temperature, neend aur emotions (gussa/pyaar) ko control karta hai." },
+  pituitary: { en: "Pituitary Gland", hi: "पीयूष ग्रंथि (मास्टर ग्रंथि)", desc: "Shareer ki 'Master Gland' jo growth hormone aur baaki endocrine glands ko control karne wale hormones banati hai." },
+  midbrain: { en: "Midbrain", hi: "मध्यमस्तिष्क", desc: "Dekhne (vision) aur sunne (hearing) se jude reflexes aur body movement ko coordinate karta hai." },
+  pons: { en: "Pons", hi: "पॉन्स", desc: "Brain ke alag-alag hisson ke beech signals bhejta hai aur saans lene (breathing rhythm) ko control karne mein madad karta hai." },
+  medulla: { en: "Medulla Oblongata", hi: "मेडुला ऑब्लांगेटा", desc: "Involuntary actions jaise heart beat, blood pressure, breathing, khansi aur chheenk ko control karta hai." },
+  cerebellum: { en: "Cerebellum", hi: "अनुमस्तिष्क (सेरिबेलम)", desc: "Shareer ka santulan (balance), posture aur muscles ke smooth coordination (chalne, daudne, likhne) ko control karta hai." },
+  spinal: { en: "Spinal Cord", hi: "मेरुरज्जु", desc: "Brain aur poore shareer ke beech messages laane-le jaane ka main highway, aur reflex actions ko control karta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
