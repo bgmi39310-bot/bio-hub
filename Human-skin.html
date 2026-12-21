@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Skin (मानव त्वचा की संरचना) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #fb923c; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ea580c; border-color: #fb923c; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #c2410c; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #fb923c;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #fb923c; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Skin (मानव त्वचा की संरचना) — Cross-Section</h1>
+    <p>Largest Organ of the Body — Kisi bhi naam ya part par click karein</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="epiGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fdba74"/>
+        <stop offset="100%" stop-color="#f97316"/>
+      </linearGradient>
+      <linearGradient id="dermisGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fecdd3"/>
+        <stop offset="100%" stop-color="#fda4af"/>
+      </linearGradient>
+      <linearGradient id="hypoGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+      <linearGradient id="oilGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ================= 3 MAIN SKIN LAYERS (Block: X 300 to 780) ================= -->
+    <!-- 1. Hypodermis / Subcutaneous Fat Layer (Bottom) -->
+    <g class="organelle" data-part="hypodermis">
+      <rect x="300" y="455" width="480" height="145" rx="6" fill="url(#hypoGrad)" stroke="#a16207" stroke-width="3"/>
+      <!-- Fat Globules (Adipose Cells) -->
+      <g fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" opacity="0.85">
+        <circle cx="340" cy="495" r="24"/><circle cx="390" cy="502" r="26"/><circle cx="445" cy="494" r="24"/>
+        <circle cx="505" cy="500" r="26"/><circle cx="565" cy="495" r="25"/><circle cx="625" cy="502" r="24"/>
+        <circle cx="680" cy="495" r="26"/><circle cx="738" cy="498" r="24"/>
+        <circle cx="355" cy="555" r="26"/><circle cx="415" cy="560" r="25"/><circle cx="475" cy="554" r="26"/>
+        <circle cx="535" cy="560" r="25"/><circle cx="595" cy="555" r="26"/><circle cx="655" cy="560" r="25"/>
+        <circle cx="715" cy="555" r="26"/>
+      </g>
+    </g>
+
+    <!-- 2. Dermis (Thick Middle Layer) -->
+    <path class="organelle" data-part="dermis"
+      d="M 300,225 Q 340,208 380,225 T 460,225 T 540,225 T 620,225 T 700,225 T 780,225 L 780,458 L 300,458 Z"
+      fill="url(#dermisGrad)" stroke="#be185d" stroke-width="3"/>
+
+    <!-- 3. Epidermis (Top Protective Layer with wavy basal border) -->
+    <path class="organelle" data-part="epidermis"
+      d="M 300,165 L 780,165 L 780,225 Q 740,242 700,225 T 620,225 T 540,225 T 460,225 T 380,225 T 300,225 Z"
+      fill="url(#epiGrad)" stroke="#9a3412" stroke-width="3"/>
+    <!-- Stratum Corneum (Top dead cell surface line) -->
+    <line x1="300" y1="182" x2="780" y2="182" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"/>
+
+    <!-- ================= INTERNAL SKIN STRUCTURES ================= -->
+    <!-- 4. Blood Vessels / Capillaries (Artery Red & Vein Blue branching up into Dermis) -->
+    <g class="organelle" data-part="vessels" fill="none" stroke-linecap="round">
+      <!-- Horizontal main vessels in Hypodermis -->
+      <path d="M 304,522 L 776,522" stroke="#dc2626" stroke-width="6"/>
+      <path d="M 304,536 L 776,536" stroke="#2563eb" stroke-width="6"/>
+      <!-- Capillary loops rising into Dermis -->
+      <path d="M 365,522 C 365,420 345,320 355,245 C 362,228 378,228 382,248 C 386,320 375,420 375,536" stroke="#dc2626" stroke-width="3.5"/>
+      <path d="M 378,248 C 382,320 375,420 375,536" stroke="#2563eb" stroke-width="3.5"/>
+      <path d="M 702,522 C 702,420 688,330 695,250 C 702,232 718,232 722,250 C 726,330 715,420 715,536" stroke="#dc2626" stroke-width="3.5"/>
+      <path d="M 720,250 C 724,330 715,420 715,536" stroke="#2563eb" stroke-width="3.5"/>
+    </g>
+
+    <!-- 5. Hair Follicle (Deep tubular pocket holding hair root) -->
+    <g class="organelle" data-part="follicle">
+      <path d="M 466,165 L 430,405 C 422,438 442,462 462,456 C 482,450 486,422 478,398 L 494,165 Z"
+            fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+      <!-- Hair Bulb / Papilla at bottom -->
+      <ellipse cx="456" cy="430" rx="18" ry="22" fill="#451a03"/>
+      <circle cx="456" cy="442" r="8" fill="#ef4444"/>
+    </g>
+
+    <!-- 6. Hair Shaft (Growing up out of Follicle above skin) -->
+    <path class="organelle" data-part="hair"
+      d="M 456,425 L 484,165 C 490,122 504,88 525,65"
+      fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- 7. Sebaceous / Oil Gland (Lobed sac attached to Hair Follicle) -->
+    <path class="organelle" data-part="oil-gland"
+      d="M 484,265 C 508,248 538,255 544,282 C 550,305 530,328 505,322 C 492,318 485,305 478,295 Z"
+      fill="url(#oilGrad)" stroke="#854d0e" stroke-width="2.5"/>
+
+    <!-- 8. Arrector Pili Muscle (Slanted red muscle band causing goosebumps) -->
+    <path class="organelle" data-part="muscle"
+      d="M 476,352 L 548,224 L 564,230 L 486,368 Z"
+      fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+
+    <!-- 9. Sweat Gland & Sweat Pore (Coiled tube in Dermis opening on Epidermis) -->
+    <g class="organelle" data-part="sweat-gland" fill="none" stroke="#0284c7" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Duct going up to Sweat Pore -->
+      <path d="M 622,165 Q 612,210 626,255 T 618,355" stroke-width="7"/>
+      <path d="M 622,165 Q 612,210 626,255 T 618,355" stroke="#bae6fd" stroke-width="2.5"/>
+      <!-- Coiled Glandular Knot -->
+      <path d="M 618,355 C 595,365 595,392 622,395 C 648,398 648,425 618,428 C 592,430 598,402 622,408 C 642,414 636,375 612,378"
+            stroke="#0284c7" stroke-width="9"/>
+      <path d="M 618,355 C 595,365 595,392 622,395 C 648,398 648,425 618,428 C 592,430 598,402 622,408 C 642,414 636,375 612,378"
+            stroke="#e0f2fe" stroke-width="3"/>
+      <!-- Sweat Pore opening on top -->
+      <ellipse cx="622" cy="165" rx="7" ry="3.5" fill="#0369a1" stroke="none"/>
+    </g>
+
+    <!-- 10. Nerve Endings / Sensory Receptors (Yellow branched nerve fiber) -->
+    <g class="organelle" data-part="nerves" fill="none" stroke="#ca8a04" stroke-linecap="round">
+      <path d="M 335,585 C 335,480 395,430 405,340 C 410,295 400,255 395,232" stroke-width="4.5"/>
+      <path d="M 405,340 L 424,295" stroke-width="3.5"/>
+      <!-- Pacinian / Meissner Corpuscle (Touch/Pressure Receptor bulb) -->
+      <ellipse cx="395" cy="242" rx="8" ry="12" fill="#fef08a" stroke="#854d0e" stroke-width="2"/>
+      <circle cx="424" cy="295" r="7" fill="#fef08a" stroke="#854d0e" stroke-width="2"/>
+    </g>
+
+    <!-- ================= LEFT LAYER BRACKETS ================= -->
+    <g stroke-width="3" fill="none" stroke-linecap="round" pointer-events="none">
+      <path d="M 290,166 L 278,166 L 278,224 L 290,224" stroke="#ea580c"/>
+      <path d="M 290,232 L 278,232 L 278,452 L 290,452" stroke="#be185d"/>
+      <path d="M 290,460 L 278,460 L 278,598 L 290,598" stroke="#ca8a04"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Hair Shaft -->
+      <g class="label-group" data-part="hair">
+        <polyline class="leader-line" points="502,102 295,95 255,95"/>
+        <circle class="leader-dot" cx="502" cy="102" r="3.5"/>
+        <text x="248" y="91" text-anchor="end" class="label-en">Hair Shaft</text>
+        <text x="248" y="106" text-anchor="end" class="label-hi">बाल का तना</text>
+      </g>
+      <!-- Epidermis -->
+      <g class="label-group" data-part="epidermis">
+        <line class="leader-line" x1="278" y1="195" x2="255" y2="195"/>
+        <text x="248" y="191" text-anchor="end" class="label-en">Epidermis (Outer Layer)</text>
+        <text x="248" y="206" text-anchor="end" class="label-hi">अधिचर्म (बाहरी परत)</text>
+      </g>
+      <!-- Nerve Endings -->
+      <g class="label-group" data-part="nerves">
+        <polyline class="leader-line" points="395,248 295,280 255,280"/>
+        <circle class="leader-dot" cx="395" cy="248" r="3.5"/>
+        <text x="248" y="276" text-anchor="end" class="label-en">Nerve Endings / Receptors</text>
+        <text x="248" y="291" text-anchor="end" class="label-hi">तंत्रिका सिरे (संवेदी ग्राही)</text>
+      </g>
+      <!-- Dermis -->
+      <g class="label-group" data-part="dermis">
+        <line class="leader-line" x1="278" y1="365" x2="255" y2="365"/>
+        <text x="248" y="361" text-anchor="end" class="label-en">Dermis (Middle Layer)</text>
+        <text x="248" y="376" text-anchor="end" class="label-hi">चर्म (मध्य परत)</text>
+      </g>
+      <!-- Hypodermis -->
+      <g class="label-group" data-part="hypodermis">
+        <line class="leader-line" x1="278" y1="530" x2="255" y2="530"/>
+        <text x="248" y="526" text-anchor="end" class="label-en">Hypodermis (Fat Layer)</text>
+        <text x="248" y="541" text-anchor="end" class="label-hi">अधस्त्वचा (वसा परत)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Sweat Pore & Gland -->
+      <g class="label-group" data-part="sweat-gland">
+        <polyline class="leader-line" points="622,165 655,105 845,105"/>
+        <circle class="leader-dot" cx="622" cy="165" r="3.5"/>
+        <text x="852" y="101" text-anchor="start" class="label-en">Sweat Gland &amp; Pore</text>
+        <text x="852" y="116" text-anchor="start" class="label-hi">स्वेद (पसीना) ग्रंथि व छिद्र</text>
+      </g>
+      <!-- Arrector Pili Muscle -->
+      <g class="label-group" data-part="muscle">
+        <polyline class="leader-line" points="540,252 805,215 845,215"/>
+        <circle class="leader-dot" cx="540" cy="252" r="3.5"/>
+        <text x="852" y="211" text-anchor="start" class="label-en">Arrector Pili Muscle</text>
+        <text x="852" y="226" text-anchor="start" class="label-hi">रोम-उत्थापक पेशी (रोंगटे)</text>
+      </g>
+      <!-- Sebaceous / Oil Gland -->
+      <g class="label-group" data-part="oil-gland">
+        <polyline class="leader-line" points="535,295 805,305 845,305"/>
+        <circle class="leader-dot" cx="535" cy="295" r="3.5"/>
+        <text x="852" y="301" text-anchor="start" class="label-en">Sebaceous (Oil) Gland</text>
+        <text x="852" y="316" text-anchor="start" class="label-hi">तैल ग्रंथि (सीबम)</text>
+      </g>
+      <!-- Hair Follicle -->
+      <g class="label-group" data-part="follicle">
+        <polyline class="leader-line" points="472,418 805,418 845,418"/>
+        <circle class="leader-dot" cx="472" cy="418" r="3.5"/>
+        <text x="852" y="414" text-anchor="start" class="label-en">Hair Follicle (Root)</text>
+        <text x="852" y="429" text-anchor="start" class="label-hi">रोम कूप (बाल की जड़)</text>
+      </g>
+      <!-- Blood Vessels -->
+      <g class="label-group" data-part="vessels">
+        <polyline class="leader-line" points="735,528 805,528 845,528"/>
+        <circle class="leader-dot" cx="735" cy="528" r="3.5"/>
+        <text x="852" y="524" text-anchor="start" class="label-en">Blood Vessels (Capillaries)</text>
+        <text x="852" y="539" text-anchor="start" class="label-hi">रक्त वाहिकाएँ (धमनी व शिरा)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  hair: { en: "Hair Shaft", hi: "बाल का तना", desc: "Keratin protein se bana hissa jo twacha se bahar nikalta hai—ye dhool, tez dhoop aur thand se suraksha deta hai." },
+  epidermis: { en: "Epidermis (Outer Layer)", hi: "अधिचर्म (बाहरी परत)", desc: "Twacha ki sabse upari waterproof parat. Ismein **Melanin** pigment hota hai jo twacha ko rang deta hai aur UV rays se bachata hai." },
+  dermis: { en: "Dermis (Middle Layer)", hi: "चर्म (मध्य परत)", desc: "Moti aur majboot parat jismein collagen, sweat glands, oil glands, hair follicles, nerves aur blood vessels hoti hain." },
+  hypodermis: { en: "Hypodermis (Subcutaneous Fat Layer)", hi: "अधस्त्वचा (वसा परत)", desc: "Sabse nichli layer jismein fat (वसा) jama hota hai—ye shareer ko garmi (insulation) aur chot se cushion (सुरक्षा) deti hai." },
+  follicle: { en: "Hair Follicle", hi: "रोम कूप (बाल की जड़)", desc: "Dermis ke andar ki nali jahan se baal ugate hain. Iske neeche Hair Bulb hota hai jise blood vessels poshan deti hain." },
+  "oil-gland": { en: "Sebaceous (Oil) Gland", hi: "तैल ग्रंथि", desc: "Ye **Sebum (प्राकृतिक तेल)** banati hai jo baalon aur twacha ko mulayam (moisturized) aur waterproof rakhta hai." },
+  "sweat-gland": { en: "Sweat Gland & Sweat Pore", hi: "स्वेद (पसीना) ग्रंथि व छिद्र", desc: "Pasina (water + salts) banakar shareer ke **temperature ko control (Thermoregulation)** karti hai aur waste bahar nikalti hai." },
+  muscle: { en: "Arrector Pili Muscle", hi: "रोम-उत्थापक पेशी", desc: "Thand ya dar lagne par ye chhoti muscle sikudti hai jisse baal seedhe khade ho jaate hain (**Goosebumps / रोंगटे खड़े होना**)." },
+  nerves: { en: "Nerve Endings / Sensory Receptors", hi: "तंत्रिका सिरे (संवेदी ग्राही)", desc: "Chhooan (touch), dabav (pressure), dard (pain), garmi aur thand ko mehsoos karke Brain tak pahunchate hain." },
+  vessels: { en: "Blood Vessels (Arteries & Veins)", hi: "रक्त वाहिकाएँ", desc: "Twacha ki cells ko oxygen aur poshan deti hain, aur garmi mein failkar (vasodilation) shareer ko thanda karne mein madad karti hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
