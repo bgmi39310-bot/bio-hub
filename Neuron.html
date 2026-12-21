@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neuron (तंत्रिका कोशिका) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Neuron (तंत्रिका कोशिका) — Structural &amp; Functional Unit of Nervous System</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="somaGrad" cx="42%" cy="40%" r="62%">
+        <stop offset="0%" stop-color="#e0f2fe"/>
+        <stop offset="60%" stop-color="#7dd3fc"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </radialGradient>
+      <radialGradient id="nucGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#e9d5ff"/>
+        <stop offset="55%" stop-color="#9333ea"/>
+        <stop offset="100%" stop-color="#4c1d95"/>
+      </radialGradient>
+      <linearGradient id="myelinGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="50%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+      <linearGradient id="axonGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="50%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0369a1"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Impulse Direction Indicator -->
+    <g pointer-events="none" opacity="0.75">
+      <line x1="360" y1="572" x2="740" y2="572" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <polygon points="740,565 756,572 740,579" fill="#0284c7"/>
+      <text x="550" y="596" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">DIRECTION OF NERVE IMPULSE (तंत्रिका आवेग की दिशा) →</text>
+    </g>
+
+    <!-- 1. Dendrites (Tree-like branches extending from Cell Body) -->
+    <g class="organelle" data-part="dendrites" fill="none" stroke="#0284c7" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top-left branch -->
+      <path d="M 225,255 Q 190,210 155,185 M 192,212 L 185,172 M 172,198 L 135,202" stroke-width="6"/>
+      <!-- Mid-left branch -->
+      <path d="M 195,305 Q 145,295 102,272 M 152,294 L 118,318 M 130,285 L 98,295" stroke-width="6"/>
+      <!-- Bottom-left branch -->
+      <path d="M 218,358 Q 175,395 132,428 M 182,388 L 175,438 M 158,408 L 118,405" stroke-width="6"/>
+      <!-- Top branch -->
+      <path d="M 272,240 Q 278,192 262,155 M 275,198 L 308,168" stroke-width="5.5"/>
+      <!-- Bottom branch -->
+      <path d="M 272,380 Q 275,428 255,465 M 272,422 L 308,452" stroke-width="5.5"/>
+    </g>
+
+    <!-- 2. Axon (Long central nerve fiber) -->
+    <rect class="organelle" data-part="axon"
+      x="345" y="299" width="485" height="22" rx="6"
+      fill="url(#axonGrad)" stroke="#0c4a6e" stroke-width="2.5"/>
+
+    <!-- 3. Axon Hillock (Cone-shaped transition from Soma to Axon) -->
+    <path class="organelle" data-part="hillock"
+      d="M 312,272 C 335,288 352,298 375,299 L 375,321 C 352,322 335,332 312,348 Z"
+      fill="#38bdf8" stroke="#0c4a6e" stroke-width="2.5"/>
+
+    <!-- 4. Cell Body / Soma / Cyton (Star-shaped main body) -->
+    <path class="organelle" data-part="soma"
+      d="M 225,250 C 245,235 275,235 298,255 C 315,270 326,282 326,310 C 326,338 315,350 298,365 C 275,385 245,385 225,370 C 202,352 192,332 192,310 C 192,288 202,268 225,250 Z"
+      fill="url(#somaGrad)" stroke="#0c4a6e" stroke-width="3.5"/>
+
+    <!-- 5. Nissl's Granules (Rough ER clumps inside Soma) -->
+    <g class="organelle" data-part="nissl" fill="#1e3a8a" opacity="0.8">
+      <ellipse cx="222" cy="285" rx="6" ry="3.5" transform="rotate(-20 222 285)"/>
+      <ellipse cx="218" cy="322" rx="6" ry="3.5" transform="rotate(15 218 322)"/>
+      <ellipse cx="235" cy="352" rx="6.5" ry="3.5" transform="rotate(30 235 352)"/>
+      <ellipse cx="288" cy="272" rx="6" ry="3.5" transform="rotate(25 288 272)"/>
+      <ellipse cx="298" cy="312" rx="5.5" ry="3.5" transform="rotate(-10 298 312)"/>
+      <ellipse cx="282" cy="348" rx="6" ry="3.5" transform="rotate(-25 282 348)"/>
+      <ellipse cx="255" cy="258" rx="5.5" ry="3.2"/>
+    </g>
+
+    <!-- 6. Nucleus (Large central sphere inside Soma) -->
+    <g class="organelle" data-part="nucleus">
+      <circle cx="258" cy="310" r="28" fill="url(#nucGrad)" stroke="#3b0764" stroke-width="3"/>
+      <!-- Nucleolus -->
+      <circle cx="264" cy="306" r="9" fill="#3b0764"/>
+      <path d="M 242,296 Q 252,286 266,288" fill="none" stroke="#f3e8ff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    </g>
+
+    <!-- 7. Myelin Sheath (4 insulating lipid capsules along Axon) -->
+    <g class="organelle" data-part="myelin" fill="url(#myelinGrad)" stroke="#854d0e" stroke-width="2.5">
+      <rect x="392" y="282" width="90" height="56" rx="22"/>
+      <rect x="502" y="282" width="90" height="56" rx="22"/>
+      <rect x="612" y="282" width="90" height="56" rx="22"/>
+      <rect x="722" y="282" width="90" height="56" rx="22"/>
+    </g>
+
+    <!-- 8. Schwann Cells (Nuclei on outer surface of Myelin Sheath) -->
+    <g class="organelle" data-part="schwann" fill="#ea580c" stroke="#7c2d12" stroke-width="1.8">
+      <ellipse cx="437" cy="292" rx="13" ry="6"/>
+      <ellipse cx="547" cy="328" rx="13" ry="6"/>
+      <ellipse cx="657" cy="292" rx="13" ry="6"/>
+      <ellipse cx="767" cy="328" rx="13" ry="6"/>
+    </g>
+
+    <!-- 9. Nodes of Ranvier (Exposed gaps between Myelin segments) -->
+    <g class="organelle" data-part="ranvier">
+      <rect x="482" y="294" width="20" height="32" rx="4" fill="#ef4444" opacity="0.25" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+      <rect x="592" y="294" width="20" height="32" rx="4" fill="#ef4444" opacity="0.25" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+      <rect x="702" y="294" width="20" height="32" rx="4" fill="#ef4444" opacity="0.25" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+    </g>
+
+    <!-- 10. Axon Terminals & Synaptic Knobs -->
+    <g class="organelle" data-part="terminals">
+      <g fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round">
+        <path d="M 825,310 Q 865,275 905,235"/>
+        <path d="M 865,275 L 918,275"/>
+        <path d="M 825,310 L 928,310"/>
+        <path d="M 825,310 Q 865,345 905,385"/>
+        <path d="M 865,345 L 918,345"/>
+      </g>
+      <!-- Synaptic Knobs (Swollen bulbs) -->
+      <g fill="#f43f5e" stroke="#881337" stroke-width="2">
+        <circle cx="908" cy="232" r="9"/>
+        <circle cx="922" cy="275" r="9"/>
+        <circle cx="932" cy="310" r="9"/>
+        <circle cx="922" cy="345" r="9"/>
+        <circle cx="908" cy="388" r="9"/>
+      </g>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- TOP LABELS -->
+      <!-- Dendrites -->
+      <g class="label-group" data-part="dendrites">
+        <polyline class="leader-line" points="168,185 168,95 145,95"/>
+        <circle class="leader-dot" cx="168" cy="185" r="3.5"/>
+        <text x="138" y="91" text-anchor="end" class="label-en">Dendrites</text>
+        <text x="138" y="106" text-anchor="end" class="label-hi">द्रुमाश्म (डेंड्राइट्स)</text>
+      </g>
+      <!-- Cell Body / Soma -->
+      <g class="label-group" data-part="soma">
+        <polyline class="leader-line" points="255,242 255,95 280,95"/>
+        <circle class="leader-dot" cx="255" cy="242" r="3.5"/>
+        <text x="288" y="91" text-anchor="start" class="label-en">Cell Body (Soma / Cyton)</text>
+        <text x="288" y="106" text-anchor="start" class="label-hi">कोशिका काय (साइटॉन)</text>
+      </g>
+      <!-- Schwann Cell -->
+      <g class="label-group" data-part="schwann">
+        <polyline class="leader-line" points="437,288 437,155 465,155"/>
+        <circle class="leader-dot" cx="437" cy="288" r="3.5"/>
+        <text x="472" y="151" text-anchor="start" class="label-en">Schwann Cell</text>
+        <text x="472" y="166" text-anchor="start" class="label-hi">श्वान कोशिका</text>
+      </g>
+      <!-- Myelin Sheath -->
+      <g class="label-group" data-part="myelin">
+        <polyline class="leader-line" points="655,282 655,105 685,105"/>
+        <circle class="leader-dot" cx="655" cy="282" r="3.5"/>
+        <text x="692" y="101" text-anchor="start" class="label-en">Myelin Sheath</text>
+        <text x="692" y="116" text-anchor="start" class="label-hi">मायलिन आच्छद (इंसुलेशन)</text>
+      </g>
+      <!-- Axon Terminals -->
+      <g class="label-group" data-part="terminals">
+        <polyline class="leader-line" points="908,228 908,165 935,165"/>
+        <circle class="leader-dot" cx="908" cy="228" r="3.5"/>
+        <text x="942" y="161" text-anchor="start" class="label-en">Axon Terminals &amp;</text>
+        <text x="942" y="176" text-anchor="start" class="label-en">Synaptic Knobs</text>
+        <text x="942" y="191" text-anchor="start" class="label-hi">तंत्रिकाक्ष सिरे व सिनेप्टिक घुंडी</text>
+      </g>
+
+      <!-- BOTTOM LABELS -->
+      <!-- Nissl's Granules -->
+      <g class="label-group" data-part="nissl">
+        <polyline class="leader-line" points="232,354 175,495 145,495"/>
+        <circle class="leader-dot" cx="232" cy="354" r="3.5"/>
+        <text x="138" y="491" text-anchor="end" class="label-en">Nissl's Granules</text>
+        <text x="138" y="506" text-anchor="end" class="label-hi">निसल कणिकाएँ</text>
+      </g>
+      <!-- Nucleus -->
+      <g class="label-group" data-part="nucleus">
+        <polyline class="leader-line" points="258,338 258,520 285,520"/>
+        <circle class="leader-dot" cx="258" cy="338" r="3.5"/>
+        <text x="292" y="516" text-anchor="start" class="label-en">Nucleus</text>
+        <text x="292" y="531" text-anchor="start" class="label-hi">केंद्रक</text>
+      </g>
+      <!-- Axon Hillock -->
+      <g class="label-group" data-part="hillock">
+        <polyline class="leader-line" points="348,326 378,452 405,452"/>
+        <circle class="leader-dot" cx="348" cy="326" r="3.5"/>
+        <text x="412" y="448" text-anchor="start" class="label-en">Axon Hillock</text>
+        <text x="412" y="463" text-anchor="start" class="label-hi">एक्सॉन हिलॉक</text>
+      </g>
+      <!-- Node of Ranvier -->
+      <g class="label-group" data-part="ranvier">
+        <polyline class="leader-line" points="602,326 602,462 630,462"/>
+        <circle class="leader-dot" cx="602" cy="326" r="3.5"/>
+        <text x="638" y="458" text-anchor="start" class="label-en">Node of Ranvier</text>
+        <text x="638" y="473" text-anchor="start" class="label-hi">रैनवियर की गाँठ (नोड)</text>
+      </g>
+      <!-- Axon -->
+      <g class="label-group" data-part="axon">
+        <polyline class="leader-line" points="822,320 845,455 875,455"/>
+        <circle class="leader-dot" cx="822" cy="320" r="3.5"/>
+        <text x="882" y="451" text-anchor="start" class="label-en">Axon</text>
+        <text x="882" y="466" text-anchor="start" class="label-hi">तंत्रिकाक्ष (एक्सॉन)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  dendrites: { en: "Dendrites", hi: "द्रुमाश्म (डेंड्राइट्स)", desc: "Ped ki shakhaon jaise hisse jo dusre neurons se aane wale electrical signals (आवेग) ko receive karke Cell Body tak bhejte hain." },
+  soma: { en: "Cell Body (Soma / Cyton)", hi: "कोशिका काय (साइटॉन)", desc: "Neuron ka mukhya hissa jismein cytoplasm, nucleus aur Nissl's granules hote hain—ye cell ko zinda aur active rakhta hai." },
+  nucleus: { en: "Nucleus", hi: "केंद्रक", desc: "Cell Body ke beech mein sthit control center jismein neuron ka DNA hota hai." },
+  nissl: { en: "Nissl's Granules", hi: "निसल कणिकाएँ", desc: "Rough ER aur ribosomes ke chhote guchchhe jo neuron ke liye zaroori proteins banate hain." },
+  hillock: { en: "Axon Hillock", hi: "एक्सॉन हिलॉक", desc: "Cell Body aur Axon ka milan sthan—yahin se nerve impulse (Action Potential) shuru hokar Axon mein aage badhta hai." },
+  axon: { en: "Axon", hi: "तंत्रिकाक्ष (एक्सॉन)", desc: "Lamba, patla fiber jo electrical impulse ko Cell Body se door Axon Terminals tak le jaata hai." },
+  myelin: { en: "Myelin Sheath", hi: "मायलिन आच्छद", desc: "Fat (लिपिड) ki insulating layer jo Axon ko dhakti hai aur electrical signals ki speed ko bahut tez kar deti hai." },
+  schwann: { en: "Schwann Cell", hi: "श्वान कोशिका", desc: "Peripheral Nervous System (PNS) mein Axon ke charon taraf Myelin Sheath banane wali khas cells." },
+  ranvier: { en: "Node of Ranvier", hi: "रैनवियर की गाँठ (नोड)", desc: "Do Myelin Sheath ke beech ka khali gap—signals in nodes par uchhalkar (Saltatory Conduction) bahut tezi se aage badhte hain." },
+  terminals: { en: "Axon Terminals & Synaptic Knobs", hi: "तंत्रिकाक्ष सिरे व सिनेप्टिक घुंडी", desc: "Axon ke aakhiri sire jahan Neurotransmitters (रासायनिक संदेशवाहक) release hokar signal ko agle neuron ya muscle tak pahunchate hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
