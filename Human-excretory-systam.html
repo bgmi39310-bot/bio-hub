@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Excretory System (मानव उत्सर्जन तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #facc15; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ca8a04; border-color: #facc15; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #b45309; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #facc15;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #facc15; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Excretory System (मानव उत्सर्जन तंत्र)</h1>
+    <p>Kidneys, Ureters, Urinary Bladder &amp; Urethra — Click karke highlight karein</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 690" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="kidneyGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f87171"/>
+        <stop offset="55%" stop-color="#dc2626"/>
+        <stop offset="100%" stop-color="#7f1d1d"/>
+      </linearGradient>
+      <linearGradient id="bladderGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="65%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+      <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ef4444"/>
+        <stop offset="100%" stop-color="#991b1b"/>
+      </linearGradient>
+      <linearGradient id="venaGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#3b82f6"/>
+        <stop offset="100%" stop-color="#1e3a8a"/>
+      </linearGradient>
+      <linearGradient id="adrenalGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fdba74"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Subtle Abdominal Cavity Guide -->
+    <path d="M 380,65 C 450,48 650,48 720,65 L 705,650 C 640,668 460,668 395,650 Z"
+          fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" pointer-events="none"/>
+
+    <!-- 1. Abdominal Aorta (Central Red Artery running down) -->
+    <path class="organelle" data-part="aorta"
+      d="M 526,82 L 546,82 L 546,425 L 526,425 Z"
+      fill="url(#aortaGrad)" stroke="#7f1d1d" stroke-width="2.5"/>
+
+    <!-- 2. Inferior Vena Cava (Central Blue Vein running down beside Aorta) -->
+    <path class="organelle" data-part="vena-cava"
+      d="M 556,82 L 578,82 L 578,425 L 556,425 Z"
+      fill="url(#venaGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+
+    <!-- 3. Renal Arteries (Red branches going to both Kidneys) -->
+    <g class="organelle" data-part="renal-artery" fill="url(#aortaGrad)" stroke="#7f1d1d" stroke-width="2">
+      <path d="M 526,205 L 458,215 L 458,229 L 526,219 Z"/>
+      <path d="M 546,225 L 642,235 L 642,249 L 546,239 Z"/>
+    </g>
+
+    <!-- 4. Renal Veins (Blue branches leaving both Kidneys) -->
+    <g class="organelle" data-part="renal-vein" fill="url(#venaGrad)" stroke="#1e3a8a" stroke-width="2">
+      <path d="M 458,232 L 556,242 L 556,256 L 458,246 Z"/>
+      <path d="M 642,252 L 578,262 L 578,276 L 642,266 Z"/>
+    </g>
+
+    <!-- 5. Ureters (Two muscular tubes from Kidneys to Urinary Bladder) -->
+    <g class="organelle" data-part="ureter" fill="none" stroke="#eab308" stroke-width="9" stroke-linecap="round">
+      <!-- Viewer's Left Ureter (Right Kidney) -->
+      <path d="M 442,248 C 432,335 458,415 516,472"/>
+      <!-- Viewer's Right Ureter (Left Kidney - slightly lower) -->
+      <path d="M 658,268 C 668,350 642,425 584,472"/>
+    </g>
+    <g fill="none" stroke="#854d0e" stroke-width="2" pointer-events="none">
+      <path d="M 442,248 C 432,335 458,415 516,472"/>
+      <path d="M 658,268 C 668,350 642,425 584,472"/>
+    </g>
+
+    <!-- 6. Right & Left Kidneys (Bean-shaped organs; Left kidney slightly lower due to Liver) -->
+    <g class="organelle" data-part="kidneys">
+      <!-- Viewer's Left Kidney (Anatomical Right Kidney) -->
+      <path d="M 422,155 C 378,155 362,202 372,252 C 382,298 422,315 452,292 C 466,280 455,252 444,235 C 436,222 436,208 446,195 C 460,178 448,155 422,155 Z"
+            fill="url(#kidneyGrad)" stroke="#450a0a" stroke-width="3.5"/>
+      <!-- Inner Medulla / Pelvis hint -->
+      <ellipse cx="408" cy="225" rx="18" ry="38" fill="#fca5a5" opacity="0.25"/>
+
+      <!-- Viewer's Right Kidney (Anatomical Left Kidney - slightly lower) -->
+      <path d="M 678,175 C 722,175 738,222 728,272 C 718,318 678,335 648,312 C 634,300 645,272 656,255 C 664,242 664,228 654,215 C 640,198 652,175 678,175 Z"
+            fill="url(#kidneyGrad)" stroke="#450a0a" stroke-width="3.5"/>
+      <ellipse cx="692" cy="245" rx="18" ry="38" fill="#fca5a5" opacity="0.25"/>
+    </g>
+
+    <!-- 7. Adrenal Glands (Triangular caps on top of both Kidneys) -->
+    <g class="organelle" data-part="adrenal" fill="url(#adrenalGrad)" stroke="#7c2d12" stroke-width="2.5">
+      <path d="M 398,152 C 406,125 432,125 442,152 Z"/>
+      <path d="M 658,172 C 668,145 694,145 702,172 Z"/>
+    </g>
+
+    <!-- 8. Urinary Bladder (Pear/Balloon-shaped sac at bottom center) -->
+    <path class="organelle" data-part="bladder"
+      d="M 550,455 C 492,455 478,505 498,552 C 512,584 535,595 542,605 L 558,605 C 565,595 588,584 602,552 C 622,505 608,455 550,455 Z"
+      fill="url(#bladderGrad)" stroke="#854d0e" stroke-width="3.5"/>
+
+    <!-- 9. Urethral Sphincter (Ring muscle at neck of Bladder) -->
+    <g class="organelle" data-part="sphincter">
+      <ellipse cx="550" cy="605" rx="20" ry="7" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+    </g>
+
+    <!-- 10. Urethra (Exit tube at bottom) -->
+    <g class="organelle" data-part="urethra">
+      <rect x="541" y="610" width="18" height="48" rx="6" fill="#fde047" stroke="#854d0e" stroke-width="2.5"/>
+      <path d="M 550,658 L 550,676" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 3"/>
+      <polygon points="545,674 555,674 550,683" fill="#0284c7"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Adrenal Gland -->
+      <g class="label-group" data-part="adrenal">
+        <polyline class="leader-line" points="405,135 285,105 235,105"/>
+        <circle class="leader-dot" cx="405" cy="135" r="3.5"/>
+        <text x="228" y="101" text-anchor="end" class="label-en">Adrenal Gland</text>
+        <text x="228" y="116" text-anchor="end" class="label-hi">अधिवृक्क ग्रंथि</text>
+      </g>
+      <!-- Right Kidney -->
+      <g class="label-group" data-part="kidneys">
+        <polyline class="leader-line" points="374,215 285,205 235,205"/>
+        <circle class="leader-dot" cx="374" cy="215" r="3.5"/>
+        <text x="228" y="201" text-anchor="end" class="label-en">Right Kidney (Bean-Shaped)</text>
+        <text x="228" y="216" text-anchor="end" class="label-hi">दायाँ वृक्क (गुर्दा)</text>
+      </g>
+      <!-- Renal Artery -->
+      <g class="label-group" data-part="renal-artery">
+        <polyline class="leader-line" points="485,212 285,305 235,305"/>
+        <circle class="leader-dot" cx="485" cy="212" r="3.5"/>
+        <text x="228" y="301" text-anchor="end" class="label-en">Renal Artery</text>
+        <text x="228" y="316" text-anchor="end" class="label-hi">वृक्क धमनी (यूरिया युक्त रक्त)</text>
+      </g>
+      <!-- Ureter -->
+      <g class="label-group" data-part="ureter">
+        <polyline class="leader-line" points="448,375 285,415 235,415"/>
+        <circle class="leader-dot" cx="448" cy="375" r="3.5"/>
+        <text x="228" y="411" text-anchor="end" class="label-en">Ureter (Right &amp; Left)</text>
+        <text x="228" y="426" text-anchor="end" class="label-hi">मूत्रवाहिनी</text>
+      </g>
+      <!-- Urinary Bladder -->
+      <g class="label-group" data-part="bladder">
+        <polyline class="leader-line" points="492,525 285,535 235,535"/>
+        <circle class="leader-dot" cx="492" cy="525" r="3.5"/>
+        <text x="228" y="531" text-anchor="end" class="label-en">Urinary Bladder</text>
+        <text x="228" y="546" text-anchor="end" class="label-hi">मूत्राशय (मूत्र संग्रह)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Abdominal Aorta -->
+      <g class="label-group" data-part="aorta">
+        <polyline class="leader-line" points="542,105 805,105 845,105"/>
+        <circle class="leader-dot" cx="542" cy="105" r="3.5"/>
+        <text x="852" y="101" text-anchor="start" class="label-en">Abdominal Aorta</text>
+        <text x="852" y="116" text-anchor="start" class="label-hi">उदर महाधमनी (लाल)</text>
+      </g>
+      <!-- Inferior Vena Cava -->
+      <g class="label-group" data-part="vena-cava">
+        <polyline class="leader-line" points="575,145 805,185 845,185"/>
+        <circle class="leader-dot" cx="575" cy="145" r="3.5"/>
+        <text x="852" y="181" text-anchor="start" class="label-en">Inferior Vena Cava</text>
+        <text x="852" y="196" text-anchor="start" class="label-hi">निम्न महाशिरा (नीली)</text>
+      </g>
+      <!-- Left Kidney -->
+      <g class="label-group" data-part="kidneys">
+        <polyline class="leader-line" points="728,255 805,275 845,275"/>
+        <circle class="leader-dot" cx="728" cy="255" r="3.5"/>
+        <text x="852" y="271" text-anchor="start" class="label-en">Left Kidney</text>
+        <text x="852" y="286" text-anchor="start" class="label-hi">बायाँ वृक्क (थोड़ा नीचे)</text>
+      </g>
+      <!-- Renal Vein -->
+      <g class="label-group" data-part="renal-vein">
+        <polyline class="leader-line" points="615,260 805,375 845,375"/>
+        <circle class="leader-dot" cx="615" cy="260" r="3.5"/>
+        <text x="852" y="371" text-anchor="start" class="label-en">Renal Vein</text>
+        <text x="852" y="386" text-anchor="start" class="label-hi">वृक्क शिरा (छना रक्त बाहर)</text>
+      </g>
+      <!-- Urethral Sphincter -->
+      <g class="label-group" data-part="sphincter">
+        <polyline class="leader-line" points="568,605 805,535 845,535"/>
+        <circle class="leader-dot" cx="568" cy="605" r="3.5"/>
+        <text x="852" y="531" text-anchor="start" class="label-en">Urethral Sphincter</text>
+        <text x="852" y="546" text-anchor="start" class="label-hi">अवरोधिनी पेशी</text>
+      </g>
+      <!-- Urethra -->
+      <g class="label-group" data-part="urethra">
+        <polyline class="leader-line" points="558,645 805,630 845,630"/>
+        <circle class="leader-dot" cx="558" cy="645" r="3.5"/>
+        <text x="852" y="626" text-anchor="start" class="label-en">Urethra</text>
+        <text x="852" y="641" text-anchor="start" class="label-hi">मूत्रमार्ग (उत्सर्जन द्वार)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any organ or name above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी अंग या नाम पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur excretory system mein uska role yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  kidneys: { en: "Kidneys (Right & Left)", hi: "वृक्क (गुर्दे)", desc: "Manav ke mukhya excretory organs jo blood ko filter karke **Urea (यूरिया)**, excess water aur waste se **Urine (मूत्र)** banate hain. Har kidney mein ~10 lakh (1 million) Nephrons hote hain." },
+  adrenal: { en: "Adrenal Glands", hi: "अधिवृक्क ग्रंथियाँ", desc: "Dono kidneys ke upar topi ki tarah sthit endocrine glands jo Adrenaline aur Cortisol hormones banati hain." },
+  "renal-artery": { en: "Renal Artery", hi: "वृक्क धमनी", desc: "Aorta ki shakha jo waste (urea) se bhare blood ko filter hone ke liye Kidney ke andar laati hai." },
+  "renal-vein": { en: "Renal Vein", hi: "वृक्क शिरा", desc: "Kidney dwara filter kiya gaya saaf (urea-free) blood wapas Inferior Vena Cava aur Heart ki taraf le jaati hai." },
+  aorta: { en: "Abdominal Aorta", hi: "उदर महाधमनी", desc: "Shareer ki mukhya artery jo pet ke hisse mein blood supply karti hai aur Renal Arteries ko blood deti hai." },
+  "vena-cava": { en: "Inferior Vena Cava", hi: "निम्न महाशिरा", desc: "Shareer ke nichle hisse aur Renal Veins se aane wale blood ko wapas Heart ke Right Atrium mein le jaati hai." },
+  ureter: { en: "Ureters (Right & Left)", hi: "मूत्रवाहिनी", desc: "Do patli muscular naliyan (~25–30 cm lambi) jo Kidney ke Renal Pelvis se urine ko Urinary Bladder tak pahunchati hain." },
+  bladder: { en: "Urinary Bladder", hi: "मूत्राशय", desc: "Muscular thaili jo urine ko temporarily store karti hai (normal capacity lagbhag 300–500 mL tak hoti hai)." },
+  sphincter: { en: "Urethral Sphincter", hi: "मूत्रमार्ग अवरोधिनी पेशी", desc: "Ring-shaped muscle jo urine ke bahar nikalne (micturition) ko control karti hai." },
+  urethra: { en: "Urethra", hi: "मूत्रमार्ग", desc: "Woh nali jiske zariye stored urine ko Urinary Bladder se shareer ke bahar nikala jaata hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any organ or name above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी अंग या नाम पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur excretory system mein uska role yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
