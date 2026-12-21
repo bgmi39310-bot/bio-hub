@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chromosome Structure (गुणसूत्र की संरचना) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #a78bfa; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #7c3aed; border-color: #a78bfa; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #6d28d9; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #7c3aed);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #a78bfa;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #a78bfa; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Chromosome Structure (गुणसूत्र की संरचना)</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="chromGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c4b5fd"/>
+        <stop offset="38%" stop-color="#8b5cf6"/>
+        <stop offset="78%" stop-color="#6d28d9"/>
+        <stop offset="100%" stop-color="#4c1d95"/>
+      </linearGradient>
+      <radialGradient id="cenGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fda4af"/>
+        <stop offset="55%" stop-color="#e11d48"/>
+        <stop offset="100%" stop-color="#881337"/>
+      </radialGradient>
+      <linearGradient id="teloGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Soft Shadow -->
+    <ellipse cx="550" cy="590" rx="155" ry="18" fill="#0f172a" opacity="0.12"/>
+
+    <!-- Sister Chromatids (X-shaped thick rounded arms) -->
+    <g class="organelle" data-part="chromatid">
+      <!-- Left Chromatid -->
+      <!-- p-arm (short top-left) -->
+      <path d="M 465,125 C 455,95 510,85 522,120 L 542,245 C 546,268 498,275 492,248 Z"
+            fill="url(#chromGrad)" stroke="#3b0764" stroke-width="3"/>
+      <!-- q-arm (long bottom-left) -->
+      <path d="M 492,295 C 498,270 546,278 542,305 L 515,525 C 508,562 452,555 460,518 Z"
+            fill="url(#chromGrad)" stroke="#3b0764" stroke-width="3"/>
+
+      <!-- Right Chromatid -->
+      <!-- p-arm (short top-right) -->
+      <path d="M 635,125 C 645,95 590,85 578,120 L 558,245 C 554,268 602,275 608,248 Z"
+            fill="url(#chromGrad)" stroke="#3b0764" stroke-width="3"/>
+      <!-- q-arm (long bottom-right) -->
+      <path d="M 608,295 C 602,270 554,278 558,305 L 585,525 C 592,562 648,555 640,518 Z"
+            fill="url(#chromGrad)" stroke="#3b0764" stroke-width="3"/>
+    </g>
+
+    <!-- p-Arm Bracket Highlight (Short Arm) -->
+    <g class="organelle" data-part="parm" fill="none" stroke="#0284c7" stroke-width="3">
+      <path d="M 432,110 L 420,110 L 420,255 L 432,255"/>
+    </g>
+
+    <!-- q-Arm Bracket Highlight (Long Arm) -->
+    <g class="organelle" data-part="qarm" fill="none" stroke="#0f766e" stroke-width="3">
+      <path d="M 432,290 L 420,290 L 420,542 L 432,542"/>
+    </g>
+
+    <!-- Secondary Constriction & Satellite (Top-Right Chromatid Tip) -->
+    <g class="organelle" data-part="satellite">
+      <rect x="605" y="75" width="14" height="22" rx="4" fill="#ddd6fe" stroke="#4c1d95" stroke-width="2" transform="rotate(14 612 86)"/>
+      <ellipse cx="621" cy="60" rx="22" ry="13" fill="url(#chromGrad)" stroke="#3b0764" stroke-width="2.5" transform="rotate(14 621 60)"/>
+    </g>
+
+    <!-- Telomeres (Protective caps at arm tips) -->
+    <g class="organelle" data-part="telomere" stroke="#854d0e" stroke-width="2" fill="url(#teloGrad)">
+      <ellipse cx="491" cy="112" rx="28" ry="13" transform="rotate(-10 491 112)"/>
+      <ellipse cx="487" cy="534" rx="29" ry="13" transform="rotate(10 487 534)"/>
+      <ellipse cx="613" cy="534" rx="29" ry="13" transform="rotate(-10 613 534)"/>
+    </g>
+
+    <!-- Coiled DNA / Chromatin Fibers visible inside right q-arm -->
+    <g class="organelle" data-part="dna" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round">
+      <path d="M 578,340 Q 618,352 582,368 T 618,396 T 586,426 T 622,456 T 592,486"/>
+      <path d="M 615,340 Q 575,352 612,368 T 576,396 T 608,426 T 574,456 T 606,486" stroke="#38bdf8" stroke-width="2.5"/>
+    </g>
+
+    <!-- Centromere (Primary Constriction) -->
+    <g class="organelle" data-part="centromere">
+      <ellipse cx="550" cy="272" rx="34" ry="26" fill="url(#cenGrad)" stroke="#4c0519" stroke-width="3.5"/>
+      <path d="M 532,258 Q 550,248 568,258" fill="none" stroke="#ffe4e6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <!-- Kinetochore (Protein discs on either side of Centromere) -->
+    <g class="organelle" data-part="kinetochore" fill="#22c55e" stroke="#052e16" stroke-width="2.5">
+      <rect x="498" y="256" width="16" height="32" rx="6"/>
+      <rect x="586" y="256" width="16" height="32" rx="6"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- Telomere (Top-Left) -->
+      <g class="label-group" data-part="telomere">
+        <polyline class="leader-line" points="468,108 325,85 265,85"/>
+        <circle class="leader-dot" cx="468" cy="108" r="3.5"/>
+        <text x="258" y="81" text-anchor="end" class="label-en">Telomere</text>
+        <text x="258" y="96" text-anchor="end" class="label-hi">टेलोमियर (सुरक्षात्मक सिरा)</text>
+      </g>
+      <!-- p-Arm -->
+      <g class="label-group" data-part="parm">
+        <polyline class="leader-line" points="420,182 295,182 265,182"/>
+        <circle class="leader-dot" cx="420" cy="182" r="3.5"/>
+        <text x="258" y="178" text-anchor="end" class="label-en">p-Arm (Short Arm)</text>
+        <text x="258" y="193" text-anchor="end" class="label-hi">p-भुजा (लघु भुजा)</text>
+      </g>
+      <!-- Kinetochore -->
+      <g class="label-group" data-part="kinetochore">
+        <polyline class="leader-line" points="498,272 295,272 265,272"/>
+        <circle class="leader-dot" cx="498" cy="272" r="3.5"/>
+        <text x="258" y="268" text-anchor="end" class="label-en">Kinetochore</text>
+        <text x="258" y="283" text-anchor="end" class="label-hi">काइनेटोकोर</text>
+      </g>
+      <!-- q-Arm -->
+      <g class="label-group" data-part="qarm">
+        <polyline class="leader-line" points="420,415 295,415 265,415"/>
+        <circle class="leader-dot" cx="420" cy="415" r="3.5"/>
+        <text x="258" y="411" text-anchor="end" class="label-en">q-Arm (Long Arm)</text>
+        <text x="258" y="426" text-anchor="end" class="label-hi">q-भुजा (दीर्घ भुजा)</text>
+      </g>
+      <!-- Secondary Constriction / Satellite -->
+      <g class="label-group" data-part="satellite">
+        <polyline class="leader-line" points="642,60 775,60 825,60"/>
+        <circle class="leader-dot" cx="642" cy="60" r="3.5"/>
+        <text x="832" y="56" text-anchor="start" class="label-en">Secondary Constriction / Satellite</text>
+        <text x="832" y="71" text-anchor="start" class="label-hi">द्वितीयक संकीर्णन / सैटेलाइट</text>
+      </g>
+      <!-- Sister Chromatids -->
+      <g class="label-group" data-part="chromatid">
+        <polyline class="leader-line" points="618,170 775,170 825,170"/>
+        <circle class="leader-dot" cx="618" cy="170" r="3.5"/>
+        <text x="832" y="166" text-anchor="start" class="label-en">Sister Chromatids</text>
+        <text x="832" y="181" text-anchor="start" class="label-hi">सिस्टर क्रोमैटिड (अर्धगुणसूत्र)</text>
+      </g>
+      <!-- Centromere -->
+      <g class="label-group" data-part="centromere">
+        <polyline class="leader-line" points="582,272 775,295 825,295"/>
+        <circle class="leader-dot" cx="582" cy="272" r="3.5"/>
+        <text x="832" y="291" text-anchor="start" class="label-en">Centromere</text>
+        <text x="832" y="306" text-anchor="start" class="label-hi">सेंट्रोमियर (प्राथमिक संकीर्णन)</text>
+      </g>
+      <!-- Coiled DNA / Chromatin -->
+      <g class="label-group" data-part="dna">
+        <polyline class="leader-line" points="622,426 775,426 825,426"/>
+        <circle class="leader-dot" cx="622" cy="426" r="3.5"/>
+        <text x="832" y="422" text-anchor="start" class="label-en">Coiled DNA / Chromatin</text>
+        <text x="832" y="437" text-anchor="start" class="label-hi">कुंडलित डीएनए / क्रोमैटिन तंतु</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.</p>
+</div>
+
+<script>
+const INFO = {
+  chromatid: { en: "Sister Chromatids", hi: "सिस्टर क्रोमैटिड (अर्धगुणसूत्र)", desc: "DNA replication ke baad bani do ek jaisi (identical) copies jo Centromere par judi hoti hain." },
+  centromere: { en: "Centromere (Primary Constriction)", hi: "सेंट्रोमियर (प्राथमिक संकीर्णन)", desc: "Chromosome ka beech wala sikuda hua hissa jo dono sister chromatids ko aapas mein jodta hai." },
+  kinetochore: { en: "Kinetochore", hi: "काइनेटोकोर", desc: "Centromere ke dono taraf laga protein structure—cell division ke waqt spindle fibers yahin aakar judte hain." },
+  parm: { en: "p-Arm (Short Arm)", hi: "p-भुजा (लघु भुजा)", desc: "Centromere ke upar wali chhoti bhuja ('p' ka matlab French mein 'petite' yaani chhota)." },
+  qarm: { en: "q-Arm (Long Arm)", hi: "q-भुजा (दीर्घ भुजा)", desc: "Centromere ke niche wali lambi bhuja." },
+  telomere: { en: "Telomere", hi: "टेलोमियर (सुरक्षात्मक सिरा)", desc: "Chromosome ke kinaron par lage protective caps jo DNA ko tootne ya chipakne se bachate hain." },
+  satellite: { en: "Secondary Constriction / Satellite", hi: "द्वितीयक संकीर्णन / सैटेलाइट", desc: "Kuch chromosomes mein paya jane wala extra chhota gol hissa jise Satellite (NOR) kehte hain." },
+  dna: { en: "Coiled DNA / Chromatin Fibers", hi: "कुंडलित डीएनए / क्रोमैटिन तंतु", desc: "Chromatid ke andar DNA histone proteins par kaske lipta (supercoiled) hota hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
