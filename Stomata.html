@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stomata (Open & Closed) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #4ade80; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 8px #facc15) drop-shadow(0 0 4px #16a34a);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #4ade80;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Stomata (रंध्र) — Open &amp; Closed</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="guardGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#86efac"/>
+        <stop offset="50%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#16a34a"/>
+      </linearGradient>
+      <radialGradient id="subGrad" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#f0fdf4"/>
+        <stop offset="100%" stop-color="#dcfce7"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Titles -->
+    <text x="320" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">OPEN STOMA (खुला रंध्र)</text>
+    <text x="320" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="#15803d">Turgid Guard Cells (पानी अंदर)</text>
+
+    <text x="780" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">CLOSED STOMA (बंद रंध्र)</text>
+    <text x="780" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">Flaccid Guard Cells (पानी बाहर)</text>
+
+    <!-- ================= LEFT: OPEN STOMA (Center: 320, 315) ================= -->
+    <g id="open-stoma">
+      <!-- Subsidiary / Epidermal Cells -->
+      <g class="organelle" data-part="subsidiary" fill="url(#subGrad)" stroke="#15803d" stroke-width="2.2">
+        <path d="M 320,160 C 205,155 155,215 165,305 C 185,245 245,188 320,185 Z"/>
+        <path d="M 320,160 C 435,155 485,215 475,305 C 455,245 395,188 320,185 Z"/>
+        <path d="M 320,470 C 205,475 155,415 165,325 C 185,385 245,442 320,445 Z"/>
+        <path d="M 320,470 C 435,475 485,415 475,325 C 455,385 395,442 320,445 Z"/>
+      </g>
+
+      <!-- Open Stomatal Pore -->
+      <ellipse class="organelle" data-part="pore" cx="320" cy="315" rx="34" ry="88" fill="#fefce8" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6 3"/>
+
+      <!-- Left Guard Cell (Bean shaped) -->
+      <path class="organelle" data-part="guard"
+        d="M 320,190 C 228,195 198,255 198,315 C 198,375 228,435 320,440 C 275,390 278,240 320,190 Z"
+        fill="url(#guardGrad)" stroke="#14532d" stroke-width="2"/>
+      <!-- Right Guard Cell (Bean shaped) -->
+      <path class="organelle" data-part="guard"
+        d="M 320,190 C 412,195 442,255 442,315 C 442,375 412,435 320,440 C 365,390 362,240 320,190 Z"
+        fill="url(#guardGrad)" stroke="#14532d" stroke-width="2"/>
+
+      <!-- Thick Inner Cell Wall (facing pore) -->
+      <g class="organelle" data-part="innerwall" fill="none" stroke="#052e16" stroke-width="8" stroke-linecap="round">
+        <path d="M 314,202 C 276,248 274,382 314,428"/>
+        <path d="M 326,202 C 364,248 366,382 326,428"/>
+      </g>
+
+      <!-- Thin Outer Cell Wall -->
+      <g class="organelle" data-part="outerwall" fill="none" stroke="#166534" stroke-width="2.5">
+        <path d="M 320,190 C 228,195 198,255 198,315 C 198,375 228,435 320,440"/>
+        <path d="M 320,190 C 412,195 442,255 442,315 C 442,375 412,435 320,440"/>
+      </g>
+
+      <!-- Vacuoles (Large & turgid inside open guard cells) -->
+      <g class="organelle" data-part="vacuole" fill="#bae6fd" stroke="#0284c7" stroke-width="2" opacity="0.9">
+        <ellipse cx="242" cy="340" rx="22" ry="42" transform="rotate(-10 242 340)"/>
+        <ellipse cx="398" cy="340" rx="22" ry="42" transform="rotate(10 398 340)"/>
+      </g>
+
+      <!-- Nuclei -->
+      <g class="organelle" data-part="nucleus" fill="#9333ea" stroke="#4c1d95" stroke-width="1.5">
+        <circle cx="248" cy="272" r="13"/>
+        <circle cx="392" cy="272" r="13"/>
+      </g>
+
+      <!-- Chloroplasts -->
+      <g class="organelle" data-part="chloroplast" fill="#14532d">
+        <circle cx="235" cy="240" r="6"/><circle cx="268" cy="230" r="5.5"/><circle cx="222" cy="296" r="6"/>
+        <circle cx="272" cy="396" r="5.5"/><circle cx="248" cy="402" r="6"/><circle cx="220" cy="370" r="5.5"/>
+        <circle cx="405" cy="240" r="6"/><circle cx="372" cy="230" r="5.5"/><circle cx="418" cy="296" r="6"/>
+        <circle cx="368" cy="396" r="5.5"/><circle cx="392" cy="402" r="6"/><circle cx="420" cy="370" r="5.5"/>
+      </g>
+    </g>
+
+    <!-- ================= RIGHT: CLOSED STOMA (Center: 780, 315) ================= -->
+    <g id="closed-stoma">
+      <!-- Subsidiary / Epidermal Cells -->
+      <g class="organelle" data-part="subsidiary" fill="url(#subGrad)" stroke="#15803d" stroke-width="2.2">
+        <path d="M 780,160 C 685,155 645,215 655,305 C 675,245 725,190 780,185 Z"/>
+        <path d="M 780,160 C 875,155 915,215 905,305 C 885,245 835,190 780,185 Z"/>
+        <path d="M 780,470 C 685,475 645,415 655,325 C 675,385 725,440 780,445 Z"/>
+        <path d="M 780,470 C 875,475 915,415 905,325 C 885,385 835,440 780,445 Z"/>
+      </g>
+
+      <!-- Left Guard Cell (Flaccid/straighter inner wall) -->
+      <path class="organelle" data-part="guard"
+        d="M 776,195 C 712,202 688,255 688,315 C 688,375 712,428 776,435 L 776,195 Z"
+        fill="url(#guardGrad)" stroke="#14532d" stroke-width="2"/>
+      <!-- Right Guard Cell -->
+      <path class="organelle" data-part="guard"
+        d="M 784,195 C 848,202 872,255 872,315 C 872,375 848,428 784,435 L 784,195 Z"
+        fill="url(#guardGrad)" stroke="#14532d" stroke-width="2"/>
+
+      <!-- Closed Pore Line -->
+      <line class="organelle" data-part="pore" x1="780" y1="200" x2="780" y2="430" stroke="#0f172a" stroke-width="3"/>
+
+      <!-- Thick Inner Walls pressed together -->
+      <g class="organelle" data-part="innerwall" fill="none" stroke="#052e16" stroke-width="7" stroke-linecap="round">
+        <line x1="773" y1="206" x2="773" y2="424"/>
+        <line x1="787" y1="206" x2="787" y2="424"/>
+      </g>
+
+      <!-- Thin Outer Walls -->
+      <g class="organelle" data-part="outerwall" fill="none" stroke="#166534" stroke-width="2.5">
+        <path d="M 776,195 C 712,202 688,255 688,315 C 688,375 712,428 776,435"/>
+        <path d="M 784,195 C 848,202 872,255 872,315 C 872,375 848,428 784,435"/>
+      </g>
+
+      <!-- Smaller Vacuoles (shrunk) -->
+      <g class="organelle" data-part="vacuole" fill="#bae6fd" stroke="#0284c7" stroke-width="2" opacity="0.9">
+        <ellipse cx="732" cy="340" rx="14" ry="28"/>
+        <ellipse cx="828" cy="340" rx="14" ry="28"/>
+      </g>
+
+      <!-- Nuclei -->
+      <g class="organelle" data-part="nucleus" fill="#9333ea" stroke="#4c1d95" stroke-width="1.5">
+        <circle cx="734" cy="272" r="12"/>
+        <circle cx="826" cy="272" r="12"/>
+      </g>
+
+      <!-- Chloroplasts -->
+      <g class="organelle" data-part="chloroplast" fill="#14532d">
+        <circle cx="722" cy="240" r="5.5"/><circle cx="752" cy="232" r="5"/><circle cx="712" cy="300" r="5.5"/>
+        <circle cx="748" cy="396" r="5"/><circle cx="722" cy="390" r="5.5"/>
+        <circle cx="838" cy="240" r="5.5"/><circle cx="808" cy="232" r="5"/><circle cx="848" cy="300" r="5.5"/>
+        <circle cx="812" cy="396" r="5"/><circle cx="838" cy="390" r="5.5"/>
+      </g>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT LABELS -->
+      <g class="label-group" data-part="subsidiary">
+        <polyline class="leader-line" points="210,185 135,145 105,145"/>
+        <circle class="leader-dot" cx="210" cy="185" r="3.5"/>
+        <text x="98" y="141" text-anchor="end" class="label-en">Subsidiary Cell</text>
+        <text x="98" y="156" text-anchor="end" class="label-hi">सहायक कोशिका</text>
+      </g>
+      <g class="label-group" data-part="outerwall">
+        <polyline class="leader-line" points="205,270 135,245 105,245"/>
+        <circle class="leader-dot" cx="205" cy="270" r="3.5"/>
+        <text x="98" y="241" text-anchor="end" class="label-en">Thin Outer Wall</text>
+        <text x="98" y="256" text-anchor="end" class="label-hi">पतली बाहरी भित्ति</text>
+      </g>
+      <g class="label-group" data-part="vacuole">
+        <polyline class="leader-line" points="222,340 135,345 105,345"/>
+        <circle class="leader-dot" cx="222" cy="340" r="3.5"/>
+        <text x="98" y="341" text-anchor="end" class="label-en">Vacuole</text>
+        <text x="98" y="356" text-anchor="end" class="label-hi">रिक्तिका</text>
+      </g>
+      <g class="label-group" data-part="chloroplast">
+        <polyline class="leader-line" points="248,402 150,455 105,455"/>
+        <circle class="leader-dot" cx="248" cy="402" r="3.5"/>
+        <text x="98" y="451" text-anchor="end" class="label-en">Chloroplast</text>
+        <text x="98" y="466" text-anchor="end" class="label-hi">हरितलवक</text>
+      </g>
+
+      <!-- CENTER LABELS -->
+      <g class="label-group" data-part="nucleus">
+        <polyline class="leader-line" points="402,265 550,155"/>
+        <circle class="leader-dot" cx="402" cy="265" r="3.5"/>
+        <text x="550" y="138" text-anchor="middle" class="label-en">Nucleus</text>
+        <text x="550" y="153" text-anchor="middle" class="label-hi">केंद्रक</text>
+      </g>
+      <g class="label-group" data-part="innerwall">
+        <polyline class="leader-line" points="356,315 550,265"/>
+        <circle class="leader-dot" cx="356" cy="315" r="3.5"/>
+        <text x="550" y="248" text-anchor="middle" class="label-en">Thick Inner Wall</text>
+        <text x="550" y="263" text-anchor="middle" class="label-hi">मोटी आंतरिक भित्ति</text>
+      </g>
+      <g class="label-group" data-part="guard">
+        <polyline class="leader-line" points="428,370 550,385"/>
+        <circle class="leader-dot" cx="428" cy="370" r="3.5"/>
+        <text x="550" y="368" text-anchor="middle" class="label-en">Guard Cells</text>
+        <text x="550" y="383" text-anchor="middle" class="label-hi">द्वार कोशिकाएँ</text>
+      </g>
+      <g class="label-group" data-part="pore">
+        <polyline class="leader-line" points="320,398 550,515"/>
+        <polyline class="leader-line" points="780,398 550,515"/>
+        <circle class="leader-dot" cx="320" cy="398" r="3.5"/>
+        <circle class="leader-dot" cx="780" cy="398" r="3.5"/>
+        <text x="550" y="538" text-anchor="middle" class="label-en">Stomatal Pore / Aperture</text>
+        <text x="550" y="553" text-anchor="middle" class="label-hi">रंध्र छिद्र (खुला / बंद)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur Open व Closed dono stomata mein antar dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  pore: { en: "Stomatal Pore / Aperture", hi: "रंध्र छिद्र", desc: "Chhota chhed jiske zariye paudhe CO₂ andar lete hain aur O₂ व water vapour (वाष्पोत्सर्जन) bahar chhodte hain." },
+  guard: { en: "Guard Cells", hi: "द्वार कोशिकाएँ", desc: "Sem (bean) ke aakar ki do koshikayein jo stomata ko kholne aur band karne ka kaam karti hain." },
+  innerwall: { en: "Thick Inner Cell Wall", hi: "मोटी आंतरिक भित्ति", desc: "Pore ki taraf wali bhetti moti aur elastic hoti hai. Jab pani andar aata hai to ye khichkar pore ko khol deti hai." },
+  outerwall: { en: "Thin Outer Cell Wall", hi: "पतली बाहरी भित्ति", desc: "Bahar ki taraf wali patli bhetti jo turgid hone par aasani se bahar ki taraf phool jati hai." },
+  chloroplast: { en: "Chloroplasts", hi: "हरितलवक", desc: "Guard cells mein chlorophyll hota hai, isliye ye photosynthesis karke stomata khulne mein madad karti hain." },
+  vacuole: { en: "Vacuole", hi: "रिक्तिका", desc: "Pani bharne par (Turgid) vacuole badi ho jati hai aur stomata khul jata hai; pani nikalne par (Flaccid) band ho jata hai." },
+  nucleus: { en: "Nucleus", hi: "केंद्रक", desc: "Guard cell ki saari gatividhiyon ko control karta hai." },
+  subsidiary: { en: "Subsidiary / Epidermal Cells", hi: "सहायक / बाह्यत्वचा कोशिकाएँ", desc: "Guard cells ko ghere rakhne wali cells jo pani aur ions (K⁺) ka aadan-pradan karti hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur Open व Closed dono stomata mein antar dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
