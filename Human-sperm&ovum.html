@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Sperm & Ovum (शुक्राणु व अंडाणु) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Sperm &amp; Ovum (मानव शुक्राणु व अंडाणु) — Gametes</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="spermHeadGrad" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="65%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0369a1"/>
+      </radialGradient>
+      <linearGradient id="acrosomeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+      <linearGradient id="midpieceGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fdba74"/>
+        <stop offset="50%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#c2410c"/>
+      </linearGradient>
+      <radialGradient id="ovumCytoGrad" cx="45%" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="70%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </radialGradient>
+      <radialGradient id="ovumNucGrad" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#e9d5ff"/>
+        <stop offset="60%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#581c87"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Section Titles & Divider -->
+    <text x="335" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">HUMAN SPERM (शुक्राणु — Male Gamete)</text>
+    <text x="335" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">Motile • Haploid (n = 23 chromosomes)</text>
+
+    <line x1="515" y1="80" x2="515" y2="620" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="8 6" pointer-events="none"/>
+
+    <text x="745" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#be185d">HUMAN OVUM (अंडाणु — Female Gamete)</text>
+    <text x="745" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">Non-motile • Haploid (n = 23 chromosomes)</text>
+
+    <!-- ================= LEFT: HUMAN SPERM (Vertical, Center X = 335) ================= -->
+    <!-- 1. Tail / Flagellum -->
+    <g class="organelle" data-part="tail" fill="none" stroke-linecap="round">
+      <path d="M 335,342 C 335,395 295,430 335,478 C 372,522 308,568 335,618"
+            stroke="#0284c7" stroke-width="11"/>
+      <path d="M 335,342 C 335,395 295,430 335,478 C 372,522 308,568 335,618"
+            stroke="#bae6fd" stroke-width="3.5"/>
+    </g>
+
+    <!-- 2. Middle Piece & Spiral Mitochondria -->
+    <g class="organelle" data-part="midpiece">
+      <rect x="317" y="232" width="36" height="114" rx="14" fill="url(#midpieceGrad)" stroke="#9a3412" stroke-width="3"/>
+      <!-- Spiral Mitochondria bands -->
+      <g fill="none" stroke="#fef08a" stroke-width="4.5" stroke-linecap="round">
+        <path d="M 321,248 Q 335,258 349,248"/>
+        <path d="M 321,268 Q 335,278 349,268"/>
+        <path d="M 321,288 Q 335,298 349,288"/>
+        <path d="M 321,308 Q 335,318 349,308"/>
+        <path d="M 321,328 Q 335,338 349,328"/>
+      </g>
+    </g>
+
+    <!-- 3. Neck & Centriole -->
+    <g class="organelle" data-part="neck">
+      <rect x="321" y="208" width="28" height="26" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+      <!-- Proximal & Distal Centrioles -->
+      <rect x="327" y="213" width="16" height="7" rx="2" fill="#dc2626"/>
+      <rect x="331" y="222" width="8" height="10" rx="2" fill="#dc2626"/>
+    </g>
+
+    <!-- 4. Head & Haploid Nucleus -->
+    <g class="organelle" data-part="sperm-head">
+      <!-- Outer Head Shape -->
+      <path d="M 335,98 C 375,98 382,158 366,195 C 358,210 312,210 304,195 C 288,158 295,98 335,98 Z"
+            fill="url(#spermHeadGrad)" stroke="#0c4a6e" stroke-width="3.5"/>
+      <!-- Dense Haploid Nucleus inside Head -->
+      <ellipse cx="335" cy="162" rx="26" ry="34" fill="#7c3aed" stroke="#3b0764" stroke-width="2.5"/>
+    </g>
+
+    <!-- 5. Acrosome (Cap-like enzyme tip at top of Head) -->
+    <path class="organelle" data-part="acrosome"
+      d="M 304,132 C 306,102 364,102 366,132 C 350,120 320,120 304,132 Z"
+      fill="url(#acrosomeGrad)" stroke="#854d0e" stroke-width="2.5"/>
+
+    <!-- ================= RIGHT: HUMAN OVUM (Center: 735, 345) ================= -->
+    <!-- 6. Corona Radiata (Outer ring of follicular cells generated via JS) -->
+    <g id="corona-layer" class="organelle" data-part="corona"></g>
+
+    <!-- 7. Zona Pellucida (Thick transparent glycoprotein ring) -->
+    <circle class="organelle" data-part="zona"
+      cx="735" cy="345" r="146"
+      fill="#fce7f3" stroke="#db2777" stroke-width="14"/>
+
+    <!-- 8. Perivitelline Space & First Polar Body -->
+    <g class="organelle" data-part="perivitelline">
+      <circle cx="735" cy="345" r="132" fill="#fff1f2" stroke="#f472b6" stroke-width="2"/>
+      <!-- First Polar Body tucked inside Perivitelline space -->
+      <circle cx="645" cy="260" r="14" fill="#f43f5e" stroke="#881337" stroke-width="2"/>
+      <circle cx="645" cy="260" r="5" fill="#4c0519"/>
+    </g>
+
+    <!-- 9. Plasma Membrane (Oolemma) & Cytoplasm (Ooplasm) -->
+    <g class="organelle" data-part="ooplasm">
+      <circle cx="735" cy="345" r="116" fill="url(#ovumCytoGrad)" stroke="#a16207" stroke-width="3.5"/>
+      <!-- Subtle yolk granules -->
+      <g fill="#ca8a04" opacity="0.45">
+        <circle cx="678" cy="312" r="4"/><circle cx="788" cy="295" r="4.5"/><circle cx="802" cy="382" r="4"/>
+        <circle cx="688" cy="405" r="4.5"/><circle cx="748" cy="430" r="4"/><circle cx="662" cy="362" r="3.5"/>
+      </g>
+    </g>
+
+    <!-- 10. Haploid Nucleus & Nucleolus -->
+    <g class="organelle" data-part="ovum-nucleus">
+      <circle cx="735" cy="345" r="46" fill="url(#ovumNucGrad)" stroke="#3b0764" stroke-width="3"/>
+      <circle cx="745" cy="338" r="15" fill="#3b0764"/>
+      <path d="M 712,320 Q 728,308 746,312" fill="none" stroke="#f3e8ff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT LABELS (SPERM) -->
+      <!-- Acrosome -->
+      <g class="label-group" data-part="acrosome">
+        <polyline class="leader-line" points="315,112 220,112 195,112"/>
+        <circle class="leader-dot" cx="315" cy="112" r="3.5"/>
+        <text x="188" y="108" text-anchor="end" class="label-en">Acrosome</text>
+        <text x="188" y="123" text-anchor="end" class="label-hi">एक्रोसोम (एंज़ाइम टोपी)</text>
+      </g>
+      <!-- Head & Nucleus -->
+      <g class="label-group" data-part="sperm-head">
+        <polyline class="leader-line" points="308,165 220,178 195,178"/>
+        <circle class="leader-dot" cx="308" cy="165" r="3.5"/>
+        <text x="188" y="174" text-anchor="end" class="label-en">Head &amp; Haploid Nucleus</text>
+        <text x="188" y="189" text-anchor="end" class="label-hi">शीर्ष व अगुणित केंद्रक</text>
+      </g>
+      <!-- Neck & Centriole -->
+      <g class="label-group" data-part="neck">
+        <polyline class="leader-line" points="322,222 220,242 195,242"/>
+        <circle class="leader-dot" cx="322" cy="222" r="3.5"/>
+        <text x="188" y="238" text-anchor="end" class="label-en">Neck &amp; Centriole</text>
+        <text x="188" y="253" text-anchor="end" class="label-hi">ग्रीवा व तारककेंद्र</text>
+      </g>
+      <!-- Middle Piece -->
+      <g class="label-group" data-part="midpiece">
+        <polyline class="leader-line" points="318,295 220,318 195,318"/>
+        <circle class="leader-dot" cx="318" cy="295" r="3.5"/>
+        <text x="188" y="314" text-anchor="end" class="label-en">Middle Piece (Mitochondria)</text>
+        <text x="188" y="329" text-anchor="end" class="label-hi">मध्य भाग (माइटोकॉन्ड्रिया)</text>
+      </g>
+      <!-- Tail / Flagellum -->
+      <g class="label-group" data-part="tail">
+        <polyline class="leader-line" points="326,472 220,472 195,472"/>
+        <circle class="leader-dot" cx="326" cy="472" r="3.5"/>
+        <text x="188" y="468" text-anchor="end" class="label-en">Tail (Flagellum)</text>
+        <text x="188" y="483" text-anchor="end" class="label-hi">पूँछ (गति के लिए)</text>
+      </g>
+
+      <!-- RIGHT LABELS (OVUM) -->
+      <!-- Corona Radiata -->
+      <g class="label-group" data-part="corona">
+        <polyline class="leader-line" points="852,215 905,155 925,155"/>
+        <circle class="leader-dot" cx="852" cy="215" r="3.5"/>
+        <text x="932" y="151" text-anchor="start" class="label-en">Corona Radiata</text>
+        <text x="932" y="166" text-anchor="start" class="label-hi">कोरोना रेडिएटा</text>
+      </g>
+      <!-- Zona Pellucida -->
+      <g class="label-group" data-part="zona">
+        <polyline class="leader-line" points="866,278 905,248 925,248"/>
+        <circle class="leader-dot" cx="866" cy="278" r="3.5"/>
+        <text x="932" y="244" text-anchor="start" class="label-en">Zona Pellucida</text>
+        <text x="932" y="259" text-anchor="start" class="label-hi">ज़ोना पेलुसिडा</text>
+      </g>
+      <!-- Haploid Nucleus -->
+      <g class="label-group" data-part="ovum-nucleus">
+        <polyline class="leader-line" points="778,345 905,345 925,345"/>
+        <circle class="leader-dot" cx="778" cy="345" r="3.5"/>
+        <text x="932" y="341" text-anchor="start" class="label-en">Haploid Nucleus</text>
+        <text x="932" y="356" text-anchor="start" class="label-hi">अगुणित केंद्रक व केंद्रिका</text>
+      </g>
+      <!-- Ooplasm / Cytoplasm -->
+      <g class="label-group" data-part="ooplasm">
+        <polyline class="leader-line" points="815,418 905,442 925,442"/>
+        <circle class="leader-dot" cx="815" cy="418" r="3.5"/>
+        <text x="932" y="438" text-anchor="start" class="label-en">Ooplasm &amp; Plasma Membrane</text>
+        <text x="932" y="453" text-anchor="start" class="label-hi">कोशिका द्रव्य व झिल्ली</text>
+      </g>
+      <!-- Perivitelline Space & Polar Body -->
+      <g class="label-group" data-part="perivitelline">
+        <polyline class="leader-line" points="645,250 615,155 575,155"/>
+        <circle class="leader-dot" cx="645" cy="250" r="3.5"/>
+        <text x="570" y="151" text-anchor="middle" class="label-en">Perivitelline Space</text>
+        <text x="570" y="166" text-anchor="middle" class="label-hi">&amp; Polar Body (ध्रुवीय पिंड)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+// Generate Corona Radiata follicular cells neatly around Ovum
+const coronaLayer = document.getElementById('corona-layer');
+const ns = "http://www.w3.org/2000/svg";
+const cx = 735, cy = 345, ringR = 166;
+
+for (let i = 0; i < 24; i++) {
+  const angle = (i * 15) * Math.PI / 180;
+  const x = cx + Math.cos(angle) * ringR;
+  const y = cy + Math.sin(angle) * ringR;
+  const deg = i * 15;
+
+  const cell = document.createElementNS(ns, 'ellipse');
+  cell.setAttribute('cx', x);
+  cell.setAttribute('cy', y);
+  cell.setAttribute('rx', 16);
+  cell.setAttribute('ry', 11);
+  cell.setAttribute('transform', `rotate(${deg} ${x} ${y})`);
+  cell.setAttribute('fill', '#fbcfe8');
+  cell.setAttribute('stroke', '#be185d');
+  cell.setAttribute('stroke-width', '2');
+  coronaLayer.appendChild(cell);
+
+  const nuc = document.createElementNS(ns, 'circle');
+  nuc.setAttribute('cx', x);
+  nuc.setAttribute('cy', y);
+  nuc.setAttribute('r', 3.5);
+  nuc.setAttribute('fill', '#9d174d');
+  coronaLayer.appendChild(nuc);
+}
+
+const INFO = {
+  acrosome: { en: "Acrosome", hi: "एक्रोसोम (एंज़ाइम टोपी)", desc: "Sperm ke sir par topi jaisa hissa jismein **Hyaluronidase** jaise enzymes hote hain—ye fertilization ke waqt Ovum ki bahari parat ko bhedne (penetrate) mein madad karte hain." },
+  "sperm-head": { en: "Head & Haploid Nucleus", hi: "शीर्ष व अगुणित केंद्रक", desc: "Sperm ka agla hissa jismein pita ka genetic material (**23 Chromosomes**) hota hai." },
+  neck: { en: "Neck & Centriole", hi: "ग्रीवा व तारककेंद्र", desc: "Head aur Middle Piece ko jodne wala chhota hissa. Iske centrioles fertilization ke baad Zygote ke pehle cell division (cleavage) mein madad karte hain." },
+  midpiece: { en: "Middle Piece (Mitochondria)", hi: "मध्य भाग (माइटोकॉन्ड्रिया)", desc: "Ismein **Mitochondria** spiral roop mein lipte hote hain jo tail ko hilane aur tairne ke liye **ATP (energy)** dete hain." },
+  tail: { en: "Tail (Flagellum)", hi: "पूँछ (कशाभिका)", desc: "Lambi chabuk jaisi poonch jo sperm ko female reproductive tract mein tezi se tairkar Ovum tak pahunchne (motility) mein madad karti hai." },
+  corona: { en: "Corona Radiata", hi: "कोरोना रेडिएटा", desc: "Ovum ke sabse bahar maujood follicular cells ki suraksha parat jo andanu ko poshan aur suraksha deti hai." },
+  zona: { en: "Zona Pellucida", hi: "ज़ोना पेलुसिडा", desc: "Moti, transparent glycoprotein layer. Ek sperm ke andar jaate hi ye sakht ho jaati hai taaki koi dusra sperm andar na aa sake (**Polyspermy rokna**)." },
+  perivitelline: { en: "Perivitelline Space & First Polar Body", hi: "परिवीटेलाइन अवकाश व ध्रुवीय पिंड", desc: "Zona Pellucida aur Plasma Membrane ke beech ka gap jismein Meiosis-I se bana chhota **Polar Body** sthit hota hai." },
+  ooplasm: { en: "Ooplasm (Cytoplasm) & Plasma Membrane", hi: "कोशिका द्रव्य व प्लाज़्मा झिल्ली", desc: "Ovum ka poshak tatvon se bhara cytoplasm jo shuruati embryo (भ्रूण) ko poshan deta hai." },
+  "ovum-nucleus": { en: "Haploid Nucleus & Nucleolus", hi: "अगुणित केंद्रक व केंद्रिका", desc: "Ovum ka center jismein mata ka genetic material (**23 Chromosomes**) hota hai. Sperm ke nucleus se milkar ye **46 Chromosomes (Diploid Zygote)** banata hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
