@@ -204,7 +204,7 @@ const INFO = {
   inner: {
     en: "Inner Membrane & Cristae",
     hi: "आंतरिक झिल्ली और क्रिस्टी",
-    desc: "Inner membrane folding banati hai jise Cristae kehte hain. Yeh surface area badhati hai jahan ATP production hota hai."
+    desc: "Inner membrane folding banati hai jise Cristae kehte ہیں۔ Yeh surface area badhati hai jahan ATP production hota hai."
   },
   matrix: {
     en: "Mitochondrial Matrix & DNA",
@@ -219,8 +219,10 @@ const INFO = {
 };
 
 document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', () => {
-    const data = INFO[el.dataset.part];
+  el.addEventListener('click', (e) => {
+    const targetEl = e.currentTarget || el;
+    const partKey = targetEl.getAttribute('data-part');
+    const data = INFO[partKey];
     if (!data) return;
     document.getElementById('info-en').textContent = data.en;
     document.getElementById('info-hi').textContent = data.hi;
