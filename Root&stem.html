@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Root & Stem Cross-Section (Monocot vs Dicot) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #34d399; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #059669; border-color: #34d399; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #047857; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 8px #facc15) drop-shadow(0 0 4px #059669);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #34d399;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #34d399; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Stem Cross-Section (Dicot vs Monocot)</h1>
+    <p>द्विबीजपत्री व एकबीजपत्री तने की अनुप्रस्थ काट — click karke highlight karein</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 640" xmlns="http://www.w3.org/2000/svg">
+    <!-- Section Titles -->
+    <text x="315" y="55" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">DICOT STEM (द्विबीजपत्री तना)</text>
+    <text x="315" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">Ring arrangement • Open Bundles (with Cambium)</text>
+
+    <text x="785" y="55" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">MONOCOT STEM (एकबीजपत्री तना)</text>
+    <text x="785" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#0369a1">Scattered Bundles • Closed (no Cambium)</text>
+
+    <!-- ================= LEFT: DICOT STEM (Center: 315, 330) ================= -->
+    <g id="dicot-stem">
+      <!-- 1. Epidermis -->
+      <circle class="organelle" data-part="epidermis" cx="315" cy="330" r="190" fill="#dcfce7" stroke="#15803d" stroke-width="10"/>
+      <!-- 2. Cortex -->
+      <circle class="organelle" data-part="cortex" cx="315" cy="330" r="175" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+      <!-- 3. Endodermis -->
+      <circle class="organelle" data-part="endodermis" cx="315" cy="330" r="142" fill="#fef9c3" stroke="#ca8a04" stroke-width="5" stroke-dasharray="10 4"/>
+      <!-- 4. Pericycle -->
+      <circle class="organelle" data-part="pericycle" cx="315" cy="330" r="130" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+      <!-- 5. Pith (Center) -->
+      <circle class="organelle" data-part="pith" cx="315" cy="330" r="82" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+      <!-- 6. Vascular Bundles in a RING (generated via JS) -->
+      <g id="dicot-bundles"></g>
+    </g>
+
+    <!-- ================= RIGHT: MONOCOT STEM (Center: 785, 330) ================= -->
+    <g id="monocot-stem">
+      <!-- 1. Epidermis -->
+      <circle class="organelle" data-part="epidermis" cx="785" cy="330" r="190" fill="#e0f2fe" stroke="#0369a1" stroke-width="10"/>
+      <!-- 2. Ground Tissue (Cortex/Pith undifferentiated) -->
+      <circle class="organelle" data-part="cortex" cx="785" cy="330" r="175" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+      <!-- 3. Scattered Vascular Bundles (generated via JS) -->
+      <g id="monocot-bundles"></g>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT LABELS (Dicot) -->
+      <g class="label-group" data-part="epidermis">
+        <polyline class="leader-line" points="145,235 90,150 75,150"/>
+        <circle class="leader-dot" cx="145" cy="235" r="3.5"/>
+        <text x="68" y="146" text-anchor="start" class="label-en">Epidermis</text>
+        <text x="68" y="161" text-anchor="start" class="label-hi">बाह्यत्वचा</text>
+      </g>
+      <g class="label-group" data-part="cortex">
+        <polyline class="leader-line" points="160,295 100,260 75,260"/>
+        <circle class="leader-dot" cx="160" cy="295" r="3.5"/>
+        <text x="68" y="256" text-anchor="start" class="label-en">Cortex</text>
+        <text x="68" y="271" text-anchor="start" class="label-hi">वल्कुट</text>
+      </g>
+      <g class="label-group" data-part="endodermis">
+        <polyline class="leader-line" points="178,365 100,375 75,375"/>
+        <circle class="leader-dot" cx="178" cy="365" r="3.5"/>
+        <text x="68" y="371" text-anchor="start" class="label-en">Endodermis</text>
+        <text x="68" y="386" text-anchor="start" class="label-hi">अंतस्त्वचा</text>
+      </g>
+      <g class="label-group" data-part="pith">
+        <polyline class="leader-line" points="315,355 240,565 190,565"/>
+        <circle class="leader-dot" cx="315" cy="355" r="3.5"/>
+        <text x="182" y="561" text-anchor="end" class="label-en">Pith (Medulla)</text>
+        <text x="182" y="576" text-anchor="end" class="label-hi">मज्जा</text>
+      </g>
+
+      <!-- CENTER LABELS (Shared Parts) -->
+      <g class="label-group" data-part="phloem">
+        <polyline class="leader-line" points="426,282 550,155"/>
+        <circle class="leader-dot" cx="426" cy="282" r="3.5"/>
+        <text x="550" y="138" text-anchor="middle" class="label-en">Phloem (Blue)</text>
+        <text x="550" y="153" text-anchor="middle" class="label-hi">फ्लोएम (भोजन)</text>
+      </g>
+      <g class="label-group" data-part="cambium">
+        <polyline class="leader-line" points="415,325 550,245"/>
+        <circle class="leader-dot" cx="415" cy="325" r="3.5"/>
+        <text x="550" y="228" text-anchor="middle" class="label-en">Cambium (Yellow)</text>
+        <text x="550" y="243" text-anchor="middle" class="label-hi">एधा (केवल Dicot)</text>
+      </g>
+      <g class="label-group" data-part="xylem">
+        <polyline class="leader-line" points="400,350 550,340"/>
+        <circle class="leader-dot" cx="400" cy="350" r="3.5"/>
+        <text x="550" y="324" text-anchor="middle" class="label-en">Xylem (Red)</text>
+        <text x="550" y="339" text-anchor="middle" class="label-hi">जाइलम (जल)</text>
+      </g>
+      <g class="label-group" data-part="vascular">
+        <polyline class="leader-line" points="705,390 550,515"/>
+        <circle class="leader-dot" cx="705" cy="390" r="3.5"/>
+        <text x="550" y="538" text-anchor="middle" class="label-en">Vascular Bundle</text>
+        <text x="550" y="553" text-anchor="middle" class="label-hi">संवहन बंडल (बिखरे / वलय में)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur dono (Dicot व Monocot) mein antar dikhega.</p>
+</div>
+
+<script>
+const ns = "http://www.w3.org/2000/svg";
+
+// 1. Draw Dicot Vascular Bundles in a RING (8 wedge-shaped open bundles)
+const dicotGroup = document.getElementById('dicot-bundles');
+for (let i = 0; i < 8; i++) {
+  const angle = (i * 45) * Math.PI / 180;
+  const cx = 315 + Math.cos(angle) * 105;
+  const cy = 330 + Math.sin(angle) * 105;
+  const deg = i * 45 + 90;
+
+  const g = document.createElementNS(ns, 'g');
+  g.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${deg})`);
+  g.setAttribute('class', 'organelle');
+  g.setAttribute('data-part', 'vascular');
+
+  // Outer Phloem (Blue)
+  const ph = document.createElementNS(ns, 'ellipse');
+  ph.setAttribute('cx', 0); ph.setAttribute('cy', -12); ph.setAttribute('rx', 16); ph.setAttribute('ry', 9);
+  ph.setAttribute('fill', '#38bdf8'); ph.setAttribute('stroke', '#0c4a6e'); ph.setAttribute('stroke-width', '1.8');
+  ph.setAttribute('class', 'organelle'); ph.setAttribute('data-part', 'phloem');
+  g.appendChild(ph);
+
+  // Middle Cambium (Yellow band)
+  const cm = document.createElementNS(ns, 'rect');
+  cm.setAttribute('x', -14); cm.setAttribute('y', -3); cm.setAttribute('width', 28); cm.setAttribute('height', 6);
+  cm.setAttribute('fill', '#facc15'); cm.setAttribute('stroke', '#854d0e'); cm.setAttribute('stroke-width', '1.2');
+  cm.setAttribute('class', 'organelle'); cm.setAttribute('data-part', 'cambium');
+  g.appendChild(cm);
+
+  // Inner Xylem (Red)
+  const xy = document.createElementNS(ns, 'ellipse');
+  xy.setAttribute('cx', 0); xy.setAttribute('cy', 12); xy.setAttribute('rx', 12); xy.setAttribute('ry', 10);
+  xy.setAttribute('fill', '#fb7185'); xy.setAttribute('stroke', '#881337'); xy.setAttribute('stroke-width', '1.8');
+  xy.setAttribute('class', 'organelle'); xy.setAttribute('data-part', 'xylem');
+  g.appendChild(xy);
+
+  dicotGroup.appendChild(g);
+}
+
+// 2. Draw Monocot Scattered Vascular Bundles (smaller near edge, larger near center)
+const monocotGroup = document.getElementById('monocot-bundles');
+const mCoords = [
+  [785, 210, 0.8], [860, 235, 0.85], [905, 305, 0.8], [895, 385, 0.8], [835, 455, 0.85],
+  [745, 460, 0.8], [680, 415, 0.85], [660, 330, 0.8], [690, 248, 0.85],
+  [755, 285, 1.05], [825, 295, 1.05], [805, 365, 1.1], [735, 360, 1.05], [785, 415, 1.0]
+];
+mCoords.forEach(([x, y, s]) => {
+  const g = document.createElementNS(ns, 'g');
+  g.setAttribute('transform', `translate(${x}, ${y}) scale(${s})`);
+  g.setAttribute('class', 'organelle');
+  g.setAttribute('data-part', 'vascular');
+
+  const ph = document.createElementNS(ns, 'circle');
+  ph.setAttribute('cx', 0); ph.setAttribute('cy', -6); ph.setAttribute('r', 8);
+  ph.setAttribute('fill', '#38bdf8'); ph.setAttribute('stroke', '#0c4a6e'); ph.setAttribute('stroke-width', '1.5');
+  ph.setAttribute('class', 'organelle'); ph.setAttribute('data-part', 'phloem');
+  g.appendChild(ph);
+
+  const xy = document.createElementNS(ns, 'circle');
+  xy.setAttribute('cx', 0); xy.setAttribute('cy', 6); xy.setAttribute('r', 8);
+  xy.setAttribute('fill', '#fb7185'); xy.setAttribute('stroke', '#881337'); xy.setAttribute('stroke-width', '1.5');
+  xy.setAttribute('class', 'organelle'); xy.setAttribute('data-part', 'xylem');
+  g.appendChild(xy);
+
+  monocotGroup.appendChild(g);
+});
+
+const INFO = {
+  epidermis: { en: "Epidermis", hi: "बाह्यत्वचा", desc: "Sabse bahari suraksha parat jo pani ke nuksan aur chot se tana/jad ko bachati hai." },
+  cortex: { en: "Cortex / Ground Tissue", hi: "वल्कुट / भरण ऊतक", desc: "Epidermis ke niche ki layer jo bhojan (starch) store karti hai aur sahara deti hai." },
+  endodermis: { en: "Endodermis", hi: "अंतस्त्वचा", desc: "Cortex ki sabse andar wali layer (Dicot mein prominent) jo pani ko vascular bundle tak control karke bhejti hai." },
+  pericycle: { en: "Pericycle", hi: "परिरंभ", desc: "Endodermis ke andar ki majboot layer jo vascular bundles ko ghere rakhti hai." },
+  vascular: { en: "Vascular Bundle", hi: "संवहन बंडल", desc: "Dicot stem mein ye ek **Ring (वलय)** mein hote hain, jabki Monocot stem mein ye **Scattered (बिखरे)** hote hain." },
+  xylem: { en: "Xylem", hi: "जाइलम (जल संवहन)", desc: "Jadon se pani aur khanijs (minerals) ko upar pattiyon tak le jane wala tissue." },
+  phloem: { en: "Phloem", hi: "फ्लोएम (भोजन संवहन)", desc: "Pattiyon mein bane bhojan ko paudhe ke baaki hisson tak pahunchane wala tissue." },
+  cambium: { en: "Cambium (Only in Dicot)", hi: "एधा / कैंबियम", desc: "Xylem aur Phloem ke beech ki patli layer jo secondary growth (tane ki motai badhane) mein madad karti hai. Monocot mein nahi hoti." },
+  pith: { en: "Pith (Medulla)", hi: "मज्जा", desc: "Dicot stem ke beech ka narm parenchymatous hissa jo bhojan aur pani store karta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur dono (Dicot व Monocot) mein antar dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
