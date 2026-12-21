@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mitochondrion (माइटोकॉन्ड्रिया) - Detailed 2D Diagram</title>
+<title>Mitochondria (माइटोकॉन्ड्रिया) - Interactive Diagram</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -28,6 +28,7 @@
   }
   header h1 { font-size: 20px; color: #fb923c; }
   header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
@@ -37,11 +38,8 @@
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
-    transition: background 0.2s, border-color 0.2s;
-    text-decoration: none;
-    display: inline-block;
   }
-  .btn.active { background: #c2410c; border-color: #fb923c; color: #fff; }
+  .btn.active { background: #ea580c; border-color: #fb923c; color: #fff; }
   .diagram-card {
     width: 100%;
     max-width: 1120px;
@@ -57,20 +55,32 @@
     height: auto;
     min-width: 780px;
     display: block;
-    background: #f8fafc;
+    background: #ffffff;
     border-radius: 12px;
   }
-  .organelle { cursor: pointer; transition: filter 0.2s; }
-  .organelle:hover { filter: drop-shadow(0 0 6px rgba(234, 88, 12, 0.85)); }
-  .label-group text {
-    font-family: 'Segoe UI', system-ui, sans-serif;
+  .organelle, .label-group {
     cursor: pointer;
-    user-select: none;
+    transition: opacity 0.25s ease, filter 0.25s ease;
   }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
   .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
   .label-hi { font-size: 11.5px; font-weight: 600; fill: #c2410c; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; }
-  .leader-dot { fill: #0f172a; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
   .info-panel {
     width: 100%;
     max-width: 1120px;
@@ -90,145 +100,167 @@
 
 <header>
   <div>
-    <h1>Mitochondrion (माइटोकॉन्ड्रिया - पावरहाउस)</h1>
-    <p>Kisi bhi part par tap/click karein uska function dekhne ke liye | <a href="index.html" style="color: #38bdf8;">← Back to Hub</a></p>
+    <h1>Mitochondria (माइटोकॉन्ड्रिया) — Powerhouse of the Cell</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
   </div>
-  <div>
-    <button id="toggle-labels" class="btn active" type="button">Labels &amp; Lines: ON</button>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
   </div>
 </header>
 
 <div class="diagram-card">
-  <svg id="mito-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+  <svg id="main-svg" viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="outerGrad" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#fdba74"/>
-        <stop offset="50%" stop-color="#ea580c"/>
-        <stop offset="100%" stop-color="#9a3412"/>
-      </linearGradient>
-      <linearGradient id="innerGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fed7aa"/>
+        <stop offset="55%" stop-color="#f97316"/>
         <stop offset="100%" stop-color="#c2410c"/>
       </linearGradient>
-      <radialGradient id="matrixGrad" cx="50%" cy="50%" r="60%">
-        <stop offset="0%" stop-color="#ffedd5"/>
-        <stop offset="100%" stop-color="#fed7aa"/>
+      <radialGradient id="matrixGrad" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="70%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#facc15"/>
       </radialGradient>
     </defs>
 
-    <!-- Outer Membrane -->
-    <g class="organelle" data-part="outer">
-      <ellipse cx="550" cy="330" rx="320" ry="180" fill="url(#outerGrad)" stroke="#7c2d12" stroke-width="5"/>
+    <!-- 1. Outer Membrane -->
+    <rect class="organelle" data-part="outer"
+      x="265" y="155" width="570" height="310" rx="155"
+      fill="url(#outerGrad)" stroke="#7c2d12" stroke-width="5"/>
+
+    <!-- 2. Intermembrane Space (Gap between Outer & Inner Membrane) -->
+    <rect class="organelle" data-part="ims"
+      x="283" y="173" width="534" height="274" rx="137"
+      fill="#ffedd5" stroke="#9a3412" stroke-width="2.5"/>
+
+    <!-- 3. Matrix (Inner fluid cavity) -->
+    <path class="organelle" data-part="matrix"
+      d="M 415,190 L 685,190 C 755,190 798,242 798,310 C 798,378 755,430 685,430 L 415,430 C 345,430 302,378 302,310 C 302,242 345,190 415,190 Z"
+      fill="url(#matrixGrad)" stroke="#ca8a04" stroke-width="2"/>
+
+    <!-- 4. Inner Membrane & Cristae (Folds extending into Matrix) -->
+    <path class="organelle" data-part="cristae"
+      d="M 415,190 L 455,190 L 468,275 L 482,190 L 515,190 L 528,285 L 542,190 L 575,190 L 588,275 L 602,190 L 635,190 L 648,285 L 662,190 L 685,190 C 755,190 798,242 798,310 C 798,378 755,430 685,430 L 662,430 L 648,345 L 635,430 L 602,430 L 588,335 L 575,430 L 542,430 L 528,345 L 515,430 L 482,430 L 468,335 L 455,430 L 415,430 C 345,430 302,378 302,310 C 302,242 345,190 415,190 Z"
+      fill="none" stroke="#dc2626" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- 5. Mitochondrial DNA (Circular DNA inside Matrix) -->
+    <g class="organelle" data-part="mtdna">
+      <circle cx="385" cy="310" r="24" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="6 3"/>
+      <circle cx="385" cy="310" r="18" fill="none" stroke="#38bdf8" stroke-width="2"/>
     </g>
 
-    <!-- Intermembrane Space -->
-    <!-- Inner Membrane & Cristae -->
-    <g class="organelle" data-part="inner">
-      <ellipse cx="550" cy="330" rx="300" ry="162" fill="url(#matrixGrad)" stroke="#ea580c" stroke-width="3"/>
-      
-      <!-- Cristae folds -->
-      <path d="M 350,330 C 380,220 480,220 500,330 C 520,440 600,440 630,330 C 650,220 720,220 750,330"
-            fill="none" stroke="url(#innerGrad)" stroke-width="22" stroke-linecap="round"/>
-      <path d="M 400,330 C 420,420 500,420 530,330 C 550,240 620,240 660,330"
-            fill="none" stroke="url(#innerGrad)" stroke-width="18" stroke-linecap="round"/>
+    <!-- 6. Ribosomes (70S granules inside Matrix) -->
+    <g class="organelle" data-part="ribosomes" fill="#7e22ce">
+      <circle cx="445" cy="312" r="4"/><circle cx="498" cy="318" r="4"/><circle cx="555" cy="308" r="4"/>
+      <circle cx="615" cy="315" r="4"/><circle cx="675" cy="312" r="4"/><circle cx="725" cy="305" r="4"/>
+      <circle cx="728" cy="332" r="4"/><circle cx="432" cy="335" r="4"/>
     </g>
 
-    <!-- Matrix & DNA / Ribosomes -->
-    <g class="organelle" data-part="matrix">
-      <circle cx="500" cy="300" r="4" fill="#7c2d12"/>
-      <circle cx="515" cy="310" r="3" fill="#7c2d12"/>
-      <path d="M 540,320 Q 560,300 580,320 T 620,310" fill="none" stroke="#7c2d12" stroke-width="2" stroke-dasharray="3 3"/>
+    <!-- 7. ATP Synthase Particles (Tiny stalks along Cristae) -->
+    <g class="organelle" data-part="atp" fill="#16a34a" stroke="#14532d" stroke-width="1.2">
+      <circle cx="468" cy="278" r="5"/><circle cx="528" cy="288" r="5"/><circle cx="588" cy="278" r="5"/><circle cx="648" cy="288" r="5"/>
+      <circle cx="468" cy="332" r="5"/><circle cx="528" cy="342" r="5"/><circle cx="588" cy="332" r="5"/><circle cx="648" cy="342" r="5"/>
     </g>
 
-    <!-- ATP Synthase particles on cristae -->
-    <g class="organelle" data-part="atp" fill="#b45309">
-      <circle cx="480" cy="270" r="4"/><circle cx="495" cy="265" r="4"/><circle cx="510" cy="275" r="4"/>
-      <circle cx="580" cy="385" r="4"/><circle cx="595" cy="390" r="4"/><circle cx="610" cy="380" r="4"/>
-    </g>
-
-    <!-- Labels Layer -->
+    <!-- ================= LEADER LINES & LABELS ================= -->
     <g id="labels-layer">
+      <!-- LEFT SIDE -->
       <g class="label-group" data-part="outer">
-        <polyline class="leader-line" points="300,200 215,150 190,150"/>
-        <circle class="leader-dot" cx="300" cy="200" r="3.5"/>
-        <text x="182" y="146" text-anchor="end" class="label-en">Outer Membrane</text>
-        <text x="182" y="161" text-anchor="end" class="label-hi">बाहरी झिल्ली</text>
+        <polyline class="leader-line" points="295,215 215,145 185,145"/>
+        <circle class="leader-dot" cx="295" cy="215" r="3.5"/>
+        <text x="178" y="141" text-anchor="end" class="label-en">Outer Membrane</text>
+        <text x="178" y="156" text-anchor="end" class="label-hi">बाहरी झिल्ली</text>
       </g>
-      <g class="label-group" data-part="inner">
-        <polyline class="leader-line" points="400,225 215,220 190,220"/>
-        <circle class="leader-dot" cx="400" cy="225" r="3.5"/>
-        <text x="182" y="216" text-anchor="end" class="label-en">Inner Membrane</text>
-        <text x="182" y="231" text-anchor="end" class="label-hi">आंतरिक झिल्ली</text>
+      <g class="label-group" data-part="ims">
+        <polyline class="leader-line" points="305,245 215,245 185,245"/>
+        <circle class="leader-dot" cx="305" cy="245" r="3.5"/>
+        <text x="178" y="241" text-anchor="end" class="label-en">Intermembrane Space</text>
+        <text x="178" y="256" text-anchor="end" class="label-hi">अंतर-झिल्ली अवकाश</text>
       </g>
-      <g class="label-group" data-part="inner">
-        <polyline class="leader-line" points="500,230 215,290 190,290"/>
-        <circle class="leader-dot" cx="500" cy="230" r="3.5"/>
-        <text x="182" y="286" text-anchor="end" class="label-en">Cristae (Folds)</text>
-        <text x="182" y="301" text-anchor="end" class="label-hi">क्रिस्टी (वलन)</text>
+      <g class="label-group" data-part="mtdna">
+        <polyline class="leader-line" points="365,310 215,345 185,345"/>
+        <circle class="leader-dot" cx="365" cy="310" r="3.5"/>
+        <text x="178" y="341" text-anchor="end" class="label-en">Mitochondrial DNA</text>
+        <text x="178" y="356" text-anchor="end" class="label-hi">माइटोकॉन्ड्रियल DNA (वृत्ताकार)</text>
       </g>
-      <g class="label-group" data-part="matrix">
-        <polyline class="leader-line" points="550,330 215,360 190,360"/>
-        <circle class="leader-dot" cx="550" cy="330" r="3.5"/>
-        <text x="182" y="356" text-anchor="end" class="label-en">Mitochondrial Matrix</text>
-        <text x="182" y="371" text-anchor="end" class="label-hi">माइटोकॉन्ड्रिया मैट्रिक्स</text>
+      <g class="label-group" data-part="ribosomes">
+        <polyline class="leader-line" points="432,335 215,445 185,445"/>
+        <circle class="leader-dot" cx="432" cy="335" r="3.5"/>
+        <text x="178" y="441" text-anchor="end" class="label-en">70S Ribosomes</text>
+        <text x="178" y="456" text-anchor="end" class="label-hi">राइबोसोम (प्रोटीन निर्माण)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="cristae">
+        <polyline class="leader-line" points="662,190 885,145 915,145"/>
+        <circle class="leader-dot" cx="662" cy="190" r="3.5"/>
+        <text x="922" y="141" text-anchor="start" class="label-en">Inner Membrane &amp; Cristae</text>
+        <text x="922" y="156" text-anchor="start" class="label-hi">आंतरिक झिल्ली व क्रिस्टी</text>
       </g>
       <g class="label-group" data-part="atp">
-        <polyline class="leader-line" points="595,390 215,440 190,440"/>
-        <circle class="leader-dot" cx="595" cy="390" r="3.5"/>
-        <text x="182" y="436" text-anchor="end" class="label-en">ATP Synthase Particles</text>
-        <text x="182" y="451" text-anchor="end" class="label-hi">एटीपी सिंथेटेज कण</text>
+        <polyline class="leader-line" points="652,288 885,245 915,245"/>
+        <circle class="leader-dot" cx="652" cy="288" r="3.5"/>
+        <text x="922" y="241" text-anchor="start" class="label-en">ATP Synthase</text>
+        <text x="922" y="256" text-anchor="start" class="label-hi">ATP सिंथेज़ (ऊर्जा निर्माण)</text>
       </g>
       <g class="label-group" data-part="matrix">
-        <polyline class="leader-line" points="680,240 865,220 900,220"/>
-        <circle class="leader-dot" cx="680" cy="240" r="3.5"/>
-        <text x="908" y="216" text-anchor="start" class="label-en">Mitochondrial DNA</text>
-        <text x="908" y="231" text-anchor="start" class="label-hi">माइटोकॉन्ड्रियल डीएनए</text>
+        <polyline class="leader-line" points="755,310 885,345 915,345"/>
+        <circle class="leader-dot" cx="755" cy="310" r="3.5"/>
+        <text x="922" y="341" text-anchor="start" class="label-en">Matrix</text>
+        <text x="922" y="356" text-anchor="start" class="label-hi">मैट्रिक्स (क्रेब्स चक्र)</text>
       </g>
     </g>
   </svg>
 </div>
 
 <div class="info-panel" id="info-panel">
-  <h2 id="info-en">Click any part or label above</h2>
-  <div class="hi-sub" id="info-hi">ऊपर किसी भी भाग या नाम पर क्लिक करें</div>
-  <p id="info-desc">Mitochondria ko cell ka 'Powerhouse' kaha jata hai kyunki ye cellular respiration ke dwara ATP (energy) produce karta hai.</p>
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
 </div>
 
 <script>
 const INFO = {
-  outer: {
-    en: "Outer Membrane",
-    hi: "बाहरी झिल्ली",
-    desc: "Smooth outer layer jo porins se bani hoti hai, jisse chhote molecules easily pass ho sakte hain."
-  },
-  inner: {
-    en: "Inner Membrane & Cristae",
-    hi: "आंतरिक झिल्ली और क्रिस्टी",
-    desc: "Inner membrane folding banati hai jise Cristae kehte ہیں۔ Yeh surface area badhati hai jahan ATP production hota hai."
-  },
-  matrix: {
-    en: "Mitochondrial Matrix & DNA",
-    hi: "मैट्रिक्स और माइटोकॉन्ड्रियल डीएनए",
-    desc: "Fluid-filled space jisme enzymes, mitochondrial ribosomes aur apna khud ka circular DNA hota hai."
-  },
-  atp: {
-    en: "ATP Synthase Particles",
-    hi: "एटीपी सिंथेटेज कण",
-    desc: "Ye enzymes energy-rich molecule ATP (Adenosine Triphosphate) synthesize karte hain."
-  }
+  outer: { en: "Outer Membrane", hi: "बाहरी झिल्ली", desc: "Mitochondria ki chikni aur suraksha dene wali bahari layer jismein porins (channels) hote hain." },
+  ims: { en: "Intermembrane Space", hi: "अंतर-झिल्ली अवकाश", desc: "Outer aur Inner membrane ke beech ka hissa jahan proton (H+) gradient banta hai." },
+  cristae: { en: "Inner Membrane & Cristae", hi: "आंतरिक झिल्ली व क्रिस्टी", desc: "Andar ki jhilli ke anguli-jaise mod (folds) jinhe **Cristae** kehte hain—ye surface area badhate hain." },
+  matrix: { en: "Matrix", hi: "मैट्रिक्स", desc: "Andar ka bhara hua hissa jahan **Krebs Cycle** chalti hai aur enzymes, DNA va ribosomes maujood hote hain." },
+  mtdna: { en: "Mitochondrial DNA (mtDNA)", hi: "माइटोकॉन्ड्रियल DNA", desc: "Apna khud ka circular DNA, isliye mitochondria ko **semi-autonomous organelle** kaha jaata hai." },
+  ribosomes: { en: "70S Ribosomes", hi: "70S राइबोसोम", desc: "Mitochondria ke andar protein synthesis karne wale chhote kan." },
+  atp: { en: "ATP Synthase", hi: "ATP सिंथेज़", desc: "Oxidative phosphorylation dwara **ATP (Adenosine Triphosphate)** banakar cell ko energy deta hai." }
 };
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
 
 document.querySelectorAll('[data-part]').forEach(el => {
   el.addEventListener('click', (e) => {
-    const targetEl = e.currentTarget || el;
-    const partKey = targetEl.getAttribute('data-part');
-    const data = INFO[partKey];
-    if (!data) return;
-    document.getElementById('info-en').textContent = data.en;
-    document.getElementById('info-hi').textContent = data.hi;
-    document.getElementById('info-desc').textContent = data.desc;
+    e.stopPropagation();
+    selectPart(el.dataset.part);
   });
 });
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
 
 const toggleBtn = document.getElementById('toggle-labels');
 const labelsLayer = document.getElementById('labels-layer');
@@ -236,7 +268,7 @@ let labelsOn = true;
 toggleBtn.addEventListener('click', () => {
   labelsOn = !labelsOn;
   labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'Labels & Lines: ON' : 'Labels & Lines: OFF';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
   toggleBtn.classList.toggle('active', labelsOn);
 });
 </script>
