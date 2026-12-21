@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nephron (वृक्काणु) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #facc15; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ca8a04; border-color: #facc15; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #b45309; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #facc15;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #facc15; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Nephron (वृक्काणु) — Functional Unit of Kidney</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="tubuleYellow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+      <linearGradient id="ductGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="50%" stop-color="#eab308"/>
+        <stop offset="100%" stop-color="#a16207"/>
+      </linearGradient>
+      <linearGradient id="arteryRed" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ef4444"/>
+        <stop offset="100%" stop-color="#b91c1c"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Cortex / Medulla Divider Line -->
+    <line x1="210" y1="335" x2="800" y2="335" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6" pointer-events="none"/>
+    <text x="220" y="325" font-size="11.5" font-weight="800" fill="#94a3b8" pointer-events="none">CORTEX (वल्कुट)</text>
+    <text x="220" y="352" font-size="11.5" font-weight="800" fill="#94a3b8" pointer-events="none">MEDULLA (मध्यांश)</text>
+
+    <!-- 1. Vasa Recta / Peritubular Capillaries (Red-Blue capillary network around Loop of Henle) -->
+    <g class="organelle" data-part="vasa" fill="none" stroke-linecap="round">
+      <path d="M 380,192 C 425,192 435,280 435,360 L 435,540 C 435,575 568,575 568,540 L 568,360 C 568,300 620,280 655,280"
+            stroke="#ef4444" stroke-width="5.5" opacity="0.85"/>
+      <!-- Cross capillary bridges -->
+      <path d="M 435,390 L 568,390 M 435,445 L 568,445 M 435,500 L 568,500"
+            stroke="#3b82f6" stroke-width="4" opacity="0.75"/>
+    </g>
+
+    <!-- 2. Bowman's Capsule (Cup-shaped double wall around Glomerulus) -->
+    <path class="organelle" data-part="bowman"
+      d="M 285,180 C 260,215 268,268 308,282 C 345,294 378,274 388,242 L 368,236 C 360,256 338,268 315,260 C 292,252 288,218 304,195 Z"
+      fill="url(#tubuleYellow)" stroke="#854d0e" stroke-width="3"/>
+
+    <!-- 3. Afferent Arteriole (Wider incoming red vessel) -->
+    <path class="organelle" data-part="afferent"
+      d="M 225,165 Q 275,165 308,200"
+      fill="none" stroke="url(#arteryRed)" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- 4. Efferent Arteriole (Narrower outgoing red vessel) -->
+    <path class="organelle" data-part="efferent"
+      d="M 342,204 Q 365,182 395,192"
+      fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- 5. Glomerulus (Tangled tuft of capillaries inside Bowman's Capsule) -->
+    <g class="organelle" data-part="glomerulus" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round">
+      <path d="M 306,200 C 292,225 322,252 336,232 C 348,215 316,195 314,225 C 312,248 348,248 348,220 C 348,198 320,192 328,218"/>
+      <circle cx="326" cy="222" r="22" fill="#ef4444" opacity="0.22" stroke="none"/>
+    </g>
+
+    <!-- 6. Proximal Convoluted Tubule (PCT - Thick coiled tube) -->
+    <path class="organelle" data-part="pct"
+      d="M 380,248 C 405,220 420,275 445,245 C 468,218 475,275 468,315"
+      fill="none" stroke="url(#tubuleYellow)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 380,248 C 405,220 420,275 445,245 C 468,218 475,275 468,315"
+      fill="none" stroke="#854d0e" stroke-width="2.5" stroke-dasharray="1 0" opacity="0.4" pointer-events="none"/>
+
+    <!-- 7. Descending Limb of Loop of Henle (Thin tube going down) -->
+    <path class="organelle" data-part="descending"
+      d="M 468,315 L 468,525 C 468,555 502,555 502,555"
+      fill="none" stroke="#fde047" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 468,315 L 468,525 C 468,555 502,555 502,555"
+      fill="none" stroke="#a16207" stroke-width="2" pointer-events="none"/>
+
+    <!-- 8. Ascending Limb of Loop of Henle (Thin bottom -> Thick upper going up) -->
+    <g class="organelle" data-part="ascending" fill="none" stroke-linecap="round">
+      <path d="M 502,555 C 536,555 536,525 536,445" stroke="#fde047" stroke-width="11"/>
+      <path d="M 536,445 L 536,275" stroke="#facc15" stroke-width="18"/>
+      <path d="M 502,555 C 536,555 536,525 536,275" stroke="#a16207" stroke-width="2"/>
+    </g>
+
+    <!-- 9. Distal Convoluted Tubule (DCT - Coiled tube on right) -->
+    <path class="organelle" data-part="dct"
+      d="M 536,275 C 555,215 585,272 612,235 C 638,200 662,258 708,242"
+      fill="none" stroke="url(#tubuleYellow)" stroke-width="18" stroke-linecap="round"/>
+
+    <!-- 10. Collecting Duct (Long vertical tube on right with branches) -->
+    <g class="organelle" data-part="collecting">
+      <rect x="704" y="135" width="32" height="455" rx="14" fill="url(#ductGrad)" stroke="#854d0e" stroke-width="3"/>
+      <!-- Side branches from other nephrons -->
+      <path d="M 736,185 L 772,170 M 736,295 L 772,282 M 736,415 L 772,402"
+            stroke="#eab308" stroke-width="12" stroke-linecap="round"/>
+      <text x="720" y="612" text-anchor="middle" font-size="11.5" font-weight="800" fill="#a16207">↓ Urine to Pelvis</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Afferent Arteriole -->
+      <g class="label-group" data-part="afferent">
+        <polyline class="leader-line" points="255,168 215,105 185,105"/>
+        <circle class="leader-dot" cx="255" cy="168" r="3.5"/>
+        <text x="178" y="101" text-anchor="end" class="label-en">Afferent Arteriole</text>
+        <text x="178" y="116" text-anchor="end" class="label-hi">अभिवाही धमनिका</text>
+      </g>
+      <!-- Glomerulus -->
+      <g class="label-group" data-part="glomerulus">
+        <polyline class="leader-line" points="315,218 215,195 185,195"/>
+        <circle class="leader-dot" cx="315" cy="218" r="3.5"/>
+        <text x="178" y="191" text-anchor="end" class="label-en">Glomerulus</text>
+        <text x="178" y="206" text-anchor="end" class="label-hi">केशिका गुच्छ (ग्लोमेरुलस)</text>
+      </g>
+      <!-- Bowman's Capsule -->
+      <g class="label-group" data-part="bowman">
+        <polyline class="leader-line" points="282,258 215,280 185,280"/>
+        <circle class="leader-dot" cx="282" cy="258" r="3.5"/>
+        <text x="178" y="276" text-anchor="end" class="label-en">Bowman's Capsule</text>
+        <text x="178" y="291" text-anchor="end" class="label-hi">बोमन संपुट</text>
+      </g>
+      <!-- Vasa Recta -->
+      <g class="label-group" data-part="vasa">
+        <polyline class="leader-line" points="435,445 215,445 185,445"/>
+        <circle class="leader-dot" cx="435" cy="445" r="3.5"/>
+        <text x="178" y="441" text-anchor="end" class="label-en">Vasa Recta / Capillaries</text>
+        <text x="178" y="456" text-anchor="end" class="label-hi">वासा रेक्टा (केशिकाएँ)</text>
+      </g>
+      <!-- Descending Limb -->
+      <g class="label-group" data-part="descending">
+        <polyline class="leader-line" points="468,525 255,545 185,545"/>
+        <circle class="leader-dot" cx="468" cy="525" r="3.5"/>
+        <text x="178" y="541" text-anchor="end" class="label-en">Descending Limb (Loop of Henle)</text>
+        <text x="178" y="556" text-anchor="end" class="label-hi">हेनले पाश की अवरोही भुजा</text>
+      </g>
+
+      <!-- TOP / RIGHT SIDE -->
+      <!-- Efferent Arteriole -->
+      <g class="label-group" data-part="efferent">
+        <polyline class="leader-line" points="375,188 375,78 405,78"/>
+        <circle class="leader-dot" cx="375" cy="188" r="3.5"/>
+        <text x="412" y="74" text-anchor="start" class="label-en">Efferent Arteriole</text>
+        <text x="412" y="89" text-anchor="start" class="label-hi">अपवाही धमनिका</text>
+      </g>
+      <!-- PCT -->
+      <g class="label-group" data-part="pct">
+        <polyline class="leader-line" points="455,235 505,132 545,132"/>
+        <circle class="leader-dot" cx="455" cy="235" r="3.5"/>
+        <text x="552" y="128" text-anchor="start" class="label-en">PCT (Proximal Tubule)</text>
+        <text x="552" y="143" text-anchor="start" class="label-hi">समीपस्थ संवलित नलिका</text>
+      </g>
+      <!-- DCT -->
+      <g class="label-group" data-part="dct">
+        <polyline class="leader-line" points="635,225 815,155 855,155"/>
+        <circle class="leader-dot" cx="635" cy="225" r="3.5"/>
+        <text x="862" y="151" text-anchor="start" class="label-en">DCT (Distal Tubule)</text>
+        <text x="862" y="166" text-anchor="start" class="label-hi">दूरस्थ संवलित नलिका</text>
+      </g>
+      <!-- Collecting Duct -->
+      <g class="label-group" data-part="collecting">
+        <polyline class="leader-line" points="736,345 815,345 855,345"/>
+        <circle class="leader-dot" cx="736" cy="345" r="3.5"/>
+        <text x="862" y="341" text-anchor="start" class="label-en">Collecting Duct</text>
+        <text x="862" y="356" text-anchor="start" class="label-hi">संग्राहक वाहिनी</text>
+      </g>
+      <!-- Ascending Limb -->
+      <g class="label-group" data-part="ascending">
+        <polyline class="leader-line" points="536,485 815,525 855,525"/>
+        <circle class="leader-dot" cx="536" cy="485" r="3.5"/>
+        <text x="862" y="521" text-anchor="start" class="label-en">Ascending Limb (Loop of Henle)</text>
+        <text x="862" y="536" text-anchor="start" class="label-hi">हेनले पाश की आरोही भुजा</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  afferent: { en: "Afferent Arteriole", hi: "अभिवाही धमनिका", desc: "Chaudi blood vessel jo ashuddh (waste-rich) blood ko Glomerulus ke andar laati hai." },
+  efferent: { en: "Efferent Arteriole", hi: "अपवाही धमनिका", desc: "Patli blood vessel jo filter hue blood ko Glomerulus se bahar le jaati hai. Iske patle hone se filtration pressure banta hai." },
+  glomerulus: { en: "Glomerulus", hi: "केशिका गुच्छ (ग्लोमेरुलस)", desc: "Blood capillaries ka guchchha jahan **Ultrafiltration (परा-निस्पंदन)** hota hai aur blood se waste chhanta hai." },
+  bowman: { en: "Bowman's Capsule", hi: "बोमन संपुट", desc: "Cup jaisa structure jo Glomerulus ko ghere rakhta hai aur chhane hue fluid (filtrate) ko ikattha karta hai." },
+  pct: { en: "Proximal Convoluted Tubule (PCT)", hi: "समीपस्थ संवलित नलिका", desc: "Yahan lagbhag 70–80% zaroori cheezein (glucose, amino acids, pani, electrolytes) wapas blood mein absorb (पुनः अवशोषण) ho jaati hain." },
+  descending: { en: "Descending Limb (Loop of Henle)", hi: "हेनले पाश की अवरोही भुजा", desc: "Ye pani (water) ke liye permeable hoti hai, isliye yahan pani bahar nikalta hai aur urine gaadha (concentrated) hota hai." },
+  ascending: { en: "Ascending Limb (Loop of Henle)", hi: "हेनले पाश की आरोही भुजा", desc: "Ye pani ke liye impermeable hoti hai lekin electrolytes (NaCl/salts) ko bahar nikalti hai." },
+  dct: { en: "Distal Convoluted Tubule (DCT)", hi: "दूरस्थ संवलित नलिका", desc: "Yahan hormones (ADH, Aldosterone) ke control mein pani aur Na⁺/K⁺ ions ka final balance (pH control) hota hai." },
+  collecting: { en: "Collecting Duct", hi: "संग्राहक वाहिनी", desc: "Kai nephrons se urine ikattha karke Kidney ke Renal Pelvis tak pahunchati hai." },
+  vasa: { en: "Vasa Recta / Peritubular Capillaries", hi: "वासा रेक्टा (केशिकाएँ)", desc: "Loop of Henle ke charon taraf lipti capillaries jo counter-current mechanism dwara urine ko concentrate karne mein madad karti hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
