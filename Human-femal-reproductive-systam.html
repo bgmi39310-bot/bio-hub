@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Female Reproductive System (मादा जनन तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #f472b6; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #db2777; border-color: #f472b6; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #be185d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #db2777);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #f472b6;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #f472b6; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Female Reproductive System (मानव मादा जनन तंत्र) — Frontal Section</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="myoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f9a8d4"/>
+        <stop offset="55%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#be185d"/>
+      </linearGradient>
+      <linearGradient id="endoGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fda4af"/>
+        <stop offset="100%" stop-color="#e11d48"/>
+      </linearGradient>
+      <radialGradient id="ovaryGrad" cx="38%" cy="35%" r="68%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="65%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </radialGradient>
+      <linearGradient id="tubeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fbcfe8"/>
+        <stop offset="100%" stop-color="#db2777"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Ovarian Ligaments (Faint supportive bands connecting Ovaries to Uterus) -->
+    <g stroke="#f9a8d4" stroke-width="6" stroke-linecap="round" opacity="0.7" pointer-events="none">
+      <line x1="395" y1="332" x2="462" y2="312"/>
+      <line x1="705" y1="332" x2="638" y2="312"/>
+    </g>
+
+    <!-- 1. Fallopian Tubes / Oviducts (Left & Right arching tubes) -->
+    <g class="organelle" data-part="fallopian">
+      <!-- Left Fallopian Tube -->
+      <path d="M 468,215 C 405,185 335,195 312,258 C 304,280 302,302 316,312 L 336,298 C 328,288 332,270 340,255 C 358,220 408,215 462,238 Z"
+            fill="url(#tubeGrad)" stroke="#9d174d" stroke-width="3"/>
+      <!-- Right Fallopian Tube -->
+      <path d="M 632,215 C 695,185 765,195 788,258 C 796,280 798,302 784,312 L 764,298 C 772,288 768,270 760,255 C 742,220 692,215 638,238 Z"
+            fill="url(#tubeGrad)" stroke="#9d174d" stroke-width="3"/>
+    </g>
+
+    <!-- 2. Fimbriae (Finger-like projections at ends of Fallopian Tubes) -->
+    <g class="organelle" data-part="fimbriae" fill="#f472b6" stroke="#831843" stroke-width="2.2" stroke-linejoin="round">
+      <!-- Left Fimbriae -->
+      <path d="M 316,308 C 296,315 292,338 308,342 C 315,344 322,328 326,318 C 318,335 322,352 334,348 C 344,345 342,322 338,308 C 344,322 356,334 362,324 C 368,314 348,298 334,296 Z"/>
+      <!-- Right Fimbriae -->
+      <path d="M 784,308 C 804,315 808,338 792,342 C 785,344 778,328 774,318 C 782,335 778,352 766,348 C 756,345 758,322 762,308 C 756,322 744,334 738,324 C 732,314 752,298 766,296 Z"/>
+    </g>
+
+    <!-- 3. Ovaries (Left & Right almond-shaped primary sex organs) -->
+    <g class="organelle" data-part="ovary">
+      <ellipse cx="368" cy="342" rx="34" ry="22" transform="rotate(-12 368 342)"
+               fill="url(#ovaryGrad)" stroke="#854d0e" stroke-width="3"/>
+      <ellipse cx="732" cy="342" rx="34" ry="22" transform="rotate(12 732 342)"
+               fill="url(#ovaryGrad)" stroke="#854d0e" stroke-width="3"/>
+      <!-- Follicles / Ova inside Ovaries -->
+      <circle cx="356" cy="338" r="5" fill="#fef9c3" stroke="#a16207" stroke-width="1.2"/>
+      <circle cx="376" cy="346" r="6.5" fill="#fef9c3" stroke="#a16207" stroke-width="1.2"/>
+      <circle cx="744" cy="338" r="5" fill="#fef9c3" stroke="#a16207" stroke-width="1.2"/>
+      <circle cx="724" cy="346" r="6.5" fill="#fef9c3" stroke="#a16207" stroke-width="1.2"/>
+    </g>
+
+    <!-- 4. Perimetrium (Outermost thin membrane of Uterus) -->
+    <path class="organelle" data-part="perimetrium"
+      d="M 550,152 C 625,152 668,205 648,288 C 632,352 602,388 594,435 L 594,485 L 506,485 L 506,435 C 498,388 468,352 452,288 C 432,205 475,152 550,152 Z"
+      fill="#fce7f3" stroke="#9d174d" stroke-width="6"/>
+
+    <!-- 5. Myometrium (Thick middle muscular wall of Uterus) -->
+    <path class="organelle" data-part="myometrium"
+      d="M 550,162 C 618,162 658,210 640,286 C 625,348 596,385 588,432 L 588,480 L 512,480 L 512,432 C 504,385 475,348 460,286 C 442,210 482,162 550,162 Z"
+      fill="url(#myoGrad)" stroke="#be185d" stroke-width="2"/>
+
+    <!-- 6. Uterine Fundus (Dome-shaped upper part of Uterus) -->
+    <path class="organelle" data-part="fundus"
+      d="M 465,205 C 482,162 618,162 635,205 C 605,192 495,192 465,205 Z"
+      fill="#ec4899" stroke="#831843" stroke-width="2" opacity="0.85"/>
+
+    <!-- 7. Endometrium (Innermost glandular lining of Uterus) -->
+    <path class="organelle" data-part="endometrium"
+      d="M 550,208 C 598,208 618,242 602,298 C 590,342 574,378 568,428 L 532,428 C 526,378 510,342 498,298 C 482,242 502,208 550,208 Z"
+      fill="url(#endoGrad)" stroke="#881337" stroke-width="2.5"/>
+
+    <!-- 8. Uterine Cavity (Hollow triangular center where fetus grows) -->
+    <path class="organelle" data-part="cavity"
+      d="M 550,224 C 584,224 596,248 584,295 C 574,335 562,370 558,418 L 542,418 C 538,370 526,335 516,295 C 504,248 516,224 550,224 Z"
+      fill="#fff1f2" stroke="#9f1239" stroke-width="1.5"/>
+
+    <!-- 9. Cervix & Cervical Canal (Narrow neck connecting Uterus to Vagina) -->
+    <g class="organelle" data-part="cervix">
+      <path d="M 512,425 L 588,425 L 584,485 C 570,498 530,498 516,485 Z"
+            fill="#f43f5e" stroke="#881337" stroke-width="2.5"/>
+      <!-- Cervical Canal opening -->
+      <rect x="541" y="418" width="18" height="72" rx="6" fill="#ffe4e6" stroke="#9f1239" stroke-width="1.8"/>
+    </g>
+
+    <!-- 10. Vagina (Muscular lower birth canal) -->
+    <g class="organelle" data-part="vagina">
+      <path d="M 504,480 C 502,535 498,585 495,625 L 605,625 C 602,585 598,535 596,480 C 582,495 518,495 504,480 Z"
+            fill="#fbcfe8" stroke="#9d174d" stroke-width="3.5"/>
+      <!-- Rugae (Internal folds of Vagina) -->
+      <g stroke="#be185d" stroke-width="2" fill="none" opacity="0.6">
+        <path d="M 518,522 Q 550,532 582,522"/>
+        <path d="M 516,554 Q 550,564 584,554"/>
+        <path d="M 514,586 Q 550,596 586,586"/>
+      </g>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Uterine Fundus -->
+      <g class="label-group" data-part="fundus">
+        <polyline class="leader-line" points="512,175 280,100 235,100"/>
+        <circle class="leader-dot" cx="512" cy="175" r="3.5"/>
+        <text x="228" y="96" text-anchor="end" class="label-en">Uterine Fundus</text>
+        <text x="228" y="111" text-anchor="end" class="label-hi">गर्भाशय फंडस (ऊपरी भाग)</text>
+      </g>
+      <!-- Fallopian Tube -->
+      <g class="label-group" data-part="fallopian">
+        <polyline class="leader-line" points="370,210 280,195 235,195"/>
+        <circle class="leader-dot" cx="370" cy="210" r="3.5"/>
+        <text x="228" y="191" text-anchor="end" class="label-en">Fallopian Tube (Oviduct)</text>
+        <text x="228" y="206" text-anchor="end" class="label-hi">डिंबवाहिनी (फैलोपियन ट्यूब)</text>
+      </g>
+      <!-- Fimbriae -->
+      <g class="label-group" data-part="fimbriae">
+        <polyline class="leader-line" points="304,322 260,305 235,305"/>
+        <circle class="leader-dot" cx="304" cy="322" r="3.5"/>
+        <text x="228" y="301" text-anchor="end" class="label-en">Fimbriae</text>
+        <text x="228" y="316" text-anchor="end" class="label-hi">झालर (फिम्ब्री)</text>
+      </g>
+      <!-- Ovary -->
+      <g class="label-group" data-part="ovary">
+        <polyline class="leader-line" points="355,358 275,415 235,415"/>
+        <circle class="leader-dot" cx="355" cy="358" r="3.5"/>
+        <text x="228" y="411" text-anchor="end" class="label-en">Ovary (Primary Sex Organ)</text>
+        <text x="228" y="426" text-anchor="end" class="label-hi">अंडाशय (अंडाणु व हार्मोन)</text>
+      </g>
+      <!-- Vagina -->
+      <g class="label-group" data-part="vagina">
+        <polyline class="leader-line" points="502,565 280,565 235,565"/>
+        <circle class="leader-dot" cx="502" cy="565" r="3.5"/>
+        <text x="228" y="561" text-anchor="end" class="label-en">Vagina (Birth Canal)</text>
+        <text x="228" y="576" text-anchor="end" class="label-hi">योनि (जन्म नाल)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Perimetrium -->
+      <g class="label-group" data-part="perimetrium">
+        <polyline class="leader-line" points="642,262 805,135 845,135"/>
+        <circle class="leader-dot" cx="642" cy="262" r="3.5"/>
+        <text x="852" y="131" text-anchor="start" class="label-en">Perimetrium (Outer Wall)</text>
+        <text x="852" y="146" text-anchor="start" class="label-hi">परिगर्भाशय (बाहरी परत)</text>
+      </g>
+      <!-- Myometrium -->
+      <g class="label-group" data-part="myometrium">
+        <polyline class="leader-line" points="618,305 805,225 845,225"/>
+        <circle class="leader-dot" cx="618" cy="305" r="3.5"/>
+        <text x="852" y="221" text-anchor="start" class="label-en">Myometrium (Muscular Wall)</text>
+        <text x="852" y="236" text-anchor="start" class="label-hi">गर्भाशय पेशीस्तर (मायोमेट्रियम)</text>
+      </g>
+      <!-- Endometrium -->
+      <g class="label-group" data-part="endometrium">
+        <polyline class="leader-line" points="592,315 805,315 845,315"/>
+        <circle class="leader-dot" cx="592" cy="315" r="3.5"/>
+        <text x="852" y="311" text-anchor="start" class="label-en">Endometrium (Inner Lining)</text>
+        <text x="852" y="326" text-anchor="start" class="label-hi">अंतःगर्भाशय कला (एंडोमेट्रियम)</text>
+      </g>
+      <!-- Uterine Cavity -->
+      <g class="label-group" data-part="cavity">
+        <polyline class="leader-line" points="562,275 805,405 845,405"/>
+        <circle class="leader-dot" cx="562" cy="275" r="3.5"/>
+        <text x="852" y="401" text-anchor="start" class="label-en">Uterine Cavity (Womb)</text>
+        <text x="852" y="416" text-anchor="start" class="label-hi">गर्भाशय गुहा</text>
+      </g>
+      <!-- Cervix -->
+      <g class="label-group" data-part="cervix">
+        <polyline class="leader-line" points="582,460 805,495 845,495"/>
+        <circle class="leader-dot" cx="582" cy="460" r="3.5"/>
+        <text x="852" y="491" text-anchor="start" class="label-en">Cervix &amp; Cervical Canal</text>
+        <text x="852" y="506" text-anchor="start" class="label-hi">गर्भाशय ग्रीवा व ग्रीवा नाल</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  ovary: { en: "Ovary (Primary Female Sex Organ)", hi: "अंडाशय", desc: "Har mahine ek **Ovum (अंडाणु / Egg)** banata hai aur **Estrogen व Progesterone** hormones release karta hai." },
+  fimbriae: { en: "Fimbriae", hi: "झालर (फिम्ब्री)", desc: "Fallopian tube ke kinare par ungliyon jaise hisse jo Ovulation ke baad Ovary se nikle Ovum ko pakadkar tube ke andar kheench lete hain." },
+  fallopian: { en: "Fallopian Tube (Oviduct)", hi: "डिंबवाहिनी (फैलोपियन ट्यूब)", desc: "Yahin (Ampullary region mein) **Fertilization (निषेचन)** hota hai—yaani Sperm aur Ovum aapas mein milte hain." },
+  fundus: { en: "Uterine Fundus", hi: "गर्भाशय फंडस", desc: "Uterus ka upari gumbad (dome) jaisa hissa jo dono Fallopian tubes ke upar sthit hota hai." },
+  cavity: { en: "Uterine Cavity (Womb)", hi: "गर्भाशय गुहा", desc: "Nashpati (pear) ke aakar ka khali hissa jahan fertilized egg (embryo) 9 mahine tak vikasit (develop) hota hai." },
+  endometrium: { en: "Endometrium (Inner Lining)", hi: "अंतःगर्भाशय कला (एंडोमेट्रियम)", desc: "Uterus ki sabse andar wali layer jahan embryo chipakta (Implantation) hai. Pregnancy na hone par yahi Menstrual Cycle mein bahar nikalti hai." },
+  myometrium: { en: "Myometrium (Middle Muscular Layer)", hi: "गर्भाशय पेशीस्तर (मायोमेट्रियम)", desc: "Smooth muscles ki moti parat jo delivery (प्रसव / Childbirth) ke samay tez sankuchan (contractions) karti hai." },
+  perimetrium: { en: "Perimetrium (Outer Layer)", hi: "परिगर्भाशय (बाहरी परत)", desc: "Uterus ko bahar se dhakkar suraksha dene wali patli jhilli." },
+  cervix: { en: "Cervix & Cervical Canal", hi: "गर्भाशय ग्रीवा व ग्रीवा नाल", desc: "Uterus ka nichla sakra (narrow) hissa jo Uterus ko Vagina se jodta hai aur delivery ke samay failkar Birth Canal banata hai." },
+  vagina: { en: "Vagina (Birth Canal)", hi: "योनि (जन्म नाल)", desc: "Elastic muscular nali jo sperms ko receive karti hai, menstrual flow bahar nikalti hai aur childbirth ke dauran Birth Canal ka kaam karti hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
