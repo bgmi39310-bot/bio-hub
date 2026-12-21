@@ -154,20 +154,20 @@
 <div class="container">
   <header>
     <h1>Bio Hub — Interactive 2D Diagrams</h1>
-    <p>Sabhi interactive Biology 2D diagrams ke direct links • Search ya category se filter karein</p>
+    <p>Sabhi 35 diagrams ke direct links • Search ya category se filter karein</p>
   </header>
 
   <div class="controls">
     <input id="searchInput" class="search-box" type="text" placeholder="Topic ya Hindi/English naam se search karein..." />
     <div class="filter-group" id="filterGroup">
-      <button class="filter-btn active" data-cat="all">All (24)</button>
+      <button class="filter-btn active" data-cat="all">All (35)</button>
       <button class="filter-btn" data-cat="cell">Cell &amp; Genetics</button>
       <button class="filter-btn" data-cat="botany">Botany</button>
       <button class="filter-btn" data-cat="anatomy">Anatomy &amp; Systems</button>
     </div>
   </div>
 
-  <div class="stats" id="statsText">Showing 24 diagrams</div>
+  <div class="stats" id="statsText">Showing 35 diagrams</div>
   <div class="grid" id="cardsGrid"></div>
   <div class="empty" id="emptyState">Is search ya filter ke hisab se koi diagram nahi mila.</div>
 </div>
@@ -185,23 +185,34 @@ const DIAGRAMS = [
   { num: "05", cat: "cell", en: "Chromosome", hi: "गुणसूत्र", file: "Chromosom.html" },
   { num: "06", cat: "cell", en: "DNA Double Helix", hi: "डीएनए द्विकुंडलिनी", file: "Dna-double-helix.html" },
   { num: "07", cat: "cell", en: "Bacteria", hi: "जीवाणु", file: "Bacteria.html" },
-  { num: "08", cat: "botany", en: "Flower", hi: "पुष्प की संरचना", file: "Flower.html" },
-  { num: "09", cat: "botany", en: "Ovule", hi: "बीजांड", file: "Ovule.html" },
-  { num: "10", cat: "botany", en: "Leaf Cross-Section", hi: "पत्ती की अनुप्रस्थ काट", file: "Leaf-cross-section.html" },
-  { num: "11", cat: "botany", en: "Root & Stem", hi: "जड़ व तना", file: "Root&stem.html" },
-  { num: "12", cat: "botany", en: "Stomata", hi: "रंध्र", file: "Stomata.html" },
-  { num: "13", cat: "botany", en: "Seed", hi: "बीज की संरचना", file: "Seed.html" },
-  { num: "14", cat: "anatomy", en: "Human Heart", hi: "मानव हृदय", file: "Human-heart.html" },
-  { num: "15", cat: "anatomy", en: "Human Brain", hi: "मानव मस्तिष्क", file: "Human-brain.html" },
-  { num: "16", cat: "anatomy", en: "Human Eye", hi: "मानव नेत्र", file: "Human-eye.html" },
-  { num: "17", cat: "anatomy", en: "Human Ear", hi: "मानव कर्ण", file: "Human-ear.html" },
-  { num: "18", cat: "anatomy", en: "Nephron", hi: "वृक्काणु", file: "Nephron.html" },
-  { num: "19", cat: "anatomy", en: "Human Kidney", hi: "मानव वृक्क", file: "Human-kidny.html" },
-  { num: "20", cat: "anatomy", en: "Human Digestive System", hi: "मानव पाचन तंत्र", file: "Human-digestive-systam.html" },
-  { num: "21", cat: "anatomy", en: "Human Respiratory System", hi: "मानव श्वसन तंत्र", file: "Human-respiratory-systam.html" },
-  { num: "22", cat: "anatomy", en: "Neuron", hi: "तंत्रिका कोशिका", file: "Neuron.html" },
-  { num: "23", cat: "anatomy", en: "Human Endocrine System", hi: "मानव अंतःस्रावी तंत्र", file: "Human-endocrine-systam.html" },
-  { num: "24", cat: "anatomy", en: "Extra Diagram", hi: "अतिरिक्त आरेख", file: "Extra-diagram.html" }
+  { num: "08", cat: "cell", en: "Interactive Cell Biology", hi: "कोशिका जीवविज्ञान", file: "interactive-cell-bilogy.html" },
+  { num: "09", cat: "cell", en: "Mitosis & Meiosis", hi: "समसूत्री व अर्धसूत्री विभाजन", file: "Mitosis&meiosis.html" },
+  { num: "10", cat: "botany", en: "Flower", hi: "पुष्प की संरचना", file: "Flower.html" },
+  { num: "11", cat: "botany", en: "Ovule", hi: "बीजांड", file: "Ovule.html" },
+  { num: "12", cat: "botany", en: "Leaf Cross-Section", hi: "पत्ती की अनुप्रस्थ काट", file: "Leaf-cross-section.html" },
+  { num: "13", cat: "botany", en: "Root & Stem", hi: "जड़ व तना", file: "Root&stem.html" },
+  { num: "14", cat: "botany", en: "Stomata", hi: "रंध्र", file: "Stomata.html" },
+  { num: "15", cat: "botany", en: "Seed", hi: "बीज की संरचना", file: "Seed.html" },
+  { num: "16", cat: "anatomy", en: "Human Heart", hi: "मानव हृदय", file: "Human-heart.html" },
+  { num: "17", cat: "anatomy", en: "Human Brain", hi: "मानव मस्तिष्क", file: "Human-brain.html" },
+  { num: "18", cat: "anatomy", en: "Human Eye", hi: "मानव नेत्र", file: "Human-eye.html" },
+  { num: "19", cat: "anatomy", en: "Human Ear", hi: "मानव कर्ण", file: "Human-ear.html" },
+  { num: "20", cat: "anatomy", en: "Nephron", hi: "वृक्काणु", file: "Nephron.html" },
+  { num: "21", cat: "anatomy", en: "Human Kidney", hi: "मानव वृक्क", file: "Human-kidny.html" },
+  { num: "22", cat: "anatomy", en: "Human Digestive System", hi: "मानव पाचन तंत्र", file: "Human-digestive-systam.html" },
+  { num: "23", cat: "anatomy", en: "Human Respiratory System", hi: "मानव श्वसन तंत्र", file: "Human-respiratory-systam.html" },
+  { num: "24", cat: "anatomy", en: "Neuron", hi: "तंत्रिका कोशिका", file: "Neuron.html" },
+  { num: "25", cat: "anatomy", en: "Human Endocrine System", hi: "मानव अंतःस्रावी तंत्र", file: "Human-endocrine-systam.html" },
+  { num: "26", cat: "anatomy", en: "Reflex Arc", hi: "प्रतिवर्ती चाप", file: "Reflex-arc.html" },
+  { num: "27", cat: "anatomy", en: "Human Male Reproductive System", hi: "नर जनन तंत्र", file: "Human-male-reproductive-systam.html" },
+  { num: "28", cat: "anatomy", en: "Human Female Reproductive System", hi: "मादा जनन तंत्र", file: "Human-femal-reproductive-systam.html" },
+  { num: "29", cat: "anatomy", en: "Human Sperm & Ovum", hi: "शुक्राणु व अंडाणु", file: "Human-sperm&ovum.html" },
+  { num: "30", cat: "anatomy", en: "Human Skeletal System", hi: "मानव कंकाल तंत्र", file: "Human-skeletal-systam.html" },
+  { num: "31", cat: "anatomy", en: "Human Tooth", hi: "मानव दाँत की संरचना", file: "Human-tooth.html" },
+  { num: "32", cat: "anatomy", en: "Human Skin", hi: "मानव त्वचा की संरचना", file: "Human-skin.html" },
+  { num: "33", cat: "anatomy", en: "Human Tongue & Taste Buds", hi: "जीभ व स्वाद कलिकाएँ", file: "Human-tongue.html" },
+  { num: "34", cat: "anatomy", en: "Human Blood Cells", hi: "रक्त कणिकाएँ", file: "Human-blood-cell.html" },
+  { num: "35", cat: "anatomy", en: "Human Excretory System", hi: "मानव उत्सर्जन तंत्र", file: "Human-excretory-systam.html" }
 ];
 
 const CAT_LABELS = {
