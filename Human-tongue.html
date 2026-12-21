@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Tongue & Taste Buds (जीभ व स्वाद कलिकाएँ) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #f472b6; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #db2777; border-color: #f472b6; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #be185d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #db2777);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #f472b6;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #f472b6; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Tongue &amp; Taste Buds (मानव जीभ व स्वाद कलिकाएँ)</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="tongueGrad" cx="50%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#fda4af"/>
+        <stop offset="65%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#be185d"/>
+      </radialGradient>
+      <linearGradient id="budBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff1f2"/>
+        <stop offset="100%" stop-color="#ffe4e6"/>
+      </linearGradient>
+      <linearGradient id="receptorGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Section Titles -->
+    <text x="415" y="45" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f172a">HUMAN TONGUE (मानव जीभ — Dorsal View)</text>
+    <text x="765" y="45" text-anchor="middle" font-size="15.5" font-weight="800" fill="#be185d">ZOOMED TASTE BUD (स्वाद कलिका)</text>
+
+    <!-- ================= LEFT: HUMAN TONGUE (Center X = 415) ================= -->
+    <!-- 1. Epiglottis (Leaf-like flap at very back) -->
+    <path class="organelle" data-part="epiglottis"
+      d="M 372,115 C 378,75 452,75 458,115 C 440,126 390,126 372,115 Z"
+      fill="#fdba74" stroke="#9a3412" stroke-width="3"/>
+
+    <!-- 2. Palatine & Lingual Tonsils (Back sides) -->
+    <g class="organelle" data-part="tonsils" fill="#fb7185" stroke="#881337" stroke-width="2.5">
+      <ellipse cx="322" cy="155" rx="22" ry="30" transform="rotate(-18 322 155)"/>
+      <ellipse cx="508" cy="155" rx="22" ry="30" transform="rotate(18 508 155)"/>
+      <!-- Lingual tonsil bumps at root -->
+      <circle cx="385" cy="162" r="8"/><circle cx="415" cy="156" r="9"/><circle cx="445" cy="162" r="8"/>
+    </g>
+
+    <!-- Main Tongue Muscular Body -->
+    <path d="M 332,165 C 300,235 285,355 305,465 C 322,555 368,605 415,605 C 462,605 508,555 525,465 C 545,355 530,235 498,165 C 465,142 365,142 332,165 Z"
+          fill="url(#tongueGrad)" stroke="#881337" stroke-width="4"/>
+
+    <!-- Median Sulcus (Central vertical groove) -->
+    <line x1="415" y1="250" x2="415" y2="555" stroke="#9d174d" stroke-width="2.5" opacity="0.55" pointer-events="none"/>
+
+    <!-- 3. Taste Zones Overlay (Color-coded regions) -->
+    <g class="organelle" data-part="zones" opacity="0.55">
+      <!-- Bitter (Back) -->
+      <ellipse cx="415" cy="235" rx="68" ry="26" fill="#22c55e"/>
+      <!-- Sour (Back-Sides) -->
+      <ellipse cx="316" cy="340" rx="16" ry="52" fill="#eab308"/>
+      <ellipse cx="514" cy="340" rx="16" ry="52" fill="#eab308"/>
+      <!-- Salty (Front-Sides) -->
+      <ellipse cx="326" cy="465" rx="16" ry="48" transform="rotate(-14 326 465)" fill="#3b82f6"/>
+      <ellipse cx="504" cy="465" rx="16" ry="48" transform="rotate(14 504 465)" fill="#3b82f6"/>
+      <!-- Sweet (Tip) -->
+      <ellipse cx="415" cy="565" rx="54" ry="28" fill="#f97316"/>
+    </g>
+    <!-- Subtle Zone Text Hints -->
+    <g font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle" pointer-events="none">
+      <text x="415" y="238">BITTER (कड़वा)</text>
+      <text x="415" y="405" fill="#881337" opacity="0.75">UMAMI (उमामी)</text>
+      <text x="415" y="570">SWEET (मीठा)</text>
+    </g>
+
+    <!-- 4. Circumvallate Papillae (Large V-shaped row at the back) -->
+    <g class="organelle" data-part="circumvallate" fill="#fef08a" stroke="#854d0e" stroke-width="2">
+      <circle cx="348" cy="202" r="9"/><circle cx="370" cy="222" r="9.5"/><circle cx="392" cy="240" r="10"/>
+      <circle cx="415" cy="252" r="10.5"/>
+      <circle cx="438" cy="240" r="10"/><circle cx="460" cy="222" r="9.5"/><circle cx="482" cy="202" r="9"/>
+    </g>
+
+    <!-- 5. Foliate Papillae (Parallel vertical ridges on back-sides) -->
+    <g class="organelle" data-part="foliate" stroke="#7c2d12" stroke-width="4" stroke-linecap="round">
+      <line x1="305" y1="265" x2="318" y2="270"/><line x1="302" y1="280" x2="316" y2="285"/>
+      <line x1="300" y1="295" x2="314" y2="300"/><line x1="300" y1="310" x2="314" y2="315"/>
+      <line x1="525" y1="265" x2="512" y2="270"/><line x1="528" y1="280" x2="514" y2="285"/>
+      <line x1="530" y1="295" x2="516" y2="300"/><line x1="530" y1="310" x2="516" y2="315"/>
+    </g>
+
+    <!-- 6. Filiform Papillae (Tiny hair-like texture in center - no taste buds) -->
+    <g class="organelle" data-part="filiform" stroke="#9d174d" stroke-width="2" stroke-linecap="round">
+      <path d="M 365,315 l 4,-6 l 4,6 M 390,330 l 4,-6 l 4,6 M 432,330 l 4,-6 l 4,6 M 458,315 l 4,-6 l 4,6"/>
+      <path d="M 358,365 l 4,-6 l 4,6 M 388,378 l 4,-6 l 4,6 M 434,378 l 4,-6 l 4,6 M 462,365 l 4,-6 l 4,6"/>
+      <path d="M 365,425 l 4,-6 l 4,6 M 392,438 l 4,-6 l 4,6 M 430,438 l 4,-6 l 4,6 M 456,425 l 4,-6 l 4,6"/>
+    </g>
+
+    <!-- 7. Fungiform Papillae (Mushroom-shaped red dots on tip & front edges) -->
+    <g class="organelle" data-part="fungiform" fill="#e11d48" stroke="#ffffff" stroke-width="1.5">
+      <circle cx="342" cy="485" r="5.5"/><circle cx="362" cy="518" r="5.5"/><circle cx="388" cy="542" r="5.5"/>
+      <circle cx="415" cy="532" r="5.5"/><circle cx="442" cy="542" r="5.5"/><circle cx="468" cy="518" r="5.5"/>
+      <circle cx="488" cy="485" r="5.5"/><circle cx="378" cy="485" r="5"/><circle cx="452" cy="485" r="5"/>
+    </g>
+
+    <!-- Zoom Connector Line from Circumvallate Papilla to Taste Bud Inset -->
+    <path d="M 488,208 L 638,168" stroke="#be185d" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"/>
+
+    <!-- ================= RIGHT: ZOOMED-IN TASTE BUD (Center: 765, 325) ================= -->
+    <g id="taste-bud-inset">
+      <!-- Outer Zoom Circle -->
+      <circle cx="765" cy="325" r="145" fill="url(#budBg)" stroke="#be185d" stroke-width="3.5"/>
+
+      <!-- Surrounding Stratified Epithelium -->
+      <path d="M 628,280 C 665,275 705,270 735,235 L 735,210 C 695,220 652,245 628,280 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="2" pointer-events="none"/>
+      <path d="M 902,280 C 865,275 825,270 795,235 L 795,210 C 835,220 878,245 902,280 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="2" pointer-events="none"/>
+
+      <!-- 8. Taste Pore & Microvilli (Taste Hairs at top opening) -->
+      <g class="organelle" data-part="pore">
+        <ellipse cx="765" cy="222" rx="28" ry="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+        <!-- Microvilli (Sensory Hairs) -->
+        <g stroke="#0284c7" stroke-width="2.5" stroke-linecap="round">
+          <line x1="752" y1="232" x2="748" y2="210"/>
+          <line x1="760" y1="230" x2="758" y2="206"/>
+          <line x1="768" y1="230" x2="770" y2="206"/>
+          <line x1="778" y1="232" x2="782" y2="210"/>
+        </g>
+      </g>
+
+      <!-- 9. Gustatory Receptor Cells & Supporting Cells (Onion-bulb cluster) -->
+      <g class="organelle" data-part="receptors">
+        <!-- Supporting Cells (Outer pink banana shapes) -->
+        <path d="M 745,232 C 695,265 692,355 740,398 C 722,352 722,278 750,234 Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="2"/>
+        <path d="M 785,232 C 835,265 838,355 790,398 C 808,352 808,278 780,234 Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="2"/>
+        <!-- Gustatory Receptor Cells (Blue spindle cells in center) -->
+        <path d="M 754,232 C 724,275 724,352 752,398 C 760,352 760,275 758,232 Z" fill="url(#receptorGrad)" stroke="#0c4a6e" stroke-width="2"/>
+        <path d="M 765,230 C 752,275 752,352 765,400 C 778,352 778,275 765,230 Z" fill="url(#receptorGrad)" stroke="#0c4a6e" stroke-width="2"/>
+        <path d="M 776,232 C 770,275 770,352 778,398 C 806,352 806,275 776,232 Z" fill="url(#receptorGrad)" stroke="#0c4a6e" stroke-width="2"/>
+        <!-- Nuclei inside Receptor Cells -->
+        <circle cx="746" cy="322" r="5" fill="#0f172a"/>
+        <circle cx="765" cy="312" r="5.5" fill="#0f172a"/>
+        <circle cx="784" cy="322" r="5" fill="#0f172a"/>
+      </g>
+
+      <!-- 10. Sensory Nerve Fibers (Yellow nerves carrying taste signal to Brain) -->
+      <g class="organelle" data-part="nerves" fill="none" stroke="#eab308" stroke-linecap="round">
+        <path d="M 748,398 C 752,425 762,440 765,468" stroke-width="5"/>
+        <path d="M 765,400 L 765,470" stroke-width="5.5"/>
+        <path d="M 782,398 C 778,425 768,440 765,468" stroke-width="5"/>
+        <path d="M 765,468 L 765,515" stroke="#ca8a04" stroke-width="8"/>
+      </g>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE (TONGUE PARTS) -->
+      <!-- Epiglottis -->
+      <g class="label-group" data-part="epiglottis">
+        <polyline class="leader-line" points="382,95 250,95 215,95"/>
+        <circle class="leader-dot" cx="382" cy="95" r="3.5"/>
+        <text x="208" y="91" text-anchor="end" class="label-en">Epiglottis</text>
+        <text x="208" y="106" text-anchor="end" class="label-hi">एपिग्लॉटिस (घाँटी ढक्कन)</text>
+      </g>
+      <!-- Tonsils -->
+      <g class="label-group" data-part="tonsils">
+        <polyline class="leader-line" points="312,162 250,162 215,162"/>
+        <circle class="leader-dot" cx="312" cy="162" r="3.5"/>
+        <text x="208" y="158" text-anchor="end" class="label-en">Palatine &amp; Lingual Tonsils</text>
+        <text x="208" y="173" text-anchor="end" class="label-hi">टॉन्सिल</text>
+      </g>
+      <!-- Circumvallate Papillae -->
+      <g class="label-group" data-part="circumvallate">
+        <polyline class="leader-line" points="348,206 250,235 215,235"/>
+        <circle class="leader-dot" cx="348" cy="206" r="3.5"/>
+        <text x="208" y="231" text-anchor="end" class="label-en">Circumvallate Papillae</text>
+        <text x="208" y="246" text-anchor="end" class="label-hi">परिवृत अंकुरक (V-आकार)</text>
+      </g>
+      <!-- Foliate Papillae -->
+      <g class="label-group" data-part="foliate">
+        <polyline class="leader-line" points="304,295 250,315 215,315"/>
+        <circle class="leader-dot" cx="304" cy="295" r="3.5"/>
+        <text x="208" y="311" text-anchor="end" class="label-en">Foliate Papillae</text>
+        <text x="208" y="326" text-anchor="end" class="label-hi">पर्णाकार अंकुरक</text>
+      </g>
+      <!-- Filiform Papillae -->
+      <g class="label-group" data-part="filiform">
+        <polyline class="leader-line" points="362,368 250,395 215,395"/>
+        <circle class="leader-dot" cx="362" cy="368" r="3.5"/>
+        <text x="208" y="391" text-anchor="end" class="label-en">Filiform Papillae</text>
+        <text x="208" y="406" text-anchor="end" class="label-hi">तंतुरूपी अंकुरक (बिना स्वाद)</text>
+      </g>
+      <!-- Fungiform Papillae -->
+      <g class="label-group" data-part="fungiform">
+        <polyline class="leader-line" points="342,485 250,485 215,485"/>
+        <circle class="leader-dot" cx="342" cy="485" r="3.5"/>
+        <text x="208" y="481" text-anchor="end" class="label-en">Fungiform Papillae</text>
+        <text x="208" y="496" text-anchor="end" class="label-hi">कवकरूपी अंकुरक</text>
+      </g>
+      <!-- Taste Zones -->
+      <g class="label-group" data-part="zones">
+        <polyline class="leader-line" points="375,568 250,572 215,572"/>
+        <circle class="leader-dot" cx="375" cy="568" r="3.5"/>
+        <text x="208" y="568" text-anchor="end" class="label-en">Taste Zones (5 Tastes)</text>
+        <text x="208" y="583" text-anchor="end" class="label-hi">स्वाद क्षेत्र (मीठा, नमकीन, खट्टा, कड़वा)</text>
+      </g>
+
+      <!-- RIGHT SIDE (TASTE BUD PARTS) -->
+      <!-- Taste Pore -->
+      <g class="label-group" data-part="pore">
+        <polyline class="leader-line" points="782,216 885,155 915,155"/>
+        <circle class="leader-dot" cx="782" cy="216" r="3.5"/>
+        <text x="922" y="151" text-anchor="start" class="label-en">Taste Pore &amp; Microvilli</text>
+        <text x="922" y="166" text-anchor="start" class="label-hi">स्वाद छिद्र व सूक्ष्मांकुर</text>
+      </g>
+      <!-- Gustatory Receptor Cells -->
+      <g class="label-group" data-part="receptors">
+        <polyline class="leader-line" points="792,315 885,315 915,315"/>
+        <circle class="leader-dot" cx="792" cy="315" r="3.5"/>
+        <text x="922" y="311" text-anchor="start" class="label-en">Gustatory Receptor Cells</text>
+        <text x="922" y="326" text-anchor="start" class="label-hi">स्वाद ग्राही कोशिकाएँ</text>
+      </g>
+      <!-- Sensory Nerve Fibers -->
+      <g class="label-group" data-part="nerves">
+        <polyline class="leader-line" points="772,492 885,492 915,492"/>
+        <circle class="leader-dot" cx="772" cy="492" r="3.5"/>
+        <text x="922" y="488" text-anchor="start" class="label-en">Sensory Nerve Fibers</text>
+        <text x="922" y="503" text-anchor="start" class="label-hi">संवेदी तंत्रिका तंतु (मस्तिष्क को)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  epiglottis: { en: "Epiglottis", hi: "एपिग्लॉटिस (घाँटी ढक्कन)", desc: "Patte ke aakar ka cartilage flap jo khana nigalte waqt shwasnali (trachea) ko band kar deta hai taaki khana phephdon mein na jaye." },
+  tonsils: { en: "Palatine & Lingual Tonsils", hi: "टॉन्सिल", desc: "Lymphoid tissue jo mukh aur gale ke raste andar aane wale bacteria aur viruses ko pakadkar shareer ki suraksha karta hai." },
+  circumvallate: { en: "Circumvallate Papillae", hi: "परिवृत अंकुरक", desc: "Jeebh ke pichhle hisse mein ulte **V-shape** mein lage sabse bade papillae—inmein sabse zyada taste buds hoti hain aur ye **Bitter (कड़वा)** swad pehchante hain." },
+  foliate: { en: "Foliate Papillae", hi: "पर्णाकार अंकुरक", desc: "Jeebh ke dono pichhle kinaron par chhoti dhariyon jaise papillae jo mukhya roop se **Sour (खट्टा)** swad mehsoos karte hain." },
+  filiform: { en: "Filiform Papillae", hi: "तंतुरूपी अंकुरक", desc: "Sabse adhik sankhya mein hone wale chhote papillae—**inmein Taste Buds nahi hoti**! Ye khane ko pakadne (friction) aur texture mehsoos karne mein madad karte hain." },
+  fungiform: { en: "Fungiform Papillae", hi: "कवकरूपी अंकुरक", desc: "Mushroom ke aakar ke chhote laal bindu jo jeebh ke agle hisse aur kinaron par hote hain—ye **Sweet (मीठा)** aur **Salty (नमकीन)** swad pehchante hain." },
+  zones: { en: "5 Basic Taste Zones", hi: "5 प्रमुख स्वाद क्षेत्र", desc: "Agla sira **Sweet (मीठा)**, agle kinare **Salty (नमकीन)**, pichhle kinare **Sour (खट्टा)**, pichhla bhag **Bitter (कड़वा)**, aur beech ka hissa **Umami (चटपटा/स्वादिष्ट)** swad pehchanta hai." },
+  pore: { en: "Taste Pore & Microvilli", hi: "स्वाद छिद्र व सूक्ष्मांकुर", desc: "Taste bud ke upar ka chhota chhed jahan laar (saliva) mein ghula hua bhojan microvilli (taste hairs) ke sampark mein aata hai." },
+  receptors: { en: "Gustatory Receptor Cells", hi: "स्वाद ग्राही कोशिकाएँ", desc: "Khas chemoreceptor cells jo bhojan ke chemical swad ko electrical nerve signals mein badalti hain." },
+  nerves: { en: "Sensory Nerve Fibers", hi: "संवेदी तंत्रिका तंतु", desc: "Ye electrical signals ko jeebh se seedhe **Brain (Gustatory Cortex)** tak le jaati hain jahan humein asli swad ka pata chalta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
