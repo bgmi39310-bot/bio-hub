@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reflex Arc (प्रतिवर्ती चाप) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #facc15; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ca8a04; border-color: #facc15; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #b45309; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #facc15;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #facc15; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Reflex Arc (प्रतिवर्ती चाप) — Instant Spinal Response</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffedd5"/>
+        <stop offset="60%" stop-color="#fed7aa"/>
+        <stop offset="100%" stop-color="#fb923c"/>
+      </linearGradient>
+      <radialGradient id="whiteMatter" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#e2e8f0"/>
+      </radialGradient>
+      <linearGradient id="greyMatter" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#cbd5e1"/>
+        <stop offset="50%" stop-color="#94a3b8"/>
+        <stop offset="100%" stop-color="#64748b"/>
+      </linearGradient>
+      <linearGradient id="muscleGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#f87171"/>
+        <stop offset="50%" stop-color="#ef4444"/>
+        <stop offset="100%" stop-color="#b91c1c"/>
+      </linearGradient>
+      <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#dc2626"/>
+        <stop offset="55%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#fef08a"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Pathway Flow Banner -->
+    <text x="550" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569" pointer-events="none">
+      Stimulus → Receptor → Sensory Neuron → Spinal Cord (Relay) → Motor Neuron → Effector (Muscle)
+    </text>
+
+    <!-- ================= RIGHT: SPINAL CORD CROSS-SECTION (Center: 740, 320) ================= -->
+    <!-- 1. White Matter (Outer oval of Spinal Cord) -->
+    <path class="organelle" data-part="white-matter"
+      d="M 740,185 C 835,185 885,245 885,320 C 885,395 835,455 740,455 C 645,455 595,395 595,320 C 595,245 645,185 740,185 Z"
+      fill="url(#whiteMatter)" stroke="#475569" stroke-width="4.5"/>
+
+    <!-- 2. Grey Matter (Butterfly / H-shaped inner region) -->
+    <g class="organelle" data-part="grey-matter">
+      <path d="M 740,295 C 722,295 708,262 688,238 C 668,218 652,235 662,262 C 674,295 674,345 656,378 C 644,400 668,422 695,402 C 715,386 725,355 740,355 C 755,355 765,386 785,402 C 812,422 836,400 824,378 C 806,345 806,295 818,262 C 828,235 812,218 792,238 C 772,262 758,295 740,295 Z"
+            fill="url(#greyMatter)" stroke="#334155" stroke-width="2.5"/>
+      <!-- Central Canal -->
+      <circle cx="740" cy="325" r="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    </g>
+
+    <!-- 3. Message to Brain (Ascending Tract arrow going up from Spinal Cord) -->
+    <g class="organelle" data-part="brain-msg" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round">
+      <path d="M 740,292 L 740,115" stroke-dasharray="8 5"/>
+      <polygon points="731,118 740,98 749,118" fill="#16a34a" stroke="none"/>
+    </g>
+
+    <!-- ================= LEFT: ARM, HAND & STIMULUS ================= -->
+    <!-- Arm & Hand Outline -->
+    <path d="M 165,335 C 220,315 315,315 385,335 L 385,418 C 335,418 288,430 258,452 C 232,472 205,468 202,448 C 200,432 222,418 242,405 L 165,405 Z"
+          fill="url(#skinGrad)" stroke="#c2410c" stroke-width="3" pointer-events="none"/>
+
+    <!-- 4. Stimulus (Candle & Hot Flame) -->
+    <g class="organelle" data-part="stimulus">
+      <!-- Candle Body -->
+      <rect x="192" y="540" width="32" height="75" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+      <line x1="208" y1="528" x2="208" y2="540" stroke="#0f172a" stroke-width="3"/>
+      <!-- Flame -->
+      <path d="M 208,470 C 228,498 228,528 208,532 C 188,528 188,498 208,470 Z"
+            fill="url(#flameGrad)" stroke="#b91c1c" stroke-width="2"/>
+      <path d="M 208,495 C 216,510 216,526 208,528 C 200,526 200,510 208,495 Z" fill="#fef9c3"/>
+    </g>
+
+    <!-- 5. Receptor in Skin (Heat/Pain Receptor at Fingertip) -->
+    <g class="organelle" data-part="receptor">
+      <circle cx="222" cy="452" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+      <circle cx="222" cy="452" r="5" fill="#0369a1"/>
+    </g>
+
+    <!-- 6. Effector (Arm Muscle / Biceps) -->
+    <g class="organelle" data-part="effector">
+      <path d="M 272,368 C 302,338 352,338 378,368 C 352,398 302,398 272,368 Z"
+            fill="url(#muscleGrad)" stroke="#7f1d1d" stroke-width="2.5"/>
+      <!-- Muscle striations -->
+      <path d="M 295,362 Q 325,352 355,362 M 295,374 Q 325,384 355,374" fill="none" stroke="#fecaca" stroke-width="2" opacity="0.7"/>
+    </g>
+
+    <!-- ================= NEURAL PATHWAY (SENSORY -> RELAY -> MOTOR) ================= -->
+    <!-- 7. Sensory Neuron (Blue pathway from Receptor -> Dorsal Root -> Dorsal Horn) -->
+    <g class="organelle" data-part="sensory" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round">
+      <path d="M 232,444 C 280,385 385,225 510,225 L 615,225 C 645,225 662,240 676,258"/>
+      <!-- Direction Arrow -->
+      <polygon points="448,217 466,225 448,233" fill="#0284c7" stroke="none"/>
+    </g>
+
+    <!-- 8. Dorsal Root Ganglion (Swollen cell body cluster on Sensory Neuron) -->
+    <g class="organelle" data-part="ganglion">
+      <ellipse cx="555" cy="225" rx="28" ry="18" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+      <circle cx="555" cy="225" r="8" fill="#0369a1"/>
+    </g>
+
+    <!-- 9. Relay Neuron / Interneuron (Purple neuron inside Grey Matter) -->
+    <g class="organelle" data-part="relay" fill="none" stroke="#9333ea" stroke-width="6" stroke-linecap="round">
+      <path d="M 682,265 C 698,305 698,340 682,375"/>
+      <circle cx="694" cy="320" r="10" fill="#c084fc" stroke="#581c87" stroke-width="2.5"/>
+    </g>
+
+    <!-- 10. Motor Neuron (Red-Orange pathway from Ventral Horn -> Ventral Root -> Effector Muscle) -->
+    <g class="organelle" data-part="motor" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round">
+      <circle cx="678" cy="382" r="9" fill="#f87171" stroke="#7f1d1d" stroke-width="2.5"/>
+      <path d="M 672,388 C 645,418 595,425 535,425 L 445,425 C 405,425 385,392 355,375"/>
+      <!-- Direction Arrow (pointing left toward muscle) -->
+      <polygon points="485,417 467,425 485,433" fill="#dc2626" stroke="none"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT / TOP-LEFT LABELS -->
+      <!-- Effector Muscle -->
+      <g class="label-group" data-part="effector">
+        <polyline class="leader-line" points="318,348 275,185 215,185"/>
+        <circle class="leader-dot" cx="318" cy="348" r="3.5"/>
+        <text x="208" y="181" text-anchor="end" class="label-en">Effector (Arm Muscle)</text>
+        <text x="208" y="196" text-anchor="end" class="label-hi">कार्यकर अंग (पेशी)</text>
+      </g>
+      <!-- Sensory Neuron -->
+      <g class="label-group" data-part="sensory">
+        <polyline class="leader-line" points="420,232 395,125 350,125"/>
+        <circle class="leader-dot" cx="420" cy="232" r="3.5"/>
+        <text x="342" y="121" text-anchor="end" class="label-en">Sensory Neuron</text>
+        <text x="342" y="136" text-anchor="end" class="label-hi">संवेदी तंत्रिका कोशिका</text>
+      </g>
+      <!-- Dorsal Root Ganglion -->
+      <g class="label-group" data-part="ganglion">
+        <polyline class="leader-line" points="555,206 555,105 530,105"/>
+        <circle class="leader-dot" cx="555" cy="206" r="3.5"/>
+        <text x="522" y="101" text-anchor="end" class="label-en">Dorsal Root Ganglion</text>
+        <text x="522" y="116" text-anchor="end" class="label-hi">पृष्ठ मूल गुच्छिका</text>
+      </g>
+      <!-- Receptor -->
+      <g class="label-group" data-part="receptor">
+        <polyline class="leader-line" points="212,452 150,452 135,452"/>
+        <circle class="leader-dot" cx="212" cy="452" r="3.5"/>
+        <text x="128" y="448" text-anchor="end" class="label-en">Receptor (Skin)</text>
+        <text x="128" y="463" text-anchor="end" class="label-hi">ग्राही अंग (त्वचा)</text>
+      </g>
+      <!-- Stimulus -->
+      <g class="label-group" data-part="stimulus">
+        <polyline class="leader-line" points="196,520 150,555 135,555"/>
+        <circle class="leader-dot" cx="196" cy="520" r="3.5"/>
+        <text x="128" y="551" text-anchor="end" class="label-en">Stimulus (Heat / Flame)</text>
+        <text x="128" y="566" text-anchor="end" class="label-hi">उद्दीपन (गर्म वस्तु)</text>
+      </g>
+
+      <!-- BOTTOM / RIGHT LABELS -->
+      <!-- Message to Brain -->
+      <g class="label-group" data-part="brain-msg">
+        <polyline class="leader-line" points="745,125 815,95 855,95"/>
+        <circle class="leader-dot" cx="745" cy="125" r="3.5"/>
+        <text x="862" y="91" text-anchor="start" class="label-en">Message to Brain</text>
+        <text x="862" y="106" text-anchor="start" class="label-hi">मस्तिष्क को संदेश</text>
+      </g>
+      <!-- White Matter -->
+      <g class="label-group" data-part="white-matter">
+        <polyline class="leader-line" points="865,260 905,215 925,215"/>
+        <circle class="leader-dot" cx="865" cy="260" r="3.5"/>
+        <text x="932" y="211" text-anchor="start" class="label-en">White Matter</text>
+        <text x="932" y="226" text-anchor="start" class="label-hi">श्वेत द्रव्य (मेरुरज्जु)</text>
+      </g>
+      <!-- Grey Matter -->
+      <g class="label-group" data-part="grey-matter">
+        <polyline class="leader-line" points="808,335 905,335 925,335"/>
+        <circle class="leader-dot" cx="808" cy="335" r="3.5"/>
+        <text x="932" y="331" text-anchor="start" class="label-en">Grey Matter</text>
+        <text x="932" y="346" text-anchor="start" class="label-hi">धूसर द्रव्य (मेरुरज्जु)</text>
+      </g>
+      <!-- Relay Neuron -->
+      <g class="label-group" data-part="relay">
+        <polyline class="leader-line" points="704,320 795,525 845,525"/>
+        <circle class="leader-dot" cx="704" cy="320" r="3.5"/>
+        <text x="852" y="521" text-anchor="start" class="label-en">Relay Neuron (Interneuron)</text>
+        <text x="852" y="536" text-anchor="start" class="label-hi">मध्यस्थ / प्रतिसारण तंत्रिका</text>
+      </g>
+      <!-- Motor Neuron -->
+      <g class="label-group" data-part="motor">
+        <polyline class="leader-line" points="515,428 515,545 480,545"/>
+        <circle class="leader-dot" cx="515" cy="428" r="3.5"/>
+        <text x="472" y="541" text-anchor="end" class="label-en">Motor Neuron</text>
+        <text x="472" y="556" text-anchor="end" class="label-hi">प्रेरक तंत्रिका कोशिका</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur reflex action mein uska role yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  stimulus: { en: "Stimulus (Heat / Flame)", hi: "उद्दीपन (गर्म वस्तु)", desc: "Bahari vatavaran mein koi achanak badlav (jaise garam cheez ya aag ko chhoona) jo reflex action shuru karta hai." },
+  receptor: { en: "Receptor (in Skin)", hi: "ग्राही अंग (त्वचा में)", desc: "Twacha mein maujood heat/pain receptors jo garmi ko mehsoos karke use electrical nerve impulse mein badalte hain." },
+  sensory: { en: "Sensory Neuron", hi: "संवेदी तंत्रिका कोशिका", desc: "Ye electrical signal ko Receptor (haath) se tezi se **Spinal Cord (मेरुरज्जु)** tak le jaati hai." },
+  ganglion: { en: "Dorsal Root Ganglion", hi: "पृष्ठ मूल गुच्छिका", desc: "Spinal cord ke bahar dorsal root par sthit ubhaar jismein sensory neurons ki cell bodies (soma) hoti hain." },
+  "white-matter": { en: "Spinal Cord — White Matter", hi: "मेरुरज्जु — श्वेत द्रव्य", desc: "Spinal cord ka bahari hissa jo myelinated axons se bana hota hai aur signals ko upar-niche (Brain tak) bhejta hai." },
+  "grey-matter": { en: "Spinal Cord — Grey Matter", hi: "मेरुरज्जु — धूसर द्रव्य", desc: "Titli (H-shape) ke aakar ka androoni hissa jahan reflex action ka turant faisla (processing) hota hai." },
+  relay: { en: "Relay Neuron (Interneuron)", hi: "मध्यस्थ / प्रतिसारण तंत्रिका", desc: "Grey matter ke andar sthit chhota neuron jo Sensory Neuron se signal lekar seedhe Motor Neuron ko deta hai." },
+  motor: { en: "Motor Neuron", hi: "प्रेरक तंत्रिका कोशिका", desc: "Spinal cord se aadesh (command) lekar Ventral Root ke raste seedha haath ki muscle (Effector) tak pahunchati hai." },
+  effector: { en: "Effector (Arm Muscle)", hi: "कार्यकर अंग (पेशी)", desc: "Haath ki muscle jo Motor Neuron ka signal milte hi sikudti (contract) hai aur haath ko turant aag se peeche hata leti hai." },
+  "brain-msg": { en: "Message to Brain", hi: "मस्तिष्क को संदेश", desc: "Haath hatne ke baad ek copy Brain ko bhi bheji jaati hai taaki humein dard ka ehsaas ho aur aage se savdhani yaad rahe." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur reflex action mein uska role yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
