@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Respiratory System (मानव श्वसन तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Respiratory System (मानव श्वसन तंत्र)</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="lungGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fbcfe8"/>
+        <stop offset="55%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#be185d"/>
+      </linearGradient>
+      <linearGradient id="lungCutGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fce7f3"/>
+        <stop offset="100%" stop-color="#f9a8d4"/>
+      </linearGradient>
+      <linearGradient id="tracheaGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7dd3fc"/>
+        <stop offset="50%" stop-color="#e0f2fe"/>
+        <stop offset="100%" stop-color="#38bdf8"/>
+      </linearGradient>
+      <linearGradient id="diaphGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fb7185"/>
+        <stop offset="100%" stop-color="#9f1239"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Subtle Head & Chest Silhouette -->
+    <path d="M 550,25 C 495,25 468,62 468,108 C 468,142 485,165 510,178 L 510,208 C 425,218 355,260 345,335 L 335,585 C 335,610 420,628 550,628 C 680,628 765,610 765,585 L 755,335 C 745,260 675,218 590,208 L 590,178 C 615,165 632,142 632,108 C 632,62 605,25 550,25 Z"
+          fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" pointer-events="none"/>
+
+    <!-- 1. Nasal Cavity -->
+    <path class="organelle" data-part="nasal"
+      d="M 488,88 C 505,72 548,74 562,92 L 562,118 C 542,114 508,114 488,106 Z"
+      fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+
+    <!-- 2. Pharynx (Throat) -->
+    <path class="organelle" data-part="pharynx"
+      d="M 538,112 L 564,112 L 564,178 L 538,178 Z"
+      fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>
+
+    <!-- 3. Larynx (Voice Box) -->
+    <rect class="organelle" data-part="larynx"
+      x="530" y="176" width="42" height="34" rx="10"
+      fill="#fde047" stroke="#a16207" stroke-width="2.5"/>
+
+    <!-- 4. Pleural Membrane (Outer protective double layer around Lungs) -->
+    <g class="organelle" data-part="pleura" fill="none" stroke="#0284c7" stroke-width="6" stroke-dasharray="10 4" opacity="0.75">
+      <!-- Right Lung (Viewer's Left) -->
+      <path d="M 518,285 C 462,258 390,305 372,395 C 358,468 372,535 422,542 C 468,548 505,522 518,488 Z"/>
+      <!-- Left Lung (Viewer's Right) -->
+      <path d="M 582,285 C 638,258 710,305 728,395 C 742,468 728,535 678,542 C 632,548 595,522 582,488 Z"/>
+    </g>
+
+    <!-- 5. Lungs (Right Lung: 3 Lobes intact | Left Lung: Cutaway showing Bronchioles & Alveoli) -->
+    <g class="organelle" data-part="lungs">
+      <!-- Right Lung (Viewer's Left - 3 Lobes) -->
+      <path d="M 514,292 C 462,268 398,312 380,398 C 366,466 380,526 426,534 C 468,540 502,516 514,484 Z"
+            fill="url(#lungGrad)" stroke="#9d174d" stroke-width="3"/>
+      <!-- Lobe fissures -->
+      <path d="M 388,388 Q 452,402 512,382" fill="none" stroke="#9d174d" stroke-width="2.2"/>
+      <path d="M 382,465 Q 445,452 512,468" fill="none" stroke="#9d174d" stroke-width="2.2"/>
+
+      <!-- Left Lung (Viewer's Right - Cutaway) -->
+      <path d="M 586,292 C 638,268 702,312 720,398 C 734,466 720,526 674,534 C 632,540 598,516 586,484 Z"
+            fill="url(#lungCutGrad)" stroke="#9d174d" stroke-width="3"/>
+    </g>
+
+    <!-- 6. Trachea (Windpipe with C-shaped Cartilage Rings) -->
+    <g class="organelle" data-part="trachea">
+      <rect x="536" y="208" width="30" height="122" rx="6" fill="url(#tracheaGrad)" stroke="#0369a1" stroke-width="2.5"/>
+      <!-- Cartilage Rings -->
+      <g stroke="#0369a1" stroke-width="3" stroke-linecap="round">
+        <line x1="538" y1="224" x2="564" y2="224"/>
+        <line x1="538" y1="240" x2="564" y2="240"/>
+        <line x1="538" y1="256" x2="564" y2="256"/>
+        <line x1="538" y1="272" x2="564" y2="272"/>
+        <line x1="538" y1="288" x2="564" y2="288"/>
+        <line x1="538" y1="304" x2="564" y2="304"/>
+        <line x1="538" y1="320" x2="564" y2="320"/>
+      </g>
+    </g>
+
+    <!-- 7. Bronchi (Primary left & right branches) -->
+    <g class="organelle" data-part="bronchi" fill="none" stroke="#0284c7" stroke-width="16" stroke-linecap="round">
+      <path d="M 546,326 L 492,368"/>
+      <path d="M 556,326 L 615,368"/>
+      <path d="M 546,326 L 492,368 M 556,326 L 615,368" stroke="#bae6fd" stroke-width="7"/>
+    </g>
+
+    <!-- 8. Bronchioles (Fine branching tree inside Left Lung cutaway) -->
+    <g class="organelle" data-part="bronchioles" fill="none" stroke="#0369a1" stroke-linecap="round">
+      <path d="M 615,368 L 652,338 M 652,338 L 675,322 M 652,338 L 682,354" stroke-width="5"/>
+      <path d="M 615,368 L 665,392 M 665,392 L 696,385 M 665,392 L 692,418" stroke-width="5"/>
+      <path d="M 615,368 L 638,448 M 638,448 L 672,462 M 638,448 L 622,488" stroke-width="5"/>
+      <path d="M 638,448 L 656,496" stroke-width="4"/>
+    </g>
+
+    <!-- 9. Alveoli (Grape-like air sacs at tips of Bronchioles) -->
+    <g class="organelle" data-part="alveoli" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8">
+      <!-- Cluster 1 (Upper) -->
+      <circle cx="678" cy="316" r="7"/><circle cx="688" cy="322" r="7"/><circle cx="678" cy="328" r="6.5"/>
+      <!-- Cluster 2 (Mid-Upper) -->
+      <circle cx="686" cy="350" r="7"/><circle cx="696" cy="356" r="7"/><circle cx="685" cy="362" r="6.5"/>
+      <!-- Cluster 3 (Mid) -->
+      <circle cx="700" cy="382" r="7"/><circle cx="708" cy="390" r="7"/><circle cx="696" cy="394" r="6.5"/>
+      <!-- Cluster 4 (Mid-Lower) -->
+      <circle cx="696" cy="416" r="7"/><circle cx="704" cy="425" r="7"/><circle cx="690" cy="428" r="6.5"/>
+      <!-- Cluster 5 (Lower) -->
+      <circle cx="676" cy="460" r="7.5"/><circle cx="685" cy="468" r="7"/><circle cx="672" cy="472" r="6.5"/>
+      <!-- Cluster 6 (Bottom) -->
+      <circle cx="658" cy="498" r="7"/><circle cx="668" cy="504" r="7"/><circle cx="652" cy="508" r="6.5"/>
+      <circle cx="620" cy="492" r="7"/><circle cx="628" cy="500" r="6.5"/>
+    </g>
+
+    <!-- 10. Diaphragm (Dome-shaped muscular sheet below Lungs) -->
+    <path class="organelle" data-part="diaphragm"
+      d="M 362,568 C 435,515 665,515 738,568 L 738,595 C 665,548 435,548 362,595 Z"
+      fill="url(#diaphGrad)" stroke="#881337" stroke-width="3"/>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Nasal Cavity -->
+      <g class="label-group" data-part="nasal">
+        <polyline class="leader-line" points="492,96 275,96 235,96"/>
+        <circle class="leader-dot" cx="492" cy="96" r="3.5"/>
+        <text x="228" y="92" text-anchor="end" class="label-en">Nasal Cavity</text>
+        <text x="228" y="107" text-anchor="end" class="label-hi">नासिका गुहा</text>
+      </g>
+      <!-- Larynx -->
+      <g class="label-group" data-part="larynx">
+        <polyline class="leader-line" points="530,192 275,192 235,192"/>
+        <circle class="leader-dot" cx="530" cy="192" r="3.5"/>
+        <text x="228" y="188" text-anchor="end" class="label-en">Larynx (Voice Box)</text>
+        <text x="228" y="203" text-anchor="end" class="label-hi">स्वरयंत्र (कंठ)</text>
+      </g>
+      <!-- Pleural Membrane -->
+      <g class="label-group" data-part="pleura">
+        <polyline class="leader-line" points="402,315 275,295 235,295"/>
+        <circle class="leader-dot" cx="402" cy="315" r="3.5"/>
+        <text x="228" y="291" text-anchor="end" class="label-en">Pleural Membrane</text>
+        <text x="228" y="306" text-anchor="end" class="label-hi">फुफ्फुसावरण</text>
+      </g>
+      <!-- Lungs -->
+      <g class="label-group" data-part="lungs">
+        <polyline class="leader-line" points="415,425 275,425 235,425"/>
+        <circle class="leader-dot" cx="415" cy="425" r="3.5"/>
+        <text x="228" y="421" text-anchor="end" class="label-en">Lungs (Right &amp; Left)</text>
+        <text x="228" y="436" text-anchor="end" class="label-hi">फेफड़े (दायाँ व बायाँ)</text>
+      </g>
+      <!-- Diaphragm -->
+      <g class="label-group" data-part="diaphragm">
+        <polyline class="leader-line" points="425,560 275,560 235,560"/>
+        <circle class="leader-dot" cx="425" cy="560" r="3.5"/>
+        <text x="228" y="556" text-anchor="end" class="label-en">Diaphragm</text>
+        <text x="228" y="571" text-anchor="end" class="label-hi">डायाफ्राम (मध्यपट)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Pharynx -->
+      <g class="label-group" data-part="pharynx">
+        <polyline class="leader-line" points="564,142 805,125 845,125"/>
+        <circle class="leader-dot" cx="564" cy="142" r="3.5"/>
+        <text x="852" y="121" text-anchor="start" class="label-en">Pharynx (Throat)</text>
+        <text x="852" y="136" text-anchor="start" class="label-hi">ग्रसनी</text>
+      </g>
+      <!-- Trachea -->
+      <g class="label-group" data-part="trachea">
+        <polyline class="leader-line" points="566,256 805,225 845,225"/>
+        <circle class="leader-dot" cx="566" cy="256" r="3.5"/>
+        <text x="852" y="221" text-anchor="start" class="label-en">Trachea (Windpipe)</text>
+        <text x="852" y="236" text-anchor="start" class="label-hi">श्वासनली (उपास्थि वलय)</text>
+      </g>
+      <!-- Bronchi -->
+      <g class="label-group" data-part="bronchi">
+        <polyline class="leader-line" points="595,352 805,315 845,315"/>
+        <circle class="leader-dot" cx="595" cy="352" r="3.5"/>
+        <text x="852" y="311" text-anchor="start" class="label-en">Bronchi</text>
+        <text x="852" y="326" text-anchor="start" class="label-hi">श्वसनी</text>
+      </g>
+      <!-- Alveoli -->
+      <g class="label-group" data-part="alveoli">
+        <polyline class="leader-line" points="706,390 805,405 845,405"/>
+        <circle class="leader-dot" cx="706" cy="390" r="3.5"/>
+        <text x="852" y="401" text-anchor="start" class="label-en">Alveoli (Air Sacs)</text>
+        <text x="852" y="416" text-anchor="start" class="label-hi">कूपिकाएँ (गैस विनिमय)</text>
+      </g>
+      <!-- Bronchioles -->
+      <g class="label-group" data-part="bronchioles">
+        <polyline class="leader-line" points="650,452 805,505 845,505"/>
+        <circle class="leader-dot" cx="650" cy="452" r="3.5"/>
+        <text x="852" y="501" text-anchor="start" class="label-en">Bronchioles</text>
+        <text x="852" y="516" text-anchor="start" class="label-hi">श्वसनिकाएँ</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  nasal: { en: "Nasal Cavity", hi: "नासिका गुहा", desc: "Hawa yahin se andar jaati hai. Iske baal aur mucus dhool-mitti ko chhante hain aur hawa ko garam व nam banate hain." },
+  pharynx: { en: "Pharynx (Throat)", hi: "ग्रसनी", desc: "Hawa aur bhojan dono ke liye common rasta. Epiglottis khana nigalte waqt shwasnali ko band kar deta hai." },
+  larynx: { en: "Larynx (Voice Box)", hi: "स्वरयंत्र (कंठ)", desc: "Ismein vocal cords hote hain jo hawa ke guzarne par vibrate hokar awaaz (sound) paida karte hain." },
+  trachea: { en: "Trachea (Windpipe)", hi: "श्वासनली", desc: "Is par C-shaped cartilage rings (उपास्थि वलय) lage hote hain jo hawa na hone par bhi nali ko pichakne (collapse) se rokte hain." },
+  bronchi: { en: "Bronchi (Left & Right)", hi: "श्वसनी", desc: "Trachea niche jaakar do mukhya shakhaon mein bat jaati hai jo daayein aur baayein phephde mein jaati hain." },
+  bronchioles: { en: "Bronchioles", hi: "श्वसनिकाएँ", desc: "Phephdon ke andar Bronchi aur patli shakhaon mein bat jaati hain jinhe Bronchioles kehte hain." },
+  alveoli: { en: "Alveoli (Air Sacs)", hi: "कूपिकाएँ / वायुकोष", desc: "Angoor ke guchchhe jaise chhote gubbare—yahin blood aur hawa ke beech **O₂ aur CO₂ ka asli aadan-pradan (gas exchange)** hota hai." },
+  lungs: { en: "Lungs (Right & Left)", hi: "फेफड़े", desc: "Spongy, elastic ang. Daayein phephde mein 3 lobes aur baayein phephde mein 2 lobes (heart ke liye jagah) hote hain." },
+  pleura: { en: "Pleural Membrane", hi: "फुफ्फुसावरण", desc: "Phephdon ke charon taraf ki double suraksha parat jismein pleural fluid hota hai jo gharsan (friction) kam karta hai." },
+  diaphragm: { en: "Diaphragm", hi: "डायाफ्राम (मध्यपट)", desc: "Gumbad (dome) ke aakar ki muscle jo saans andar lene (inhalation) par neeche chapati ho jati hai aur saans chhodne par upar uthti hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
