@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plasma Membrane (प्लाज़्मा झिल्ली) - Fluid Mosaic Model</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 8px #facc15) drop-shadow(0 0 4px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Plasma Membrane (प्लाज़्मा झिल्ली) — Fluid Mosaic Model</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 640" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="headGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="55%" stop-color="#0284c7"/>
+        <stop offset="100%" stop-color="#0c4a6e"/>
+      </radialGradient>
+      <linearGradient id="protGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c084fc"/>
+        <stop offset="50%" stop-color="#9333ea"/>
+        <stop offset="100%" stop-color="#581c87"/>
+      </linearGradient>
+      <linearGradient id="periphGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f9a8d4"/>
+        <stop offset="100%" stop-color="#be185d"/>
+      </linearGradient>
+      <linearGradient id="cholGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Background Regions -->
+    <rect x="0" y="0" width="1100" height="230" fill="#f0f9ff" opacity="0.6"/>
+    <text x="550" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1" opacity="0.65">EXTRACELLULAR FLUID (बाह्यकोशिकीय द्रव)</text>
+    <rect x="0" y="410" width="1100" height="230" fill="#fefce8" opacity="0.5"/>
+    <text x="550" y="545" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207" opacity="0.65">CYTOPLASM (कोशिका द्रव्य)</text>
+
+    <!-- Phospholipid Bilayer generated via JS for clean precision -->
+    <g id="tails-layer" class="organelle" data-part="tails"></g>
+    <g id="heads-layer" class="organelle" data-part="head"></g>
+
+    <!-- Cholesterol Molecules nestled between tails -->
+    <g class="organelle" data-part="cholesterol" stroke="#854d0e" stroke-width="1.5" fill="url(#cholGrad)">
+      <polygon points="344,270 356,276 356,292 344,298 332,292 332,276"/>
+      <polygon points="344,298 356,304 356,320 344,326 332,320 332,304"/>
+      <polygon points="694,315 706,321 706,337 694,343 682,337 682,321"/>
+      <polygon points="694,343 706,349 706,365 694,371 682,365 682,349"/>
+    </g>
+
+    <!-- Integral / Channel Protein (spanning full bilayer) -->
+    <g class="organelle" data-part="integral">
+      <rect x="495" y="205" width="90" height="230" rx="28" fill="url(#protGrad)" stroke="#3b0764" stroke-width="3"/>
+      <!-- Channel pore opening -->
+      <rect x="526" y="205" width="28" height="230" rx="10" fill="#e9d5ff" opacity="0.85" stroke="#581c87" stroke-width="1.5"/>
+      <path d="M 540,218 L 540,420" stroke="#7e22ce" stroke-width="2" stroke-dasharray="6 5"/>
+    </g>
+
+    <!-- Second Integral Protein (alpha-helix style on right) -->
+    <g class="organelle" data-part="integral">
+      <rect x="742" y="210" width="46" height="220" rx="20" fill="url(#protGrad)" stroke="#3b0764" stroke-width="2.5"/>
+    </g>
+
+    <!-- Peripheral Protein (attached to inner surface) -->
+    <g class="organelle" data-part="peripheral">
+      <ellipse cx="290" cy="412" rx="52" ry="26" fill="url(#periphGrad)" stroke="#831843" stroke-width="2.5"/>
+      <ellipse cx="645" cy="414" rx="44" ry="22" fill="url(#periphGrad)" stroke="#831843" stroke-width="2.5"/>
+    </g>
+
+    <!-- Glycoprotein & Glycolipid (Carbohydrate chains on outer surface) -->
+    <g class="organelle" data-part="glyco" stroke="#15803d" stroke-width="2.5" fill="#4ade80">
+      <!-- Attached to Integral Protein -->
+      <polyline points="518,210 508,185 492,168" fill="none"/>
+      <circle cx="508" cy="185" r="7"/>
+      <circle cx="492" cy="168" r="7"/>
+      <polyline points="508,185 524,166" fill="none"/>
+      <circle cx="524" cy="166" r="6.5"/>
+      <!-- Attached to Phospholipid (Glycolipid) -->
+      <polyline points="382,226 392,196 382,172" fill="none"/>
+      <circle cx="392" cy="196" r="6.5"/>
+      <circle cx="382" cy="172" r="6.5"/>
+      <circle cx="406" cy="178" r="6"/>
+    </g>
+
+    <!-- Cytoskeleton Filaments (inside cytoplasm) -->
+    <g class="organelle" data-part="cytoskeleton" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round">
+      <path d="M 190,480 Q 320,445 450,490 T 760,468 T 910,492"/>
+      <path d="M 220,505 Q 370,470 520,510 T 860,482" stroke="#f97316" stroke-width="3.5"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- Glycoprotein / Glycolipid -->
+      <g class="label-group" data-part="glyco">
+        <polyline class="leader-line" points="492,165 445,88 405,88"/>
+        <circle class="leader-dot" cx="492" cy="165" r="3.5"/>
+        <text x="398" y="84" text-anchor="end" class="label-en">Glycoprotein / Glycolipid</text>
+        <text x="398" y="99" text-anchor="end" class="label-hi">ग्लाइकोप्रोटीन व ग्लाइकोलिपिड</text>
+      </g>
+      <!-- Integral / Channel Protein -->
+      <g class="label-group" data-part="integral">
+        <polyline class="leader-line" points="562,212 620,88 665,88"/>
+        <circle class="leader-dot" cx="562" cy="212" r="3.5"/>
+        <text x="672" y="84" text-anchor="start" class="label-en">Integral / Channel Protein</text>
+        <text x="672" y="99" text-anchor="start" class="label-hi">अंतर्निहित / चैनल प्रोटीन</text>
+      </g>
+      <!-- Hydrophilic Head -->
+      <g class="label-group" data-part="head">
+        <polyline class="leader-line" points="232,235 165,180 135,180"/>
+        <circle class="leader-dot" cx="232" cy="235" r="3.5"/>
+        <text x="128" y="176" text-anchor="end" class="label-en">Hydrophilic Head</text>
+        <text x="128" y="191" text-anchor="end" class="label-hi">जल-स्नेही सिरा</text>
+      </g>
+      <!-- Hydrophobic Tails -->
+      <g class="label-group" data-part="tails">
+        <polyline class="leader-line" points="212,315 165,315 135,315"/>
+        <circle class="leader-dot" cx="212" cy="315" r="3.5"/>
+        <text x="128" y="311" text-anchor="end" class="label-en">Hydrophobic Tails</text>
+        <text x="128" y="326" text-anchor="end" class="label-hi">जल-विरोधी पूँछ</text>
+      </g>
+      <!-- Cholesterol -->
+      <g class="label-group" data-part="cholesterol">
+        <polyline class="leader-line" points="706,330 855,215 900,215"/>
+        <circle class="leader-dot" cx="706" cy="330" r="3.5"/>
+        <text x="908" y="211" text-anchor="start" class="label-en">Cholesterol</text>
+        <text x="908" y="226" text-anchor="start" class="label-hi">कोलेस्ट्रॉल (तरलता नियंत्रक)</text>
+      </g>
+      <!-- Peripheral Protein -->
+      <g class="label-group" data-part="peripheral">
+        <polyline class="leader-line" points="290,432 230,545 190,545"/>
+        <circle class="leader-dot" cx="290" cy="432" r="3.5"/>
+        <text x="182" y="541" text-anchor="end" class="label-en">Peripheral Protein</text>
+        <text x="182" y="556" text-anchor="end" class="label-hi">परिधीय प्रोटीन</text>
+      </g>
+      <!-- Cytoskeleton -->
+      <g class="label-group" data-part="cytoskeleton">
+        <polyline class="leader-line" points="760,470 845,545 890,545"/>
+        <circle class="leader-dot" cx="760" cy="470" r="3.5"/>
+        <text x="898" y="541" text-anchor="start" class="label-en">Cytoskeleton Filaments</text>
+        <text x="898" y="556" text-anchor="start" class="label-hi">साइटोस्केलेटन तंतु</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.</p>
+</div>
+
+<script>
+// Generate neat Phospholipid Bilayer
+const headsLayer = document.getElementById('heads-layer');
+const tailsLayer = document.getElementById('tails-layer');
+const ns = "http://www.w3.org/2000/svg";
+
+const skipX = (x) => (x > 480 && x < 595) || (x > 730 && x < 798);
+
+for (let x = 212; x <= 880; x += 38) {
+  if (skipX(x)) continue;
+
+  // Top Tails
+  const t1 = document.createElementNS(ns, 'path');
+  t1.setAttribute('d', `M ${x-5},252 Q ${x-9},278 ${x-4},308 M ${x+5},252 Q ${x+9},278 ${x+4},308`);
+  t1.setAttribute('stroke', '#ca8a04');
+  t1.setAttribute('stroke-width', '3');
+  t1.setAttribute('fill', 'none');
+  tailsLayer.appendChild(t1);
+
+  // Bottom Tails
+  const t2 = document.createElementNS(ns, 'path');
+  t2.setAttribute('d', `M ${x-5},388 Q ${x-9},362 ${x-4},332 M ${x+5},388 Q ${x+9},362 ${x+4},332`);
+  t2.setAttribute('stroke', '#ca8a04');
+  t2.setAttribute('stroke-width', '3');
+  t2.setAttribute('fill', 'none');
+  tailsLayer.appendChild(t2);
+
+  // Top Head
+  const h1 = document.createElementNS(ns, 'circle');
+  h1.setAttribute('cx', x);
+  h1.setAttribute('cy', 240);
+  h1.setAttribute('r', 13);
+  h1.setAttribute('fill', 'url(#headGrad)');
+  h1.setAttribute('stroke', '#0c4a6e');
+  h1.setAttribute('stroke-width', '1.8');
+  headsLayer.appendChild(h1);
+
+  // Bottom Head
+  const h2 = document.createElementNS(ns, 'circle');
+  h2.setAttribute('cx', x);
+  h2.setAttribute('cy', 400);
+  h2.setAttribute('r', 13);
+  h2.setAttribute('fill', 'url(#headGrad)');
+  h2.setAttribute('stroke', '#0c4a6e');
+  h2.setAttribute('stroke-width', '1.8');
+  headsLayer.appendChild(h2);
+}
+
+const INFO = {
+  head: { en: "Hydrophilic Head (Water-Loving)", hi: "जल-स्नेही सिरा", desc: "Phosphate se bana polar hissa jo pani ki taraf (bahar aur andar) rehta hai." },
+  tails: { en: "Hydrophobic Tails (Water-Fearing)", hi: "जल-विरोधी पूँछ", desc: "Fatty acids ki do tail jo pani se door, membrane ke beech mein chhupi rehti hain." },
+  integral: { en: "Integral / Channel Protein", hi: "अंतर्निहित / चैनल प्रोटीन", desc: "Membrane ke aar-paar faila protein jo ions aur molecules ko andar-bahar le jane ka rasta (channel) banata hai." },
+  peripheral: { en: "Peripheral Protein", hi: "परिधीय प्रोटीन", desc: "Membrane ki satah par juda protein jo cell signaling aur shape banaye rakhne mein madad karta hai." },
+  cholesterol: { en: "Cholesterol", hi: "कोलेस्ट्रॉल", desc: "Membrane ki fluidity (तरलता) aur majbooti ko temperature badalne par bhi संतुलित (balanced) rakhta hai." },
+  glyco: { en: "Glycoprotein & Glycolipid", hi: "ग्लाइकोप्रोटीन व ग्लाइकोलिपिड", desc: "Bahari satah par lagi carbohydrate chains jo cell recognition (कोशिका पहचान) mein kaam aati hain." },
+  cytoskeleton: { en: "Cytoskeleton Filaments", hi: "साइटोस्केलेटन तंतु", desc: "Cytoplasm ki taraf se membrane ko sahara dene wale protein fibers." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
