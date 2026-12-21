@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Digestive System (मानव पाचन तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #fb923c; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ea580c; border-color: #fb923c; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #c2410c; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #fb923c;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #fb923c; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Digestive System (मानव पाचन तंत्र)</h1>
+    <p>Kisi bhi naam ya organ par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="liverGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b91c1c"/>
+        <stop offset="55%" stop-color="#991b1b"/>
+        <stop offset="100%" stop-color="#7f1d1d"/>
+      </linearGradient>
+      <linearGradient id="stomachGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fda4af"/>
+        <stop offset="55%" stop-color="#fb7185"/>
+        <stop offset="100%" stop-color="#e11d48"/>
+      </linearGradient>
+      <linearGradient id="pancreasGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+      <linearGradient id="largeIntGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fdba74"/>
+        <stop offset="100%" stop-color="#c2410c"/>
+      </linearGradient>
+      <linearGradient id="smallIntGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fbcfe8"/>
+        <stop offset="100%" stop-color="#f472b6"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Subtle Human Torso & Head Silhouette (Background Reference) -->
+    <path d="M 550,24 C 500,24 472,58 472,102 C 472,135 488,158 510,170 L 510,198 C 445,205 385,235 375,295 L 365,645 C 365,675 435,695 550,695 C 665,695 735,675 735,645 L 725,295 C 715,235 655,205 590,198 L 590,170 C 612,158 628,135 628,102 C 628,58 600,24 550,24 Z"
+          fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" pointer-events="none"/>
+
+    <!-- 1. Mouth & Salivary Glands -->
+    <g class="organelle" data-part="mouth">
+      <!-- Oral Cavity -->
+      <path d="M 488,105 C 502,96 538,96 552,112 L 552,132 C 534,132 502,130 488,122 Z"
+            fill="#fda4af" stroke="#9f1239" stroke-width="2.5"/>
+      <!-- Salivary Glands (Parotid, Submandibular, Sublingual) -->
+      <ellipse cx="578" cy="108" rx="14" ry="18" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+      <ellipse cx="536" cy="144" rx="13" ry="8" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+    </g>
+
+    <!-- 2. Oesophagus (Food Pipe) -->
+    <path class="organelle" data-part="oesophagus"
+      d="M 542,126 L 562,126 L 564,295 L 544,295 Z"
+      fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/>
+
+    <!-- 3. Pancreas (Leaf-like yellow gland behind/below Stomach) -->
+    <path class="organelle" data-part="pancreas"
+      d="M 515,382 C 555,365 625,365 662,382 C 655,402 585,412 522,402 Z"
+      fill="url(#pancreasGrad)" stroke="#854d0e" stroke-width="2.5"/>
+
+    <!-- 4. Stomach (J-shaped muscular bag on viewer's right / anatomical left) -->
+    <path class="organelle" data-part="stomach"
+      d="M 548,292 C 585,280 658,295 665,355 C 670,402 615,422 562,404 C 535,395 512,382 512,360 C 512,340 538,348 552,356 C 572,366 618,365 612,338 C 608,320 578,312 548,315 Z"
+      fill="url(#stomachGrad)" stroke="#881337" stroke-width="3"/>
+
+    <!-- 5. Liver (Large reddish-brown triangular organ on viewer's left / anatomical right) -->
+    <path class="organelle" data-part="liver"
+      d="M 432,272 C 475,248 565,252 595,278 C 565,305 505,342 448,362 C 425,345 418,298 432,272 Z"
+      fill="url(#liverGrad)" stroke="#450a0a" stroke-width="3"/>
+
+    <!-- 6. Gallbladder (Small green pear-shaped sac under Liver) -->
+    <g class="organelle" data-part="gallbladder">
+      <ellipse cx="472" cy="362" rx="18" ry="11" transform="rotate(-25 472 362)"
+               fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+      <path d="M 488,356 Q 505,352 514,368" fill="none" stroke="#15803d" stroke-width="3.5"/>
+    </g>
+
+    <!-- 7. Large Intestine / Colon (Thick framing tube) -->
+    <g class="organelle" data-part="large-int">
+      <path d="M 442,575 L 442,445 C 442,422 465,418 550,418 C 635,418 658,422 658,445 L 658,568 C 658,595 615,602 568,602"
+            fill="none" stroke="url(#largeIntGrad)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Haustra (segmented lines on Colon) -->
+      <g stroke="#7c2d12" stroke-width="2" opacity="0.55">
+        <line x1="426" y1="535" x2="458" y2="535"/><line x1="426" y1="490" x2="458" y2="490"/>
+        <line x1="495" y1="402" x2="495" y2="434"/><line x1="550" y1="402" x2="550" y2="434"/><line x1="605" y1="402" x2="605" y2="434"/>
+        <line x1="642" y1="490" x2="674" y2="490"/><line x1="642" y1="535" x2="674" y2="535"/>
+      </g>
+    </g>
+
+    <!-- 8. Appendix (Small finger-like projection at bottom-left of Colon) -->
+    <path class="organelle" data-part="appendix"
+      d="M 432,588 C 422,608 418,625 432,632 C 442,636 446,618 446,592 Z"
+      fill="#fb923c" stroke="#7c2d12" stroke-width="2.5"/>
+
+    <!-- 9. Small Intestine (Tightly coiled pink tube in the center) -->
+    <g class="organelle" data-part="small-int" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 512,375 C 495,405 535,435 585,442 C 625,448 618,472 555,472 C 492,472 482,498 545,502 C 618,506 622,535 552,538 C 485,540 485,568 552,572 C 608,575 612,592 562,592"
+            stroke="url(#smallIntGrad)" stroke-width="22"/>
+      <path d="M 512,375 C 495,405 535,435 585,442 C 625,448 618,472 555,472 C 492,472 482,498 545,502 C 618,506 622,535 552,538 C 485,540 485,568 552,572 C 608,575 612,592 562,592"
+            stroke="#9d174d" stroke-width="2" opacity="0.45"/>
+    </g>
+
+    <!-- 10. Rectum & Anus (Bottom exit canal) -->
+    <g class="organelle" data-part="rectum">
+      <path d="M 538,595 L 578,595 L 574,655 L 542,655 Z"
+            fill="#ea580c" stroke="#7c2d12" stroke-width="2.5"/>
+      <ellipse cx="558" cy="662" rx="16" ry="7" fill="#7c2d12"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Mouth & Salivary Glands -->
+      <g class="label-group" data-part="mouth">
+        <polyline class="leader-line" points="492,112 280,105 235,105"/>
+        <circle class="leader-dot" cx="492" cy="112" r="3.5"/>
+        <text x="228" y="101" text-anchor="end" class="label-en">Mouth &amp; Salivary Glands</text>
+        <text x="228" y="116" text-anchor="end" class="label-hi">मुख व लार ग्रंथियाँ</text>
+      </g>
+      <!-- Liver -->
+      <g class="label-group" data-part="liver">
+        <polyline class="leader-line" points="445,295 280,265 235,265"/>
+        <circle class="leader-dot" cx="445" cy="295" r="3.5"/>
+        <text x="228" y="261" text-anchor="end" class="label-en">Liver</text>
+        <text x="228" y="276" text-anchor="end" class="label-hi">यकृत (लीवर)</text>
+      </g>
+      <!-- Gallbladder -->
+      <g class="label-group" data-part="gallbladder">
+        <polyline class="leader-line" points="462,362 280,362 235,362"/>
+        <circle class="leader-dot" cx="462" cy="362" r="3.5"/>
+        <text x="228" y="358" text-anchor="end" class="label-en">Gallbladder</text>
+        <text x="228" y="373" text-anchor="end" class="label-hi">पित्ताशय</text>
+      </g>
+      <!-- Large Intestine -->
+      <g class="label-group" data-part="large-int">
+        <polyline class="leader-line" points="432,495 280,495 235,495"/>
+        <circle class="leader-dot" cx="432" cy="495" r="3.5"/>
+        <text x="228" y="491" text-anchor="end" class="label-en">Large Intestine (Colon)</text>
+        <text x="228" y="506" text-anchor="end" class="label-hi">बड़ी आँत</text>
+      </g>
+      <!-- Appendix -->
+      <g class="label-group" data-part="appendix">
+        <polyline class="leader-line" points="428,618 280,618 235,618"/>
+        <circle class="leader-dot" cx="428" cy="618" r="3.5"/>
+        <text x="228" y="614" text-anchor="end" class="label-en">Appendix</text>
+        <text x="228" y="629" text-anchor="end" class="label-hi">अपेंडिक्स (परिशेषिका)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Oesophagus -->
+      <g class="label-group" data-part="oesophagus">
+        <polyline class="leader-line" points="562,205 805,175 845,175"/>
+        <circle class="leader-dot" cx="562" cy="205" r="3.5"/>
+        <text x="852" y="171" text-anchor="start" class="label-en">Oesophagus (Food Pipe)</text>
+        <text x="852" y="186" text-anchor="start" class="label-hi">ग्रासनली</text>
+      </g>
+      <!-- Stomach -->
+      <g class="label-group" data-part="stomach">
+        <polyline class="leader-line" points="658,332 805,305 845,305"/>
+        <circle class="leader-dot" cx="658" cy="332" r="3.5"/>
+        <text x="852" y="301" text-anchor="start" class="label-en">Stomach</text>
+        <text x="852" y="316" text-anchor="start" class="label-hi">आमाशय</text>
+      </g>
+      <!-- Pancreas -->
+      <g class="label-group" data-part="pancreas">
+        <polyline class="leader-line" points="645,388 805,395 845,395"/>
+        <circle class="leader-dot" cx="645" cy="388" r="3.5"/>
+        <text x="852" y="391" text-anchor="start" class="label-en">Pancreas</text>
+        <text x="852" y="406" text-anchor="start" class="label-hi">अग्न्याशय</text>
+      </g>
+      <!-- Small Intestine -->
+      <g class="label-group" data-part="small-int">
+        <polyline class="leader-line" points="602,520 805,520 845,520"/>
+        <circle class="leader-dot" cx="602" cy="520" r="3.5"/>
+        <text x="852" y="516" text-anchor="start" class="label-en">Small Intestine</text>
+        <text x="852" y="531" text-anchor="start" class="label-hi">छोटी आँत (पूर्ण पाचन)</text>
+      </g>
+      <!-- Rectum & Anus -->
+      <g class="label-group" data-part="rectum">
+        <polyline class="leader-line" points="574,642 805,642 845,642"/>
+        <circle class="leader-dot" cx="574" cy="642" r="3.5"/>
+        <text x="852" y="638" text-anchor="start" class="label-en">Rectum &amp; Anus</text>
+        <text x="852" y="653" text-anchor="start" class="label-hi">मलाशय व गुदा</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  mouth: { en: "Mouth & Salivary Glands", hi: "मुख व लार ग्रंथियाँ", desc: "Pachan (digestion) yahin se shuru hota hai. Daant bhojan ko chabate hain aur laar mein maujood Salivary Amylase starch ko sugar mein todta hai." },
+  oesophagus: { en: "Oesophagus (Food Pipe)", hi: "ग्रासनली", desc: "Muscular nali jo Peristalsis (क्रमाकुंचन गति) dwara bhojan ko mukh se seedha Stomach tak pahunchati hai." },
+  liver: { en: "Liver", hi: "यकृत (लीवर)", desc: "Shareer ki sabse badi granthi jo **Bile Juice (पित्त रस)** banati hai—ye fats (वसा) ko chhote tukdon mein todne (emulsification) mein madad karta hai." },
+  gallbladder: { en: "Gallbladder", hi: "पित्ताशय", desc: "Liver dwara banaye gaye Bile Juice ko store aur concentrate karta hai, aur zaroorat padne par Small Intestine mein bhejta hai." },
+  stomach: { en: "Stomach", hi: "आमाशय", desc: "J-shaped bag jahan Gastric Juice (HCl, Pepsin, Mucus) nikalta hai. HCl germs maarta hai aur Pepsin protein ka pachan shuru karta hai." },
+  pancreas: { en: "Pancreas", hi: "अग्न्याशय", desc: "Mixed gland jo Pancreatic Juice (Trypsin, Lipase, Amylase) banati hai aur blood sugar control karne ke liye Insulin release karti hai." },
+  "small-int": { en: "Small Intestine", hi: "छोटी आँत", desc: "Yahan bhojan ka **poorn pachan (complete digestion)** hota hai aur andar lagi **Villi (रसांकुर)** pache hue poshak tatvon ko blood mein absorb karti hain." },
+  "large-int": { en: "Large Intestine (Colon)", hi: "बड़ी आँत", desc: "Bache hue anpache bhojan se pani (water) aur zaroori minerals ko wapas absorb karti hai." },
+  appendix: { en: "Appendix", hi: "अपेंडिक्स (परिशेषिका)", desc: "Large Intestine ke shuruat mein juda chhota vestigial (अवशेषी) ang jo beneficial gut bacteria store karne mein madad karta hai." },
+  rectum: { en: "Rectum & Anus", hi: "मलाशय व गुदा", desc: "Rectum solid waste (मल) ko temporarily store karta hai aur Anus ke zariye shareer se bahar nikalta hai (Egestion)." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
