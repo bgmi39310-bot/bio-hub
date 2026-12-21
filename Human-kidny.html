@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Kidney (मानव वृक्क) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #f87171; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #dc2626; border-color: #f87171; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #b91c1c; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  /* Highlight & Dim States */
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #dc2626);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #f87171; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Kidney (मानव वृक्क) — Longitudinal Section (L.S.)</h1>
+    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="capsuleGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#991b1b"/>
+        <stop offset="100%" stop-color="#450a0a"/>
+      </linearGradient>
+      <radialGradient id="cortexGrad" cx="40%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#fecaca"/>
+        <stop offset="65%" stop-color="#f87171"/>
+        <stop offset="100%" stop-color="#dc2626"/>
+      </radialGradient>
+      <linearGradient id="pyramidGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b91c1c"/>
+        <stop offset="100%" stop-color="#7f1d1d"/>
+      </linearGradient>
+      <linearGradient id="pelvisGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="60%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+      <linearGradient id="arteryGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ef4444"/>
+        <stop offset="100%" stop-color="#b91c1c"/>
+      </linearGradient>
+      <linearGradient id="veinGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#3b82f6"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Soft Shadow -->
+    <ellipse cx="485" cy="590" rx="180" ry="18" fill="#0f172a" opacity="0.12"/>
+
+    <!-- 1. Renal Capsule (Outermost tough brown-red covering) -->
+    <path class="organelle" data-part="capsule"
+      d="M 520,85 C 390,75 305,180 305,325 C 305,470 390,575 520,565 C 605,558 648,495 635,432 C 625,388 595,368 595,325 C 595,282 625,262 635,218 C 648,155 605,92 520,85 Z"
+      fill="url(#capsuleGrad)" stroke="#450a0a" stroke-width="5"/>
+
+    <!-- 2. Renal Cortex (Outer reddish region inside capsule) -->
+    <path class="organelle" data-part="cortex"
+      d="M 518,100 C 402,92 322,190 322,325 C 322,460 402,558 518,550 C 592,544 628,488 618,430 C 608,386 582,366 582,325 C 582,284 608,264 618,220 C 628,162 592,106 518,100 Z"
+      fill="url(#cortexGrad)" stroke="#991b1b" stroke-width="2"/>
+
+    <!-- 3. Renal Columns (Columns of Bertini - cortical tissue extending between pyramids) -->
+    <g class="organelle" data-part="columns" fill="#fca5a5" opacity="0.85">
+      <polygon points="445,175 490,245 462,255 415,190"/>
+      <polygon points="375,275 452,300 452,325 375,310"/>
+      <polygon points="378,385 455,355 462,380 392,415"/>
+      <polygon points="452,475 495,410 518,425 480,492"/>
+    </g>
+
+    <!-- 4. Renal Medulla / Medullary Pyramids (6 cone-shaped striated pyramids) -->
+    <g class="organelle" data-part="medulla" fill="url(#pyramidGrad)" stroke="#450a0a" stroke-width="2">
+      <!-- Top Pyramid -->
+      <path d="M 472,135 C 515,125 562,140 572,175 L 520,242 Z"/>
+      <!-- Upper-Left Pyramid -->
+      <path d="M 380,192 C 402,158 442,148 468,168 L 485,252 Z"/>
+      <!-- Mid-Left Upper Pyramid -->
+      <path d="M 348,295 C 348,255 365,222 395,212 L 468,285 Z"/>
+      <!-- Mid-Left Lower Pyramid -->
+      <path d="M 352,392 C 345,355 352,322 375,315 L 466,352 Z"/>
+      <!-- Lower-Left Pyramid -->
+      <path d="M 402,482 C 375,462 365,428 385,405 L 478,392 Z"/>
+      <!-- Bottom Pyramid -->
+      <path d="M 485,515 C 455,515 425,498 430,475 L 512,415 Z"/>
+    </g>
+
+    <!-- 5. Renal Papilla (Tips of Pyramids projecting into Calyces) -->
+    <g class="organelle" data-part="papilla" fill="#fde047" stroke="#854d0e" stroke-width="1.8">
+      <circle cx="520" cy="242" r="7"/>
+      <circle cx="485" cy="252" r="7"/>
+      <circle cx="468" cy="285" r="7"/>
+      <circle cx="466" cy="352" r="7"/>
+      <circle cx="478" cy="392" r="7"/>
+      <circle cx="512" cy="415" r="7"/>
+    </g>
+
+    <!-- 6. Minor & Major Calyx (Cup-like branches collecting urine from Papillae) -->
+    <g class="organelle" data-part="calyx" fill="url(#pelvisGrad)" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round">
+      <!-- Upper Calyx Branch -->
+      <path d="M 516,238 L 538,248 L 548,292 L 518,300 L 482,258 L 494,244 L 516,268 Z"/>
+      <!-- Middle Calyx Branch -->
+      <path d="M 465,280 L 535,305 L 535,342 L 465,358 L 465,338 L 508,325 L 465,302 Z"/>
+      <!-- Lower Calyx Branch -->
+      <path d="M 476,388 L 522,360 L 548,372 L 525,422 L 505,412 L 520,382 L 486,404 Z"/>
+    </g>
+
+    <!-- 7. Renal Pelvis (Funnel-shaped central cavity) -->
+    <path class="organelle" data-part="pelvis"
+      d="M 528,288 C 562,285 602,302 625,332 C 638,352 645,382 648,415 L 605,422 C 600,388 585,368 552,365 L 528,358 Z"
+      fill="url(#pelvisGrad)" stroke="#854d0e" stroke-width="2.8"/>
+
+    <!-- 8. Ureter (Muscular tube carrying urine downward to Bladder) -->
+    <path class="organelle" data-part="ureter"
+      d="M 605,418 L 648,412 C 655,475 662,545 665,620 L 628,620 C 625,545 618,478 605,418 Z"
+      fill="url(#pelvisGrad)" stroke="#854d0e" stroke-width="2.8"/>
+
+    <!-- 9. Renal Artery (Red vessel entering Hilum) -->
+    <g class="organelle" data-part="artery">
+      <path d="M 785,265 L 610,275 C 578,278 552,252 532,232"
+            fill="none" stroke="url(#arteryGrad)" stroke-width="22" stroke-linecap="round"/>
+      <path d="M 785,265 L 610,275" fill="none" stroke="#7f1d1d" stroke-width="2"/>
+    </g>
+
+    <!-- 10. Renal Vein (Blue vessel leaving Hilum) -->
+    <g class="organelle" data-part="vein">
+      <path d="M 785,322 L 608,325 C 578,325 558,348 542,370"
+            fill="none" stroke="url(#veinGrad)" stroke-width="24" stroke-linecap="round"/>
+      <path d="M 785,322 L 608,325" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <!-- Renal Capsule -->
+      <g class="label-group" data-part="capsule">
+        <polyline class="leader-line" points="355,165 255,115 215,115"/>
+        <circle class="leader-dot" cx="355" cy="165" r="3.5"/>
+        <text x="208" y="111" text-anchor="end" class="label-en">Renal Capsule</text>
+        <text x="208" y="126" text-anchor="end" class="label-hi">वृक्क संपुट (बाहरी आवरण)</text>
+      </g>
+      <!-- Renal Cortex -->
+      <g class="label-group" data-part="cortex">
+        <polyline class="leader-line" points="335,240 255,215 215,215"/>
+        <circle class="leader-dot" cx="335" cy="240" r="3.5"/>
+        <text x="208" y="211" text-anchor="end" class="label-en">Renal Cortex</text>
+        <text x="208" y="226" text-anchor="end" class="label-hi">वल्कुट (कॉर्टेक्स)</text>
+      </g>
+      <!-- Renal Medulla / Pyramids -->
+      <g class="label-group" data-part="medulla">
+        <polyline class="leader-line" points="375,345 255,330 215,330"/>
+        <circle class="leader-dot" cx="375" cy="345" r="3.5"/>
+        <text x="208" y="326" text-anchor="end" class="label-en">Renal Medulla (Pyramids)</text>
+        <text x="208" y="341" text-anchor="end" class="label-hi">मध्यांश (वृक्क पिरामिड)</text>
+      </g>
+      <!-- Renal Columns -->
+      <g class="label-group" data-part="columns">
+        <polyline class="leader-line" points="410,400 255,435 215,435"/>
+        <circle class="leader-dot" cx="410" cy="400" r="3.5"/>
+        <text x="208" y="431" text-anchor="end" class="label-en">Renal Columns (Bertini)</text>
+        <text x="208" y="446" text-anchor="end" class="label-hi">बर्टिनी के स्तंभ</text>
+      </g>
+      <!-- Renal Papilla -->
+      <g class="label-group" data-part="papilla">
+        <polyline class="leader-line" points="512,418 320,545 215,545"/>
+        <circle class="leader-dot" cx="512" cy="418" r="3.5"/>
+        <text x="208" y="541" text-anchor="end" class="label-en">Renal Papilla</text>
+        <text x="208" y="556" text-anchor="end" class="label-hi">वृक्क पैपिला</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <!-- Minor & Major Calyx -->
+      <g class="label-group" data-part="calyx">
+        <polyline class="leader-line" points="538,248 765,145 845,145"/>
+        <circle class="leader-dot" cx="538" cy="248" r="3.5"/>
+        <text x="852" y="141" text-anchor="start" class="label-en">Minor &amp; Major Calyx</text>
+        <text x="852" y="156" text-anchor="start" class="label-hi">लघु व दीर्घ चषक (कैलिक्स)</text>
+      </g>
+      <!-- Renal Artery -->
+      <g class="label-group" data-part="artery">
+        <polyline class="leader-line" points="760,265 815,245 845,245"/>
+        <circle class="leader-dot" cx="760" cy="265" r="3.5"/>
+        <text x="852" y="241" text-anchor="start" class="label-en">Renal Artery</text>
+        <text x="852" y="256" text-anchor="start" class="label-hi">वृक्क धमनी (शुद्ध रक्त प्रवेश)</text>
+      </g>
+      <!-- Renal Vein -->
+      <g class="label-group" data-part="vein">
+        <polyline class="leader-line" points="760,322 815,340 845,340"/>
+        <circle class="leader-dot" cx="760" cy="322" r="3.5"/>
+        <text x="852" y="336" text-anchor="start" class="label-en">Renal Vein</text>
+        <text x="852" y="351" text-anchor="start" class="label-hi">वृक्क शिरा (छना रक्त बाहर)</text>
+      </g>
+      <!-- Renal Pelvis -->
+      <g class="label-group" data-part="pelvis">
+        <polyline class="leader-line" points="622,382 795,435 845,435"/>
+        <circle class="leader-dot" cx="622" cy="382" r="3.5"/>
+        <text x="852" y="431" text-anchor="start" class="label-en">Renal Pelvis</text>
+        <text x="852" y="446" text-anchor="start" class="label-hi">वृक्क श्रोणि (पेल्विस)</text>
+      </g>
+      <!-- Ureter -->
+      <g class="label-group" data-part="ureter">
+        <polyline class="leader-line" points="654,535 795,535 845,535"/>
+        <circle class="leader-dot" cx="654" cy="535" r="3.5"/>
+        <text x="852" y="531" text-anchor="start" class="label-en">Ureter</text>
+        <text x="852" y="546" text-anchor="start" class="label-hi">मूत्रवाहिनी (मूत्राशय को)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any name or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  capsule: { en: "Renal Capsule", hi: "वृक्क संपुट (बाहरी आवरण)", desc: "Kidney ke bahar ki majboot fibrous layer jo ise chot aur infection se bachati hai." },
+  cortex: { en: "Renal Cortex", hi: "वल्कुट (कॉर्टेक्स)", desc: "Kidney ka bahari hissa jahan Nephrons ke Bowman's Capsule, Glomerulus, PCT aur DCT sthit hote hain." },
+  medulla: { en: "Renal Medulla (Medullary Pyramids)", hi: "मध्यांश (वृक्क पिरामिड)", desc: "Andar ka hissa jo shanku (cone) jaise pyramids mein bata hota hai; inmein Loop of Henle aur Collecting Ducts hoti hain." },
+  columns: { en: "Renal Columns (Columns of Bertini)", hi: "बर्टिनी के स्तंभ", desc: "Cortex ka wo hissa jo do Medullary Pyramids ke beech andar ki taraf faila hota hai." },
+  papilla: { en: "Renal Papilla", hi: "वृक्क पैपिला", desc: "Har Medullary Pyramid ka nukila sira jahan se urine boond-boond karke Minor Calyx mein girta hai." },
+  calyx: { en: "Minor & Major Calyx", hi: "लघु व दीर्घ चषक (कैलिक्स)", desc: "Cup jaisi naliyan jo Papillae se urine ikattha karke Renal Pelvis mein pahunchati hain." },
+  pelvis: { en: "Renal Pelvis", hi: "वृक्क श्रोणि (पेल्विस)", desc: "Keep (funnel) ke aakar ka chauda hissa jo saare Major Calyces se urine lekar Ureter mein bhejta hai." },
+  artery: { en: "Renal Artery", hi: "वृक्क धमनी", desc: "Oxygen-rich aur waste (urea) se bhara blood filter hone ke liye Kidney ke andar laati hai." },
+  vein: { en: "Renal Vein", hi: "वृक्क शिरा", desc: "Kidney dwara filter kiya gaya saaf (waste-free) blood wapas heart ki taraf le jaati hai." },
+  ureter: { en: "Ureter", hi: "मूत्रवाहिनी", desc: "Lambi muscular nali jo Kidney se bane urine ko Urinary Bladder (मूत्राशय) tak le jaati hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any name or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur uska mukhya karya (function) yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
