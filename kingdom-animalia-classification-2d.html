@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>जंतु जगत का वर्गीकरण (Kingdom Animalia) — इंटरैक्टिव आरेख व हिंदी नोट्स</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 14px 48px;
+  }
+  header {
+    width: 100%;
+    max-width: 1160px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1160px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
+  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-en { font-size: 11px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.18; }
+  svg.has-selection .label-group { opacity: 0.3; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-hi { fill: #ea580c; }
+  .label-group.highlighted .label-en { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 16px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
+  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
+  .notes-section li { margin-bottom: 6px; }
+  .trap-box {
+    margin-top: 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>जंतु जगत का वर्गीकरण (Kingdom Animalia)</h1>
+    <p>संगठन के स्तर, सममिति, देहगुहा और प्रमुख संघों का आरेख — किसी भी भाग पर छूकर देखें</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">सभी दिखाएँ</button>
+    <button id="toggle-labels" class="btn active">नाम: चालू</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1140 700" xmlns="http://www.w3.org/2000/svg">
+    <!-- विकासीय शाखा रेखाएँ -->
+    <g fill="none" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round" pointer-events="none">
+      <path d="M 570,635 L 570,545"/>
+      <path d="M 570,545 L 330,475"/>
+      <path d="M 570,515 L 430,335"/>
+      <path d="M 570,485 L 570,185"/>
+      <path d="M 570,465 L 710,335"/>
+      <path d="M 570,445 L 810,475"/>
+    </g>
+
+    <!-- 1. वर्गीकरण के आधार (संगठन, सममिति, देहगुहा) -->
+    <g class="organelle" data-part="basis">
+      <rect x="415" y="565" width="310" height="82" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.4"/>
+      <text x="570" y="592" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a" pointer-events="none">वर्गीकरण के मूल आधार</text>
+      <text x="570" y="614" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1" pointer-events="none">कोशिकीय स्तर • सममिति • जनन स्तर • देहगुहा</text>
+      <text x="570" y="634" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" pointer-events="none">खंडीभवन व पृष्ठरज्जु (नोटोकॉर्ड)</text>
+    </g>
+
+    <!-- 2. छिद्रधर व गुहाधर (Porifera & Cnidaria/Ctenophora) -->
+    <g class="organelle" data-part="porifera-cnidaria">
+      <circle cx="330" cy="455" r="58" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+      <rect x="302" y="438" width="52" height="24" rx="11" fill="#fde047" stroke="#854d0e" stroke-width="2"/>
+      <circle cx="316" cy="450" r="3" fill="#854d0e"/><circle cx="330" cy="450" r="3" fill="#854d0e"/><circle cx="342" cy="450" r="3" fill="#854d0e"/>
+      <text x="330" y="486" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e" pointer-events="none">पोरिफेरा व नाइडेरिया</text>
+    </g>
+
+    <!-- 3. चपटे व गोल कृमि (Platyhelminthes & Aschelminthes) -->
+    <g class="organelle" data-part="worms">
+      <circle cx="430" cy="305" r="58" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      <ellipse cx="430" cy="296" rx="28" ry="12" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>
+      <text x="430" y="328" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1" pointer-events="none">चपटे व गोल कृमि</text>
+    </g>
+
+    <!-- 4. वलयी, संधिपाद व मृदुकवची (Annelida, Arthropoda, Mollusca) -->
+    <g class="organelle" data-part="arthropoda-mollusca">
+      <circle cx="570" cy="145" r="64" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+      <ellipse cx="570" cy="134" rx="22" ry="14" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+      <path d="M 552,126 L 540,114 M 588,126 L 600,114 M 552,142 L 540,154 M 588,142 L 600,154" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>
+      <text x="570" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d" pointer-events="none">वलयी • संधिपाद • मृदुकवची</text>
+    </g>
+
+    <!-- 5. शूलचर्मी (Echinodermata) -->
+    <g class="organelle" data-part="echinodermata">
+      <circle cx="710" cy="305" r="58" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+      <polygon points="710,276 717,293 735,293 720,304 726,321 710,310 694,321 700,304 685,293 703,293"
+               fill="#fb923c" stroke="#7c2d12" stroke-width="1.8"/>
+      <text x="710" y="340" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412" pointer-events="none">शूलचर्मी (इकाइनोडर्मेटा)</text>
+    </g>
+
+    <!-- 6. रज्जुकी व कशेरुकी (Chordata & Vertebrata) -->
+    <g class="organelle" data-part="chordata">
+      <circle cx="810" cy="455" r="58" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+      <circle cx="798" cy="442" r="7" fill="#f472b6" stroke="#831843" stroke-width="1.8"/>
+      <ellipse cx="814" cy="455" rx="18" ry="10" fill="#ec4899" stroke="#831843" stroke-width="1.8"/>
+      <text x="810" y="486" text-anchor="middle" font-size="11" font-weight="800" fill="#9d174d" pointer-events="none">रज्जुकी (कॉर्डेटा)</text>
+    </g>
+
+    <!-- संकेतक रेखाएँ व नाम -->
+    <g id="labels-layer">
+      <g class="label-group" data-part="worms">
+        <polyline class="leader-line" points="374,305 225,220 190,220"/>
+        <circle class="leader-dot" cx="374" cy="305" r="3.5"/>
+        <text x="182" y="216" text-anchor="end" class="label-hi">चपटे व गोल कृमि</text>
+        <text x="182" y="231" text-anchor="end" class="label-en">Platyhelminthes &amp; Aschelminthes</text>
+      </g>
+      <g class="label-group" data-part="porifera-cnidaria">
+        <polyline class="leader-line" points="274,455 225,380 190,380"/>
+        <circle class="leader-dot" cx="274" cy="455" r="3.5"/>
+        <text x="182" y="376" text-anchor="end" class="label-hi">छिद्रधर व गुहाधर</text>
+        <text x="182" y="391" text-anchor="end" class="label-en">Porifera &amp; Cnidaria</text>
+      </g>
+      <g class="label-group" data-part="basis">
+        <polyline class="leader-line" points="415,606 225,540 190,540"/>
+        <circle class="leader-dot" cx="415" cy="606" r="3.5"/>
+        <text x="182" y="536" text-anchor="end" class="label-hi">वर्गीकरण के आधार</text>
+        <text x="182" y="551" text-anchor="end" class="label-en">Symmetry, Coelom &amp; Notochord</text>
+      </g>
+      <g class="label-group" data-part="arthropoda-mollusca">
+        <polyline class="leader-line" points="632,145 895,165 925,165"/>
+        <circle class="leader-dot" cx="632" cy="145" r="3.5"/>
+        <text x="932" y="161" text-anchor="start" class="label-hi">वलयी, संधिपाद व मृदुकवची</text>
+        <text x="932" y="176" text-anchor="start" class="label-en">Annelida, Arthropoda &amp; Mollusca</text>
+      </g>
+      <g class="label-group" data-part="echinodermata">
+        <polyline class="leader-line" points="766,305 895,315 925,315"/>
+        <circle class="leader-dot" cx="766" cy="305" r="3.5"/>
+        <text x="932" y="311" text-anchor="start" class="label-hi">शूलचर्मी संघ</text>
+        <text x="932" y="326" text-anchor="start" class="label-en">Echinodermata</text>
+      </g>
+      <g class="label-group" data-part="chordata">
+        <polyline class="leader-line" points="866,455 895,465 925,465"/>
+        <circle class="leader-dot" cx="866" cy="455" r="3.5"/>
+        <text x="932" y="461" text-anchor="start" class="label-hi">रज्जुकी व कशेरुकी</text>
+        <text x="932" y="476" text-anchor="start" class="label-en">Chordata &amp; Vertebrata</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- केवल छुए गए हिस्से की जानकारी -->
+<div class="info-panel" id="info-panel">
+  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
+  <p id="info-desc">आरेख में जिस हिस्से को छुएंगे, उसकी जानकारी यहाँ आएगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
+</div>
+
+<!-- विस्तृत हिंदी क्लास नोट्स -->
+<section class="notes-section">
+  <h2>जंतु जगत (Kingdom Animalia) — कक्षा नोट्स</h2>
+
+  <h3>1. शुरुआत कहाँ से होती है? (अवधारणा को समझो)</h3>
+  <p>मान लीजिए आपके सामने एक स्पंज, एक केंचुआ, एक तितली, एक मछली और एक मनुष्य रखा है। सभी जंतु हैं क्योंकि किसी में कोशिका भित्ति नहीं होती और सभी भोजन के लिए अन्य जीवों पर निर्भर रहते हैं। लेकिन इनमें अंतर कैसे किया जाए? वैज्ञानिकों ने शरीर बनने के चरणों को आधार बनाया—जैसे घर बनाते समय पहले ईंटें, फिर दीवारें और फिर पूरे ढाँचे की व्यवस्था देखी जाती है।</p>
+
+  <h3>2. शरीर बनने के मुख्य आधार</h3>
+  <ul>
+    <li><strong>संगठन के स्तर:</strong> स्पंज में केवल कोशिकाओं का समूह होता है (कोशिकीय स्तर)। नाइडेरिया में ऊतक बनते हैं, जबकि प्लैटीहेल्मिंथीज से अंग और आगे चलकर पूर्ण अंग-तंत्र विकसित होते हैं।</li>
+    <li><strong>सममिति:</strong> शरीर को बीच से काटने पर बराबर भाग बनें या नहीं—स्पंज असममित होते हैं; हाइड्रा और वयस्क इकाइनोडर्म अरीय सममित होते हैं; केंचुआ, कीट और मनुष्य द्विपार्श्व सममित होते हैं।</li>
+    <li><strong>जनन स्तर व देहगुहा:</strong> भ्रूण में दो परतें (एक्टोडर्म व एंडोडर्म) हों तो द्विकोरक और तीन परतें (एक्टोडर्म, मीसोडर्म व एंडोडर्म) हों तो त्रिकोरक कहलाते हैं। मीसोडर्म से बनी देहगुहा के आधार पर जीव अगुहीय, कूटगुहीय या वास्तविक देहगुहीय होते हैं।</li>
+    <li><strong>खंडीभवन व पृष्ठरज्जु (नोटोकॉर्ड):</strong> शरीर का खंडों में बँटना खंडीभवन कहलाता है (जैसे केंचुआ)। भ्रूणीय अवस्था में पृष्ठ भाग पर नोटोकॉर्ड मौजूद हो तो जीव रज्जुकी (कॉर्डेटा) होता है, वरना अरज्जुकी (नॉन-कॉर्डेटा)।</li>
+  </ul>
+
+  <h3>3. प्रमुख संघ — कौन कैसा है?</h3>
+  <ul>
+    <li><strong>पोरिफेरा:</strong> शरीर पर असंख्य छिद्र (ऑस्टिया) होते हैं जिनसे जल अंदर जाता है और ऑस्कुलम से बाहर निकलता है; कॉलर कोशिकाएँ (कोएनोसाइट्स) जल प्रवाह बनाए रखती हैं। उदाहरण: साइकॉन, स्पॉन्जिला।</li>
+    <li><strong>नाइडेरिया व टीनोफोरा:</strong> नाइडेरिया में दंश कोशिकाएँ (निडोब्लास्ट) होती हैं जो शिकार और रक्षा में काम आती हैं (हाइड्रा, फाइसेलिया)। टीनोफोरा में कंकत पट्टिकाएँ और जैव-संदीप्ति (प्रकाश उत्सर्जन) का गुण पाया जाता है।</li>
+    <li><strong>प्लैटीहेल्मिंथीज व एस्केल्मिंथीज:</strong> चपटे कृमियों में उत्सर्जन ज्वाला कोशिकाओं से होता है (टीनिया); गोल कृमियों की आहार नाल पूर्ण और ग्रसनी पेशीय होती है (एस्केरिस, वुचेरेरिया)।</li>
+    <li><strong>ऐनेलिडा, आर्थ्रोपोडा व मोलस्का:</strong> ऐनेलिडा में नेफ्रीडिया द्वारा उत्सर्जन होता है (केंचुआ, जोंक)। आर्थ्रोपोडा सबसे बड़ा संघ है—काइटिन का बाह्य कंकाल, संधिपाद उपांग और मैल्पीघी नलिकाएँ इसकी पहचान हैं (मधुमक्खी, रेशम कीट, लिमूलस)। मोलस्का का शरीर कोमल होता है, कैल्शियम का कवच और घिसने के लिए रेडुला पाया जाता है (पाइला, ऑक्टोपस)।</li>
+    <li><strong>इकाइनोडर्मेटा:</strong> काँटेदार त्वचा और जल संवहन तंत्र (गति, श्वसन व भोजन में सहायक) इसकी प्रमुख विशेषता है (तारा मछली)।</li>
+    <li><strong>कॉर्डेटा:</strong> नोटोकॉर्ड, पृष्ठ खोखली तंत्रिका रज्जु और ग्रसनी क्लोम दरारों की उपस्थिति से पहचाना जाता है। कशेरुकी वर्ग में मत्स्य, उभयचर, सरीसृप, पक्षी और स्तनधारी आते हैं।</li>
+  </ul>
+
+  <div class="trap-box">
+    <strong>परीक्षा में फँसाने वाले बिंदु:</strong> तारा मछली (स्टारफिश) इकाइनोडर्मेटा है, वास्तविक मछली नहीं; जेलीफिश नाइडेरिया है और सिल्वरफिश कीट (आर्थ्रोपोडा) है। इकाइनोडर्मेटा का लार्वा द्विपार्श्व सममित और वयस्क अरीय सममित होता है। उपास्थिल मछलियों में गिल ढक्कन (ऑपरकुलम) नहीं होता, जबकि अस्थिल मछलियों में ऑपरकुलम और वायु आशय (एयर ब्लैडर) पाया जाता है।
+  </div>
+</section>
+
+<script>
+const PART_DETAILS = {
+  basis: {
+    title: "वर्गीकरण के मूल आधार (Basis of Classification)",
+    sub: "संगठन का स्तर • सममिति • जनन स्तर • देहगुहा • नोटोकॉर्ड",
+    desc: "जंतुओं को समझने के लिए यह देखा जाता है कि शरीर कोशिकीय स्तर का है या अंग-तंत्र स्तर का, सममिति अरीय है या द्विपार्श्व, देहगुहा मौजूद है या नहीं, और नोटोकॉर्ड पाई जाती है या नहीं।"
+  },
+  "porifera-cnidaria": {
+    title: "पोरिफेरा व नाइडेरिया (Porifera & Cnidaria)",
+    sub: "छिद्रयुक्त स्पंज व दंश कोशिका वाले जीव",
+    desc: "पोरिफेरा में नाल तंत्र और कॉलर कोशिकाएँ होती हैं। नाइडेरिया द्विकोरक और अरीय सममित होते हैं तथा इनमें निडोब्लास्ट कोशिकाएँ पाई जाती हैं।"
+  },
+  worms: {
+    title: "चपटे व गोल कृमि (Platyhelminthes & Aschelminthes)",
+    sub: "ज्वाला कोशिकाएँ व पूर्ण आहार नाल",
+    desc: "चपटे कृमि अगुहीय और द्विपार्श्व सममित होते हैं (उत्सर्जन ज्वाला कोशिकाओं से)। गोल कृमि कूटगुहीय होते हैं और इनमें पेशीय ग्रसनी के साथ पूर्ण पाचन तंत्र होता है।"
+  },
+  "arthropoda-mollusca": {
+    title: "ऐनेलिडा, आर्थ्रोपोडा व मोलस्का",
+    sub: "खंडीभवन • संधिपाद • कोमल कवचधारी जीव",
+    desc: "ऐनेलिडा में वलयी खंड और नेफ्रीडिया होते हैं। आर्थ्रोपोडा सबसे बड़ा संघ है जिसमें काइटिन कवच व जुड़े उपांग होते हैं। मोलस्का में कवच और रेडुला मिलता है।"
+  },
+  echinodermata: {
+    title: "शूलचर्मी संघ (Echinodermata)",
+    sub: "जल संवहन तंत्र व काँटेदार त्वचा",
+    desc: "इनका वयस्क अरीय सममित और लार्वा द्विपार्श्व सममित होता है। जल संवहन तंत्र गति, श्वसन और भोजन ग्रहण में मुख्य भूमिका निभाता है।"
+  },
+  chordata: {
+    title: "रज्जुकी व कशेरुकी (Chordata & Vertebrata)",
+    sub: "नोटोकॉर्ड • पृष्ठ तंत्रिका रज्जु • क्लोम दरारें",
+    desc: "रज्जुकी जीवों में नोटोकॉर्ड, पृष्ठ खोखली तंत्रिका रज्जु और ग्रसनी क्लोम दरारें पाई जाती हैं। कशेरुकी वर्ग में मछली, उभयचर, सरीसृप, पक्षी और स्तनधारी शामिल हैं।"
+  }
+};
+
+const svg = document.getElementById('main-svg');
+const infoTitle = document.getElementById('info-title');
+const infoSub = document.getElementById('info-sub');
+const infoDesc = document.getElementById('info-desc');
+
+function showDefaultInfo() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
+  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
+  infoDesc.textContent = "आरेख में जिस हिस्से को छुएंगे, उसकी जानकारी यहाँ आएगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
+}
+
+function focusPart(partId) {
+  const item = PART_DETAILS[partId];
+  if (!item) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  infoTitle.textContent = item.title;
+  infoSub.textContent = item.sub;
+  infoDesc.textContent = item.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    focusPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
+svg.addEventListener('click', showDefaultInfo);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
