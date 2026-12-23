@@ -1,59 +1,63 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ovule & Embryo Sac (बीजांड व भ्रूणकोष) - Interactive Diagram</title>
+<title>बीजांड की संरचना (Structure of Ovule) — 360° विस्तृत नोट्स व इंटरैक्टिव 2D आरेख</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px;
+    padding: 16px 14px 60px;
   }
   header {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1180px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
   }
-  header h1 { font-size: 20px; color: #38bdf8; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 { font-size: 22px; color: #4ade80; }
+  header p { font-size: 13.5px; color: #94a3b8; margin-top: 2px; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
+    padding: 8px 14px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
+    transition: all 0.2s ease;
   }
-  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn:hover { background: #334155; }
+  .btn.active { background: #15803d; border-color: #4ade80; color: #fff; }
+
   .diagram-card {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1180px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
+    padding: 12px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     overflow-x: auto;
   }
   svg {
     width: 100%;
     height: auto;
-    min-width: 780px;
+    min-width: 860px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
@@ -62,276 +66,519 @@
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
-  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
+  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-en { font-size: 11px; font-weight: 600; fill: #15803d; }
   .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
   .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
 
-  /* Highlight & Dim States */
-  svg.has-selection .organelle { opacity: 0.2; }
-  svg.has-selection .label-group { opacity: 0.35; }
+  svg.has-selection .organelle { opacity: 0.16; }
+  svg.has-selection .label-group { opacity: 0.24; }
   .organelle.highlighted {
     opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #0284c7);
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #15803d);
   }
   .label-group.highlighted { opacity: 1 !important; }
   .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
   .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-en { fill: #ea580c; }
-  .label-group.highlighted .label-hi { fill: #c2410c; }
+  .label-group.highlighted .label-hi { fill: #ea580c; }
+  .label-group.highlighted .label-en { fill: #c2410c; }
 
   .info-panel {
     width: 100%;
-    max-width: 1120px;
-    margin-top: 12px;
+    max-width: 1180px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
-    border-left: 5px solid #38bdf8;
+    border-left: 5px solid #4ade80;
     border-radius: 12px;
-    padding: 14px 18px;
+    padding: 16px 20px;
   }
-  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
-  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+  .info-panel h2 { font-size: 17px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14.5px; color: #e2e8f0; line-height: 1.7; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .notes-section h2 { font-size: 21px; color: #facc15; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .notes-section h3 { font-size: 17px; color: #4ade80; margin-top: 22px; margin-bottom: 9px; }
+  .notes-section h4 { font-size: 15px; color: #93c5fd; margin-top: 14px; margin-bottom: 6px; }
+  .notes-section p { font-size: 14.5px; color: #e2e8f0; line-height: 1.78; margin-bottom: 10px; }
+  .notes-section ul, .notes-section ol { padding-left: 22px; color: #e2e8f0; font-size: 14.5px; line-height: 1.78; margin-bottom: 10px; }
+  .notes-section li { margin-bottom: 7px; }
+
+  .analogy-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+  .trap-box {
+    margin-top: 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.72;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 12px 0 18px;
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 13.5px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid #334155;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  th { background: #15803d; color: #ffffff; font-weight: 700; }
+  tr:nth-child(even) td { background: #162033; }
+
+  .quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  .quiz-q { font-weight: 600; color: #f8fafc; margin-bottom: 7px; font-size: 14px; }
+  .quiz-ans { display: none; color: #4ade80; font-size: 13.8px; line-height: 1.65; padding-top: 7px; border-top: 1px dashed #334155; margin-top: 6px; }
+  .quiz-btn {
+    background: #15803d;
+    color: #fff;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .quiz-btn:hover { background: #16a34a; }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Ovule &amp; Embryo Sac (बीजांड व भ्रूणकोष) — Anatropous View</h1>
-    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+    <h1>बीजांड की संरचना (Structure of Ovule)</h1>
+    <p>प्रतिमुखी आवृतबीजी बीजांड (Anatropous Ovule) — किसी भी भाग पर छूकर पूरी जानकारी देखें</p>
   </div>
   <div class="btn-group">
-    <button id="clear-hl" class="btn">Show All</button>
-    <button id="toggle-labels" class="btn active">Labels: ON</button>
+    <button id="clear-hl" class="btn">सभी दिखाएँ</button>
+    <button id="toggle-labels" class="btn active">नाम: चालू</button>
   </div>
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="integOuter" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#86efac"/>
-        <stop offset="100%" stop-color="#16a34a"/>
-      </linearGradient>
-      <linearGradient id="integInner" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#bbf7d0"/>
-        <stop offset="100%" stop-color="#4ade80"/>
-      </linearGradient>
-      <radialGradient id="nucellusGrad" cx="50%" cy="50%" r="55%">
-        <stop offset="0%" stop-color="#fef9c3"/>
-        <stop offset="100%" stop-color="#fde047"/>
-      </radialGradient>
-      <radialGradient id="embryoGrad" cx="50%" cy="50%" r="55%">
-        <stop offset="0%" stop-color="#e0f2fe"/>
-        <stop offset="100%" stop-color="#7dd3fc"/>
-      </radialGradient>
-    </defs>
-
-    <!-- 1. Funicle (Stalk attached on left side going down) -->
+  <!-- प्रतिमुखी बीजांड (Anatropous Ovule) का इंटरैक्टिव 2D SVG आरेख -->
+  <svg id="main-svg" viewBox="0 0 1160 680" xmlns="http://www.w3.org/2000/svg">
     <g class="organelle" data-part="funicle">
-      <path d="M 380,490 C 375,380 390,260 445,195 C 475,160 515,148 545,148 L 545,180 C 515,180 485,190 462,218 C 420,270 412,380 416,490 Z"
-            fill="#15803d" stroke="#052e16" stroke-width="2.5"/>
+      <path d="M290,540 C340,540 375,495 395,435 L425,445 C400,520 355,568 290,568 Z" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
     </g>
-
-    <!-- 2. Outer Integument (leaving Micropyle gap at bottom) -->
-    <path class="organelle" data-part="integuments"
-      d="M 520,495 C 440,480 415,380 422,280 C 428,195 480,145 555,145 C 635,145 692,200 698,290 C 705,390 675,480 595,495
-         L 585,468 C 650,455 675,380 670,292 C 665,215 620,175 555,175 C 495,175 452,215 448,285 C 442,375 462,455 530,468 Z"
-      fill="url(#integOuter)" stroke="#14532d" stroke-width="2.5"/>
-
-    <!-- 3. Inner Integument -->
-    <path class="organelle" data-part="integuments"
-      d="M 530,468 C 462,455 445,375 452,288 C 458,218 498,178 555,178 C 618,178 662,220 666,294 C 672,380 648,455 585,468
-         L 578,448 C 630,438 648,372 644,296 C 640,235 605,198 555,198 C 508,198 475,235 470,292 C 465,368 482,438 536,448 Z"
-      fill="url(#integInner)" stroke="#15803d" stroke-width="2"/>
-
-    <!-- 4. Hilum (Junction between Funicle and Ovule body) -->
-    <ellipse class="organelle" data-part="hilum"
-      cx="436" cy="405" rx="18" ry="11" transform="rotate(-70 436 405)"
-      fill="#facc15" stroke="#854d0e" stroke-width="2"/>
-
-    <!-- 5. Chalaza (Basal part opposite Micropyle, top) -->
-    <path class="organelle" data-part="chalaza"
-      d="M 480,202 Q 555,165 630,202 L 615,222 Q 555,192 495,222 Z"
-      fill="#ca8a04" stroke="#713f12" stroke-width="2"/>
-
-    <!-- 6. Nucellus (Nutritive tissue surrounding Embryo Sac) -->
-    <path class="organelle" data-part="nucellus"
-      d="M 555,205 C 608,205 642,248 642,320 C 642,395 612,442 555,442 C 498,442 468,395 468,320 C 468,248 502,205 555,205 Z"
-      fill="url(#nucellusGrad)" stroke="#a16207" stroke-width="2"/>
-
-    <!-- 7. Micropyle (Small opening at bottom) -->
+    <g class="organelle" data-part="integuments">
+      <path d="M580,120 C725,120 825,215 825,340 C825,465 725,560 580,560 C465,560 390,485 380,375 L415,375 C425,465 488,525 580,525 C705,525 790,445 790,340 C790,235 705,155 580,155 C488,155 425,215 415,305 L380,305 C390,195 465,120 580,120 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/>
+      <path d="M580,155 C705,155 790,235 790,340 C790,445 705,525 580,525 C495,525 435,470 422,380 L452,380 C462,452 512,495 580,495 C685,495 760,425 760,340 C760,255 685,185 580,185 C512,185 462,228 452,300 L422,300 C435,210 495,155 580,155 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    </g>
+    <g class="organelle" data-part="hilum">
+      <ellipse cx="408" cy="435" rx="16" ry="11" fill="#fde047" stroke="#854d0e" stroke-width="2.2"/>
+    </g>
+    <g class="organelle" data-part="raphe">
+      <path d="M412,425 C418,325 452,185 570,138" fill="none" stroke="#15803d" stroke-width="4" stroke-dasharray="6 4"/>
+    </g>
+    <g class="organelle" data-part="chalaza">
+      <ellipse cx="742" cy="340" rx="22" ry="42" fill="#86efac" stroke="#166534" stroke-width="2.2"/>
+    </g>
+    <g class="organelle" data-part="nucellus">
+      <ellipse cx="585" cy="340" rx="145" ry="132" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+    </g>
     <g class="organelle" data-part="micropyle">
-      <rect x="536" y="452" width="38" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
-      <text x="555" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">↓ Entry of Pollen Tube</text>
+      <rect x="372" y="314" width="76" height="52" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>
     </g>
-
-    <!-- 8. Embryo Sac (7-celled, 8-nucleated center oval) -->
-    <ellipse class="organelle" data-part="embryosac"
-      cx="555" cy="328" rx="58" ry="96"
-      fill="url(#embryoGrad)" stroke="#0369a1" stroke-width="3"/>
-
-    <!-- 9. Antipodal Cells (3 cells at Chalazal end - TOP) -->
-    <g class="organelle" data-part="antipodals">
-      <circle cx="534" cy="264" r="14" fill="#c084fc" stroke="#581c87" stroke-width="2"/>
-      <circle cx="534" cy="264" r="4" fill="#3b0764"/>
-      <circle cx="555" cy="252" r="14" fill="#c084fc" stroke="#581c87" stroke-width="2"/>
-      <circle cx="555" cy="252" r="4" fill="#3b0764"/>
-      <circle cx="576" cy="264" r="14" fill="#c084fc" stroke="#581c87" stroke-width="2"/>
-      <circle cx="576" cy="264" r="4" fill="#3b0764"/>
+    <g class="organelle" data-part="embryo_sac">
+      <ellipse cx="585" cy="340" rx="92" ry="64" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+      <circle cx="655" cy="312" r="11" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.5"/>
+      <circle cx="660" cy="340" r="11" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.5"/>
+      <circle cx="655" cy="368" r="11" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.5"/>
+      <circle cx="582" cy="332" r="9" fill="#93c5fd" stroke="#1e40af" stroke-width="1.5"/>
+      <circle cx="596" cy="346" r="9" fill="#93c5fd" stroke="#1e40af" stroke-width="1.5"/>
     </g>
-
-    <!-- 10. Polar Nuclei / Central Cell (2 nuclei fused/paired in center) -->
-    <g class="organelle" data-part="polar">
-      <circle cx="545" cy="326" r="11" fill="#fb7185" stroke="#881337" stroke-width="2"/>
-      <circle cx="565" cy="326" r="11" fill="#fb7185" stroke="#881337" stroke-width="2"/>
+    <g class="organelle" data-part="egg_apparatus">
+      <circle cx="515" cy="318" r="12" fill="#67e8f9" stroke="#0e7490" stroke-width="1.6"/>
+      <circle cx="515" cy="362" r="12" fill="#67e8f9" stroke="#0e7490" stroke-width="1.6"/>
+      <circle cx="506" cy="340" r="14" fill="#f87171" stroke="#991b1b" stroke-width="2"/>
     </g>
-
-    <!-- 11. Egg Cell & Synergids (Egg Apparatus at Micropylar end - BOTTOM) -->
-    <g class="organelle" data-part="egg">
-      <!-- Left Synergid -->
-      <ellipse cx="530" cy="396" rx="14" ry="18" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
-      <circle cx="530" cy="398" r="4" fill="#14532d"/>
-      <!-- Right Synergid -->
-      <ellipse cx="580" cy="396" rx="14" ry="18" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
-      <circle cx="580" cy="398" r="4" fill="#14532d"/>
-      <!-- Center Egg Cell -->
-      <circle cx="555" cy="382" r="17" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
-      <circle cx="555" cy="382" r="5" fill="#713f12"/>
-    </g>
-
-    <!-- ================= LEADER LINES & LABELS ================= -->
     <g id="labels-layer">
-      <!-- LEFT SIDE -->
-      <!-- Chalaza -->
-      <g class="label-group" data-part="chalaza">
-        <polyline class="leader-line" points="512,188 300,115 245,115"/>
-        <circle class="leader-dot" cx="512" cy="188" r="3.5"/>
-        <text x="238" y="111" text-anchor="end" class="label-en">Chalaza</text>
-        <text x="238" y="126" text-anchor="end" class="label-hi">निभाग (चैलाज़ा)</text>
-      </g>
-      <!-- Funicle -->
-      <g class="label-group" data-part="funicle">
-        <polyline class="leader-line" points="402,285 280,225 245,225"/>
-        <circle class="leader-dot" cx="402" cy="285" r="3.5"/>
-        <text x="238" y="221" text-anchor="end" class="label-en">Funicle</text>
-        <text x="238" y="236" text-anchor="end" class="label-hi">बीजांडवृंत (डंठल)</text>
-      </g>
-      <!-- Hilum -->
-      <g class="label-group" data-part="hilum">
-        <polyline class="leader-line" points="424,405 280,355 245,355"/>
-        <circle class="leader-dot" cx="424" cy="405" r="3.5"/>
-        <text x="238" y="351" text-anchor="end" class="label-en">Hilum</text>
-        <text x="238" y="366" text-anchor="end" class="label-hi">नाभिका (हाइलम)</text>
-      </g>
-      <!-- Micropyle -->
       <g class="label-group" data-part="micropyle">
-        <polyline class="leader-line" points="536,482 280,482 245,482"/>
-        <circle class="leader-dot" cx="536" cy="482" r="3.5"/>
-        <text x="238" y="478" text-anchor="end" class="label-en">Micropyle</text>
-        <text x="238" y="493" text-anchor="end" class="label-hi">बीजांडद्वार</text>
+        <polyline class="leader-line" points="385,340 220,170 185,170"/>
+        <circle class="leader-dot" cx="385" cy="340" r="3.5"/>
+        <text x="177" y="166" text-anchor="end" class="label-hi">बीजांडद्वार (प्रवेश छिद्र)</text>
+        <text x="177" y="181" text-anchor="end" class="label-en">Micropyle</text>
       </g>
-
-      <!-- RIGHT SIDE -->
-      <!-- Integuments -->
       <g class="label-group" data-part="integuments">
-        <polyline class="leader-line" points="658,200 795,120 845,120"/>
-        <circle class="leader-dot" cx="658" cy="200" r="3.5"/>
-        <text x="852" y="116" text-anchor="start" class="label-en">Integuments (Outer &amp; Inner)</text>
-        <text x="852" y="131" text-anchor="start" class="label-hi">अध्यावरण (बाहरी व आंतरिक)</text>
+        <polyline class="leader-line" points="455,220 220,290 185,290"/>
+        <circle class="leader-dot" cx="455" cy="220" r="3.5"/>
+        <text x="177" y="286" text-anchor="end" class="label-hi">अध्यावरण (बाहरी व भीतरी)</text>
+        <text x="177" y="301" text-anchor="end" class="label-en">Integuments</text>
       </g>
-      <!-- Nucellus -->
+      <g class="label-group" data-part="hilum">
+        <polyline class="leader-line" points="408,435 220,415 185,415"/>
+        <circle class="leader-dot" cx="408" cy="435" r="3.5"/>
+        <text x="177" y="411" text-anchor="end" class="label-hi">नाभिका (जुड़ाव बिंदु)</text>
+        <text x="177" y="426" text-anchor="end" class="label-en">Hilum</text>
+      </g>
+      <g class="label-group" data-part="funicle">
+        <polyline class="leader-line" points="335,548 220,535 185,535"/>
+        <circle class="leader-dot" cx="335" cy="548" r="3.5"/>
+        <text x="177" y="531" text-anchor="end" class="label-hi">बीजांडवृंत (डंठल)</text>
+        <text x="177" y="546" text-anchor="end" class="label-en">Funicle</text>
+      </g>
+      <g class="label-group" data-part="raphe">
+        <polyline class="leader-line" points="485,172 910,145 945,145"/>
+        <circle class="leader-dot" cx="485" cy="172" r="3.5"/>
+        <text x="953" y="141" text-anchor="start" class="label-hi">रैफी (संवहनी कटक)</text>
+        <text x="953" y="156" text-anchor="start" class="label-en">Raphe</text>
+      </g>
       <g class="label-group" data-part="nucellus">
-        <polyline class="leader-line" points="622,250 795,215 845,215"/>
-        <circle class="leader-dot" cx="622" cy="250" r="3.5"/>
-        <text x="852" y="211" text-anchor="start" class="label-en">Nucellus</text>
-        <text x="852" y="226" text-anchor="start" class="label-hi">बीजांडकाय (पोषक ऊतक)</text>
+        <polyline class="leader-line" points="665,245 910,255 945,255"/>
+        <circle class="leader-dot" cx="665" cy="245" r="3.5"/>
+        <text x="953" y="251" text-anchor="start" class="label-hi">बीजांडकाय (पोषक ऊतक)</text>
+        <text x="953" y="266" text-anchor="start" class="label-en">Nucellus</text>
       </g>
-      <!-- Antipodal Cells -->
-      <g class="label-group" data-part="antipodals">
-        <polyline class="leader-line" points="588,262 795,295 845,295"/>
-        <circle class="leader-dot" cx="588" cy="262" r="3.5"/>
-        <text x="852" y="291" text-anchor="start" class="label-en">Antipodal Cells (3)</text>
-        <text x="852" y="306" text-anchor="start" class="label-hi">प्रतिव्यासांत कोशिकाएँ</text>
+      <g class="label-group" data-part="chalaza">
+        <polyline class="leader-line" points="755,340 910,365 945,365"/>
+        <circle class="leader-dot" cx="755" cy="340" r="3.5"/>
+        <text x="953" y="361" text-anchor="start" class="label-hi">निभाग (आधार सिरा)</text>
+        <text x="953" y="376" text-anchor="start" class="label-en">Chalaza</text>
       </g>
-      <!-- Polar Nuclei -->
-      <g class="label-group" data-part="polar">
-        <polyline class="leader-line" points="576,326 795,375 845,375"/>
-        <circle class="leader-dot" cx="576" cy="326" r="3.5"/>
-        <text x="852" y="371" text-anchor="start" class="label-en">Polar Nuclei (2)</text>
-        <text x="852" y="386" text-anchor="start" class="label-hi">ध्रुवीय केंद्रक (केंद्रीय कोशिका)</text>
+      <g class="label-group" data-part="embryo_sac">
+        <polyline class="leader-line" points="658,340 910,465 945,465"/>
+        <circle class="leader-dot" cx="658" cy="340" r="3.5"/>
+        <text x="953" y="461" text-anchor="start" class="label-hi">भ्रूणकोष (7-कोशिकीय, 8-केंद्रकीय)</text>
+        <text x="953" y="476" text-anchor="start" class="label-en">Embryo Sac</text>
       </g>
-      <!-- Embryo Sac -->
-      <g class="label-group" data-part="embryosac">
-        <polyline class="leader-line" points="612,358 795,445 845,445"/>
-        <circle class="leader-dot" cx="612" cy="358" r="3.5"/>
-        <text x="852" y="441" text-anchor="start" class="label-en">Embryo Sac (7-Celled, 8-Nucleate)</text>
-        <text x="852" y="456" text-anchor="start" class="label-hi">भ्रूणकोष</text>
-      </g>
-      <!-- Egg Cell & Synergids -->
-      <g class="label-group" data-part="egg">
-        <polyline class="leader-line" points="592,402 795,525 845,525"/>
-        <circle class="leader-dot" cx="592" cy="402" r="3.5"/>
-        <text x="852" y="521" text-anchor="start" class="label-en">Egg Cell &amp; Synergids (Egg Apparatus)</text>
-        <text x="852" y="536" text-anchor="start" class="label-hi">अंड कोशिका व सहायक कोशिकाएँ</text>
+      <g class="label-group" data-part="egg_apparatus">
+        <polyline class="leader-line" points="506,340 910,555 945,555"/>
+        <circle class="leader-dot" cx="506" cy="340" r="3.5"/>
+        <text x="953" y="551" text-anchor="start" class="label-hi">अंड समुच्चय (अंड + 2 सहायक)</text>
+        <text x="953" y="566" text-anchor="start" class="label-en">Egg Apparatus</text>
       </g>
     </g>
   </svg>
 </div>
 
 <div class="info-panel" id="info-panel">
-  <h2 id="info-en">Tap any name or part above</h2>
-  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
-  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.</p>
+  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">चयनित भाग का विस्तृत विवरण यहाँ दिखाई देगा</div>
+  <p id="info-desc">आरेख में जिस हिस्से को छुएंगे, केवल वही चमकदार रहेगा और नीचे सिर्फ़ उसी की जानकारी खुलेगी।</p>
 </div>
 
+<section class="notes-section">
+  <h2>बीजांड की संरचना (Ovule Structure) — 360° विस्तृत कक्षा नोट्स</h2>
+
+  <h3>1. बीजांड की ज़रूरत क्यों पड़ी? (Concept &amp; Story)</h3>
+  <p>पौधों के पुष्प में अंडाशय (Ovary) के भीतर एक या अनेक छोटे-छोटे अंडाकार पिंड होते हैं—इन्हें ही <strong>बीजांड (Ovule)</strong> कहते हैं। विज्ञान की भाषा में इसे <strong>गुरुबीजांडधानी (Megasporangium)</strong> कहा जाता है, क्योंकि इसी के भीतर मादा युग्मक (अंड कोशिका) बनता है और निषेचन के बाद यही <strong>बीज (Seed)</strong> बन जाता है।</p>
+  <div class="analogy-box">
+    <strong>आसान उदाहरण से समझो — बीजांड को 'सुरक्षित तिजोरी' क्यों कहते हैं?</strong><br>
+    जैसे किसी घर के अंदर सबसे कीमती चीज़ तिजोरी में रखी जाती है, ठीक वैसे ही पौधे की अगली पीढ़ी (भविष्य का नन्हा पौधा / भ्रूण) जिस सुरक्षित तिजोरी में बनती है, वही <strong>बीजांड</strong> है। इसकी बाहरी दीवारें (अध्यावरण) इसे सूखने, गर्मी और कीड़ों से बचाती हैं; अंदर भरा ऊतक (बीजांडकाय) इसे खाना खिलाता है; और नीचे लगा डंठल (बीजांडवृंत) पूरे पौधे से पानी व पोषण लाकर देता है।
+  </div>
+
+  <h3>2. प्रतिमुखी बीजांड (Anatropous Ovule) के हर भाग की पूरी संरचना और कार्य</h3>
+  <ul>
+    <li><strong>बीजांडवृंत (Funicle):</strong> यह वह पतला डंठल है जिससे बीजांड, अंडाशय की भीतरी दीवार (बीजांडासन / Placenta) से चिपका रहता है। इसमें संवहनी ऊतक (जाइलम व फ्लोएम) होते हैं, इसलिए यही बीजांड की <em>'भोजन व पानी की सप्लाई लाइन'</em> है।</li>
+    <li><strong>नाभिका (Hilum):</strong> वह ठीक बिंदु जहाँ बीजांडवृंत (डंठल) और बीजांड का मुख्य शरीर आपस में जुड़ते हैं। जब मटर या चना पककर सूख जाता है, तो दाने पर एक छोटा-सा काला/सफ़ेद निशान दिखता है—वही नाभिका (Hilum) है।</li>
+    <li><strong>रैफी (Raphe):</strong> प्रतिमुखी (उल्टे मुड़े हुए) बीजांड में बीजांडवृंत मुड़कर बीजांड के शरीर से एक तरफ़ चिपक जाता है। इस चिपकाव से बनी उभरी हुई लकीर या संवहनी कटक को ही <strong>रैफी</strong> कहते हैं।</li>
+    <li><strong>अध्यावरण (Integuments — सुरक्षा कवच):</strong> अधिकांश आवृतबीजी (Angiosperms) पौधों के बीजांड में <strong>दो सुरक्षात्मक परतें</strong> (बाहरी और भीतरी अध्यावरण) होती हैं—ऐसे बीजांड को <strong>द्विअध्यावरणी (Bitegmic)</strong> कहते हैं। निषेचन के बाद बाहरी अध्यावरण सख़्त छिलका <strong>टेस्टा (Testa)</strong> और भीतरी अध्यावरण पतली झिल्ली <strong>टेगमेन (Tegmen)</strong> बनता है।</li>
+    <li><strong>बीजांडद्वार (Micropyle — छोटा दरवाज़ा):</strong> अध्यावरण पूरे बीजांड को ढँक लेते हैं, पर एक सिरे पर छोटा-सा खुला रास्ता छोड़ देते हैं—यही <strong>बीजांडद्वार</strong> है। इसके दो बड़े काम हैं: (1) निषेचन के समय परागनलिका का प्रवेश रास्ता देना, और (2) बीज अंकुरण (Germination) के समय मिट्टी से पानी व हवा को अंदर आने देना।</li>
+    <li><strong>निभाग (Chalaza — आधार क्षेत्र):</strong> बीजांडद्वार के ठीक उल्टे सिरे पर स्थित आधारीय भाग जहाँ बीजांडवृंत, अध्यावरण और बीजांडकाय आपस में मिलते हैं।</li>
+    <li><strong>बीजांडकाय (Nucellus — पोषण भंडार):</strong> अध्यावरणों के भीतर भरा हुआ मृदूतकीय (Parenchymatous) कोशिकाओं का विशाल ऊतक। इसमें स्टार्च व अन्य पोषक तत्व जमा रहते हैं जो बढ़ते हुए भ्रूणकोष को खाना देते हैं। <em>अपवाद:</em> अधिकांश पौधों में यह खर्च हो जाता है, पर <strong>काली मिर्च (Black Pepper) और चुकंदर (Beet)</strong> के बीज में यह पतली परत के रूप में बचा रह जाता है—जिसे <strong>परिभ्रूणपोष (Perisperm)</strong> कहते हैं।</li>
+    <li><strong>भ्रूणकोष (Embryo Sac — मादा युग्मकोद्भिद):</strong> बीजांडकाय के ठीक बीच में स्थित थैली जैसी संरचना। एक सामान्य आवृतबीजी (पॉलीगोनम प्रकार) में यह <strong>7-कोशिकीय और 8-केंद्रकीय (7-celled, 8-nucleate)</strong> होता है।</li>
+  </ul>
+
+  <h4>7-कोशिकीय और 8-केंद्रकीय की पूरी गणित (SSC का सबसे ज़रूरी तर्क):</h4>
+  <ol>
+    <li><strong>बीजांडद्वारी छोर पर (अंड समुच्चय = 3 कोशिकाएँ, 3 केंद्रक):</strong> बीच में 1 बड़ी <strong>अंड कोशिका (Egg cell)</strong> जो नर युग्मक से मिलकर भ्रूण बनाती है, और उसके दोनों तरफ़ 2 <strong>सहायक कोशिकाएँ (Synergids)</strong>। सहायक कोशिकाओं में <strong>तंतुमय उपकरण (Filiform apparatus)</strong> होता है जो परागनलिका को सही दिशा में खींचकर अंदर लाता है।</li>
+    <li><strong>निभागीय छोर पर (प्रतिमुख कोशिकाएँ = 3 कोशिकाएँ, 3 केंद्रक):</strong> तीन कोशिकाएँ (Antipodal cells) जो आधार की ओर होती हैं और पोषण में मदद करके बाद में नष्ट हो जाती हैं।</li>
+    <li><strong>बीच में (केंद्रीय कोशिका = 1 कोशिका, 2 केंद्रक):</strong> एक सबसे बड़ी केंद्रीय कोशिका (Central cell) जिसके अंदर <strong>2 ध्रुवीय केंद्रक (Polar nuclei)</strong> होते हैं। ये दोनों मिलकर <strong>द्वितीयक केंद्रक (2n)</strong> बनाते हैं।</li>
+    <li><strong>कुल योग:</strong> 3 + 3 + 1 = <strong>7 कोशिकाएँ</strong>, और 3 + 3 + 2 = <strong>8 केंद्रक</strong>।</li>
+  </ol>
+
+  <h3>3. बीजांड के सभी 6 प्रमुख प्रकार (Types of Ovules)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>बीजांड का प्रकार</th>
+          <th>आकृति व मुड़ने का कोण</th>
+          <th>मुख्य पहचान (Exam Keyword)</th>
+          <th>उदाहरण</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ऋजु / सीधा (Orthotropous)</strong></td>
+          <td>0° (बिल्कुल सीधा)</td>
+          <td>बीजांडवृंत, निभाग और बीजांडद्वार तीनों एक ही सीधी रेखा में।</td>
+          <td>पान (Piper), काली मिर्च, पॉलीगोनम, साइकस</td>
+        </tr>
+        <tr>
+          <td><strong>प्रतिमुखी (Anatropous)</strong></td>
+          <td>180° (पूरी तरह उल्टा)</td>
+          <td><strong>82% से अधिक आवृतबीजी</strong> पौधों में पाया जाता है; बीजांडद्वार, नाभिका के ठीक पास आ जाता है।</td>
+          <td>मटर, चना, सेम, सूरजमुखी</td>
+        </tr>
+        <tr>
+          <td><strong>अनुप्रस्थ (Hemianatropous)</strong></td>
+          <td>90° (समकोण पर)</td>
+          <td>बीजांड शरीर बीजांडवृंत से आड़े (90°) रखा होता है।</td>
+          <td>रैननकुलस (Ranunculus), प्रिम्युला</td>
+        </tr>
+        <tr>
+          <td><strong>वक्र (Campylotropous)</strong></td>
+          <td>हल्का मुड़ा हुआ</td>
+          <td>बीजांड और भ्रूणकोष दोनों थोड़ा वक्र (हल्का टेढ़ा)।</td>
+          <td>सरसों (ब्रेसिकेसी), मूली, गोभी</td>
+        </tr>
+        <tr>
+          <td><strong>अर्ध-वक्र (Amphitropous)</strong></td>
+          <td>ज़्यादा मुड़ा हुआ</td>
+          <td>बीजांड इतना मुड़ता है कि <strong>भ्रूणकोष घोड़े की नाल (Horseshoe-shaped)</strong> जैसा हो जाता है।</td>
+          <td>पोस्त (Papaver), लमना (Lemna)</td>
+        </tr>
+        <tr>
+          <td><strong>कुंडलित (Circinotropous)</strong></td>
+          <td>360° (पूरा गोल घूमकर)</td>
+          <td>बीजांडवृंत बहुत लंबा होकर बीजांड को पूरा एक चक्कर घेर लेता है।</td>
+          <td>नागफनी (Opuntia / Cactus)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. परागनलिका के बीजांड में प्रवेश के 3 रास्ते (Entry of Pollen Tube)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>प्रवेश का तरीका</th>
+          <th>प्रवेश का रास्ता</th>
+          <th>उदाहरण</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>बीजांडद्वारी प्रवेश (Porogamy)</strong></td>
+          <td>परागनलिका <strong>बीजांडद्वार (Micropyle)</strong> से अंदर जाती है — सबसे सामान्य तरीका।</td>
+          <td>अधिकांश आवृतबीजी (लिली, मटर)</td>
+        </tr>
+        <tr>
+          <td><strong>निभागीय प्रवेश (Chalazogamy)</strong></td>
+          <td>परागनलिका <strong>निभाग (Chalaza)</strong> से अंदर जाती है।</td>
+          <td>कैजुएराइना (Casuarina), अखरोट</td>
+        </tr>
+        <tr>
+          <td><strong>अध्यावरणी प्रवेश (Mesogamy)</strong></td>
+          <td>परागनलिका <strong>अध्यावरण (Integuments)</strong> या बीजांडवृंत को भेदकर जाती है।</td>
+          <td>कद्दू (Cucurbita), पॉपुलस</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5. निषेचन के बाद क्या किसमें बदलता है? (Post-Fertilization Fate)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>निषेचन से पूर्व (पुष्प/बीजांड में)</th>
+          <th>निषेचन के बाद (फल/बीज में)</th>
+          <th>गुणिता (Ploidy)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>अंडाशय (Ovary)</strong></td><td>फल (Fruit)</td><td>2n</td></tr>
+        <tr><td><strong>अंडाशय भित्ति (Ovary wall)</strong></td><td>फलभित्ति (Pericarp)</td><td>2n</td></tr>
+        <tr><td><strong>बीजांड (Ovule)</strong></td><td>बीज (Seed)</td><td>2n</td></tr>
+        <tr><td><strong>बाहरी अध्यावरण</strong></td><td>बाहरी बीज चोल — टेस्टा (Testa)</td><td>2n</td></tr>
+        <tr><td><strong>भीतरी अध्यावरण</strong></td><td>भीतरी बीज चोल — टैगमेन (Tegmen)</td><td>2n</td></tr>
+        <tr><td><strong>बीजांडद्वार (Micropyle)</strong></td><td>बीजद्वार (जल व गैस प्रवेश हेतु)</td><td>—</td></tr>
+        <tr><td><strong>अंड कोशिका + पहला नर युग्मक</strong></td><td>युग्मनज (Zygote) → भ्रूण (Embryo)</td><td>2n</td></tr>
+        <tr><td><strong>द्वितीयक केंद्रक + दूसरा नर युग्मक</strong></td><td>भ्रूणपोष (Endosperm — पोषक ऊतक)</td><td><strong>3n (आवृतबीजी)</strong></td></tr>
+        <tr><td><strong>बचा हुआ बीजांडकाय (Nucellus)</strong></td><td>परिभ्रूणपोष (Perisperm)</td><td>2n</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6. भ्रूणपोष बनाम परिभ्रूणपोष (Endosperm vs Perisperm)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>विशेषता</th>
+          <th>भ्रूणपोष (Endosperm)</th>
+          <th>परिभ्रूणपोष (Perisperm)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>उत्पत्ति</strong></td><td>त्रिसंलयन (Triple fusion) के बाद केंद्रीय कोशिका से।</td><td>बीजांडकाय (Nucellus) के बचे हुए हिस्से से।</td></tr>
+        <tr><td><strong>गुणिता (Ploidy)</strong></td><td>आवृतबीजियों में <strong>त्रिगुणित (3n)</strong>।</td><td><strong>द्विगुणित (2n)</strong>।</td></tr>
+        <tr><td><strong>उदाहरण</strong></td><td>नारियल का पानी व गूदा, गेहूँ, मक्का, अरंडी।</td><td>काली मिर्च, चुकंदर, कॉफ़ी।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="trap-box">
+    <strong>परीक्षा में फँसाने वाले सबसे बड़े बिंदु (Exam Traps):</strong>
+    <ul>
+      <li><strong>अंडाशय vs बीजांड:</strong> फल = अंडाशय से बनता है, बीज = बीजांड से बनता है।</li>
+      <li><strong>अनावृतबीजी vs आवृतबीजी भ्रूणपोष:</strong> अनावृतबीजी (Gymnosperms, जैसे पाइनस) में भ्रूणपोष <strong>अगुणित (n)</strong> होता है और निषेचन से पहले बनता है; जबकि आवृतबीजी (Angiosperms) में यह <strong>त्रिगुणित (3n)</strong> होता है और निषेचन के बाद बनता है।</li>
+      <li><strong>एयरिल (Aril):</strong> लीची (Litchi) का खाया जाने वाला मीठा, मांसल सफ़ेद भाग असल में बीजांडवृंत से बढ़ा हुआ तीसरा आवरण यानी <strong>एयरिल (Aril)</strong> है!</li>
+      <li><strong>कैरंकल (Caruncle):</strong> अरंडी (Castor) के बीज के बीजांडद्वार पर दिखने वाली सफ़ेद मांसल वृद्धि को कैरंकल कहते हैं।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (Click-to-Reveal Quiz)</h3>
+  <div class="quiz-item">
+    <div class="quiz-q">प्रश्न 1: आवृतबीजी पौधों में सामान्य परिपक्व भ्रूणकोष (Embryo sac) की संरचना कैसी होती है?</div>
+    <button class="quiz-btn" onclick="toggleAns(this)">उत्तर देखें</button>
+    <div class="quiz-ans"><strong>7-कोशिकीय और 8-केंद्रकीय (7-celled, 8-nucleate)</strong> — 3 अंड समुच्चय + 3 प्रतिमुख कोशिकाएँ + 1 केंद्रीय कोशिका (2 ध्रुवीय केंद्रक)।</div>
+  </div>
+  <div class="quiz-item">
+    <div class="quiz-q">प्रश्न 2: 80% से अधिक आवृतबीजी पौधों में किस प्रकार का बीजांड पाया जाता है?</div>
+    <button class="quiz-btn" onclick="toggleAns(this)">उत्तर देखें</button>
+    <div class="quiz-ans"><strong>प्रतिमुखी बीजांड (Anatropous ovule)</strong>, जो 180° उल्टा मुड़ा होता है।</div>
+  </div>
+  <div class="quiz-item">
+    <div class="quiz-q">प्रश्न 3: काली मिर्च और चुकंदर के बीज में बचा हुआ बीजांडकाय (Nucellus) क्या कहलाता है?</div>
+    <button class="quiz-btn" onclick="toggleAns(this)">उत्तर देखें</button>
+    <div class="quiz-ans"><strong>परिभ्रूणपोष (Perisperm)</strong> — इसकी गुणिता द्विगुणित (2n) होती है।</div>
+  </div>
+  <div class="quiz-item">
+    <div class="quiz-q">प्रश्न 4: किस प्रकार के बीजांड में भ्रूणकोष घोड़े की नाल (Horseshoe-shaped) जैसा मुड़ जाता है?</div>
+    <button class="quiz-btn" onclick="toggleAns(this)">उत्तर देखें</button>
+    <div class="quiz-ans"><strong>अर्ध-वक्र बीजांड (Amphitropous ovule)</strong> — उदाहरण: पोस्त (Papaver), लमना।</div>
+  </div>
+  <div class="quiz-item">
+    <div class="quiz-q">प्रश्न 5: परागनलिका का निभाग (Chalaza) से प्रवेश क्या कहलाता है और इसका एक उदाहरण दें?</div>
+    <button class="quiz-btn" onclick="toggleAns(this)">उत्तर देखें</button>
+    <div class="quiz-ans"><strong>निभागीय प्रवेश (Chalazogamy)</strong> — उदाहरण: कैजुएराइना (Casuarina) और अखरोट।</div>
+  </div>
+  <div class="quiz-item">
+    <div class="quiz-q">प्रश्न 6: लीची (Litchi) का कौन-सा भाग खाया जाता है?</div>
+    <button class="quiz-btn" onclick="toggleAns(this)">उत्तर देखें</button>
+    <div class="quiz-ans"><strong>मांसल एयरिल (Fleshy Aril)</strong> — यह बीजांड के चारों ओर बना विशेष तीसरा आवरण होता है।</div>
+  </div>
+</section>
+
 <script>
-const INFO = {
-  funicle: { en: "Funicle", hi: "बीजांडवृंत (डंठल)", desc: "Wo danthal jo ovule ko ovary ke placenta se jodkar rakhta hai." },
-  hilum: { en: "Hilum", hi: "नाभिका (हाइलम)", desc: "Wo jagah jahan Funicle aur ovule ka mukhya shareer aapas mein judte hain." },
-  chalaza: { en: "Chalaza", hi: "निभाग (चैलाज़ा)", desc: "Ovule ka basal hissa jo Micropyle ke theek opposite hota hai." },
-  integuments: { en: "Integuments (Outer & Inner)", hi: "अध्यावरण (बाहरी व आंतरिक)", desc: "Protective layers jo ovule ko ghere rakhti hain. Fertilization ke baad yahi seed coat (बीजावरण) ban jati hain." },
-  micropyle: { en: "Micropyle", hi: "बीजांडद्वार", desc: "Integuments ke beech ka chhota khula rasta—yahin se Pollen Tube embryo sac mein enter karti hai." },
-  nucellus: { en: "Nucellus", hi: "बीजांडकाय", desc: "Parenchyma cells se bana nutritive tissue jo embryo sac ko poshan (nutrition) deta hai." },
-  embryosac: { en: "Embryo Sac (Female Gametophyte)", hi: "भ्रूणकोष", desc: "Mature embryo sac generally 7-celled aur 8-nucleated hota hai." },
-  antipodals: { en: "Antipodal Cells (3)", hi: "प्रतिव्यासांत कोशिकाएँ", desc: "Chalazal end par sthit teen cells jo embryo sac ko nutrition dene mein madad karti hain." },
-  polar: { en: "Polar Nuclei (Central Cell)", hi: "ध्रुवीय केंद्रक", desc: "Center mein maujood 2 nuclei jo male gamete ke saath fuse hokar Endosperm (भ्रूणपोष) banate hain (Triple Fusion)." },
-  egg: { en: "Egg Cell & Synergids (Egg Apparatus)", hi: "अंड कोशिका व सहायक कोशिकाएँ", desc: "Micropylar end par sthit 1 Egg Cell (male gamete se milkar Zygote banata hai) aur 2 Synergids (pollen tube ko guide karti hain)." }
+// प्रत्येक भाग का विस्तृत हिंदी विवरण
+const PART_DETAILS = {
+  funicle: {
+    title: "बीजांडवृंत (Funicle)",
+    sub: "डंठल • पोषण व जल की आपूर्ति लाइन",
+    desc: "यह पतला डंठल बीजांड को अंडाशय के बीजांडासन (Placenta) से जोड़ता है। इसके संवहनी बंडल ही पूरे पौधे से पानी व भोजन लाकर बीजांड को देते हैं।"
+  },
+  hilum: {
+    title: "नाभिका (Hilum)",
+    sub: "बीजांडवृंत और बीजांड शरीर का संधि-बिंदु",
+    desc: "वह स्थान जहाँ बीजांडवृंत बीजांड के मुख्य शरीर से जुड़ता है। सूखे बीज (जैसे चना, मटर) पर यह एक छोटे निशान के रूप में साफ़ दिखता है।"
+  },
+  raphe: {
+    title: "रैफी (Raphe)",
+    sub: "प्रतिमुखी बीजांड की उभरी संवहनी कटक",
+    desc: "180° उल्टा मुड़ने के कारण प्रतिमुखी बीजांड में बीजांडवृंत बीजांड शरीर से चिपक जाता है। इस जुड़ाव से बनी रेखा ही रैफी कहलाती है।"
+  },
+  integuments: {
+    title: "अध्यावरण (Integuments)",
+    sub: "बाहरी व भीतरी सुरक्षात्मक कवच",
+    desc: "ये कोमल बीजांडकाय और भ्रूणकोष की रक्षा करते हैं। निषेचन के बाद बाहरी अध्यावरण 'टेस्टा' और भीतरी अध्यावरण 'टेगमेन' (बीज चोल) बन जाते हैं।"
+  },
+  micropyle: {
+    title: "बीजांडद्वार (Micropyle)",
+    sub: "अध्यावरणों के सिरे पर छूटा प्रवेश छिद्र",
+    desc: "परागनलिका अधिकांशतः इसी रास्ते से अंदर प्रवेश करती है। बीज बनने पर यही 'बीजद्वार' बनकर अंकुरण के समय जल व ऑक्सीजन को अंदर आने देता है।"
+  },
+  chalaza: {
+    title: "निभाग (Chalaza)",
+    sub: "बीजांडद्वार के विपरीत आधारीय क्षेत्र",
+    desc: "यह बीजांड का आधार सिरा है जहाँ बीजांडवृंत, अध्यावरण और बीजांडकाय आपस में मिलते हैं। कैजुएराइना में परागनलिका यहीं से घुसती है (Chalazogamy)।"
+  },
+  nucellus: {
+    title: "बीजांडकाय (Nucellus)",
+    sub: "पोषक मृदूतकीय (Parenchymatous) ऊतक",
+    desc: "अध्यावरणों के भीतर स्थित भोजन से भरा ऊतक, जो बढ़ते हुए भ्रूणकोष का पोषण करता है। काली मिर्च व चुकंदर में यह 'परिभ्रूणपोष' (2n) बनकर बचा रहता है।"
+  },
+  embryo_sac: {
+    title: "भ्रूणकोष (Embryo Sac)",
+    sub: "मादा युग्मकोद्भिद • 7-कोशिकीय, 8-केंद्रकीय",
+    desc: "इसमें अंड समुच्चय (3 कोशिकाएँ), प्रतिमुख कोशिकाएँ (3) और मध्य में 2 ध्रुवीय केंद्रकों वाली 1 केंद्रीय कोशिका होती है। द्विनिषेचन यहीं होता है।"
+  },
+  egg_apparatus: {
+    title: "अंड समुच्चय (Egg Apparatus)",
+    sub: "1 अंड कोशिका + 2 सहायक कोशिकाएँ (Synergids)",
+    desc: "अंड कोशिका नर युग्मक से मिलकर युग्मनज (भ्रूण) बनाती है। सहायक कोशिकाओं का तंतुमय उपकरण परागनलिका को रास्ता दिखाता है।"
+  }
 };
 
 const svg = document.getElementById('main-svg');
+const infoTitle = document.getElementById('info-title');
+const infoSub = document.getElementById('info-sub');
+const infoDesc = document.getElementById('info-desc');
 
-function clearHighlight() {
+function showDefaultInfo() {
   svg.classList.remove('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.getElementById('info-en').textContent = "Tap any name or part above";
-  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
-  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.";
+  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
+  infoSub.textContent = "चयनित भाग का विस्तृत विवरण यहाँ दिखाई देगा";
+  infoDesc.textContent = "आरेख में जिस हिस्से को छुएंगे, केवल वही चमकदार रहेगा और नीचे सिर्फ़ उसी की जानकारी खुलेगी।";
 }
 
-function selectPart(partId) {
-  const data = INFO[partId];
-  if (!data) return;
+function focusPart(partId) {
+  const item = PART_DETAILS[partId];
+  if (!item) return;
   svg.classList.add('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
   document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  document.getElementById('info-en').textContent = data.en;
-  document.getElementById('info-hi').textContent = data.hi;
-  document.getElementById('info-desc').textContent = data.desc;
+  infoTitle.textContent = item.title;
+  infoSub.textContent = item.sub;
+  infoDesc.textContent = item.desc;
 }
 
 document.querySelectorAll('[data-part]').forEach(el => {
   el.addEventListener('click', (e) => {
     e.stopPropagation();
-    selectPart(el.dataset.part);
+    focusPart(el.dataset.part);
   });
 });
 
-document.getElementById('clear-hl').addEventListener('click', clearHighlight);
-svg.addEventListener('click', clearHighlight);
+document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
+svg.addEventListener('click', showDefaultInfo);
 
 const toggleBtn = document.getElementById('toggle-labels');
 const labelsLayer = document.getElementById('labels-layer');
@@ -339,9 +586,17 @@ let labelsOn = true;
 toggleBtn.addEventListener('click', () => {
   labelsOn = !labelsOn;
   labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
   toggleBtn.classList.toggle('active', labelsOn);
 });
+
+function toggleAns(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.style.display === 'block';
+  ans.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? 'उत्तर देखें' : 'उत्तर छिपाएँ';
+}
 </script>
 </body>
 </html>
+```
