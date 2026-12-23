@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>मानव हृदय (Human Heart) (Human Heart) — इंटरैक्टिव 2D आरेख व हिंदी कक्षा नोट्स</title>
+<title>मानव हृदय (Human Heart) (Human Heart) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -92,7 +92,7 @@
   }
   .info-panel h2 { font-size: 16.5px; color: #f87171; margin-bottom: 4px; }
   .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
 
   .notes-section {
     width: 100%;
@@ -105,9 +105,9 @@
   }
   .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
   .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
-  .notes-section li { margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
+  .notes-section li { margin-bottom: 7px; }
   .trap-box {
     margin-top: 14px;
     background: #0f172a;
@@ -117,7 +117,7 @@
     padding: 12px 15px;
     font-size: 13.5px;
     color: #cbd5e1;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 </style>
 </head>
@@ -126,7 +126,7 @@
 <header>
   <div>
     <h1>मानव हृदय (Human Heart) (Human Heart)</h1>
-    <p>दायाँ व बायाँ आलिंद, दायाँ व बायाँ निलय, महाधमनी, महाशिराएँ, फुफ्फुसीय वाहिकाएँ व सेप्टम — किसी भी भाग पर छूकर देखें</p>
+    <p>चार कक्ष, महाधमनी, महाशिराएँ, फुफ्फुसीय वाहिकाएँ व सेप्टम — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -136,26 +136,21 @@
 
 <div class="diagram-card">
   <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    
     <g class="organelle" data-part="ra"><path d="M495,215 Q565,205 568,310 L495,310 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/></g>
-    <g class="organelle" data-part="la"><path d="M572,215 Q645,205 645,310 L572,310 Z" fill="#f87171" stroke="#991b1b" stroke-width="2.5"/></g>
-    <g class="organelle" data-part="rv"><path d="M495,314 L568,314 L568,455 Q515,445 495,314 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/></g>
-    <g class="organelle" data-part="lv"><path d="M572,314 L645,314 Q635,455 572,462 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/></g>
-    <g class="organelle" data-part="septum"><line x1="570" y1="215" x2="570" y2="462" stroke="#1e293b" stroke-width="5"/></g>
-    <g class="organelle" data-part="aorta"><path d="M585,215 C585,135 675,135 675,235" fill="none" stroke="#e11d48" stroke-width="14" stroke-linecap="round"/></g>
-    <g class="organelle" data-part="svc"><rect x="515" y="135" width="18" height="82" rx="6" fill="#2563eb"/></g>
-    <g class="organelle" data-part="ivc"><rect x="515" y="425" width="18" height="55" rx="6" fill="#2563eb"/></g>
-    <g class="organelle" data-part="pulm-artery"><path d="M548,215 C548,165 465,165 465,225" fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round"/></g>
-    <g class="organelle" data-part="pulm-vein"><line x1="645" y1="265" x2="705" y2="265" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/></g>
-    <g id="labels-layer">
-      <g class="label-group" data-part="pulm-artery"><polyline class="leader-line" points="465,200 215,155 185,155"/><circle class="leader-dot" cx="465" cy="200" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">फुफ्फुसीय धमनी (CO₂ रक्त)</text><text x="177" y="166" text-anchor="end" class="label-en">Pulmonary Artery</text></g>
-      <g class="label-group" data-part="ra"><polyline class="leader-line" points="515,260 215,295 185,295"/><circle class="leader-dot" cx="515" cy="260" r="3.5"/><text x="177" y="291" text-anchor="end" class="label-hi">दायाँ आलिंद</text><text x="177" y="306" text-anchor="end" class="label-en">Right Atrium</text></g>
-      <g class="label-group" data-part="rv"><polyline class="leader-line" points="525,385 215,435 185,435"/><circle class="leader-dot" cx="525" cy="385" r="3.5"/><text x="177" y="431" text-anchor="end" class="label-hi">दायाँ निलय</text><text x="177" y="446" text-anchor="end" class="label-en">Right Ventricle</text></g>
-      <g class="label-group" data-part="aorta"><polyline class="leader-line" points="650,155 895,155 925,155"/><circle class="leader-dot" cx="650" cy="155" r="3.5"/><text x="933" y="151" text-anchor="start" class="label-hi">महाधमनी (O₂ रक्त)</text><text x="933" y="166" text-anchor="start" class="label-en">Aorta</text></g>
-      <g class="label-group" data-part="la"><polyline class="leader-line" points="625,255 895,295 925,295"/><circle class="leader-dot" cx="625" cy="255" r="3.5"/><text x="933" y="291" text-anchor="start" class="label-hi">बायाँ आलिंद</text><text x="933" y="306" text-anchor="start" class="label-en">Left Atrium</text></g>
-      <g class="label-group" data-part="lv"><polyline class="leader-line" points="615,395 895,435 925,435"/><circle class="leader-dot" cx="615" cy="395" r="3.5"/><text x="933" y="431" text-anchor="start" class="label-hi">बायाँ निलय (मोटी भित्ति)</text><text x="933" y="446" text-anchor="start" class="label-en">Left Ventricle</text></g>
-    </g>
-    
+     <g class="organelle" data-part="la"><path d="M572,215 Q645,205 645,310 L572,310 Z" fill="#f87171" stroke="#991b1b" stroke-width="2.5"/></g>
+     <g class="organelle" data-part="rv"><path d="M495,314 L568,314 L568,455 Q515,445 495,314 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/></g>
+     <g class="organelle" data-part="lv"><path d="M572,314 L645,314 Q635,455 572,462 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/></g>
+     <g class="organelle" data-part="septum"><line x1="570" y1="215" x2="570" y2="462" stroke="#1e293b" stroke-width="5"/></g>
+     <g class="organelle" data-part="aorta"><path d="M585,215 C585,135 675,135 675,235" fill="none" stroke="#e11d48" stroke-width="14" stroke-linecap="round"/></g>
+     <g class="organelle" data-part="pulm-artery"><path d="M548,215 C548,165 465,165 465,225" fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round"/></g>
+     <g id="labels-layer">
+       <g class="label-group" data-part="pulm-artery"><polyline class="leader-line" points="465,200 215,155 185,155"/><circle class="leader-dot" cx="465" cy="200" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">फुफ्फुसीय धमनी</text><text x="177" y="166" text-anchor="end" class="label-en">Pulmonary Artery</text></g>
+       <g class="label-group" data-part="ra"><polyline class="leader-line" points="515,260 215,295 185,295"/><circle class="leader-dot" cx="515" cy="260" r="3.5"/><text x="177" y="291" text-anchor="end" class="label-hi">दायाँ आलिंद</text><text x="177" y="306" text-anchor="end" class="label-en">Right Atrium</text></g>
+       <g class="label-group" data-part="rv"><polyline class="leader-line" points="525,385 215,435 185,435"/><circle class="leader-dot" cx="525" cy="385" r="3.5"/><text x="177" y="431" text-anchor="end" class="label-hi">दायाँ निलय</text><text x="177" y="446" text-anchor="end" class="label-en">Right Ventricle</text></g>
+       <g class="label-group" data-part="aorta"><polyline class="leader-line" points="650,155 895,155 925,155"/><circle class="leader-dot" cx="650" cy="155" r="3.5"/><text x="933" y="151" text-anchor="start" class="label-hi">महाधमनी</text><text x="933" y="166" text-anchor="start" class="label-en">Aorta</text></g>
+       <g class="label-group" data-part="la"><polyline class="leader-line" points="625,255 895,295 925,295"/><circle class="leader-dot" cx="625" cy="255" r="3.5"/><text x="933" y="291" text-anchor="start" class="label-hi">बायाँ आलिंद</text><text x="933" y="306" text-anchor="start" class="label-en">Left Atrium</text></g>
+       <g class="label-group" data-part="lv"><polyline class="leader-line" points="615,395 895,435 925,435"/><circle class="leader-dot" cx="615" cy="395" r="3.5"/><text x="933" y="431" text-anchor="start" class="label-hi">बायाँ निलय</text><text x="933" y="446" text-anchor="start" class="label-en">Left Ventricle</text></g>
+     </g>
   </svg>
 </div>
 
@@ -166,25 +161,22 @@
 </div>
 
 <section class="notes-section">
-  <h2>मानव हृदय — कक्षा नोट्स</h2>
-    <h3>1. अवधारणा: दोहरा परिसंचरण</h3>
-    <p>मानव हृदय में चार कक्ष होते हैं—दो आलिंद और दो निलय। रक्त एक चक्र में दो बार हृदय से गुजरता है (फुफ्फुसीय व दैहिक परिसंचरण), जिससे ऑक्सीजनयुक्त व अनॉक्सीकृत रक्त अलग रहता है।</p>
-    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> सामान्यतः धमनी में शुद्ध और शिरा में अशुद्ध रक्त होता है, लेकिन फुफ्फुसीय धमनी में अशुद्ध (CO₂) और फुफ्फुसीय शिरा में शुद्ध (O₂) रक्त बहता है। बाएँ निलय की दीवार सबसे मोटी होती है।</div>
+  <h2>मानव हृदय — गहरे कक्षा नोट्स</h2>
+     <h3>1. अवधारणा: दोहरा परिसंचरण</h3>
+     <p>मानव हृदय चार कक्षीय पेशीय पंप है। दोहरे परिसंचरण में रक्त एक चक्र में दो बार हृदय से गुजरता है, जिससे ऑक्सीजनयुक्त और कार्बन डाइऑक्साइड युक्त रक्त अलग बना रहता है।</p>
+     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> फुफ्फुसीय धमनी में अशुद्ध रक्त और फुफ्फुसीय शिरा में शुद्ध रक्त बहता है; बाएँ निलय की दीवार सबसे मोटी होती है।</div>
 </section>
 
 <script>
 const PART_DETAILS = {
-      ra: { title: "दायाँ आलिंद (Right Atrium)", sub: "अशुद्ध (CO₂ युक्त) रक्त ग्रहण करता है", desc: "शरीर के ऊपरी व निचले भागों से महाशिराओं के माध्यम से रक्त यहाँ आता है।" },
-      rv: { title: "दायाँ निलय (Right Ventricle)", sub: "रक्त को फेफड़ों तक पंप करता है", desc: "दाएँ आलिंद से रक्त लेकर फुफ्फुसीय धमनी के जरिए ऑक्सीजनकरण के लिए फेफड़ों में भेजता है।" },
-      la: { title: "बायाँ आलिंद (Left Atrium)", sub: "ऑक्सीजनयुक्त रक्त ग्रहण करता है", desc: "फेफड़ों से फुफ्फुसीय शिराओं द्वारा शुद्ध रक्त यहाँ आता है।" },
-      lv: { title: "बायाँ निलय (Left Ventricle)", sub: "पूरे शरीर में रक्त पंप करता है", desc: "पूरे शरीर में उच्च दाब से रक्त भेजने के कारण इसकी पेशीय भित्ति सबसे मोटी होती है।" },
-      septum: { title: "अंतरा-हृदय भित्ति (Septum)", sub: "दाएँ व बाएँ भाग को अलग करती है", desc: "ऑक्सीजनयुक्त और कार्बन डाइऑक्साइड युक्त रक्त को आपस में मिलने से रोकती है।" },
-      aorta: { title: "महाधमनी (Aorta)", sub: "शरीर की सबसे बड़ी धमनी", desc: "बाएँ निलय से ऑक्सीजनयुक्त रक्त को पूरे शरीर की धमनियों में पहुँचाती है।" },
-      svc: { title: "ऊर्ध्व महाशिरा (Superior Vena Cava)", sub: "सिर व ऊपरी भाग से रक्त लाती है", desc: "शरीर के ऊपरी हिस्से से रक्त दाएँ आलिंद में पहुँचाती है।" },
-      ivc: { title: "अधः महाशिरा (Inferior Vena Cava)", sub: "निचले भाग से रक्त लाती है", desc: "शरीर के निचले हिस्से से रक्त दाएँ आलिंद में पहुँचाती है।" },
-      "pulm-artery": { title: "फुफ्फुसीय धमनी (Pulmonary Artery)", sub: "अपवाद: CO₂ युक्त रक्त ले जाती है", desc: "दाएँ निलय से रक्त फेफड़ों तक ले जाती है।" },
-      "pulm-vein": { title: "फुफ्फुसीय शिरा (Pulmonary Vein)", sub: "अपवाद: O₂ युक्त रक्त लाती है", desc: "फेफड़ों से शुद्ध रक्त बाएँ आलिंद में लाती है।" }
-    };
+       ra: { title: "दायाँ आलिंद", sub: "अशुद्ध रक्त ग्रहण करता है", desc: "शरीर से महाशिराओं द्वारा आया रक्त यहाँ एकत्र होता है।" },
+       rv: { title: "दायाँ निलय", sub: "फेफड़ों में रक्त भेजता है", desc: "फुफ्फुसीय धमनी के जरिए रक्त को फेफड़ों तक पंप करता है।" },
+       la: { title: "बायाँ आलिंद", sub: "शुद्ध (O₂) रक्त ग्रहण करता है", desc: "फुफ्फुसीय शिराओं से ऑक्सीजनयुक्त रक्त यहाँ आता है।" },
+       lv: { title: "बायाँ निलय", sub: "पूरे शरीर में रक्त पंप करता है", desc: "उच्च दाब से शरीर में रक्त भेजने के कारण इसकी दीवार सबसे मोटी होती है।" },
+       septum: { title: "अंतरा-हृदय भित्ति", sub: "दाएँ व बाएँ कक्षों का विभाजन", desc: "ऑक्सीजनयुक्त व अनॉक्सीकृत रक्त को मिलने से रोकती है।" },
+       aorta: { title: "महाधमनी", sub: "सबसे बड़ी धमनी", desc: "बाएँ निलय से शुद्ध रक्त पूरे शरीर में ले जाती है।" },
+       "pulm-artery": { title: "फुफ्फुसीय धमनी", sub: "CO₂ युक्त रक्त ले जाती है", desc: "दाएँ निलय से अशुद्ध रक्त फेफड़ों तक ले जाती है।" }
+     };
 const svg = document.getElementById('main-svg');
 const infoTitle = document.getElementById('info-title');
 const infoSub = document.getElementById('info-sub');

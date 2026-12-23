@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>डीएनए द्विकुंडलिनी (DNA Double Helix) (DNA Double Helix) — इंटरैक्टिव 2D आरेख व हिंदी कक्षा नोट्स</title>
+<title>डीएनए द्विकुंडलिनी (DNA Double Helix) (DNA Double Helix) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -92,7 +92,7 @@
   }
   .info-panel h2 { font-size: 16.5px; color: #22d3ee; margin-bottom: 4px; }
   .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
 
   .notes-section {
     width: 100%;
@@ -105,9 +105,9 @@
   }
   .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
   .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
-  .notes-section li { margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
+  .notes-section li { margin-bottom: 7px; }
   .trap-box {
     margin-top: 14px;
     background: #0f172a;
@@ -117,7 +117,7 @@
     padding: 12px 15px;
     font-size: 13.5px;
     color: #cbd5e1;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 </style>
 </head>
@@ -126,7 +126,7 @@
 <header>
   <div>
     <h1>डीएनए द्विकुंडलिनी (DNA Double Helix) (DNA Double Helix)</h1>
-    <p>प्रतिसमानांतर शृंखलाएँ, शर्करा-फॉस्फेट रीढ़, क्षार युग्म (A=T, G≡C) व प्रमुख-गौण खाँचें — किसी भी भाग पर छूकर देखें</p>
+    <p>प्रतिसमानांतर रज्जुकें, शर्करा-फॉस्फेट रीढ़, क्षार युग्म व खाँचें — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -136,26 +136,16 @@
 
 <div class="diagram-card">
   <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    
-    <g class="organelle" data-part="backbone" fill="none" stroke-width="6" stroke-linecap="round">
-      <path d="M460,90 C680,150 460,230 680,310 C460,390 680,470 460,550" stroke="#0284c7"/>
-      <path d="M680,90 C460,150 680,230 460,310 C680,390 460,470 680,550" stroke="#dc2626"/>
-    </g>
-    <g class="organelle" data-part="basepairs" stroke="#475569" stroke-width="3">
-      <line x1="505" y1="125" x2="635" y2="125"/><line x1="530" y1="165" x2="610" y2="165"/>
-      <line x1="505" y1="225" x2="635" y2="225"/><line x1="530" y1="275" x2="610" y2="275"/>
-      <line x1="505" y1="345" x2="635" y2="345"/><line x1="530" y1="405" x2="610" y2="405"/>
-      <line x1="505" y1="475" x2="635" y2="475"/>
-    </g>
-    <g class="organelle" data-part="major-groove"><ellipse cx="570" cy="195" rx="58" ry="22" fill="#fef08a" opacity="0.55"/></g>
-    <g class="organelle" data-part="minor-groove"><ellipse cx="570" cy="310" rx="28" ry="14" fill="#bbf7d0" opacity="0.65"/></g>
-    <g id="labels-layer">
-      <g class="label-group" data-part="backbone"><polyline class="leader-line" points="465,120 215,150 185,150"/><circle class="leader-dot" cx="465" cy="120" r="3.5"/><text x="177" y="146" text-anchor="end" class="label-hi">शर्करा-फॉस्फेट रीढ़</text><text x="177" y="161" text-anchor="end" class="label-en">Sugar-Phosphate Backbone</text></g>
-      <g class="label-group" data-part="basepairs"><polyline class="leader-line" points="545,275 215,320 185,320"/><circle class="leader-dot" cx="545" cy="275" r="3.5"/><text x="177" y="316" text-anchor="end" class="label-hi">नाइट्रोजनी क्षार युग्म</text><text x="177" y="331" text-anchor="end" class="label-en">Base Pairs (A=T, G≡C)</text></g>
-      <g class="label-group" data-part="major-groove"><polyline class="leader-line" points="625,195 895,180 925,180"/><circle class="leader-dot" cx="625" cy="195" r="3.5"/><text x="933" y="176" text-anchor="start" class="label-hi">प्रमुख खाँच (Major Groove)</text><text x="933" y="191" text-anchor="start" class="label-en">Major Groove</text></g>
-      <g class="label-group" data-part="minor-groove"><polyline class="leader-line" points="598,310 895,340 925,340"/><circle class="leader-dot" cx="598" cy="310" r="3.5"/><text x="933" y="336" text-anchor="start" class="label-hi">गौण खाँच (Minor Groove)</text><text x="933" y="351" text-anchor="start" class="label-en">Minor Groove</text></g>
-    </g>
-    
+    <g class="organelle" data-part="backbone" fill="none" stroke-width="6" stroke-linecap="round"><path d="M460,90 C680,150 460,230 680,310 C460,390 680,470 460,550" stroke="#0284c7"/><path d="M680,90 C460,150 680,230 460,310 C680,390 460,470 680,550" stroke="#dc2626"/></g>
+     <g class="organelle" data-part="basepairs" stroke="#475569" stroke-width="3"><line x1="505" y1="125" x2="635" y2="125"/><line x1="530" y1="165" x2="610" y2="165"/><line x1="505" y1="225" x2="635" y2="225"/><line x1="530" y1="275" x2="610" y2="275"/><line x1="505" y1="345" x2="635" y2="345"/><line x1="530" y1="405" x2="610" y2="405"/><line x1="505" y1="475" x2="635" y2="475"/></g>
+     <g class="organelle" data-part="major-groove"><ellipse cx="570" cy="195" rx="58" ry="22" fill="#fef08a" opacity="0.55"/></g>
+     <g class="organelle" data-part="minor-groove"><ellipse cx="570" cy="310" rx="28" ry="14" fill="#bbf7d0" opacity="0.65"/></g>
+     <g id="labels-layer">
+       <g class="label-group" data-part="backbone"><polyline class="leader-line" points="465,120 215,150 185,150"/><circle class="leader-dot" cx="465" cy="120" r="3.5"/><text x="177" y="146" text-anchor="end" class="label-hi">शर्करा-फॉस्फेट रीढ़</text><text x="177" y="161" text-anchor="end" class="label-en">Backbone</text></g>
+       <g class="label-group" data-part="basepairs"><polyline class="leader-line" points="545,275 215,320 185,320"/><circle class="leader-dot" cx="545" cy="275" r="3.5"/><text x="177" y="316" text-anchor="end" class="label-hi">क्षार युग्म (A=T, G≡C)</text><text x="177" y="331" text-anchor="end" class="label-en">Base Pairs</text></g>
+       <g class="label-group" data-part="major-groove"><polyline class="leader-line" points="625,195 895,180 925,180"/><circle class="leader-dot" cx="625" cy="195" r="3.5"/><text x="933" y="176" text-anchor="start" class="label-hi">प्रमुख खाँच</text><text x="933" y="191" text-anchor="start" class="label-en">Major Groove</text></g>
+       <g class="label-group" data-part="minor-groove"><polyline class="leader-line" points="598,310 895,340 925,340"/><circle class="leader-dot" cx="598" cy="310" r="3.5"/><text x="933" y="336" text-anchor="start" class="label-hi">गौण खाँच</text><text x="933" y="351" text-anchor="start" class="label-en">Minor Groove</text></g>
+     </g>
   </svg>
 </div>
 
@@ -166,19 +156,19 @@
 </div>
 
 <section class="notes-section">
-  <h2>डीएनए द्विकुंडलिनी — कक्षा नोट्स</h2>
-    <h3>1. अवधारणा</h3>
-    <p>वाटसन और क्रिक (1953) के अनुसार DNA दो प्रतिसमानांतर रज्जुकों से बनी द्विकुंडलिनी है, जिसमें क्षार युग्म अंदर की ओर और शर्करा-फॉस्फेट बाहर की ओर होते हैं।</p>
-    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> DNA में थायमीन (T) होता है, जबकि RNA में थायमीन के स्थान पर यूरेसिल (U) पाया जाता है। G और C के बीच तीन हाइड्रोजन बंध होते हैं।</div>
+  <h2>डीएनए द्विकुंडलिनी — गहरे कक्षा नोट्स</h2>
+     <h3>1. अवधारणा</h3>
+     <p>DNA आनुवंशिक सूचना का संवाहक है। वाटसन व क्रिक (1953) के मॉडल के अनुसार दोनों रज्जुकें विपरीत दिशाओं (5'→3' व 3'→5') में चलती हैं और क्षार युग्मन द्वारा जुड़ी रहती हैं।</p>
+     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> DNA में थायमीन (T) और RNA में यूरेसिल (U) होता है; G व C के बीच 3 हाइड्रोजन बंध होते हैं।</div>
 </section>
 
 <script>
 const PART_DETAILS = {
-      backbone: { title: "शर्करा-फॉस्फेट रीढ़ (Sugar-Phosphate Backbone)", sub: "डीऑक्सीराइबोज शर्करा व फॉस्फेट समूह", desc: "दोनों रज्जुकें परस्पर प्रतिसमानांतर (5'→3' और 3'→5') दिशा में चलती हैं और बाहरी ढाँचा बनाती हैं।" },
-      basepairs: { title: "क्षार युग्म (Base Pairs)", sub: "एडेनीन-थायमीन (2 H-बंध) व ग्वानीन-साइटोसीन (3 H-बंध)", desc: "डीएनए में एडेनीन हमेशा थायमीन के साथ और ग्वानीन हमेशा साइटोसीन के साथ हाइड्रोजन बंध से जुड़ता है।" },
-      "major-groove": { title: "प्रमुख खाँच (Major Groove)", sub: "कुंडली की चौड़ी खाँच", desc: "प्रोटीन और अनुलेखन कारकों के जुड़ने के लिए अधिक स्थान उपलब्ध कराती है।" },
-      "minor-groove": { title: "गौण खाँच (Minor Groove)", sub: "कुंडली की संकरी खाँच", desc: "द्विकुंडलिनी की दूसरी वैकल्पिक खाँच।" }
-    };
+       backbone: { title: "शर्करा-फॉस्फेट रीढ़", sub: "प्रतिसमानांतर बाहरी ढाँचा", desc: "डीऑक्सीराइबोज शर्करा और फॉस्फेट समूहों से बनी रीढ़।" },
+       basepairs: { title: "नाइट्रोजनी क्षार युग्म", sub: "A=T व G≡C हाइड्रोजन बंध", desc: "एडेनीन-थायमीन में दो और ग्वानीन-साइटोसीन में तीन हाइड्रोजन बंध होते हैं।" },
+       "major-groove": { title: "प्रमुख खाँच", sub: "चौड़ी खाँच", desc: "प्रोटीन व एंज़ाइमों के जुड़ने का क्षेत्र।" },
+       "minor-groove": { title: "गौण खाँच", sub: "संकरी खाँच", desc: "द्विकुंडलिनी की दूसरी खाँच।" }
+     };
 const svg = document.getElementById('main-svg');
 const infoTitle = document.getElementById('info-title');
 const infoSub = document.getElementById('info-sub');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>कोशिका केंद्रक (Nucleus) (Cell Nucleus) — इंटरैक्टिव 2D आरेख व हिंदी कक्षा नोट्स</title>
+<title>कोशिका केंद्रक (Nucleus) (Cell Nucleus) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -92,7 +92,7 @@
   }
   .info-panel h2 { font-size: 16.5px; color: #c084fc; margin-bottom: 4px; }
   .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
 
   .notes-section {
     width: 100%;
@@ -105,9 +105,9 @@
   }
   .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
   .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
-  .notes-section li { margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
+  .notes-section li { margin-bottom: 7px; }
   .trap-box {
     margin-top: 14px;
     background: #0f172a;
@@ -117,7 +117,7 @@
     padding: 12px 15px;
     font-size: 13.5px;
     color: #cbd5e1;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 </style>
 </head>
@@ -126,7 +126,7 @@
 <header>
   <div>
     <h1>कोशिका केंद्रक (Nucleus) (Cell Nucleus)</h1>
-    <p>केंद्रक झिल्ली, केंद्रक छिद्र, क्रोमैटिन जाल, केंद्रिका व केंद्रक द्रव्य — किसी भी भाग पर छूकर देखें</p>
+    <p>केंद्रक झिल्ली, केंद्रक छिद्र, क्रोमैटिन, केंद्रिका व केंद्रक द्रव्य — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -136,36 +136,18 @@
 
 <div class="diagram-card">
   <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    
-    <g class="organelle" data-part="envelope">
-      <circle cx="570" cy="330" r="185" fill="#f3e8ff" stroke="#7e22ce" stroke-width="8"/>
-      <circle cx="570" cy="330" r="171" fill="#faf5ff" stroke="#a855f7" stroke-width="3"/>
-    </g>
-    <g class="organelle" data-part="pores" fill="#0f172a">
-      <circle cx="392" cy="330" r="10"/><circle cx="748" cy="330" r="10"/>
-      <circle cx="570" cy="152" r="10"/><circle cx="570" cy="508" r="10"/>
-      <circle cx="444" cy="204" r="10"/><circle cx="696" cy="204" r="10"/>
-      <circle cx="444" cy="456" r="10"/><circle cx="696" cy="456" r="10"/>
-    </g>
-    <g class="organelle" data-part="nucleoplasm">
-      <circle cx="570" cy="330" r="160" fill="#f5f3ff" opacity="0.7"/>
-    </g>
-    <g class="organelle" data-part="chromatin" fill="none" stroke="#2563eb" stroke-width="2.5">
-      <path d="M460,290 Q510,240 540,300 T620,280 T660,350 T560,410 T470,360"/>
-      <path d="M490,390 Q550,440 610,390 T650,270"/>
-    </g>
-    <g class="organelle" data-part="nucleolus">
-      <circle cx="605" cy="315" r="42" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
-      <circle cx="615" cy="305" r="14" fill="#fde047" opacity="0.7"/>
-    </g>
-    <g id="labels-layer">
-      <g class="label-group" data-part="envelope"><polyline class="leader-line" points="395,255 215,155 185,155"/><circle class="leader-dot" cx="395" cy="255" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">दोहरी केंद्रक झिल्ली</text><text x="177" y="166" text-anchor="end" class="label-en">Nuclear Envelope</text></g>
-      <g class="label-group" data-part="pores"><polyline class="leader-line" points="392,330 215,310 185,310"/><circle class="leader-dot" cx="392" cy="330" r="3.5"/><text x="177" y="306" text-anchor="end" class="label-hi">केंद्रक छिद्र</text><text x="177" y="321" text-anchor="end" class="label-en">Nuclear Pore</text></g>
-      <g class="label-group" data-part="chromatin"><polyline class="leader-line" points="480,350 215,465 185,465"/><circle class="leader-dot" cx="480" cy="350" r="3.5"/><text x="177" y="461" text-anchor="end" class="label-hi">क्रोमैटिन जाल</text><text x="177" y="476" text-anchor="end" class="label-en">Chromatin Network</text></g>
-      <g class="label-group" data-part="nucleolus"><polyline class="leader-line" points="645,315 895,215 925,215"/><circle class="leader-dot" cx="645" cy="315" r="3.5"/><text x="933" y="211" text-anchor="start" class="label-hi">केंद्रिका (rRNA निर्माण)</text><text x="933" y="226" text-anchor="start" class="label-en">Nucleolus</text></g>
-      <g class="label-group" data-part="nucleoplasm"><polyline class="leader-line" points="690,410 895,410 925,410"/><circle class="leader-dot" cx="690" cy="410" r="3.5"/><text x="933" y="406" text-anchor="start" class="label-hi">केंद्रक द्रव्य (न्यूक्लियोप्लाज़्म)</text><text x="933" y="421" text-anchor="start" class="label-en">Nucleoplasm</text></g>
-    </g>
-    
+    <g class="organelle" data-part="envelope"><circle cx="570" cy="330" r="180" fill="#f3e8ff" stroke="#7e22ce" stroke-width="8"/><circle cx="570" cy="330" r="166" fill="#faf5ff" stroke="#a855f7" stroke-width="3"/></g>
+     <g class="organelle" data-part="pores" fill="#0f172a"><circle cx="390" cy="330" r="10"/><circle cx="750" cy="330" r="10"/><circle cx="570" cy="150" r="10"/><circle cx="570" cy="510" r="10"/><circle cx="443" cy="203" r="10"/><circle cx="697" cy="203" r="10"/><circle cx="443" cy="457" r="10"/><circle cx="697" cy="457" r="10"/></g>
+     <g class="organelle" data-part="chromatin" fill="none" stroke="#2563eb" stroke-width="2.5"><path d="M460,290 Q510,240 540,300 T620,280 T660,350 T560,410 T470,360"/><path d="M490,390 Q550,440 610,390 T650,270"/></g>
+     <g class="organelle" data-part="nucleolus"><circle cx="605" cy="315" r="40" fill="#f59e0b" stroke="#78350f" stroke-width="3"/></g>
+     <g class="organelle" data-part="nucleoplasm"><circle cx="515" cy="380" r="24" fill="#ddd6fe" opacity="0.7"/></g>
+     <g id="labels-layer">
+       <g class="label-group" data-part="envelope"><polyline class="leader-line" points="400,250 215,155 185,155"/><circle class="leader-dot" cx="400" cy="250" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">दोहरी केंद्रक झिल्ली</text><text x="177" y="166" text-anchor="end" class="label-en">Nuclear Envelope</text></g>
+       <g class="label-group" data-part="pores"><polyline class="leader-line" points="390,330 215,310 185,310"/><circle class="leader-dot" cx="390" cy="330" r="3.5"/><text x="177" y="306" text-anchor="end" class="label-hi">केंद्रक छिद्र</text><text x="177" y="321" text-anchor="end" class="label-en">Nuclear Pore</text></g>
+       <g class="label-group" data-part="chromatin"><polyline class="leader-line" points="480,350 215,465 185,465"/><circle class="leader-dot" cx="480" cy="350" r="3.5"/><text x="177" y="461" text-anchor="end" class="label-hi">क्रोमैटिन जाल</text><text x="177" y="476" text-anchor="end" class="label-en">Chromatin</text></g>
+       <g class="label-group" data-part="nucleolus"><polyline class="leader-line" points="645,315 895,215 925,215"/><circle class="leader-dot" cx="645" cy="315" r="3.5"/><text x="933" y="211" text-anchor="start" class="label-hi">केंद्रिका (rRNA निर्माण)</text><text x="933" y="226" text-anchor="start" class="label-en">Nucleolus</text></g>
+       <g class="label-group" data-part="nucleoplasm"><polyline class="leader-line" points="535,385 895,410 925,410"/><circle class="leader-dot" cx="535" cy="385" r="3.5"/><text x="933" y="406" text-anchor="start" class="label-hi">केंद्रक द्रव्य</text><text x="933" y="421" text-anchor="start" class="label-en">Nucleoplasm</text></g>
+     </g>
   </svg>
 </div>
 
@@ -176,25 +158,25 @@
 </div>
 
 <section class="notes-section">
-  <h2>कोशिका केंद्रक (Nucleus) — कक्षा नोट्स</h2>
-    <h3>1. अवधारणा: कोशिका का नियंत्रण केंद्र क्यों?</h3>
-    <p>केंद्रक में कोशिका की आनुवंशिक सूचना (DNA) सुरक्षित रहती है, जो तय करती है कि कोशिका में कौन-से प्रोटीन बनेंगे और कब कोशिका विभाजित होगी। इसे रॉबर्ट ब्राउन ने खोजा था।</p>
-    <h3>2. मुख्य बिंदु</h3>
-    <ul>
-      <li><strong>केंद्रिका की विशेषता:</strong> केंद्रिका में कोई झिल्ली नहीं होती और यह राइबोसोमल RNA (rRNA) बनाने का मुख्य स्थल है।</li>
-      <li><strong>परिपक्व स्तनधारी RBC:</strong> मानव की परिपक्व लाल रक्त कणिकाओं में केंद्रक नहीं पाया जाता।</li>
-    </ul>
-    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> केंद्रक को रॉबर्ट ब्राउन (1831) ने खोजा था। केंद्रिका झिल्ली-रहित होती है, जबकि केंद्रक दोहरी झिल्ली से घिरा होता है।</div>
+  <h2>कोशिका केंद्रक (Nucleus) — गहरे कक्षा नोट्स</h2>
+     <h3>1. अवधारणा: कोशिका का नियंत्रण केंद्र क्यों?</h3>
+     <p>केंद्रक में आनुवंशिक सूचना (DNA) सुरक्षित रहती है, जो कोशिका की उपापचय क्रियाओं और प्रोटीन निर्माण का मार्गदर्शन करती है। इसे 1831 में रॉबर्ट ब्राउन ने खोजा था।</p>
+     <h3>2. मुख्य बिंदु</h3>
+     <ul>
+       <li><strong>क्रोमैटिन के प्रकार:</strong> ढीला पैक यूक्रोमैटिन (सक्रिय) और सघन पैक हेटरोक्रोमैटिन।</li>
+       <li><strong>केंद्रिका:</strong> झिल्ली-रहित होती है और राइबोसोमल RNA (rRNA) संश्लेषण से जुड़ी है।</li>
+     </ul>
+     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> केंद्रक को रॉबर्ट ब्राउन ने खोजा था; केंद्रिका झिल्ली-रहित होती है; परिपक्व स्तनधारी RBC में केंद्रक नहीं होता।</div>
 </section>
 
 <script>
 const PART_DETAILS = {
-      envelope: { title: "केंद्रक झिल्ली (Nuclear Envelope)", sub: "दोहरी झिल्ली वाला आवरण", desc: "यह बाहरी और भीतरी झिल्लियों से बनी होती है; बाहरी झिल्ली अक्सर अंतर्द्रव्यी जालिका से जुड़ी रहती है।" },
-      pores: { title: "केंद्रक छिद्र (Nuclear Pore)", sub: "RNA व प्रोटीन के आवागमन का द्वार", desc: "झिल्लियों के संगम पर बने छिद्रों से mRNA, राइबोसोमल इकाइयाँ और प्रोटीन केंद्रक के भीतर-बाहर आते-जाते हैं।" },
-      chromatin: { title: "क्रोमैटिन जाल (Chromatin Network)", sub: "DNA व हिस्टोन प्रोटीन का तंतुजाल", desc: "विभाजन न होने की अवस्था में आनुवंशिक पदार्थ महीन धागों के रूप में रहता है और विभाजन के समय गुणसूत्रों में संघनित होता है।" },
-      nucleolus: { title: "केंद्रिका (Nucleolus)", sub: "झिल्ली रहित सघन संरचना", desc: "यहाँ राइबोसोमल RNA (rRNA) का संश्लेषण होता है; सक्रिय प्रोटीन बनाने वाली कोशिकाओं में यह स्पष्ट दिखती है।" },
-      nucleoplasm: { title: "केंद्रक द्रव्य (Nucleoplasm)", sub: "केंद्रक के भीतर का अर्ध-तरल माध्यम", desc: "इसमें क्रोमैटिन, केंद्रिका तथा डीएनए व आरएनए संश्लेषण से जुड़े एंज़ाइम पाए जाते हैं।" }
-    };
+       envelope: { title: "केंद्रक झिल्ली (Nuclear Envelope)", sub: "बाहरी व भीतरी झिल्ली से युक्त आवरण", desc: "केंद्रक की सामग्री को कोशिका द्रव्य से अलग रखती है; बाहरी झिल्ली अंतर्द्रव्यी जालिका से जुड़ती है।" },
+       pores: { title: "केंद्रक छिद्र (Nuclear Pore)", sub: "RNA व प्रोटीन के आवागमन का द्वार", desc: "झिल्लियों के संगम पर बने छिद्रों से mRNA व प्रोटीन केंद्रक के भीतर-बाहर आते-जाते हैं।" },
+       chromatin: { title: "क्रोमैटिन जाल (Chromatin)", sub: "DNA व हिस्टोन प्रोटीन का जाल", desc: "विभाजन न होने की अवस्था में आनुवंशिक पदार्थ क्रोमैटिन धागों के रूप में रहता है और विभाजन में गुणसूत्र बनता है।" },
+       nucleolus: { title: "केंद्रिका (Nucleolus)", sub: "झिल्ली रहित संरचना • rRNA संश्लेषण", desc: "सक्रिय रूप से प्रोटीन बनाने वाली कोशिकाओं में केंद्रिका स्पष्ट दिखती है और rRNA बनाती है।" },
+       nucleoplasm: { title: "केंद्रक द्रव्य (Nucleoplasm)", sub: "आंतरिक अर्ध-तरल माध्यम", desc: "इसमें क्रोमैटिन, केंद्रिका तथा न्यूक्लियोटाइड व एंज़ाइम पाए जाते हैं।" }
+     };
 const svg = document.getElementById('main-svg');
 const infoTitle = document.getElementById('info-title');
 const infoSub = document.getElementById('info-sub');

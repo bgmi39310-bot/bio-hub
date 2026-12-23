@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>गुणसूत्र की संरचना (Chromosome) (Chromosome Structure) — इंटरैक्टिव 2D आरेख व हिंदी कक्षा नोट्स</title>
+<title>गुणसूत्र की संरचना (Chromosome) (Chromosome Structure) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -92,7 +92,7 @@
   }
   .info-panel h2 { font-size: 16.5px; color: #f472b6; margin-bottom: 4px; }
   .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
 
   .notes-section {
     width: 100%;
@@ -105,9 +105,9 @@
   }
   .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
   .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
-  .notes-section li { margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
+  .notes-section li { margin-bottom: 7px; }
   .trap-box {
     margin-top: 14px;
     background: #0f172a;
@@ -117,7 +117,7 @@
     padding: 12px 15px;
     font-size: 13.5px;
     color: #cbd5e1;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 </style>
 </head>
@@ -126,7 +126,7 @@
 <header>
   <div>
     <h1>गुणसूत्र की संरचना (Chromosome) (Chromosome Structure)</h1>
-    <p>अर्ध-गुणसूत्र (क्रोमैटिड), गुणसूत्र बिंदु (सेंट्रोमियर), काइनेटोकोर, p व q भुजाएँ व टेलोमियर — किसी भी भाग पर छूकर देखें</p>
+    <p>अर्ध-गुणसूत्र, सेंट्रोमियर, काइनेटोकोर, p व q भुजाएँ व टेलोमियर — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -136,25 +136,20 @@
 
 <div class="diagram-card">
   <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    
     <g class="organelle" data-part="p-arm"><path d="M570,310 L515,125 A28,28 0 0,1 562,112 L570,310 Z" fill="#f472b6" stroke="#831843" stroke-width="2.5"/></g>
-    <g class="organelle" data-part="q-arm"><path d="M570,350 L505,555 A28,28 0 0,0 555,568 L570,350 Z" fill="#ec4899" stroke="#831843" stroke-width="2.5"/></g>
-    <g class="organelle" data-part="chromatid">
-      <path d="M570,310 L625,125 A28,28 0 0,0 578,112 L570,310 Z" fill="#f9a8d4" stroke="#831843" stroke-width="2.5"/>
-      <path d="M570,350 L635,555 A28,28 0 0,1 585,568 L570,350 Z" fill="#f472b6" stroke="#831843" stroke-width="2.5"/>
-    </g>
-    <g class="organelle" data-part="centromere"><ellipse cx="570" cy="330" rx="34" ry="22" fill="#fde047" stroke="#854d0e" stroke-width="3"/></g>
-    <g class="organelle" data-part="kinetochore"><circle cx="534" cy="330" r="9" fill="#ef4444"/><circle cx="606" cy="330" r="9" fill="#ef4444"/></g>
-    <g class="organelle" data-part="telomere"><circle cx="539" cy="118" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="530" cy="561" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/></g>
-    <g id="labels-layer">
-      <g class="label-group" data-part="telomere"><polyline class="leader-line" points="525,118 215,145 185,145"/><circle class="leader-dot" cx="525" cy="118" r="3.5"/><text x="177" y="141" text-anchor="end" class="label-hi">टेलोमियर (अंतिम सिरा)</text><text x="177" y="156" text-anchor="end" class="label-en">Telomere</text></g>
-      <g class="label-group" data-part="p-arm"><polyline class="leader-line" points="535,195 215,260 185,260"/><circle class="leader-dot" cx="535" cy="195" r="3.5"/><text x="177" y="256" text-anchor="end" class="label-hi">छोटी भुजा (p-arm)</text><text x="177" y="271" text-anchor="end" class="label-en">p Arm</text></g>
-      <g class="label-group" data-part="kinetochore"><polyline class="leader-line" points="534,330 215,380 185,380"/><circle class="leader-dot" cx="534" cy="330" r="3.5"/><text x="177" y="376" text-anchor="end" class="label-hi">काइनेटोकोर</text><text x="177" y="391" text-anchor="end" class="label-en">Kinetochore</text></g>
-      <g class="label-group" data-part="centromere"><polyline class="leader-line" points="604,330 895,270 925,270"/><circle class="leader-dot" cx="604" cy="330" r="3.5"/><text x="933" y="266" text-anchor="start" class="label-hi">गुणसूत्र बिंदु (सेंट्रोमियर)</text><text x="933" y="281" text-anchor="start" class="label-en">Centromere</text></g>
-      <g class="label-group" data-part="chromatid"><polyline class="leader-line" points="605,205 895,155 925,155"/><circle class="leader-dot" cx="605" cy="205" r="3.5"/><text x="933" y="151" text-anchor="start" class="label-hi">अर्ध-गुणसूत्र (क्रोमैटिड)</text><text x="933" y="166" text-anchor="start" class="label-en">Sister Chromatid</text></g>
-      <g class="label-group" data-part="q-arm"><polyline class="leader-line" points="520,505 895,455 925,455"/><circle class="leader-dot" cx="520" cy="505" r="3.5"/><text x="933" y="451" text-anchor="start" class="label-hi">लंबी भुजा (q-arm)</text><text x="933" y="466" text-anchor="start" class="label-en">q Arm</text></g>
-    </g>
-    
+     <g class="organelle" data-part="q-arm"><path d="M570,350 L505,555 A28,28 0 0,0 555,568 L570,350 Z" fill="#ec4899" stroke="#831843" stroke-width="2.5"/></g>
+     <g class="organelle" data-part="chromatid"><path d="M570,310 L625,125 A28,28 0 0,0 578,112 L570,310 Z" fill="#f9a8d4" stroke="#831843" stroke-width="2.5"/><path d="M570,350 L635,555 A28,28 0 0,1 585,568 L570,350 Z" fill="#f472b6" stroke="#831843" stroke-width="2.5"/></g>
+     <g class="organelle" data-part="centromere"><ellipse cx="570" cy="330" rx="34" ry="22" fill="#fde047" stroke="#854d0e" stroke-width="3"/></g>
+     <g class="organelle" data-part="kinetochore"><circle cx="534" cy="330" r="9" fill="#ef4444"/><circle cx="606" cy="330" r="9" fill="#ef4444"/></g>
+     <g class="organelle" data-part="telomere"><circle cx="539" cy="118" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="530" cy="561" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/></g>
+     <g id="labels-layer">
+       <g class="label-group" data-part="telomere"><polyline class="leader-line" points="525,118 215,145 185,145"/><circle class="leader-dot" cx="525" cy="118" r="3.5"/><text x="177" y="141" text-anchor="end" class="label-hi">टेलोमियर</text><text x="177" y="156" text-anchor="end" class="label-en">Telomere</text></g>
+       <g class="label-group" data-part="p-arm"><polyline class="leader-line" points="535,195 215,260 185,260"/><circle class="leader-dot" cx="535" cy="195" r="3.5"/><text x="177" y="256" text-anchor="end" class="label-hi">छोटी भुजा (p-arm)</text><text x="177" y="271" text-anchor="end" class="label-en">p Arm</text></g>
+       <g class="label-group" data-part="kinetochore"><polyline class="leader-line" points="534,330 215,380 185,380"/><circle class="leader-dot" cx="534" cy="330" r="3.5"/><text x="177" y="376" text-anchor="end" class="label-hi">काइनेटोकोर</text><text x="177" y="391" text-anchor="end" class="label-en">Kinetochore</text></g>
+       <g class="label-group" data-part="centromere"><polyline class="leader-line" points="604,330 895,270 925,270"/><circle class="leader-dot" cx="604" cy="330" r="3.5"/><text x="933" y="266" text-anchor="start" class="label-hi">सेंट्रोमियर</text><text x="933" y="281" text-anchor="start" class="label-en">Centromere</text></g>
+       <g class="label-group" data-part="chromatid"><polyline class="leader-line" points="605,205 895,155 925,155"/><circle class="leader-dot" cx="605" cy="205" r="3.5"/><text x="933" y="151" text-anchor="start" class="label-hi">क्रोमैटिड</text><text x="933" y="166" text-anchor="start" class="label-en">Chromatid</text></g>
+       <g class="label-group" data-part="q-arm"><polyline class="leader-line" points="520,505 895,455 925,455"/><circle class="leader-dot" cx="520" cy="505" r="3.5"/><text x="933" y="451" text-anchor="start" class="label-hi">लंबी भुजा (q-arm)</text><text x="933" y="466" text-anchor="start" class="label-en">q Arm</text></g>
+     </g>
   </svg>
 </div>
 
@@ -165,21 +160,21 @@
 </div>
 
 <section class="notes-section">
-  <h2>गुणसूत्र की संरचना (Chromosome) — कक्षा नोट्स</h2>
-    <h3>1. अवधारणा</h3>
-    <p>DNA बहुत लंबा अणु होता है, जिसे कोशिका के भीतर व्यवस्थित रखने के लिए हिस्टोन प्रोटीन के साथ लिपटाकर गुणसूत्रों के रूप में पैक किया जाता है। मानव दैहिक कोशिकाओं में 46 (23 जोड़ी) गुणसूत्र होते हैं।</p>
-    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> मेटाफ़ेज़ अवस्था में गुणसूत्र सबसे स्पष्ट दिखते हैं। गुणसूत्र बिंदु की स्थिति के आधार पर मेटासेंट्रिक, सबमेटासेंट्रिक, एक्रोसेंट्रिक और टीलोसेंट्रिक प्रकार होते हैं।</div>
+  <h2>गुणसूत्र की संरचना — गहरे कक्षा नोट्स</h2>
+     <h3>1. अवधारणा</h3>
+     <p>कोशिका विभाजन के समय क्रोमैटिन संघनित होकर गुणसूत्र बनाता है, जिसमें DNA और हिस्टोन प्रोटीन मुख्य रूप से पाए जाते हैं। मानव में 46 गुणसूत्र होते हैं।</p>
+     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> गुणसूत्र मेटाफ़ेज़ अवस्था में सबसे स्पष्ट दिखते हैं। सेंट्रोमियर की स्थिति के आधार पर चार प्रकार माने जाते हैं।</div>
 </section>
 
 <script>
 const PART_DETAILS = {
-      "p-arm": { title: "छोटी भुजा (p-arm)", sub: "सेंट्रोमियर के ऊपर की छोटी भुजा", desc: "गुणसूत्र बिंदु से ऊपर स्थित अपेक्षाकृत छोटी भुजा को p-भुजा कहते हैं।" },
-      "q-arm": { title: "लंबी भुजा (q-arm)", sub: "सेंट्रोमियर के नीचे की लंबी भुजा", desc: "गुणसूत्र बिंदु के दूसरी ओर स्थित अपेक्षाकृत लंबी भुजा को q-भुजा कहते हैं।" },
-      chromatid: { title: "क्रोमैटिड (Chromatid)", sub: "प्रतिकृति के बाद बनी अर्ध-रचना", desc: "कोशिका विभाजन के दौरान गुणसूत्र की दो अर्ध-रचनाएँ सेंट्रोमियर से जुड़ी रहती हैं।" },
-      centromere: { title: "सेंट्रोमियर (Centromere)", sub: "प्राथमिक संकीर्णन (Primary Constriction)", desc: "वह स्थान जहाँ दोनों क्रोमैटिड जुड़े रहते हैं और विभाजन के समय तर्कु तंतुओं के जुड़ने का आधार बनता है।" },
-      kinetochore: { title: "काइनेटोकोर (Kinetochore)", sub: "सेंट्रोमियर पर स्थित डिस्कनुमा प्रोटीन", desc: "इसी संरचना से तर्कु तंतु (स्पिंडल फाइबर) जुड़कर गुणसूत्रों को ध्रुवों की ओर खींचते हैं।" },
-      telomere: { title: "टेलोमियर (Telomere)", sub: "गुणसूत्र के अंतिम सिरे", desc: "गुणसूत्र के सिरों को चिपकने व क्षय होने से बचाते हैं।" }
-    };
+       "p-arm": { title: "छोटी भुजा (p-arm)", sub: "सेंट्रोमियर के ऊपर की भुजा", desc: "गुणसूत्र बिंदु के ऊपर की अपेक्षाकृत छोटी भुजा।" },
+       "q-arm": { title: "लंबी भुजा (q-arm)", sub: "सेंट्रोमियर के नीचे की भुजा", desc: "गुणसूत्र बिंदु के दूसरी ओर की अपेक्षाकृत लंबी भुजा।" },
+       chromatid: { title: "क्रोमैटिड", sub: "गुणसूत्र की अर्ध-रचना", desc: "विभाजन के समय दोनों अर्ध-गुणसूत्र सेंट्रोमियर पर जुड़े रहते हैं।" },
+       centromere: { title: "सेंट्रोमियर", sub: "प्राथमिक संकीर्णन", desc: "यहाँ गुणसूत्र संकीर्ण होता है और विभाजन में सहायक है।" },
+       kinetochore: { title: "काइनेटोकोर", sub: "तर्कु तंतु जुड़ने का स्थल", desc: "सेंट्रोमियर के पार्श्व पर स्थित प्रोटीन संरचना।" },
+       telomere: { title: "टेलोमियर", sub: "गुणसूत्र का अंतिम सिरा", desc: "गुणसूत्र सिरों को स्थिर व सुरक्षित रखता है।" }
+     };
 const svg = document.getElementById('main-svg');
 const infoTitle = document.getElementById('info-title');
 const infoSub = document.getElementById('info-sub');
