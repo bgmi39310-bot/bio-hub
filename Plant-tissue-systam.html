@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plant Tissue System (पादप ऊतक तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #4ade80; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #16a34a);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #4ade80;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Plant Tissue System (पादप ऊतक तंत्र) — Dicot Stem T.S.</h1>
+    <p>Epidermal, Ground &amp; Vascular Tissue Systems — Click any part to highlight</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cortexGrad" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#dcfce7"/>
+        <stop offset="100%" stop-color="#86efac"/>
+      </radialGradient>
+      <radialGradient id="pithGrad" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#fefce8"/>
+        <stop offset="100%" stop-color="#fef08a"/>
+      </radialGradient>
+    </defs>
+
+    <!-- System Legend Header -->
+    <text x="560" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#475569" pointer-events="none">
+      Three Systems: Epidermal (बाह्यत्वचीय) • Ground (भरण) • Vascular (संवहनी)
+    </text>
+
+    <!-- ================= CENTER: STEM CROSS-SECTION (Center: 560, 345) ================= -->
+    <!-- 1. Trichomes / Epidermal Hairs -->
+    <g class="organelle" data-part="trichomes" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linecap="round">
+      <path d="M 475,112 Q 462,82 448,68"/>
+      <path d="M 645,112 Q 658,82 672,68"/>
+      <path d="M 358,255 Q 328,238 308,232"/>
+      <path d="M 762,255 Q 792,238 812,232"/>
+    </g>
+
+    <!-- 2. Cuticle & Epidermis (Outer protective layer) -->
+    <g class="organelle" data-part="epidermis">
+      <!-- Waxy Cuticle outer rim -->
+      <circle cx="560" cy="345" r="245" fill="none" stroke="#0d9488" stroke-width="4" stroke-dasharray="10 4"/>
+      <!-- Epidermis ring -->
+      <circle cx="560" cy="345" r="238" fill="#4ade80" stroke="#14532d" stroke-width="3.5"/>
+    </g>
+
+    <!-- 3. Stomata & Guard Cells (On Epidermis) -->
+    <g class="organelle" data-part="stomata">
+      <!-- Top Stoma -->
+      <ellipse cx="560" cy="107" rx="14" ry="8" fill="#fef08a" stroke="#854d0e" stroke-width="2"/>
+      <ellipse cx="560" cy="107" rx="5" ry="3" fill="#0f172a"/>
+      <!-- Bottom Stoma -->
+      <ellipse cx="560" cy="583" rx="14" ry="8" fill="#fef08a" stroke="#854d0e" stroke-width="2"/>
+      <ellipse cx="560" cy="583" rx="5" ry="3" fill="#0f172a"/>
+    </g>
+
+    <!-- 4. Cortex (Parenchyma & Collenchyma region) -->
+    <circle class="organelle" data-part="cortex"
+      cx="560" cy="345" r="228" fill="url(#cortexGrad)" stroke="#16a34a" stroke-width="2"/>
+    <!-- Subtle cortex cell dots -->
+    <g fill="#22c55e" opacity="0.25" pointer-events="none">
+      <circle cx="420" cy="240" r="14"/><circle cx="385" cy="310" r="16"/><circle cx="410" cy="420" r="15"/>
+      <circle cx="700" cy="240" r="14"/><circle cx="735" cy="310" r="16"/><circle cx="710" cy="420" r="15"/>
+    </g>
+
+    <!-- 5. Endodermis & Casparian Strip -->
+    <circle class="organelle" data-part="endodermis"
+      cx="560" cy="345" r="162" fill="#bbf7d0" stroke="#92400e" stroke-width="5"/>
+
+    <!-- 6. Pericycle -->
+    <circle class="organelle" data-part="pericycle"
+      cx="560" cy="345" r="152" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
+
+    <!-- ================= VASCULAR BUNDLES RING (8 Radial Bundles around Pith) ================= -->
+    <!-- 7. Vascular Cambium (Thin ring separating Phloem & Xylem in Dicot) -->
+    <circle class="organelle" data-part="cambium"
+      cx="560" cy="345" r="126" fill="none" stroke="#eab308" stroke-width="5"/>
+
+    <!-- 8. Phloem (Outer wedge of each vascular bundle - blue/purple) -->
+    <g class="organelle" data-part="phloem" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2">
+      <!-- 8 positions around radius 136 -->
+      <path d="M 544,198 L 576,198 L 572,216 L 548,216 Z"/>
+      <path d="M 652,226 L 676,248 L 660,260 L 642,242 Z"/>
+      <path d="M 698,328 L 698,362 L 680,358 L 680,332 Z"/>
+      <path d="M 676,442 L 652,464 L 642,448 L 660,430 Z"/>
+      <path d="M 576,492 L 544,492 L 548,474 L 572,474 Z"/>
+      <path d="M 468,464 L 444,442 L 460,430 L 478,448 Z"/>
+      <path d="M 422,362 L 422,328 L 440,332 L 440,358 Z"/>
+      <path d="M 444,248 L 468,226 L 478,242 L 460,260 Z"/>
+    </g>
+
+    <!-- 9. Xylem (Inner wedge of each vascular bundle - red/orange vessels) -->
+    <g class="organelle" data-part="xylem" fill="#ef4444" stroke="#7f1d1d" stroke-width="2">
+      <path d="M 548,232 L 572,232 L 568,252 L 552,252 Z"/>
+      <path d="M 638,248 L 656,266 L 642,278 L 628,262 Z"/>
+      <path d="M 674,334 L 674,356 L 654,354 L 654,336 Z"/>
+      <path d="M 656,424 L 638,442 L 628,428 L 642,412 Z"/>
+      <path d="M 572,458 L 548,458 L 552,438 L 568,438 Z"/>
+      <path d="M 482,442 L 464,424 L 478,412 L 492,428 Z"/>
+      <path d="M 446,356 L 446,334 L 466,336 L 466,354 Z"/>
+      <path d="M 464,266 L 482,248 L 492,262 L 478,278 Z"/>
+    </g>
+
+    <!-- 10. Pith / Medulla (Central parenchymatous core) -->
+    <circle class="organelle" data-part="pith"
+      cx="560" cy="345" r="95" fill="url(#pithGrad)" stroke="#ca8a04" stroke-width="2.5"/>
+    <text x="560" y="342" text-anchor="middle" font-size="14" font-weight="800" fill="#854d0e" pointer-events="none">Pith (मज्जा)</text>
+    <text x="560" y="359" text-anchor="middle" font-size="11" font-weight="600" fill="#a16207" pointer-events="none">Parenchyma</text>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="trichomes">
+        <polyline class="leader-line" points="452,75 235,85 195,85"/>
+        <circle class="leader-dot" cx="452" cy="75" r="3.5"/>
+        <text x="188" y="81" text-anchor="end" class="label-en">Trichomes (Epidermal Hairs)</text>
+        <text x="188" y="96" text-anchor="end" class="label-hi">रोम / ट्राइकोम (वाष्पोत्सर्जन नियंत्रण)</text>
+      </g>
+      <g class="label-group" data-part="epidermis">
+        <polyline class="leader-line" points="325,215 235,175 195,175"/>
+        <circle class="leader-dot" cx="325" cy="215" r="3.5"/>
+        <text x="188" y="171" text-anchor="end" class="label-en">Cuticle &amp; Epidermis</text>
+        <text x="188" y="186" text-anchor="end" class="label-hi">क्यूटिकल व बाह्यत्वचा</text>
+      </g>
+      <g class="label-group" data-part="cortex">
+        <polyline class="leader-line" points="385,310 235,270 195,270"/>
+        <circle class="leader-dot" cx="385" cy="310" r="3.5"/>
+        <text x="188" y="266" text-anchor="end" class="label-en">Cortex (Ground Tissue)</text>
+        <text x="188" y="281" text-anchor="end" class="label-hi">कॉर्टेक्स (भरण ऊतक)</text>
+      </g>
+      <g class="label-group" data-part="endodermis">
+        <polyline class="leader-line" points="412,415 235,365 195,365"/>
+        <circle class="leader-dot" cx="412" cy="415" r="3.5"/>
+        <text x="188" y="361" text-anchor="end" class="label-en">Endodermis &amp; Casparian Strip</text>
+        <text x="188" y="376" text-anchor="end" class="label-hi">अंतस्त्वचा व कैस्पेरियन पट्टी</text>
+      </g>
+      <g class="label-group" data-part="stomata">
+        <polyline class="leader-line" points="546,583 235,525 195,525"/>
+        <circle class="leader-dot" cx="546" cy="583" r="3.5"/>
+        <text x="188" y="521" text-anchor="end" class="label-en">Stomata &amp; Guard Cells</text>
+        <text x="188" y="536" text-anchor="end" class="label-hi">रंध्र व द्वार कोशिकाएँ</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="pericycle">
+        <polyline class="leader-line" points="695,255 895,135 925,135"/>
+        <circle class="leader-dot" cx="695" cy="255" r="3.5"/>
+        <text x="932" y="131" text-anchor="start" class="label-en">Pericycle</text>
+        <text x="932" y="146" text-anchor="start" class="label-hi">परिरंभ (पार्श्व जड़ व द्वितीयक वृद्धि)</text>
+      </g>
+      <g class="label-group" data-part="phloem">
+        <polyline class="leader-line" points="692,340 895,235 925,235"/>
+        <circle class="leader-dot" cx="692" cy="340" r="3.5"/>
+        <text x="932" y="231" text-anchor="start" class="label-en">Phloem (Food Transport)</text>
+        <text x="932" y="246" text-anchor="start" class="label-hi">फ्लोएम (भोजन संवहन)</text>
+      </g>
+      <g class="label-group" data-part="cambium">
+        <polyline class="leader-line" points="682,395 895,335 925,335"/>
+        <circle class="leader-dot" cx="682" cy="395" r="3.5"/>
+        <text x="932" y="331" text-anchor="start" class="label-en">Vascular Cambium</text>
+        <text x="932" y="346" text-anchor="start" class="label-hi">संवहन एधा (द्विबीजपत्री लक्षण)</text>
+      </g>
+      <g class="label-group" data-part="xylem">
+        <polyline class="leader-line" points="652,428 895,435 925,435"/>
+        <circle class="leader-dot" cx="652" cy="428" r="3.5"/>
+        <text x="932" y="431" text-anchor="start" class="label-en">Xylem (Water &amp; Minerals)</text>
+        <text x="932" y="446" text-anchor="start" class="label-hi">जाइलम (जल व खनिज संवहन)</text>
+      </g>
+      <g class="label-group" data-part="pith">
+        <polyline class="leader-line" points="615,385 895,535 925,535"/>
+        <circle class="leader-dot" cx="615" cy="385" r="3.5"/>
+        <text x="932" y="531" text-anchor="start" class="label-en">Pith / Medulla</text>
+        <text x="932" y="546" text-anchor="start" class="label-hi">मज्जा / पिथ (भंडारण)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any tissue or part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी ऊतक या भाग पर क्लिक करें</div>
+  <p id="info-desc">Plant Tissue System ke har part ki detailed function aur exam-level jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  epidermis: { en: "Cuticle & Epidermis (Epidermal Tissue System)", hi: "क्यूटिकल व बाह्यत्वचा", desc: "Paudhe ki sabse bahari suraksha parat (aksar ek-koshtikiya). Iske upar waxy **Cuticle** hota hai jo jal-hani (water loss) rokta hai (jaddon mein cuticle nahi hota)." },
+  trichomes: { en: "Trichomes (Stem Hairs)", hi: "रोम / ट्राइकोम", desc: "Tane (stem) ki epidermis par banne wale bahu-koshikiya (multicellular) ya ek-koshikiya rom jo transpiration (वाष्पोत्सर्जन) ko kam karte hain." },
+  stomata: { en: "Stomata & Guard Cells", hi: "रंध्र व द्वार कोशिकाएँ", desc: "Epidermis mein paaye jaane wale chhote chhed jo gaseous exchange (O₂/CO₂) aur transpiration ko niyantrit karte hain." },
+  cortex: { en: "Cortex (Ground Tissue System)", hi: "कॉर्टेक्स (भरण ऊतक)", desc: "Epidermis aur Endodermis ke beech ka bada hissa—ismein hypodermis (collenchyma/sclerenchyma) aur general cortex (parenchyma) aate hain." },
+  endodermis: { en: "Endodermis & Casparian Strip", hi: "अंतस्त्वचा व कैस्पेरियन पट्टी", desc: "Cortex ki sabse andar ki parat; iski radial aur tangential deewaron par waxy **Suberin** ki Casparian strip hoti hai jo jal aur khanijon ke pravah ko niyantrit karti hai." },
+  pericycle: { en: "Pericycle", hi: "परिरंभ", desc: "Endodermis ke theek andar ki parat—jaddon mein lateral roots (पार्श्व जड़ें) yahin se banti hain aur vascular cambium ke saath secondary growth mein madad karti hai." },
+  cambium: { en: "Vascular Cambium", hi: "संवहन एधा", desc: "Xylem aur Phloem ke beech maujood meristematic cells ki patti jo secondary xylem aur secondary phloem banakar tane/jad ki motai badhati hai." },
+  xylem: { en: "Xylem (Vascular Tissue System)", hi: "जाइलम (दारु)", desc: "Tracheids, Vessels, Xylem fibres aur Xylem parenchyma se bana ऊतक jo **jal aur khanij lavanon (water & minerals)** ko jaddon se upar paudhe ke sabhi hisson mein pahunchata hai." },
+  phloem: { en: "Phloem (Vascular Tissue System)", hi: "फ्लोएम (पोषवाह)", desc: "Sieve tube elements, Companion cells, Phloem parenchyma aur Phloem fibres se bana ऊतक jo pattiyon mein bane **bhojan (food / sucrose)** ko paudhe ke anya hisson tak pahunchata hai." },
+  pith: { en: "Pith / Medulla (Ground Tissue System)", hi: "मज्जा / पिथ", desc: "Paudhe ke kendra (center) mein sthit parenchyma cells ka hissa jo bhojan/padarthon ka sangrah (storage) karta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any tissue or part above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी ऊतक या भाग पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Plant Tissue System ke har part ki detailed function aur exam-level jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
