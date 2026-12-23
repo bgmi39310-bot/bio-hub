@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Structure of Nephron & Urine Formation (वृक्काणु व मूत्र निर्माण) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #facc15; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ca8a04; border-color: #facc15; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1140px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #b45309; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1140px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #facc15;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #facc15; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Structure of Nephron &amp; Urine Formation (वृक्काणु व मूत्र निर्माण)</h1>
+    <p>Glomerulus, Bowman's Capsule, PCT, Loop of Henle, DCT &amp; Collecting Duct — Click to highlight</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="tubuleGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#facc15"/>
+      </linearGradient>
+      <linearGradient id="ductGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Urine Formation Process Summary Banner -->
+    <text x="560" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#475569" pointer-events="none">
+      Urine Formation: (1) Ultrafiltration ─▶ (2) Selective Reabsorption ─▶ (3) Tubular Secretion
+    </text>
+
+    <!-- ================= NEPHRON TUBULAR SYSTEM ================= -->
+    <!-- 3. Bowman's Capsule (Cup-shaped double-walled sac at top-left) -->
+    <g class="organelle" data-part="bowman">
+      <path d="M 355,95 C 295,95 275,155 298,205 C 315,240 355,248 382,225 L 368,208 C 345,222 315,212 305,182 C 296,152 312,115 355,115 Z"
+            fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>
+    </g>
+
+    <!-- 4. Proximal Convoluted Tubule (PCT - Coiled yellow tube after Bowman's Capsule) -->
+    <path class="organelle" data-part="pct"
+      d="M 382,225 C 405,245 435,215 415,195 C 395,175 435,155 452,182 C 470,210 432,238 455,258 C 478,278 505,245 488,218"
+      fill="none" stroke="#eab308" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 382,225 C 405,245 435,215 415,195 C 395,175 435,155 452,182 C 470,210 432,238 455,258 C 478,278 505,245 488,218"
+          fill="none" stroke="#854d0e" stroke-width="2.2" pointer-events="none"/>
+
+    <!-- 5. Descending Limb of Loop of Henle (Thin limb going down) -->
+    <path class="organelle" data-part="descending"
+      d="M 488,218 L 488,525 C 488,552 512,562 526,562"
+      fill="none" stroke="#0284c7" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- 6. Ascending Limb of Loop of Henle (Going up with thicker upper segment) -->
+    <path class="organelle" data-part="ascending"
+      d="M 526,562 C 540,562 558,552 558,525 L 558,345 L 558,235"
+      fill="none" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- 7. Distal Convoluted Tubule (DCT - Coiled segment before Collecting Duct) -->
+    <path class="organelle" data-part="dct"
+      d="M 558,235 C 542,212 572,185 595,205 C 618,225 585,255 612,272 C 632,285 655,265 675,265"
+      fill="none" stroke="#f59e0b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 558,235 C 542,212 572,185 595,205 C 618,225 585,255 612,272 C 632,285 655,265 675,265"
+          fill="none" stroke="#78350f" stroke-width="2.2" pointer-events="none"/>
+
+    <!-- 8. Collecting Duct (Vertical tube receiving urine) -->
+    <g class="organelle" data-part="collecting">
+      <rect x="675" y="185" width="22" height="445" rx="10" fill="url(#ductGrad)" stroke="#78350f" stroke-width="3"/>
+      <!-- Downward urine flow arrow -->
+      <path d="M 686,575 L 686,612" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="681,610 691,610 686,620" fill="#92400e"/>
+    </g>
+
+    <!-- ================= BLOOD SUPPLY & CAPILLARIES ================= -->
+    <!-- 1. Afferent & Efferent Arterioles -->
+    <g class="organelle" data-part="arterioles" fill="none" stroke-linecap="round">
+      <!-- Afferent Arteriole (Wider, bringing blood in) -->
+      <path d="M 248,145 L 315,152" stroke="#dc2626" stroke-width="8"/>
+      <polygon points="312,147 322,153 311,157" fill="#dc2626"/>
+      <!-- Efferent Arteriole (Narrower, taking blood out) -->
+      <path d="M 358,155 C 392,155 415,135 438,145" stroke="#ef4444" stroke-width="5.5"/>
+    </g>
+
+    <!-- 2. Glomerulus (Tuft of capillaries inside Bowman's Capsule) -->
+    <g class="organelle" data-part="glomerulus" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round">
+      <path d="M 322,152 C 325,125 352,125 355,152 C 358,178 328,178 332,152 C 335,132 356,138 354,158"/>
+      <!-- Filtration arrow into Bowman's space -->
+      <path d="M 338,172 L 325,192" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="3 2"/>
+    </g>
+
+    <!-- 9. Peritubular Capillaries & Vasa Recta (Wrapping around tubules & loop) -->
+    <g class="organelle" data-part="vasa-recta" fill="none" stroke-linecap="round">
+      <!-- Peritubular network around PCT & DCT -->
+      <path d="M 438,145 C 475,155 465,245 525,245 C 585,245 615,215 645,255" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 3"/>
+      <!-- Vasa Recta descending & ascending alongside Loop of Henle -->
+      <path d="M 472,245 L 472,525 C 472,542 482,548 482,525 L 482,255" stroke="#dc2626" stroke-width="2.5"/>
+      <path d="M 574,245 L 574,525 C 574,542 564,548 564,525 L 564,255" stroke="#2563eb" stroke-width="2.5"/>
+    </g>
+
+    <!-- 10. Process Badges / Markers on Diagram (Filtration, Reabsorption, Secretion) -->
+    <g class="organelle" data-part="steps">
+      <rect x="255" y="255" width="118" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="314" y="271" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1" pointer-events="none">1. Filtration (निस्पंदन)</text>
+
+      <rect x="372" y="345" width="108" height="24" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+      <text x="426" y="361" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e" pointer-events="none">2. Reabsorption</text>
+
+      <rect x="568" y="345" width="98" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="617" y="361" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d" pointer-events="none">3. Secretion</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="arterioles">
+        <polyline class="leader-line" points="262,146 215,105 185,105"/>
+        <circle class="leader-dot" cx="262" cy="146" r="3.5"/>
+        <text x="178" y="101" text-anchor="end" class="label-en">Afferent &amp; Efferent Arterioles</text>
+        <text x="178" y="116" text-anchor="end" class="label-hi">अभिवाही व अपवाही धमनिकाएँ</text>
+      </g>
+      <g class="label-group" data-part="bowman">
+        <polyline class="leader-line" points="295,185 215,195 185,195"/>
+        <circle class="leader-dot" cx="295" cy="185" r="3.5"/>
+        <text x="178" y="191" text-anchor="end" class="label-en">Bowman's Capsule</text>
+        <text x="178" y="206" text-anchor="end" class="label-hi">बोमन संपुट (पोडोसाइट्स)</text>
+      </g>
+      <g class="label-group" data-part="steps">
+        <polyline class="leader-line" points="255,268 215,285 185,285"/>
+        <circle class="leader-dot" cx="255" cy="268" r="3.5"/>
+        <text x="178" y="281" text-anchor="end" class="label-en">Urine Formation (3 Steps)</text>
+        <text x="178" y="296" text-anchor="end" class="label-hi">मूत्र निर्माण के 3 चरण</text>
+      </g>
+      <g class="label-group" data-part="descending">
+        <polyline class="leader-line" points="488,435 215,415 185,415"/>
+        <circle class="leader-dot" cx="488" cy="435" r="3.5"/>
+        <text x="178" y="411" text-anchor="end" class="label-en">Descending Limb (Loop of Henle)</text>
+        <text x="178" y="426" text-anchor="end" class="label-hi">हेनले लूप की अवरोही भुजा (जल)</text>
+      </g>
+      <g class="label-group" data-part="vasa-recta">
+        <polyline class="leader-line" points="472,525 215,525 185,525"/>
+        <circle class="leader-dot" cx="472" cy="525" r="3.5"/>
+        <text x="178" y="521" text-anchor="end" class="label-en">Peritubular &amp; Vasa Recta</text>
+        <text x="178" y="536" text-anchor="end" class="label-hi">परिनलिकीय केशिका व वासा रेक्टा</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="glomerulus">
+        <polyline class="leader-line" points="354,142 865,105 905,105"/>
+        <circle class="leader-dot" cx="354" cy="142" r="3.5"/>
+        <text x="912" y="101" text-anchor="start" class="label-en">Glomerulus (Capillary Tuft)</text>
+        <text x="912" y="116" text-anchor="start" class="label-hi">केशिकागुच्छ (परा-निस्पंदन)</text>
+      </g>
+      <g class="label-group" data-part="pct">
+        <polyline class="leader-line" points="452,182 865,195 905,195"/>
+        <circle class="leader-dot" cx="452" cy="182" r="3.5"/>
+        <text x="912" y="191" text-anchor="start" class="label-en">PCT (Proximal Tubule)</text>
+        <text x="912" y="206" text-anchor="start" class="label-hi">समीपस्थ संवलित नलिका (70–80%)</text>
+      </g>
+      <g class="label-group" data-part="dct">
+        <polyline class="leader-line" points="612,215 865,295 905,295"/>
+        <circle class="leader-dot" cx="612" cy="215" r="3.5"/>
+        <text x="912" y="291" text-anchor="start" class="label-en">DCT (Distal Tubule)</text>
+        <text x="912" y="306" text-anchor="start" class="label-hi">दूरस्थ संवलित नलिका (स्रावण)</text>
+      </g>
+      <g class="label-group" data-part="ascending">
+        <polyline class="leader-line" points="558,435 865,415 905,415"/>
+        <circle class="leader-dot" cx="558" cy="435" r="3.5"/>
+        <text x="912" y="411" text-anchor="start" class="label-en">Ascending Limb (Loop of Henle)</text>
+        <text x="912" y="426" text-anchor="start" class="label-hi">हेनले लूप की आरोही भुजा (Na⁺, Cl⁻)</text>
+      </g>
+      <g class="label-group" data-part="collecting">
+        <polyline class="leader-line" points="697,525 865,535 905,535"/>
+        <circle class="leader-dot" cx="697" cy="525" r="3.5"/>
+        <text x="912" y="531" text-anchor="start" class="label-en">Collecting Duct</text>
+        <text x="912" y="546" text-anchor="start" class="label-hi">संग्रह नलिका (मूत्र संग्रह)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any nephron part or urine formation step above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी भाग या चरण पर क्लिक करें</div>
+  <p id="info-desc">Nephron ki sanrachna aur urine formation ke har step ki detailed jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  arterioles: { en: "Afferent & Efferent Arterioles", hi: "अभिवाही व अपवाही धमनिकाएँ", desc: "**Afferent arteriole** blood ko Glomerulus mein laati hai aur **Efferent arteriole** (jo aamtaur par patli hoti hai) blood ko bahar le jaati hai, jisse high filtration pressure banta hai." },
+  glomerulus: { en: "Glomerulus (केशिकागुच्छ)", hi: "परा-निस्पंदन (Ultrafiltration) का केंद्र", desc: "Afferent arteriole se bani blood capillaries ka guchchha. High blood pressure ke kaaran plasma ka jal aur chhote solutes chhankar Bowman's capsule mein aate hain (proteins/blood cells nahi)." },
+  bowman: { en: "Bowman's Capsule (बोमन संपुट)", hi: "कप-नुमा दोहरी भित्ति वाली संरचना", desc: "Nephron ka shuruati cup-shaped hissa jismein **Podocytes** hoti hain; Glomerulus + Bowman's Capsule milkar **Malpighian Corpuscle** banate hain." },
+  pct: { en: "Proximal Convoluted Tubule — PCT", hi: "समीपस्थ संवलित नलिका", desc: "Brush-border (microvilli) epithelium wali kundlit nali jo lagbhag **70–80% electrolytes aur water**, plus 100% glucose aur amino acids ka **reabsorption** karti hai." },
+  descending: { en: "Descending Limb of Loop of Henle", hi: "हेनले लूप की अवरोही भुजा", desc: "Yah **jal (water) ke liye permeable** hoti hai par electrolytes ke liye lagbhag impermeable—isse filtrate gaadha (concentrated) hota hai." },
+  ascending: { en: "Ascending Limb of Loop of Henle", hi: "हेनले लूप की आरोही भुजा", desc: "Yah **jal ke liye impermeable** hoti hai aur **Na⁺, K⁺, Cl⁻** jaise ions ko bahar (medullary interstitium) nikaalti hai, jisse counter-current osmolarity banti hai." },
+  dct: { en: "Distal Convoluted Tubule — DCT", hi: "दूरस्थ संवलित नलिका", desc: "Conditional reabsorption of Na⁺ aur water (Aldosterone/ADH ke prabhav se) tatha **H⁺, K⁺ aur NH₃** ka **tubular secretion** karke blood pH (acid-base balance) banati hai." },
+  collecting: { en: "Collecting Duct (संग्रह नलिका)", hi: "मूत्र का अंतिम सांद्रण व संग्रह", desc: "Kayi nephrons ki DCT ismein khulti hai; ADH ki upasthiti mein yahan se bhi jal ka avshoshण hota hai aur ban chuka **Urine** renal pelvis mein jaata hai." },
+  "vasa-recta": { en: "Peritubular Capillaries & Vasa Recta", hi: "परिनलिकीय केशिका व वासा रेक्टा", desc: "Efferent arteriole se banne wala capillary network jo tubules se reabsorbed padarthon ko wapas blood mein leta hai; juxtamedullary nephrons mein Loop of Henle ke saath **Vasa Recta** (U-shaped vessel) counter-current mein madad karti hai." },
+  steps: { en: "3 Steps of Urine Formation (मूत्र निर्माण के 3 चरण)", hi: "1. Ultrafiltration • 2. Reabsorption • 3. Secretion", desc: "Pehle **Glomerular Filtration** se filtrate banta hai, phir **Tubular Reabsorption** se zaroori padarth wapas liye jaate hain, aur **Tubular Secretion** se baaki waste/ions jode jaate hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any nephron part or urine formation step above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी भाग या चरण पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Nephron ki sanrachna aur urine formation ke har step ki detailed jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
