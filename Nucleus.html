@@ -1,21 +1,26 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>कोशिका केंद्रक (Nucleus) (Cell Nucleus) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
+<title>कोशिका केंद्रक (Cell Nucleus) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 14px 48px;
+    padding: 16px 14px 56px;
+    line-height: 1.65;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
     max-width: 1160px;
@@ -23,101 +28,361 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 20px; color: #c084fc; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 {
+    font-size: clamp(19px, 3vw, 24px);
+    color: #c084fc;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .btn.active { background: #7e22ce; border-color: #c084fc; color: #fff; }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #7e22ce;
+    border-color: #c084fc;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.35);
+  }
+
+  /* आरेख कार्ड */
   .diagram-card {
     width: 100%;
     max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     overflow-x: auto;
   }
-  svg {
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#nucleus-svg {
     width: 100%;
     height: auto;
-    min-width: 840px;
+    min-width: 860px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
+    user-select: none;
   }
-  .organelle, .label-group {
+
+  /* SVG इंटरैक्शन व टच-टू-फ़ोकस हाइलाइट */
+  .nuc-part, .label-group {
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
-  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-en { font-size: 11px; font-weight: 600; fill: #7e22ce; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
-  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
-
-  svg.has-selection .organelle { opacity: 0.18; }
-  svg.has-selection .label-group { opacity: 0.3; }
-  .organelle.highlighted {
-    opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #7e22ce);
+  .label-group text {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
   }
-  .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
-  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-hi { fill: #ea580c; }
-  .label-group.highlighted .label-en { fill: #c2410c; }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #6b21a8;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
 
+  svg.has-selection .nuc-part {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.3;
+  }
+  .nuc-part.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 6px #9333ea);
+  }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
+
+  /* एकल सूचना पैनल */
   .info-panel {
     width: 100%;
     max-width: 1160px;
-    margin-top: 12px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
     border-left: 5px solid #c084fc;
-    border-radius: 12px;
-    padding: 14px 18px;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
   }
-  .info-panel h2 { font-size: 16.5px; color: #c084fc; margin-bottom: 4px; }
-  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
+  .info-panel.is-active {
+    border-left-color: #facc15;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #c084fc;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
 
-  .notes-section {
+  /* विस्तृत हिंदी कक्षा नोट्स */
+  .notes-container {
     width: 100%;
     max-width: 1160px;
-    margin-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .note-card {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 16px;
     padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
-  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
-  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
-  .notes-section li { margin-bottom: 7px; }
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #facc15;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #c084fc;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .purple-text { color: #c084fc; font-weight: 700; }
+  .yellow-text { color: #facc15; font-weight: 700; }
+  .red-text { color: #f87171; font-weight: 700; }
+
+  /* तालिका */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 660px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #7e22ce;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th { font-weight: 800; white-space: nowrap; }
+  tbody tr:hover { background: #1e1b4b; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(192, 132, 252, 0.16);
+    color: #c084fc;
+  }
+  .badge.warn {
+    background: rgba(248, 113, 113, 0.18);
+    color: #f87171;
+  }
+
+  /* तुलना ग्रिड */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .compare-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .compare-box h4 {
+    color: #c084fc;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
   .trap-box {
     margin-top: 14px;
     background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong { color: #f87171; }
+
+  /* आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #f87171;
-    border-radius: 10px;
-    padding: 12px 15px;
-    font-size: 13.5px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover { background: #1e1b4b; }
+  .qa-icon {
+    color: #c084fc;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 10px 16px 14px;
+    font-size: 14px;
     color: #cbd5e1;
-    line-height: 1.65;
+    border-top: 1px dashed #334155;
+  }
+  .qa-item.open .qa-answer { display: block; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
   }
 </style>
 </head>
@@ -125,8 +390,8 @@
 
 <header>
   <div>
-    <h1>कोशिका केंद्रक (Nucleus) (Cell Nucleus)</h1>
-    <p>केंद्रक झिल्ली, केंद्रक छिद्र, क्रोमैटिन, केंद्रिका व केंद्रक द्रव्य — किसी भी भाग पर छूकर देखें</p>
+    <h1>कोशिका केंद्रक (Cell Nucleus)</h1>
+    <p>यूकैरियोटिक केंद्रक की अनुप्रस्थ काट, झिल्ली, केंद्रक छिद्र, क्रोमैटिन व केंद्रिका — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -135,91 +400,518 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    <g class="organelle" data-part="envelope"><circle cx="570" cy="330" r="180" fill="#f3e8ff" stroke="#7e22ce" stroke-width="8"/><circle cx="570" cy="330" r="166" fill="#faf5ff" stroke="#a855f7" stroke-width="3"/></g>
-     <g class="organelle" data-part="pores" fill="#0f172a"><circle cx="390" cy="330" r="10"/><circle cx="750" cy="330" r="10"/><circle cx="570" cy="150" r="10"/><circle cx="570" cy="510" r="10"/><circle cx="443" cy="203" r="10"/><circle cx="697" cy="203" r="10"/><circle cx="443" cy="457" r="10"/><circle cx="697" cy="457" r="10"/></g>
-     <g class="organelle" data-part="chromatin" fill="none" stroke="#2563eb" stroke-width="2.5"><path d="M460,290 Q510,240 540,300 T620,280 T660,350 T560,410 T470,360"/><path d="M490,390 Q550,440 610,390 T650,270"/></g>
-     <g class="organelle" data-part="nucleolus"><circle cx="605" cy="315" r="40" fill="#f59e0b" stroke="#78350f" stroke-width="3"/></g>
-     <g class="organelle" data-part="nucleoplasm"><circle cx="515" cy="380" r="24" fill="#ddd6fe" opacity="0.7"/></g>
-     <g id="labels-layer">
-       <g class="label-group" data-part="envelope"><polyline class="leader-line" points="400,250 215,155 185,155"/><circle class="leader-dot" cx="400" cy="250" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">दोहरी केंद्रक झिल्ली</text><text x="177" y="166" text-anchor="end" class="label-en">Nuclear Envelope</text></g>
-       <g class="label-group" data-part="pores"><polyline class="leader-line" points="390,330 215,310 185,310"/><circle class="leader-dot" cx="390" cy="330" r="3.5"/><text x="177" y="306" text-anchor="end" class="label-hi">केंद्रक छिद्र</text><text x="177" y="321" text-anchor="end" class="label-en">Nuclear Pore</text></g>
-       <g class="label-group" data-part="chromatin"><polyline class="leader-line" points="480,350 215,465 185,465"/><circle class="leader-dot" cx="480" cy="350" r="3.5"/><text x="177" y="461" text-anchor="end" class="label-hi">क्रोमैटिन जाल</text><text x="177" y="476" text-anchor="end" class="label-en">Chromatin</text></g>
-       <g class="label-group" data-part="nucleolus"><polyline class="leader-line" points="645,315 895,215 925,215"/><circle class="leader-dot" cx="645" cy="315" r="3.5"/><text x="933" y="211" text-anchor="start" class="label-hi">केंद्रिका (rRNA निर्माण)</text><text x="933" y="226" text-anchor="start" class="label-en">Nucleolus</text></g>
-       <g class="label-group" data-part="nucleoplasm"><polyline class="leader-line" points="535,385 895,410 925,410"/><circle class="leader-dot" cx="535" cy="385" r="3.5"/><text x="933" y="406" text-anchor="start" class="label-hi">केंद्रक द्रव्य</text><text x="933" y="421" text-anchor="start" class="label-en">Nucleoplasm</text></g>
-     </g>
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#7e22ce;"></span> बाहरी झिल्ली व अंतर्द्रव्यी जालिका</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#a855f7;"></span> भीतरी झिल्ली</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> केंद्रक छिद्र</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#3b0764;"></span> केंद्रिका (Nucleolus)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#6d28d9;"></span> हेटरोक्रोमैटिन</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#c084fc;"></span> यूक्रोमैटिन</span>
+  </div>
+
+  <!-- यूकैरियोटिक कोशिका केंद्रक का 2D SVG अनुप्रस्थ काट आरेख -->
+  <svg id="nucleus-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="nucleoplasmGrad" cx="45%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#faf5ff"/>
+        <stop offset="70%" stop-color="#f3e8ff"/>
+        <stop offset="100%" stop-color="#e9d5ff"/>
+      </radialGradient>
+      <radialGradient id="nucleolusGrad" cx="40%" cy="38%" r="60%">
+        <stop offset="0%" stop-color="#7e22ce"/>
+        <stop offset="55%" stop-color="#581c87"/>
+        <stop offset="100%" stop-color="#2e1065"/>
+      </radialGradient>
+      <linearGradient id="erGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ddd6fe"/>
+        <stop offset="100%" stop-color="#c4b5fd"/>
+      </linearGradient>
+    </defs>
+
+    <!-- हल्का शीर्षक -->
+    <text x="570" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      यूकैरियोटिक कोशिका केंद्रक का अनुप्रस्थ काट-दृश्य (Cross-Section of Cell Nucleus)
+    </text>
+
+    <!-- 1. खुरदरी अंतर्द्रव्यी जालिका (RER) बाहरी झिल्ली से सतत -->
+    <g class="nuc-part" data-part="rer">
+      <!-- बाईं ओर RER नलिकाएँ -->
+      <path d="M 358,280 C 318,270 286,288 274,316 C 266,336 286,356 312,350 C 334,344 342,326 358,328"
+            fill="url(#erGrad)" stroke="#6b21a8" stroke-width="2.4"/>
+      <path d="M 366,386 C 324,394 290,418 282,452 C 276,476 298,492 324,480 C 346,470 358,448 380,434"
+            fill="url(#erGrad)" stroke="#6b21a8" stroke-width="2.4"/>
+      <!-- दाईं ओर RER नलिकाएँ -->
+      <path d="M 782,286 C 824,274 858,296 868,328 C 874,348 852,366 826,358 C 804,352 796,334 780,334"
+            fill="url(#erGrad)" stroke="#6b21a8" stroke-width="2.4"/>
+      <path d="M 772,392 C 814,402 848,426 856,458 C 862,482 840,498 814,486 C 792,476 780,452 758,438"
+            fill="url(#erGrad)" stroke="#6b21a8" stroke-width="2.4"/>
+      <!-- राइबोसोम बिंदु (RER की सतह पर) -->
+      <g fill="#1e293b">
+        <circle cx="292" cy="284" r="3.8"/><circle cx="318" cy="274" r="3.8"/><circle cx="342" cy="278" r="3.8"/>
+        <circle cx="274" cy="316" r="3.8"/><circle cx="288" cy="346" r="3.8"/><circle cx="318" cy="348" r="3.8"/>
+        <circle cx="332" cy="400" r="3.8"/><circle cx="302" cy="422" r="3.8"/><circle cx="284" cy="452" r="3.8"/>
+        <circle cx="312" cy="484" r="3.8"/><circle cx="344" cy="466" r="3.8"/>
+        <circle cx="812" cy="284" r="3.8"/><circle cx="842" cy="292" r="3.8"/><circle cx="864" cy="322" r="3.8"/>
+        <circle cx="848" cy="358" r="3.8"/><circle cx="816" cy="354" r="3.8"/>
+        <circle cx="804" cy="404" r="3.8"/><circle cx="836" cy="424" r="3.8"/><circle cx="854" cy="456" r="3.8"/>
+        <circle cx="826" cy="488" r="3.8"/><circle cx="792" cy="472" r="3.8"/>
+      </g>
+    </g>
+
+    <!-- 2. बाहरी केंद्रक झिल्ली (Outer Nuclear Membrane) -->
+    <g class="nuc-part" data-part="outer-mem">
+      <circle cx="570" cy="348" r="214" fill="#fef3c7" stroke="#6b21a8" stroke-width="6"/>
+    </g>
+
+    <!-- 3. परिकेन्द्रक अवकाश (Perinuclear Space — दोनों झिल्लियों के बीच का खाली क्षेत्र) -->
+    <g class="nuc-part" data-part="perinuclear">
+      <circle cx="570" cy="348" r="203" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+    </g>
+
+    <!-- 4. भीतरी केंद्रक झिल्ली (Inner Nuclear Membrane) -->
+    <g class="nuc-part" data-part="inner-mem">
+      <circle cx="570" cy="348" r="192" fill="url(#nucleoplasmGrad)" stroke="#9333ea" stroke-width="5"/>
+    </g>
+
+    <!-- 5. केंद्रक द्रव्य (Nucleoplasm) -->
+    <g class="nuc-part" data-part="nucleoplasm">
+      <circle cx="570" cy="348" r="186" fill="url(#nucleoplasmGrad)"/>
+      <!-- हल्के तरल कण -->
+      <g fill="#c084fc" opacity="0.35">
+        <circle cx="465" cy="252" r="3"/><circle cx="512" cy="222" r="2.5"/><circle cx="655" cy="245" r="3"/>
+        <circle cx="695" cy="308" r="2.5"/><circle cx="442" cy="410" r="3"/><circle cx="520" cy="478" r="2.5"/>
+        <circle cx="642" cy="462" r="3"/><circle cx="690" cy="412" r="2.5"/>
+      </g>
+    </g>
+
+    <!-- 6. हेटरोक्रोमैटिन (Heterochromatin — परिधीय सघन व गहरे बैंगनी धब्बे) -->
+    <g class="nuc-part" data-part="heterochromatin">
+      <path d="M 412,248 Q 438,236 456,262 Q 432,276 410,278 Q 398,264 412,248 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="1.5"/>
+      <path d="M 678,220 Q 716,246 724,282 Q 696,278 682,258 Q 664,238 678,220 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="1.5"/>
+      <path d="M 404,412 Q 418,452 454,482 Q 466,456 444,432 Q 422,412 404,412 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="1.5"/>
+      <path d="M 656,488 Q 698,468 726,422 Q 702,420 680,442 Q 660,464 656,488 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="1.5"/>
+      <path d="M 526,174 Q 570,164 612,176 Q 594,196 566,192 Q 540,192 526,174 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="1.5"/>
+    </g>
+
+    <!-- 7. यूक्रोमैटिन (Euchromatin — ढीले, हल्के बैंगनी व सक्रिय धागे) -->
+    <g class="nuc-part" data-part="euchromatin" fill="none" stroke-linecap="round">
+      <path d="M 442,312 C 470,282 496,318 480,352 C 464,386 492,412 522,396" stroke="#a855f7" stroke-width="3.2"/>
+      <path d="M 486,238 C 520,256 502,288 538,278 C 562,272 574,244 606,258" stroke="#c084fc" stroke-width="3"/>
+      <path d="M 618,284 C 654,274 662,314 644,344 C 626,374 660,398 684,376" stroke="#a855f7" stroke-width="3.2"/>
+      <path d="M 476,442 C 516,428 532,462 568,452 C 602,442 612,416 644,432" stroke="#c084fc" stroke-width="3"/>
+      <path d="M 538,488 C 566,472 598,494 624,474" stroke="#a855f7" stroke-width="2.8"/>
+    </g>
+
+    <!-- 8. केंद्रिका (Nucleolus — झिल्ली रहित गहरी गोलाकार संरचना) -->
+    <g class="nuc-part" data-part="nucleolus">
+      <circle cx="574" cy="346" r="64" fill="url(#nucleolusGrad)" stroke="#3b0764" stroke-width="2"/>
+      <!-- दानेदार व तंतुमय भीतरी बनावट (Granular & Fibrillar regions) -->
+      <circle cx="556" cy="332" r="18" fill="#6b21a8" opacity="0.75"/>
+      <circle cx="592" cy="358" r="22" fill="#3b0764" opacity="0.8"/>
+      <g fill="#d8b4fe" opacity="0.65">
+        <circle cx="548" cy="322" r="3"/><circle cx="564" cy="340" r="2.8"/><circle cx="594" cy="328" r="3"/>
+        <circle cx="580" cy="368" r="2.8"/><circle cx="604" cy="356" r="2.5"/><circle cx="556" cy="378" r="3"/>
+        <circle cx="542" cy="354" r="2.5"/><circle cx="608" cy="338" r="2.5"/>
+      </g>
+      <text x="574" y="351" text-anchor="middle" font-size="11.5" font-weight="800" fill="#faf5ff" pointer-events="none">केंद्रिका</text>
+    </g>
+
+    <!-- 9. केंद्रक छिद्र (Nuclear Pores — अष्टकोणीय रिंग कॉम्प्लेक्स) -->
+    <g class="nuc-part" data-part="pores" id="nuclear-pores-layer"></g>
+
+    <!-- संकेतक रेखाएँ व हिंदी/अंग्रेज़ी लेबल -->
+    <g id="labels-layer">
+      <!-- बाईं ओर के लेबल -->
+      <g class="label-group" data-part="outer-mem">
+        <polyline class="leader-line" points="416,200 240,122 200,122"/>
+        <circle class="leader-dot" cx="416" cy="200" r="3.5"/>
+        <text x="192" y="118" text-anchor="end" class="label-hi">बाहरी केंद्रक झिल्ली</text>
+        <text x="192" y="133" text-anchor="end" class="label-en">Outer Nuclear Membrane</text>
+      </g>
+
+      <g class="label-group" data-part="perinuclear">
+        <polyline class="leader-line" points="396,246 240,204 200,204"/>
+        <circle class="leader-dot" cx="396" cy="246" r="3.5"/>
+        <text x="192" y="200" text-anchor="end" class="label-hi">परिकेन्द्रक अवकाश</text>
+        <text x="192" y="215" text-anchor="end" class="label-en">Perinuclear Space</text>
+      </g>
+
+      <g class="label-group" data-part="inner-mem">
+        <polyline class="leader-line" points="384,300 240,286 200,286"/>
+        <circle class="leader-dot" cx="384" cy="300" r="3.5"/>
+        <text x="192" y="282" text-anchor="end" class="label-hi">भीतरी केंद्रक झिल्ली</text>
+        <text x="192" y="297" text-anchor="end" class="label-en">Inner Nuclear Membrane</text>
+      </g>
+
+      <g class="label-group" data-part="rer">
+        <polyline class="leader-line" points="282,338 240,378 200,378"/>
+        <circle class="leader-dot" cx="282" cy="338" r="3.5"/>
+        <text x="192" y="374" text-anchor="end" class="label-hi">खुरदरी अंतर्द्रव्यी जालिका</text>
+        <text x="192" y="389" text-anchor="end" class="label-en">Rough ER (राइबोसोम युक्त)</text>
+      </g>
+
+      <g class="label-group" data-part="heterochromatin">
+        <polyline class="leader-line" points="424,446 240,486 200,486"/>
+        <circle class="leader-dot" cx="424" cy="446" r="3.5"/>
+        <text x="192" y="482" text-anchor="end" class="label-hi">हेटरोक्रोमैटिन</text>
+        <text x="192" y="497" text-anchor="end" class="label-en">Heterochromatin (सघन, निष्क्रिय)</text>
+      </g>
+
+      <!-- दाईं ओर के लेबल -->
+      <g class="label-group" data-part="pores">
+        <polyline class="leader-line" points="676,162 885,126 922,126"/>
+        <circle class="leader-dot" cx="676" cy="162" r="3.5"/>
+        <text x="930" y="122" text-anchor="start" class="label-hi">केंद्रक छिद्र (अष्टकोणीय)</text>
+        <text x="930" y="137" text-anchor="start" class="label-en">Nuclear Pore Complex</text>
+      </g>
+
+      <g class="label-group" data-part="euchromatin">
+        <polyline class="leader-line" points="642,298 885,222 922,222"/>
+        <circle class="leader-dot" cx="642" cy="298" r="3.5"/>
+        <text x="930" y="218" text-anchor="start" class="label-hi">यूक्रोमैटिन</text>
+        <text x="930" y="233" text-anchor="start" class="label-en">Euchromatin (ढीला, सक्रिय)</text>
+      </g>
+
+      <g class="label-group" data-part="nucleolus">
+        <polyline class="leader-line" points="632,346 885,332 922,332"/>
+        <circle class="leader-dot" cx="632" cy="346" r="3.5"/>
+        <text x="930" y="328" text-anchor="start" class="label-hi">केंद्रिका (झिल्ली रहित)</text>
+        <text x="930" y="343" text-anchor="start" class="label-en">Nucleolus (rRNA निर्माण)</text>
+      </g>
+
+      <g class="label-group" data-part="nucleoplasm">
+        <polyline class="leader-line" points="678,412 885,436 922,436"/>
+        <circle class="leader-dot" cx="678" cy="412" r="3.5"/>
+        <text x="930" y="432" text-anchor="start" class="label-hi">केंद्रक द्रव्य</text>
+        <text x="930" y="447" text-anchor="start" class="label-en">Nucleoplasm (Karyolymph)</text>
+      </g>
+
+      <g class="label-group" data-part="pores">
+        <polyline class="leader-line" points="676,534 885,542 922,542"/>
+        <circle class="leader-dot" cx="676" cy="534" r="3.5"/>
+        <text x="930" y="538" text-anchor="start" class="label-hi">mRNA व प्रोटीन परिवहन द्वार</text>
+        <text x="930" y="553" text-anchor="start" class="label-en">Nuclear Pore Transport</text>
+      </g>
+    </g>
   </svg>
 </div>
 
+<!-- एकल सूचना पैनल -->
 <div class="info-panel" id="info-panel">
-  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
-  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
-  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप बाहरी/भीतरी झिल्ली, केंद्रक छिद्र, केंद्रक द्रव्य, केंद्रिका, यूक्रोमैटिन, हेटरोक्रोमैटिन या खुरदरी अंतर्द्रव्यी जालिका पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।</p>
 </div>
 
-<section class="notes-section">
-  <h2>कोशिका केंद्रक (Nucleus) — गहरे कक्षा नोट्स</h2>
-     <h3>1. अवधारणा: कोशिका का नियंत्रण केंद्र क्यों?</h3>
-     <p>केंद्रक में आनुवंशिक सूचना (DNA) सुरक्षित रहती है, जो कोशिका की उपापचय क्रियाओं और प्रोटीन निर्माण का मार्गदर्शन करती है। इसे 1831 में रॉबर्ट ब्राउन ने खोजा था।</p>
-     <h3>2. मुख्य बिंदु</h3>
-     <ul>
-       <li><strong>क्रोमैटिन के प्रकार:</strong> ढीला पैक यूक्रोमैटिन (सक्रिय) और सघन पैक हेटरोक्रोमैटिन।</li>
-       <li><strong>केंद्रिका:</strong> झिल्ली-रहित होती है और राइबोसोमल RNA (rRNA) संश्लेषण से जुड़ी है।</li>
-     </ul>
-     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> केंद्रक को रॉबर्ट ब्राउन ने खोजा था; केंद्रिका झिल्ली-रहित होती है; परिपक्व स्तनधारी RBC में केंद्रक नहीं होता।</div>
-</section>
+<!-- विस्तृत शुद्ध हिंदी कक्षा नोट्स -->
+<main class="notes-container">
+
+  <!-- 1. केंद्रक की ज़रूरत व खोज -->
+  <section class="note-card">
+    <h2>1. केंद्रक की ज़रूरत क्यों है और इसकी खोज</h2>
+    <p>सोचिए—एक कोशिका के अंदर हज़ारों जैव-रासायनिक कार्य हर सेकंड चलते हैं: कब कौन-सा प्रोटीन बनना है, कब ऊर्जा का उपयोग करना है और कब कोशिका को विभाजित होना है। इन सभी कार्यों के मूल निर्देश <span class="purple-text">डीएनए (DNA)</span> में लिखे होते हैं। यदि यह बहुमूल्य DNA पूरे कोशिकाद्रव्य में यूँ ही बिखरा रहे, तो वह असुरक्षित और अव्यवस्थित हो सकता है।</p>
+    <p>इसीलिए यूकैरियोटिक कोशिकाओं में DNA को एक सुरक्षित दोहरी झिल्ली वाले कक्ष में रखा जाता है—जिसे <strong>कोशिका केंद्रक (Cell Nucleus)</strong> या <strong>'कोशिका का नियंत्रण केंद्र'</strong> कहते हैं।</p>
+    <ul>
+      <li><strong>खोज:</strong> सन् <strong>1831</strong> में वैज्ञानिक <strong>रॉबर्ट ब्राउन (Robert Brown)</strong> ने आर्किड की जड़ों की कोशिकाओं में केंद्रक की खोज की।</li>
+      <li><strong>क्रोमैटिन नाम:</strong> <strong>फ्लेमिंग (Flemming)</strong> ने केंद्रक में पाए जाने वाले अभिरंजित धागों को <strong>क्रोमैटिन</strong> नाम दिया।</li>
+      <li><strong>हैमरलिंग का एसिटाबुलेरिया प्रयोग (संक्षेप में):</strong> वैज्ञानिक <strong>जे. हैमरलिंग (1934)</strong> ने एककोशिकीय हरे शैवाल <em>एसिटाबुलेरिया (Acetabularia)</em> पर प्रयोग करके सिद्ध किया कि जीव की आकृति और आनुवंशिक गुणों का नियंत्रण <strong>केंद्रक</strong> द्वारा ही होता है।</li>
+    </ul>
+  </section>
+
+  <!-- 2. केंद्रक के प्रमुख भाग व कार्य -->
+  <section class="note-card">
+    <h2>2. केंद्रक के प्रमुख भाग व उनके कार्य</h2>
+    <ul>
+      <li><span class="purple-text">दोहरी केंद्रक झिल्ली (Nuclear Envelope):</span> यह बाहरी और भीतरी दो झिल्लियों से बनी सुरक्षा दीवार है। <strong>बाहरी झिल्ली</strong> सीधे <strong>खुरदरी अंतर्द्रव्यी जालिका (RER)</strong> से जुड़ी रहती है और उस पर राइबोसोम चिपके होते हैं।</li>
+      <li><span class="yellow-text">परिकेन्द्रक अवकाश (Perinuclear Space):</span> बाहरी और भीतरी केंद्रक झिल्ली के बीच का संकरा खाली स्थान (लगभग 10–50 nm), जो केंद्रक के भीतर की सामग्री को कोशिकाद्रव्य से स्पष्ट रूप से अलग करता है।</li>
+      <li><strong>केंद्रक छिद्र (Nuclear Pores):</strong> दोनों झिल्लियों के जुड़ने वाले स्थानों पर बने अष्टकोणीय द्वार। इनसे होकर <strong>mRNA</strong> और राइबोसोमल इकाइयाँ बाहर (कोशिकाद्रव्य में) जाती हैं और आवश्यक <strong>प्रोटीन</strong> केंद्रक के भीतर आते हैं।</li>
+      <li><strong>केंद्रक द्रव्य (Nucleoplasm / Karyolymph):</strong> केंद्रक के अंदर भरा पारदर्शी, अर्ध-तरल पदार्थ जिसमें न्यूक्लियोटाइड्स, एंज़ाइम, केंद्रिका और क्रोमैटिन तंतु तैरते रहते हैं।</li>
+      <li><span class="purple-text">केंद्रिका (Nucleolus):</span> यह केंद्रक द्रव्य में स्थित एक सघन गोलाकार संरचना है जिसके चारों ओर <strong>कोई झिल्ली नहीं होती</strong>। यहाँ <strong>राइबोसोमल RNA (rRNA)</strong> का संश्लेषण होता है, इसलिए इसे <strong>'राइबोसोम की फैक्ट्री'</strong> भी कहते हैं।</li>
+      <li><strong>क्रोमैटिन जाल (Chromatin Network):</strong> जब कोशिका विभाजित नहीं हो रही होती, तो DNA और हिस्टोन प्रोटीन पतले धागों के जाल के रूप में रहते हैं। विभाजन के समय यही सघन होकर <strong>गुणसूत्र (Chromosomes)</strong> बन जाते हैं।</li>
+    </ul>
+  </section>
+
+  <!-- 3. यूक्रोमैटिन बनाम हेटरोक्रोमैटिन तुलना तालिका -->
+  <section class="note-card">
+    <h2>3. यूक्रोमैटिन बनाम हेटरोक्रोमैटिन (महत्वपूर्ण तुलना)</h2>
+    <p>अभिरंजन (Staining) और सक्रियता के आधार पर क्रोमैटिन दो रूपों में पाया जाता है:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>यूक्रोमैटिन (Euchromatin)</th>
+            <th>हेटरोक्रोमैटिन (Heterochromatin)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>पैकिंग (Packing)</strong></td>
+            <td>ढीली तरह पैक (Loosely packed)</td>
+            <td>अत्यधिक सघन पैक (Densely packed)</td>
+          </tr>
+          <tr>
+            <td><strong>अभिरंजन / रंग (Staining)</strong></td>
+            <td>हल्का रंग लेता है (Lightly stained)</td>
+            <td>गहरा रंग लेता है (Darkly stained)</td>
+          </tr>
+          <tr>
+            <td><strong>अनुलेखन सक्रियता (Transcription)</strong></td>
+            <td><span class="badge">सक्रिय (Active)</span> — इससे mRNA व प्रोटीन बनते हैं</td>
+            <td><span class="badge warn">निष्क्रिय (Inactive)</span> — सामान्यतः शांत रहता है</td>
+          </tr>
+          <tr>
+            <td><strong>केंद्रक में स्थिति</strong></td>
+            <td>अधिकतर भीतरी व केंद्रीय क्षेत्र में</td>
+            <td>अधिकतर भीतरी झिल्ली के पास परिधि पर</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. केंद्रक की संख्या व प्रमुख अपवाद -->
+  <section class="note-card">
+    <h2>4. कोशिकाओं में केंद्रक की संख्या व प्रमुख अपवाद</h2>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>केंद्रक रहित कोशिकाएँ (Enucleated)</h4>
+        <p>सामान्यतः प्रत्येक जीवित यूकैरियोटिक कोशिका में एक केंद्रक होता है, पर कुछ कोशिकाओं में परिपक्व अवस्था में केंद्रक नहीं होता:</p>
+        <ul style="padding-left:18px; margin-top:6px;">
+          <li><strong>परिपक्व स्तनधारी RBC</strong> (ताकि हीमोग्लोबिन व O₂ के लिए अधिक जगह मिले)</li>
+          <li><strong>पौधों की चालनी नलिका (Sieve tube)</strong> कोशिकाएँ</li>
+        </ul>
+      </div>
+      <div class="compare-box">
+        <h4>बहुकेंद्रकी कोशिकाएँ (Multinucleated)</h4>
+        <p>कुछ कोशिकाओं में एक से अधिक केंद्रक पाए जाते हैं:</p>
+        <ul style="padding-left:18px; margin-top:6px;">
+          <li><strong>कंकाल पेशी (Skeletal Muscle)</strong> कोशिकाएँ</li>
+          <li><strong>नारियल का तरल भ्रूणपोष (Liquid Endosperm)</strong></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:10px; padding:10px 14px; background:#0f172a; border-left:4px solid #facc15; border-radius:8px;">
+      <strong style="color:#facc15;">प्रसिद्ध अपवाद:</strong> अधिकांश स्तनधारियों की परिपक्व RBC में केंद्रक नहीं होता, लेकिन <span class="yellow-text">ऊँट (Camel) और लामा (Llama)</span> की परिपक्व RBC में <strong>केंद्रक पाया जाता है</strong>।
+    </p>
+  </section>
+
+  <!-- 5. 360° त्वरित पुनरावृत्ति व परीक्षा में फँसाने वाले बिंदु -->
+  <section class="note-card">
+    <h2>5. 360° त्वरित पुनरावृत्ति व परीक्षा में फँसाने वाले बिंदु</h2>
+    <div class="trap-box">
+      <strong>परीक्षा में फँसाने वाले बिंदु (SSC CGL Trap Alert):</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>केंद्रक की खोज:</strong> रॉबर्ट ब्राउन (1831), जबकि कोशिका की खोज रॉबर्ट हुक (1665) ने की थी।</li>
+        <li><strong>झिल्ली रहित संरचना:</strong> <strong>केंद्रिका (Nucleolus)</strong> के चारों ओर कोई झिल्ली नहीं होती; यह rRNA संश्लेषण का स्थल है।</li>
+        <li><strong>सक्रिय क्रोमैटिन:</strong> <strong>यूक्रोमैटिन</strong> अनुलेखन में सक्रिय और हल्का अभिरंजित होता है; <strong>हेटरोक्रोमैटिन</strong> निष्क्रिय व गहरा होता है।</li>
+        <li><strong>RBC अपवाद:</strong> परिपक्व स्तनधारी RBC केंद्रक-रहित होती हैं, पर <strong>ऊँट व लामा</strong> इसके प्रसिद्ध अपवाद हैं।</li>
+        <li><strong>केंद्रक छिद्र:</strong> ये mRNA व प्रोटीन के आने-जाने के नियंत्रित द्वार हैं; सीधे लिपिड परत से बड़े अणु नहीं निकलते।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. इंटरैक्टिव आत्म-जाँच प्रश्नोत्तरी -->
+  <section class="note-card">
+    <h2>6. इंटरैक्टिव आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h2>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. कोशिका केंद्रक की खोज किसने और किस वर्ष की थी?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> सन् <strong>1831</strong> में वैज्ञानिक <strong>रॉबर्ट ब्राउन (Robert Brown)</strong> ने।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. केंद्रिका (Nucleolus) का मुख्य कार्य क्या है और क्या इसके चारों ओर झिल्ली होती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> केंद्रिका का मुख्य कार्य <strong>राइबोसोमल RNA (rRNA)</strong> का संश्लेषण करना है। इसके चारों ओर <strong>कोई झिल्ली नहीं होती</strong>।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. यूक्रोमैटिन और हेटरोक्रोमैटिन में से कौन-सा अनुलेखन (Transcription) के लिए सक्रिय होता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: यूक्रोमैटिन (Euchromatin)</strong> ढीली पैकिंग वाला, हल्का अभिरंजित और अनुलेखन के लिए <strong>सक्रिय</strong> होता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. किन दो स्तनधारियों की परिपक्व लाल रक्त कणिकाओं (RBC) में अपवादस्वरूप केंद्रक पाया जाता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: ऊँट (Camel)</strong> और <strong>लामा (Llama)</strong> की परिपक्व RBC में केंद्रक पाया जाता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. केंद्रक की बाहरी झिल्ली किस कोशिकांग से सीधे जुड़ी (सतत) रहती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: खुरदरी अंतर्द्रव्यी जालिका (Rough Endoplasmic Reticulum / RER)</strong> से, जिसकी बाहरी सतह पर राइबोसोम चिपके होते हैं।
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <script>
-const PART_DETAILS = {
-       envelope: { title: "केंद्रक झिल्ली (Nuclear Envelope)", sub: "बाहरी व भीतरी झिल्ली से युक्त आवरण", desc: "केंद्रक की सामग्री को कोशिका द्रव्य से अलग रखती है; बाहरी झिल्ली अंतर्द्रव्यी जालिका से जुड़ती है।" },
-       pores: { title: "केंद्रक छिद्र (Nuclear Pore)", sub: "RNA व प्रोटीन के आवागमन का द्वार", desc: "झिल्लियों के संगम पर बने छिद्रों से mRNA व प्रोटीन केंद्रक के भीतर-बाहर आते-जाते हैं।" },
-       chromatin: { title: "क्रोमैटिन जाल (Chromatin)", sub: "DNA व हिस्टोन प्रोटीन का जाल", desc: "विभाजन न होने की अवस्था में आनुवंशिक पदार्थ क्रोमैटिन धागों के रूप में रहता है और विभाजन में गुणसूत्र बनता है।" },
-       nucleolus: { title: "केंद्रिका (Nucleolus)", sub: "झिल्ली रहित संरचना • rRNA संश्लेषण", desc: "सक्रिय रूप से प्रोटीन बनाने वाली कोशिकाओं में केंद्रिका स्पष्ट दिखती है और rRNA बनाती है।" },
-       nucleoplasm: { title: "केंद्रक द्रव्य (Nucleoplasm)", sub: "आंतरिक अर्ध-तरल माध्यम", desc: "इसमें क्रोमैटिन, केंद्रिका तथा न्यूक्लियोटाइड व एंज़ाइम पाए जाते हैं।" }
-     };
-const svg = document.getElementById('main-svg');
-const infoTitle = document.getElementById('info-title');
-const infoSub = document.getElementById('info-sub');
-const infoDesc = document.getElementById('info-desc');
+  // केंद्रक छिद्रों (अष्टकोणीय रिंग कॉम्प्लेक्स) को परिधि पर समान दूरी पर बनाना
+  (function renderNuclearPores() {
+    const layer = document.getElementById("nuclear-pores-layer");
+    const NS = "http://www.w3.org/2000/svg";
+    const cx = 570, cy = 348, r = 203;
+    const anglesDeg = [-135, -90, -56, -24, 18, 56, 95, 136, 168, -165];
 
-function showDefaultInfo() {
-  svg.classList.remove('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
-  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
-  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
-}
+    anglesDeg.forEach((deg) => {
+      const rad = (deg * Math.PI) / 180;
+      const px = cx + r * Math.cos(rad);
+      const py = cy + r * Math.sin(rad);
 
-function focusPart(partId) {
-  const item = PART_DETAILS[partId];
-  if (!item) return;
-  svg.classList.add('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  infoTitle.textContent = item.title;
-  infoSub.textContent = item.sub;
-  infoDesc.textContent = item.desc;
-}
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("transform", `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${deg + 90})`);
 
-document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    focusPart(el.dataset.part);
+      // अष्टकोणीय छिद्र कॉम्प्लेक्स रिंग
+      const outer = document.createElementNS(NS, "rect");
+      outer.setAttribute("x", "-11");
+      outer.setAttribute("y", "-14");
+      outer.setAttribute("width", "22");
+      outer.setAttribute("height", "28");
+      outer.setAttribute("rx", "5");
+      outer.setAttribute("fill", "#f59e0b");
+      outer.setAttribute("stroke", "#78350f");
+      outer.setAttribute("stroke-width", "1.8");
+
+      const inner = document.createElementNS(NS, "rect");
+      inner.setAttribute("x", "-4.5");
+      inner.setAttribute("y", "-14");
+      inner.setAttribute("width", "9");
+      inner.setAttribute("height", "28");
+      inner.setAttribute("fill", "#fef3c7");
+
+      g.appendChild(outer);
+      g.appendChild(inner);
+      layer.appendChild(g);
+    });
+  })();
+
+  // प्रत्येक भाग का विस्तृत हिंदी विवरण
+  const PART_DETAILS = {
+    "outer-mem": {
+      title: "बाहरी केंद्रक झिल्ली (Outer Nuclear Membrane)",
+      sub: "खुरदरी अंतर्द्रव्यी जालिका (RER) से सतत बाह्य परत",
+      desc: "यह केंद्रक की सबसे बाहरी सुरक्षा परत है। यह सीधे खुरदरी अंतर्द्रव्यी जालिका (RER) की नलिकाओं से जुड़ी होती है और इसकी बाहरी सतह पर प्रोटीन बनाने वाले राइबोसोम चिपके रहते हैं।"
+    },
+    "inner-mem": {
+      title: "भीतरी केंद्रक झिल्ली (Inner Nuclear Membrane)",
+      sub: "केंद्रक द्रव्य व क्रोमैटिन को घेरे रखने वाली आंतरिक परत",
+      desc: "यह भीतरी झिल्ली केंद्रक द्रव्य (Nucleoplasm) की सीमा बनाती है और भीतर स्थित केंद्रक लैमिना व हेटरोक्रोमैटिन को संरचनात्मक सहारा देती है।"
+    },
+    perinuclear: {
+      title: "परिकेन्द्रक अवकाश (Perinuclear Space)",
+      sub: "बाहरी व भीतरी झिल्ली के बीच का संकरा खाली स्थान",
+      desc: "दोनों केंद्रक झिल्लियों के बीच स्थित लगभग 10–50 नैनोमीटर चौड़ा यह अवकाश केंद्रक के भीतर के पदार्थों और कोशिकाद्रव्य के बीच स्पष्ट बाधा का कार्य करता है।"
+    },
+    rer: {
+      title: "खुरदरी अंतर्द्रव्यी जालिका (Rough ER)",
+      sub: "राइबोसोम से युक्त सतत नलिकाएँ",
+      desc: "बाहरी केंद्रक झिल्ली का ही विस्तार है। इसकी सतह पर मौजूद राइबोसोम प्रोटीन संश्लेषण करते हैं, जिन्हें यहाँ से आगे गॉल्जीकाय व अन्य स्थानों पर भेजा जाता है।"
+    },
+    pores: {
+      title: "केंद्रक छिद्र (Nuclear Pore Complex)",
+      sub: "अष्टकोणीय नियंत्रित परिवहन द्वार",
+      desc: "दोनों झिल्लियों के मिलने वाले स्थानों पर बने ये जटिल अष्टकोणीय द्वार mRNA और राइबोसोमल उप-इकाइयों को बाहर तथा आवश्यक प्रोटीन व एंज़ाइमों को केंद्रक के भीतर आने-जाने देते हैं।"
+    },
+    nucleoplasm: {
+      title: "केंद्रक द्रव्य (Nucleoplasm / Karyolymph)",
+      sub: "केंद्रक के भीतर का पारदर्शी तरल माध्यम",
+      desc: "इसमें क्रोमैटिन धागे, केंद्रिका, न्यूक्लियोटाइड्स तथा DNA/RNA निर्माण से जुड़े आवश्यक एंज़ाइम पाए जाते हैं।"
+    },
+    nucleolus: {
+      title: "केंद्रिका (Nucleolus)",
+      sub: "झिल्ली रहित संरचना — 'राइबोसोम की फैक्ट्री'",
+      desc: "यह केंद्रक के भीतर स्थित सबसे गहरी गोलाकार संरचना है जिसके चारों ओर कोई झिल्ली नहीं होती। यहाँ राइबोसोमल RNA (rRNA) का संश्लेषण होता है।"
+    },
+    euchromatin: {
+      title: "यूक्रोमैटिन (Euchromatin)",
+      sub: "ढीली पैकिंग • हल्का रंग • अनुलेखन में सक्रिय",
+      desc: "यह क्रोमैटिन का ढीला और सक्रिय रूप है जो अभिरंजन में हल्का रंग लेता है। इसी भाग से सक्रिय रूप से mRNA व आगे चलकर प्रोटीन का निर्माण होता है।"
+    },
+    heterochromatin: {
+      title: "हेटरोक्रोमैटिन (Heterochromatin)",
+      sub: "अत्यधिक सघन पैकिंग • गहरा रंग • निष्क्रिय",
+      desc: "यह भीतरी केंद्रक झिल्ली के पास परिधि पर पाया जाने वाला सघन व गहरा अभिरंजित भाग है। सामान्य अवस्था में यह अनुलेखन (Transcription) के लिए निष्क्रिय रहता है।"
+    }
+  };
+
+  const svg = document.getElementById("nucleus-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
+
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप बाहरी/भीतरी झिल्ली, केंद्रक छिद्र, केंद्रक द्रव्य, केंद्रिका, यूक्रोमैटिन, हेटरोक्रोमैटिन या खुरदरी अंतर्द्रव्यी जालिका पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।";
+  }
+
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
   });
-});
 
-document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
-svg.addEventListener('click', showDefaultInfo);
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
 
-const toggleBtn = document.getElementById('toggle-labels');
-const labelsLayer = document.getElementById('labels-layer');
-let labelsOn = true;
-toggleBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
-  toggleBtn.classList.toggle('active', labelsOn);
-});
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".qa-item").classList.toggle("open");
+    });
+  });
 </script>
 </body>
 </html>
+```
