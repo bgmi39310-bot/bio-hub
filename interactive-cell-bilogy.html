@@ -1,104 +1,974 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title> Interactive Cell Biology Index (बायो-हब)</title>
+<title>कोशिका जीव विज्ञान (Cell Biology) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
+    padding: 16px 14px 56px;
+    line-height: 1.68;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
-    max-width: 900px;
-    text-align: center;
-    margin-bottom: 30px;
-    padding: 20px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    max-width: 1160px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 26px; color: #4ade80; margin-bottom: 8px; }
-  header p { font-size: 14px; color: #94a3b8; }
-  
-  .menu-container {
+  header h1 {
+    font-size: clamp(19px, 3vw, 25px);
+    color: #38bdf8;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+
+  /* आरेख कार्ड */
+  .diagram-card {
     width: 100%;
-    max-width: 900px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-  .card {
-    background: #1e293b;
+    max-width: 1160px;
+    background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 24px;
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    overflow-x: auto;
+  }
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#cell-svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+    user-select: none;
+  }
+
+  /* SVG इंटरैक्शन व टच-टू-फ़ोकस हाइलाइट */
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text {
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #0369a1;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
+
+  svg.has-selection .organelle {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.3;
+  }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 6px #0284c7);
+  }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
+
+  /* एकल सूचना पैनल */
+  .info-panel {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
+  }
+  .info-panel.is-active {
+    border-left-color: #facc15;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+
+  /* विस्तृत हिंदी कक्षा नोट्स */
+  .notes-section {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 20px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    gap: 16px;
   }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: #4ade80;
-    box-shadow: 0 12px 30px rgba(74, 222, 128, 0.15);
+  .note-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
-  .card h2 { font-size: 20px; color: #4ade80; margin-bottom: 6px; }
-  .card .hi-title { font-size: 15px; color: #38bdf8; font-weight: 600; margin-bottom: 12px; }
-  .card p { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 20px; }
-  .btn {
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #facc15;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .sky-text { color: #38bdf8; font-weight: 700; }
+  .yellow-text { color: #facc15; font-weight: 700; }
+
+  /* तालिका */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #0284c7;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th { font-weight: 800; white-space: nowrap; }
+  tbody tr:hover { background: #172554; }
+  .badge {
     display: inline-block;
-    text-align: center;
-    background: #16a34a;
-    color: #fff;
-    text-decoration: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background 0.2s;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
   }
-  .btn:hover { background: #15803d; }
-  .btn.secondary { background: #0284c7; }
-  .btn.secondary:hover { background: #0369a1; }
+  .badge.warn {
+    background: rgba(250, 204, 21, 0.18);
+    color: #facc15;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
+  .trap-box {
+    margin-top: 10px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong { color: #f87171; }
+
+  /* आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover { background: #172554; }
+  .qa-icon {
+    color: #38bdf8;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 10px 16px 14px;
+    font-size: 14px;
+    color: #cbd5e1;
+    border-top: 1px dashed #334155;
+  }
+  .qa-item.open .qa-answer { display: block; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Bio-Hub (बायो-हब)</h1>
-  <p>Interactive 2D Biological Diagrams &amp; Organelle Explorer</p>
+  <div>
+    <h1>कोशिका जीव विज्ञान (Cell Biology) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</h1>
+    <p>यूकैरियोटिक कोशिका की संरचना, अंगक और उनके कार्य — किसी भी भाग पर छूकर देखें</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">सभी दिखाएँ</button>
+    <button id="toggle-labels" class="btn active">नाम: चालू</button>
+  </div>
 </header>
 
-<div class="menu-container">
-  <div class="card">
-    <div>
-      <h2>Plant Cell Diagram</h2>
-      <div class="hi-title">पादप कोशिका (Detailed 2D)</div>
-      <p>Explore detailed plant cell organelles including Cell Wall, Chloroplasts, Vacuole, and Mitochondria with bilingual labels and interactive descriptions.</p>
-    </div>
-    <a href="plant-cell.html" class="btn">Open Plant Cell ➔</a>
+<div class="diagram-card">
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#0284c7;"></span> प्लाज़्मा झिल्ली</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#7e22ce;"></span> केंद्रक व केंद्रिका</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> माइटोकॉन्ड्रिया</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#ec4899;"></span> गॉल्जी काय</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> चिकनी ER / रिक्तिका</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> लाइसोसोम</span>
   </div>
 
-  <div class="card">
-    <div>
-      <h2>Mitochondria Structure</h2>
-      <div class="hi-title">माइटोकॉन्ड्रिया (Powerhouse of Cell)</div>
-      <p>Dive deep into cellular respiration, ATP generation, cristae, matrix, and inner/outer mitochondrial membranes with interactive UI.</p>
-    </div>
-    <a href="mitochondria.html" class="btn secondary">Open Mitochondria ➔</a>
-  </div>
+  <!-- यूकैरियोटिक जंतु कोशिका का विस्तृत 2D SVG अनुप्रस्थ काट आरेख -->
+  <svg id="cell-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cytoGrad" cx="50%" cy="48%" r="55%">
+        <stop offset="0%" stop-color="#f0f9ff"/>
+        <stop offset="70%" stop-color="#e0f2fe"/>
+        <stop offset="100%" stop-color="#bae6fd"/>
+      </radialGradient>
+      <radialGradient id="nucGrad" cx="45%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#d8b4fe"/>
+        <stop offset="65%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#6b21a8"/>
+      </radialGradient>
+      <radialGradient id="nucleolusGrad" cx="40%" cy="38%" r="60%">
+        <stop offset="0%" stop-color="#7e22ce"/>
+        <stop offset="100%" stop-color="#3b0764"/>
+      </radialGradient>
+      <linearGradient id="mitoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fed7aa"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+    </defs>
+
+    <!-- हल्का शीर्षक -->
+    <text x="570" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      यूकैरियोटिक कोशिका (Eukaryotic Cell) का अनुप्रस्थ काट-दृश्य
+    </text>
+
+    <!-- 1. प्लाज़्मा झिल्ली (Plasma Membrane — बाहरी सुरक्षा सीमा) -->
+    <g class="organelle" data-part="plasma-membrane">
+      <ellipse cx="570" cy="348" rx="318" ry="242" fill="#0284c7" stroke="#0c4a6e" stroke-width="5"/>
+    </g>
+
+    <!-- 2. कोशिका द्रव्य (Cytoplasm — भीतरी तरल आधार) -->
+    <g class="organelle" data-part="cytoplasm">
+      <ellipse cx="570" cy="348" rx="304" ry="228" fill="url(#cytoGrad)" stroke="#38bdf8" stroke-width="2"/>
+    </g>
+
+    <!-- 3. खुरदरी अंतर्द्रव्यी जालिका (Rough ER — केंद्रक के चारों ओर राइबोसोम युक्त) -->
+    <g class="organelle" data-part="rer">
+      <path d="M 432,272 C 392,272 374,302 384,334 C 394,366 376,404 416,422 C 446,436 472,418 486,396"
+            fill="none" stroke="#0369a1" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 432,272 C 392,272 374,302 384,334 C 394,366 376,404 416,422 C 446,436 472,418 486,396"
+            fill="none" stroke="#7dd3fc" stroke-width="7" stroke-linecap="round"/>
+      <!-- सतह पर राइबोसोम बिंदु -->
+      <g fill="#0f172a">
+        <circle cx="404" cy="274" r="3.5"/><circle cx="384" cy="300" r="3.5"/><circle cx="388" cy="336" r="3.5"/>
+        <circle cx="388" cy="382" r="3.5"/><circle cx="408" cy="414" r="3.5"/><circle cx="446" cy="424" r="3.5"/>
+      </g>
+    </g>
+
+    <!-- 4. चिकनी अंतर्द्रव्यी जालिका (Smooth ER — राइबोसोम रहित नलिकाएँ) -->
+    <g class="organelle" data-part="ser">
+      <path d="M 398,214 C 424,186 462,202 468,228 M 364,238 C 392,226 420,248 430,264 M 346,274 C 362,250 390,264 388,284"
+            fill="none" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 398,214 C 424,186 462,202 468,228 M 364,238 C 392,226 420,248 430,264 M 346,274 C 362,250 390,264 388,284"
+            fill="none" stroke="#5eead4" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 5. केंद्रक (Nucleus — दोहरी झिल्ली युक्त नियंत्रण केंद्र) -->
+    <g class="organelle" data-part="nucleus">
+      <circle cx="536" cy="330" r="88" fill="url(#nucGrad)" stroke="#4c1d95" stroke-width="4.5"/>
+      <circle cx="536" cy="330" r="78" fill="none" stroke="#f3e8ff" stroke-width="2" stroke-dasharray="10 6"/>
+      <!-- क्रोमैटिन धागे -->
+      <path d="M 484,300 C 504,282 522,318 548,296 M 486,368 C 514,352 552,386 588,360"
+            fill="none" stroke="#f3e8ff" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- 6. केंद्रिका (Nucleolus — केंद्रक के भीतर सघन गोला) -->
+    <g class="organelle" data-part="nucleolus">
+      <circle cx="548" cy="322" r="28" fill="url(#nucleolusGrad)" stroke="#2e1065" stroke-width="2"/>
+      <circle cx="540" cy="314" r="6" fill="#c084fc" opacity="0.6"/>
+    </g>
+
+    <!-- 7. गॉल्जी काय (Golgi Apparatus — चपटी थैलियाँ / सिस्टर्नी) -->
+    <g class="organelle" data-part="golgi">
+      <path d="M 656,372 C 704,356 742,374 772,404" fill="none" stroke="#db2777" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 648,396 C 698,382 738,402 764,430" fill="none" stroke="#ec4899" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 644,420 C 690,410 726,428 748,452" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="786" cy="402" r="8" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+      <circle cx="764" cy="456" r="7" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+    </g>
+
+    <!-- 8. माइटोकॉन्ड्रिया (Mitochondria — ऊर्जाघर) -->
+    <g class="organelle" data-part="mitochondria">
+      <g transform="translate(718,228) rotate(24)">
+        <ellipse cx="0" cy="0" rx="52" ry="26" fill="url(#mitoGrad)" stroke="#9a3412" stroke-width="3"/>
+        <path d="M -38,0 L -24,-14 L -12,14 L 0,-14 L 12,14 L 24,-14 L 38,0"
+              fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(466,496) rotate(-14)">
+        <ellipse cx="0" cy="0" rx="46" ry="23" fill="url(#mitoGrad)" stroke="#9a3412" stroke-width="3"/>
+        <path d="M -32,0 L -20,-12 L -10,12 L 0,-12 L 10,12 L 20,-12 L 32,0"
+              fill="none" stroke="#fef08a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 9. राइबोसोम (Ribosomes — कोशिकाद्रव्य में बिखरे मुक्त कण) -->
+    <g class="organelle" data-part="ribosome" fill="#1e293b">
+      <circle cx="586" cy="186" r="5"/><circle cx="624" cy="198" r="5"/><circle cx="608" cy="224" r="5"/>
+      <circle cx="348" cy="364" r="5"/><circle cx="362" cy="436" r="5"/><circle cx="566" cy="488" r="5"/>
+      <circle cx="618" cy="506" r="5"/><circle cx="688" cy="316" r="5"/><circle cx="786" cy="322" r="5"/>
+    </g>
+
+    <!-- 10. लाइसोसोम (Lysosome — आत्मघाती थैली) -->
+    <g class="organelle" data-part="lysosome">
+      <circle cx="352" cy="414" r="22" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/>
+      <circle cx="344" cy="408" r="4" fill="#b91c1c"/>
+      <circle cx="358" cy="422" r="4.5" fill="#b91c1c"/>
+      <circle cx="358" cy="406" r="3.2" fill="#dc2626"/>
+    </g>
+
+    <!-- 11. तारककाय (Centrosome — समकोण पर स्थित दो सेंट्रीओल) -->
+    <g class="organelle" data-part="centrosome">
+      <rect x="614" y="168" width="16" height="38" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.2" transform="rotate(-15 622 187)"/>
+      <rect x="634" y="180" width="38" height="16" rx="4" fill="#eab308" stroke="#854d0e" stroke-width="2.2" transform="rotate(10 653 188)"/>
+    </g>
+
+    <!-- 12. रिक्तिका (Vacuole — जल व पदार्थ संग्रहण थैली) -->
+    <g class="organelle" data-part="vacuole">
+      <ellipse cx="754" cy="322" rx="48" ry="34" fill="#cffafe" stroke="#0891b2" stroke-width="2.8"/>
+      <ellipse cx="744" cy="314" rx="18" ry="9" fill="#ffffff" opacity="0.65" pointer-events="none"/>
+    </g>
+
+    <!-- संकेतक रेखाएँ व हिंदी/अंग्रेज़ी लेबल -->
+    <g id="labels-layer">
+      <!-- बाईं ओर के लेबल -->
+      <g class="label-group" data-part="plasma-membrane">
+        <polyline class="leader-line" points="298,200 226,112 188,112"/>
+        <circle class="leader-dot" cx="298" cy="200" r="3.5"/>
+        <text x="180" y="108" text-anchor="end" class="label-hi">प्लाज़्मा झिल्ली</text>
+        <text x="180" y="123" text-anchor="end" class="label-en">Plasma Membrane</text>
+      </g>
+
+      <g class="label-group" data-part="ser">
+        <polyline class="leader-line" points="398,224 226,196 188,196"/>
+        <circle class="leader-dot" cx="398" cy="224" r="3.5"/>
+        <text x="180" y="192" text-anchor="end" class="label-hi">चिकनी ER</text>
+        <text x="180" y="207" text-anchor="end" class="label-en">Smooth ER</text>
+      </g>
+
+      <g class="label-group" data-part="rer">
+        <polyline class="leader-line" points="384,322 226,288 188,288"/>
+        <circle class="leader-dot" cx="384" cy="322" r="3.5"/>
+        <text x="180" y="284" text-anchor="end" class="label-hi">खुरदरी ER</text>
+        <text x="180" y="299" text-anchor="end" class="label-en">Rough ER</text>
+      </g>
+
+      <g class="label-group" data-part="lysosome">
+        <polyline class="leader-line" points="330,414 226,388 188,388"/>
+        <circle class="leader-dot" cx="330" cy="414" r="3.5"/>
+        <text x="180" y="384" text-anchor="end" class="label-hi">लाइसोसोम</text>
+        <text x="180" y="399" text-anchor="end" class="label-en">Lysosome</text>
+      </g>
+
+      <g class="label-group" data-part="cytoplasm">
+        <polyline class="leader-line" points="316,466 226,476 188,476"/>
+        <circle class="leader-dot" cx="316" cy="466" r="3.5"/>
+        <text x="180" y="472" text-anchor="end" class="label-hi">कोशिका द्रव्य</text>
+        <text x="180" y="487" text-anchor="end" class="label-en">Cytoplasm</text>
+      </g>
+
+      <g class="label-group" data-part="mitochondria">
+        <polyline class="leader-line" points="424,504 226,554 188,554"/>
+        <circle class="leader-dot" cx="424" cy="504" r="3.5"/>
+        <text x="180" y="550" text-anchor="end" class="label-hi">माइटोकॉन्ड्रिया</text>
+        <text x="180" y="565" text-anchor="end" class="label-en">Mitochondria</text>
+      </g>
+
+      <!-- दाईं ओर के लेबल -->
+      <g class="label-group" data-part="centrosome">
+        <polyline class="leader-line" points="658,182 886,112 924,112"/>
+        <circle class="leader-dot" cx="658" cy="182" r="3.5"/>
+        <text x="932" y="108" text-anchor="start" class="label-hi">तारककाय</text>
+        <text x="932" y="123" text-anchor="start" class="label-en">Centrosome</text>
+      </g>
+
+      <g class="label-group" data-part="mitochondria">
+        <polyline class="leader-line" points="766,232 886,196 924,196"/>
+        <circle class="leader-dot" cx="766" cy="232" r="3.5"/>
+        <text x="932" y="192" text-anchor="start" class="label-hi">माइटोकॉन्ड्रिया</text>
+        <text x="932" y="207" text-anchor="start" class="label-en">ऊर्जाघर (ATP निर्माण)</text>
+      </g>
+
+      <g class="label-group" data-part="vacuole">
+        <polyline class="leader-line" points="802,322 886,288 924,288"/>
+        <circle class="leader-dot" cx="802" cy="322" r="3.5"/>
+        <text x="932" y="284" text-anchor="start" class="label-hi">रिक्तिका</text>
+        <text x="932" y="299" text-anchor="start" class="label-en">Vacuole (संग्रहण)</text>
+      </g>
+
+      <g class="label-group" data-part="nucleus">
+        <polyline class="leader-line" points="616,328 886,374 924,374"/>
+        <circle class="leader-dot" cx="616" cy="328" r="3.5"/>
+        <text x="932" y="370" text-anchor="start" class="label-hi">केंद्रक</text>
+        <text x="932" y="385" text-anchor="start" class="label-en">Nucleus (नियंत्रण केंद्र)</text>
+      </g>
+
+      <g class="label-group" data-part="nucleolus">
+        <polyline class="leader-line" points="576,322 886,442 924,442"/>
+        <circle class="leader-dot" cx="576" cy="322" r="3.5"/>
+        <text x="932" y="438" text-anchor="start" class="label-hi">केंद्रिका</text>
+        <text x="932" y="453" text-anchor="start" class="label-en">Nucleolus (rRNA निर्माण)</text>
+      </g>
+
+      <g class="label-group" data-part="golgi">
+        <polyline class="leader-line" points="772,422 886,512 924,512"/>
+        <circle class="leader-dot" cx="772" cy="422" r="3.5"/>
+        <text x="932" y="508" text-anchor="start" class="label-hi">गॉल्जी काय</text>
+        <text x="932" y="523" text-anchor="start" class="label-en">Golgi Apparatus</text>
+      </g>
+
+      <g class="label-group" data-part="ribosome">
+        <polyline class="leader-line" points="618,506 886,574 924,574"/>
+        <circle class="leader-dot" cx="618" cy="506" r="3.5"/>
+        <text x="932" y="570" text-anchor="start" class="label-hi">राइबोसोम</text>
+        <text x="932" y="585" text-anchor="start" class="label-en">Ribosomes (प्रोटीन फैक्ट्री)</text>
+      </g>
+    </g>
+  </svg>
 </div>
 
+<!-- एकल सूचना पैनल -->
+<div class="info-panel" id="info-panel">
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप प्लाज़्मा झिल्ली, कोशिका द्रव्य, केंद्रक, केंद्रिका, खुरदरी ER, चिकनी ER, गॉल्जी काय, माइटोकॉन्ड्रिया, राइबोसोम, लाइसोसोम, तारककाय या रिक्तिका पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।</p>
+</div>
+
+<!-- गहरे शुद्ध हिंदी कक्षा नोट्स -->
+<section class="notes-section">
+
+  <!-- 1. अवधारणा व कोशिका सिद्धांत -->
+  <article class="note-card">
+    <h2>1. अवधारणा: कोशिका क्या है और जीवन की मूल इकाई क्यों है?</h2>
+    <p>जिस तरह एक विशाल इमारत छोटी-छोटी ईंटों से मिलकर बनती है, उसी तरह हर जीवित प्राणी का शरीर सूक्ष्म इकाइयों से मिलकर बना होता है जिन्हें <span class="sky-text">कोशिका (Cell)</span> कहते हैं। कोशिका केवल शरीर की बनावट ही नहीं बनाती, बल्कि श्वसन, पाचन, ऊर्जा निर्माण और प्रजनन जैसी सभी जैविक क्रियाएँ भी कोशिका के भीतर ही संपन्न होती हैं। इसीलिए इसे <strong>जीवन की संरचनात्मक और कार्यात्मक इकाई</strong> कहा जाता है।</p>
+
+    <h3>कोशिका सिद्धांत (Cell Theory)</h3>
+    <ul>
+      <li><strong>श्लाइडेन (1838) और श्वान (1839):</strong> वनस्पतिशास्त्री <strong>मैथियास श्लाइडेन</strong> और प्राणीशास्त्री <strong>थियोडोर श्वान</strong> ने संयुक्त रूप से बताया कि सभी पौधे व जंतु कोशिकाओं और उनके उत्पादों से मिलकर बने हैं।</li>
+      <li><strong>रुडोल्फ विर्चो (1855):</strong> इन्होंने आधुनिक कोशिका सिद्धांत में सबसे महत्वपूर्ण बात जोड़ी—<span class="yellow-text">'ओम्निस सेलुला इ सेलुला' (Omnis cellula e cellula)</span> अर्थात् सभी नई कोशिकाएँ पहले से मौजूद जीवित कोशिकाओं के विभाजन से ही उत्पन्न होती हैं।</li>
+    </ul>
+  </article>
+
+  <!-- 2. ऐतिहासिक खोज व महत्वपूर्ण आँकड़े तालिका -->
+  <article class="note-card">
+    <h2>2. ऐतिहासिक खोज व महत्वपूर्ण आँकड़े तालिका</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>खोज / विशेष तथ्य</th>
+            <th>वैज्ञानिक / जीव का नाम</th>
+            <th>वर्ष / प्रमुख विवरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>मृत कोशिका की खोज</strong></td>
+            <td><strong>रॉबर्ट हुक (Robert Hooke)</strong></td>
+            <td>1665 — कॉर्क के पतले टुकड़े में मधुमक्खी के छत्ते जैसी कोठरियाँ देखीं और 'सेल' नाम दिया।</td>
+          </tr>
+          <tr>
+            <td><strong>जीवित कोशिका की खोज</strong></td>
+            <td><strong>एंटनी वॉन ल्यूवेनहॉक</strong></td>
+            <td>1674 — तालाब के जल में पहली बार जीवित कोशिका (जीवाणु/प्रोटोज़ोआ) देखी।</td>
+          </tr>
+          <tr>
+            <td><strong>केंद्रक की खोज</strong></td>
+            <td><strong>रॉबर्ट ब्राउन (Robert Brown)</strong></td>
+            <td>1831 — आर्किड की जड़ों की कोशिकाओं में केंद्रक की खोज की।</td>
+          </tr>
+          <tr>
+            <td><strong>सबसे बड़ी कोशिका</strong></td>
+            <td><strong>शुतुरमुर्ग का अंडा (Ostrich Egg)</strong></td>
+            <td>लगभग 170 × 135 मिमी (नग्न आँखों से स्पष्ट दिखाई देने वाली कोशिका)।</td>
+          </tr>
+          <tr>
+            <td><strong>सबसे छोटी जीवित कोशिका</strong></td>
+            <td><strong>माइकोप्लाज़्मा (Mycoplasma / PPLO)</strong></td>
+            <td>लगभग 0.1–0.3 माइक्रोमीटर (इसमें कोशिका भित्ति नहीं होती)।</td>
+          </tr>
+          <tr>
+            <td><strong>मानव की सबसे लंबी कोशिका</strong></td>
+            <td><strong>तंत्रिका कोशिका (Neuron)</strong></td>
+            <td>1 मीटर तक लंबी हो सकती है; संदेश संवहन का कार्य करती है।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 3. प्रोकैरियोटिक बनाम यूकैरियोटिक तुलना तालिका -->
+  <article class="note-card">
+    <h2>3. प्रोकैरियोटिक बनाम यूकैरियोटिक कोशिका तुलना तालिका</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>प्रोकैरियोटिक (जैसे जीवाणु)</th>
+            <th>यूकैरियोटिक (पौधे / जंतु / कवक)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>केंद्रक झिल्ली</strong></td>
+            <td><span class="badge warn">अनुपस्थित</span> (न्यूक्लियॉइड क्षेत्र)</td>
+            <td><span class="badge">उपस्थित</span> (सुविकसित दोहरी झिल्ली)</td>
+          </tr>
+          <tr>
+            <td><strong>झिल्लीबद्ध कोशिकांग</strong></td>
+            <td>अनुपस्थित (माइटोकॉन्ड्रिया, गॉल्जीकाय नहीं)</td>
+            <td>उपस्थित</td>
+          </tr>
+          <tr>
+            <td><strong>राइबोसोम का प्रकार</strong></td>
+            <td>केवल <strong>70S</strong></td>
+            <td>कोशिकाद्रव्य में <strong>80S</strong> (माइटोकॉन्ड्रिया/हरितलवक में 70S)</td>
+          </tr>
+          <tr>
+            <td><strong>DNA की प्रकृति</strong></td>
+            <td>वृत्ताकार, हिस्टोन प्रोटीन रहित</td>
+            <td>रैखिक, हिस्टोन प्रोटीन युक्त</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 4. पादप बनाम जंतु कोशिका तुलना तालिका -->
+  <article class="note-card">
+    <h2>4. पादप कोशिका बनाम जंतु कोशिका तुलना तालिका</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>पादप कोशिका (Plant Cell)</th>
+            <th>जंतु कोशिका (Animal Cell)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>कोशिका भित्ति (Cell Wall)</strong></td>
+            <td><span class="badge">उपस्थित</span> (सेलुलोज़ से बनी कठोर परत)</td>
+            <td><span class="badge warn">अनुपस्थित</span></td>
+          </tr>
+          <tr>
+            <td><strong>हरितलवक / लवक (Plastids)</strong></td>
+            <td>उपस्थित (प्रकाश संश्लेषण व रंग)</td>
+            <td>अनुपस्थित</td>
+          </tr>
+          <tr>
+            <td><strong>रिक्तिका (Vacuole)</strong></td>
+            <td>बड़ी केंद्रीय रिक्तिका (90% तक आयतन)</td>
+            <td>छोटी व अस्थायी (या अनुपस्थित)</td>
+          </tr>
+          <tr>
+            <td><strong>तारककाय (Centrosome)</strong></td>
+            <td>सामान्यतः अनुपस्थित (उच्च पौधों में)</td>
+            <td>उपस्थित (कोशिका विभाजन में सहायक)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 5. प्रमुख कोशिकांग और उनके उपनाम -->
+  <article class="note-card">
+    <h2>5. प्रमुख कोशिकांग और उनके उपनाम व मुख्य कार्य</h2>
+    <ul>
+      <li><strong>माइटोकॉन्ड्रिया — <span class="yellow-text">कोशिका का पावरहाउस (ऊर्जाघर):</span></strong> श्वसन द्वारा ग्लूकोज़ को तोड़कर <strong>ATP</strong> ऊर्जा बनाता है।</li>
+      <li><strong>लाइसोसोम — <span class="yellow-text">आत्मघाती थैली (Suicidal Bag):</span></strong> इसमें प्रबल जल-अपघटनी एंज़ाइम होते हैं जो खराब कोशिकांगों या स्वयं क्षतिग्रस्त कोशिका को पचा देते हैं।</li>
+      <li><strong>राइबोसोम — <span class="yellow-text">प्रोटीन फैक्ट्री:</span></strong> झिल्ली-रहित कण जो mRNA के निर्देशानुसार प्रोटीन संश्लेषण करते हैं।</li>
+      <li><strong>गॉल्जी काय — <span class="yellow-text">यातायात प्रबंधक (Traffic Police):</span></strong> प्रोटीन व लिपिड की पैकेजिंग, रूपांतरण और परिवहन करता है।</li>
+      <li><strong>केंद्रक — <span class="yellow-text">कोशिका का मस्तिष्क / नियंत्रण केंद्र:</span></strong> इसमें DNA सुरक्षित रहता है जो कोशिका के सभी कार्यों को नियंत्रित करता है।</li>
+    </ul>
+  </article>
+
+  <!-- 6. परीक्षा में फँसाने वाले बिंदु -->
+  <article class="note-card">
+    <h2>6. परीक्षा में फँसाने वाले बिंदु (SSC CGL Exam Traps)</h2>
+    <div class="trap-box">
+      <strong>ध्यान रखने योग्य उच्च-स्तरीय बिंदु:</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>मृत बनाम जीवित खोज:</strong> <strong>रॉबर्ट हुक (1665)</strong> ने <em>मृत</em> कॉर्क कोशिका देखी थी, जबकि <strong>ल्यूवेनहॉक (1674)</strong> ने सबसे पहले <em>जीवित</em> कोशिका देखी।</li>
+        <li><strong>विषाणु (Virus) कोशिका सिद्धांत का अपवाद है:</strong> क्योंकि विषाणु अकोशिकीय होता है और पोषी के बाहर निर्जीव रहता है।</li>
+        <li><strong>झिल्ली-रहित कोशिकांग:</strong> <strong>राइबोसोम</strong>, <strong>केंद्रिका (Nucleolus)</strong> और <strong>तारककाय (Centrosome)</strong> के चारों ओर कोई झिल्ली नहीं होती।</li>
+        <li><strong>दोहरी झिल्ली वाले अंगक:</strong> <strong>केंद्रक</strong>, <strong>माइटोकॉन्ड्रिया</strong> और <strong>हरितलवक</strong>।</li>
+        <li><strong>अर्ध-स्वायत्त अंगक:</strong> माइटोकॉन्ड्रिया और हरितलवक दोनों में अपना <strong>वृत्ताकार DNA</strong> और <strong>70S राइबोसोम</strong> पाया जाता है।</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 7. 360° आत्म-जाँच प्रश्नोत्तरी -->
+  <article class="note-card">
+    <h2>7. 360° आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h2>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. 'ओम्निस सेलुला इ सेलुला' (नई कोशिकाएँ पूर्ववर्ती कोशिकाओं से बनती हैं) कथन किसका था?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: रुडोल्फ विर्चो (1855)।</strong> इन्होंने श्लाइडेन और श्वान के कोशिका सिद्धांत को आधुनिक रूप दिया।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. जीवित कोशिका की खोज सर्वप्रथम किस वैज्ञानिक ने की थी?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: एंटनी वॉन ल्यूवेनहॉक (1674)।</strong> जबकि रॉबर्ट हुक (1665) ने कॉर्क में मृत कोशिका देखी थी।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. किस कोशिकांग को 'आत्मघाती थैली' (Suicidal Bag) कहा जाता है और क्यों?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: लाइसोसोम (Lysosome)।</strong> क्योंकि इसके फटने पर इसमें मौजूद पाचक एंज़ाइम स्वयं कोशिका को पचाकर नष्ट कर देते हैं।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. कौन-सा कोशिकांग 'यातायात प्रबंधक' (Traffic Police) कहलाता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: गॉल्जी काय (Golgi Apparatus)।</strong> यह प्रोटीन व लिपिड की पैकेजिंग और गंतव्य स्थान तक परिवहन करता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. पादप कोशिका की कोशिका भित्ति किस पदार्थ की बनी होती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: सेलुलोज़ (Cellulose) की।</strong> (जबकि जीवाणुओं की कोशिका भित्ति पेप्टिडोग्लाइकन की होती है)।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>6. यूकैरियोटिक कोशिका में कौन-से दो कोशिकांग 'अर्ध-स्वायत्त' कहलाते हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: माइटोकॉन्ड्रिया और हरितलवक।</strong> इन दोनों में अपना वृत्ताकार DNA और 70S राइबोसोम पाया जाता है।
+        </div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<script>
+  const PART_DETAILS = {
+    "plasma-membrane": {
+      title: "प्लाज़्मा झिल्ली (Plasma Membrane)",
+      sub: "चयनात्मक पारगम्य सुरक्षात्मक सीमा",
+      desc: "यह लिपिड और प्रोटीन की बनी लचीली दोहरी परत है जो कोशिका के भीतर के घटकों की रक्षा करती है और तय करती है कि कौन-से अणु अंदर आएँगे या बाहर जाएँगे।"
+    },
+    cytoplasm: {
+      title: "कोशिका द्रव्य (Cytoplasm)",
+      sub: "जेली जैसा तरल आधार माध्यम",
+      desc: "यह प्लाज़्मा झिल्ली और केंद्रक के बीच भरा तरल पदार्थ है जिसमें सभी कोशिकांग तैरते रहते हैं। ग्लाइकोलिसिस जैसी अनेक रासायनिक क्रियाएँ यहीं संपन्न होती हैं।"
+    },
+    nucleus: {
+      title: "केंद्रक (Nucleus)",
+      sub: "कोशिका का नियंत्रण केंद्र (मस्तिष्क)",
+      desc: "यह दोहरी झिल्ली से घिरा प्रमुख अंगक है जिसमें कोशिका का DNA सुरक्षित रहता है। यह वृद्धि, चयापचय और कोशिका विभाजन को नियंत्रित करता है।"
+    },
+    nucleolus: {
+      title: "केंद्रिका (Nucleolus)",
+      sub: "झिल्ली-रहित संरचना — rRNA संश्लेषण स्थल",
+      desc: "यह केंद्रक के भीतर स्थित सघन गोलाकार रचना है जो राइबोसोमल RNA (rRNA) बनाती है और राइबोसोम निर्माण में सहायक होती है।"
+    },
+    rer: {
+      title: "खुरदरी अंतर्द्रव्यी जालिका (Rough ER)",
+      sub: "राइबोसोम से युक्त नलिकाएँ — प्रोटीन संश्लेषण",
+      desc: "इसकी बाहरी सतह पर राइबोसोम चिपके रहते हैं, इसलिए यह खुरदरी दिखती है। यह प्रोटीन के निर्माण और परिवहन का प्रमुख कार्य करती है।"
+    },
+    ser: {
+      title: "चिकनी अंतर्द्रव्यी जालिका (Smooth ER)",
+      sub: "राइबोसोम रहित — लिपिड व स्टेरॉयड संश्लेषण",
+      desc: "इस पर राइबोसोम नहीं होते। यह वसा/लिपिड, स्टेरॉयड हार्मोन के निर्माण और यकृत कोशिकाओं में विषैले पदार्थों के निराविषीकरण (Detoxification) में सहायक है।"
+    },
+    golgi: {
+      title: "गॉल्जी काय (Golgi Apparatus)",
+      sub: "कोशिका का यातायात प्रबंधक (Traffic Police)",
+      desc: "यह चपटी थैलियों (सिस्टर्नी) का समूह है जो ER से आए प्रोटीन व लिपिड की पैकेजिंग, रूपांतरण और स्राव का कार्य करता है। यह लाइसोसोम निर्माण में भी सहायक है।"
+    },
+    mitochondria: {
+      title: "माइटोकॉन्ड्रिया (Mitochondria)",
+      sub: "कोशिका का पावरहाउस (ऊर्जाघर)",
+      desc: "यह दोहरी झिल्ली युक्त अर्ध-स्वायत्त अंगक है जो कोशिकीय श्वसन द्वारा ATP ऊर्जा का उत्पादन करता है। इसमें अपना वृत्ताकार DNA और 70S राइबोसोम होता है।"
+    },
+    ribosome: {
+      title: "राइबोसोम (Ribosomes)",
+      sub: "कोशिका की प्रोटीन फैक्ट्री (झिल्ली-रहित)",
+      desc: "ये सूक्ष्म कण mRNA से निर्देश लेकर अमीनो अम्लों को जोड़ते हैं और प्रोटीन बनाते हैं। यूकैरियोट्स में 80S तथा प्रोकैरियोट्स में 70S राइबोसोम पाए जाते हैं।"
+    },
+    lysosome: {
+      title: "लाइसोसोम (Lysosome)",
+      sub: "आत्मघाती थैली (Suicidal Bag)",
+      desc: "इसमें शक्तिशाली जल-अपघटनी पाचक एंज़ाइम होते हैं जो बाहरी रोगाणुओं व टूटे-फूटे कोशिकांगों को पचाकर कोशिका की सफ़ाई करते हैं।"
+    },
+    centrosome: {
+      title: "तारककाय (Centrosome)",
+      sub: "जंतु कोशिका विभाजन में सहायक",
+      desc: "इसमें समकोण पर स्थित दो सेंट्रीओल होते हैं जो कोशिका विभाजन के समय तर्कु तंतु (Spindle fibres) बनाकर गुणसूत्रों को खींचने में सहायता करते हैं।"
+    },
+    vacuole: {
+      title: "रिक्तिका (Vacuole)",
+      sub: "जल व अपशिष्ट संग्रहण थैली",
+      desc: "यह झिल्ली से घिरी थैली है जो जल, लवण व भोज्य पदार्थों का भंडारण करती है। जंतु कोशिकाओं में रिक्तिकाएँ छोटी व अस्थायी होती हैं, जबकि पौधों में बड़ी केंद्रीय रिक्तिका होती है।"
+    }
+  };
+
+  const svg = document.getElementById("cell-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
+
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप प्लाज़्मा झिल्ली, कोशिका द्रव्य, केंद्रक, केंद्रिका, खुरदरी ER, चिकनी ER, गॉल्जी काय, माइटोकॉन्ड्रिया, राइबोसोम, लाइसोसोम, तारककाय या रिक्तिका पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।";
+  }
+
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
+  });
+
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
+
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".qa-item").classList.toggle("open");
+    });
+  });
+</script>
 </body>
 </html>
+```
