@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Photosynthesis (प्रकाश संश्लेषण) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #4ade80; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1140px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #16a34a);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1140px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #4ade80;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Photosynthesis (प्रकाश संश्लेषण) — Light &amp; Calvin Cycle</h1>
+    <p>6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (in presence of Sunlight &amp; Chlorophyll)</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sunGrad" cx="45%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="60%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </radialGradient>
+      <radialGradient id="stromaBg" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#f0fdf4"/>
+        <stop offset="70%" stop-color="#dcfce7"/>
+        <stop offset="100%" stop-color="#bbf7d0"/>
+      </radialGradient>
+      <linearGradient id="thylGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#15803d"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Equation Banner -->
+    <text x="560" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#475569" pointer-events="none">
+      6CO₂ + 6H₂O  ──(Sunlight + Chlorophyll)──▶  C₆H₁₂O₆ (Glucose) + 6O₂
+    </text>
+
+    <!-- 1. Sunlight & Photons (Top-Left Sun) -->
+    <g class="organelle" data-part="sunlight">
+      <circle cx="155" cy="118" r="42" fill="url(#sunGrad)" stroke="#c2410c" stroke-width="3"/>
+      <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">
+        <line x1="155" y1="58" x2="155" y2="68"/><line x1="155" y1="168" x2="155" y2="178"/>
+        <line x1="95" y1="118" x2="105" y2="118"/><line x1="205" y1="118" x2="215" y2="118"/>
+        <line x1="112" y1="75" x2="120" y2="83"/><line x1="190" y1="153" x2="198" y2="161"/>
+        <line x1="198" y1="75" x2="190" y2="83"/><line x1="120" y1="153" x2="112" y2="161"/>
+      </g>
+      <!-- Wavy light rays to Thylakoid -->
+      <path d="M 196,142 Q 235,175 275,212" fill="none" stroke="#eab308" stroke-width="3.5" stroke-dasharray="6 4"/>
+      <polygon points="270,214 283,219 278,206" fill="#eab308"/>
+    </g>
+
+    <!-- ================= CHLOROPLAST OUTER ENVELOPE & STROMA ================= -->
+    <!-- 7. Stroma (Fluid matrix of Chloroplast) -->
+    <rect class="organelle" data-part="stroma"
+      x="245" y="95" width="630" height="515" rx="68"
+      fill="url(#stromaBg)" stroke="#166534" stroke-width="5"/>
+    <text x="560" y="124" text-anchor="middle" font-size="13" font-weight="800" fill="#166534" pointer-events="none">
+      CHLOROPLAST (हरितलवक) — Stroma (स्ट्रोमा)
+    </text>
+
+    <!-- ================= LEFT SECTION: LIGHT REACTION (THYLAKOID / GRANA) ================= -->
+    <!-- 3. Thylakoid Membrane & Photosystems I & II (Stacked Grana discs) -->
+    <g class="organelle" data-part="thylakoid">
+      <rect x="278" y="218" width="215" height="235" rx="22" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 3"/>
+      <!-- Granum Stack 1 -->
+      <ellipse cx="332" cy="265" rx="34" ry="11" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      <ellipse cx="332" cy="278" rx="34" ry="11" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      <ellipse cx="332" cy="291" rx="34" ry="11" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      <ellipse cx="332" cy="304" rx="34" ry="11" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      <!-- Granum Stack 2 -->
+      <ellipse cx="438" cy="278" rx="34" ry="11" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      <ellipse cx="438" cy="291" rx="34" ry="11" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      <ellipse cx="438" cy="304" rx="34" ry="11" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      <!-- Stroma Lamella bridge -->
+      <line x1="366" y1="286" x2="404" y2="286" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- PS II & PS I markers -->
+      <circle cx="332" cy="336" r="14" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+      <text x="332" y="340" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" pointer-events="none">PS II</text>
+      <circle cx="438" cy="336" r="14" fill="#7e22ce" stroke="#3b0764" stroke-width="2"/>
+      <text x="438" y="340" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" pointer-events="none">PS I</text>
+    </g>
+
+    <!-- 4. Electron Transport Chain (ETC) -->
+    <g class="organelle" data-part="etc">
+      <path d="M 346,336 L 424,336" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="5 3"/>
+      <circle cx="385" cy="336" r="8" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+      <text x="385" y="365" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e" pointer-events="none">ETC (e⁻)</text>
+    </g>
+
+    <!-- 2. Water (H₂O) & Photolysis Input -->
+    <g class="organelle" data-part="water">
+      <path d="M 285,392 L 322,352" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="317,350 328,346 325,358" fill="#0284c7"/>
+      <rect x="255" y="392" width="68" height="26" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="289" y="409" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1" pointer-events="none">H₂O</text>
+    </g>
+
+    <!-- 6. Oxygen (O₂) Release Output -->
+    <g class="organelle" data-part="oxygen">
+      <path d="M 342,352 L 352,418" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="346,416 353,428 358,415" fill="#dc2626"/>
+      <rect x="322" y="428" width="62" height="26" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="353" y="445" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c" pointer-events="none">O₂ ↑</text>
+    </g>
+
+    <!-- 5. ATP Synthase & Energy Carriers (ATP + NADPH going to Calvin Cycle) -->
+    <g class="organelle" data-part="atp-nadph">
+      <circle cx="438" cy="382" r="13" fill="#eab308" stroke="#854d0e" stroke-width="2"/>
+      <text x="438" y="386" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a" pointer-events="none">ATP</text>
+      <!-- Arrow carrying ATP & NADPH from Light Reaction to Calvin Cycle -->
+      <path d="M 495,285 C 535,255 575,255 618,278" fill="none" stroke="#d97706" stroke-width="4.5" stroke-dasharray="6 3"/>
+      <polygon points="614,282 628,284 620,272" fill="#d97706"/>
+      <text x="556" y="246" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309" pointer-events="none">ATP + NADPH</text>
+    </g>
+
+    <!-- ================= RIGHT SECTION: CALVIN CYCLE (DARK REACTION) ================= -->
+    <!-- 9. Calvin Cycle Ring & RuBisCO -->
+    <g class="organelle" data-part="calvin">
+      <circle cx="718" cy="348" r="88" fill="none" stroke="#16a34a" stroke-width="6" stroke-dasharray="18 8"/>
+      <circle cx="718" cy="348" r="56" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+      <text x="718" y="340" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532d" pointer-events="none">Calvin Cycle</text>
+      <text x="718" y="357" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e" pointer-events="none">RuBisCO (C₃)</text>
+      <text x="718" y="373" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" pointer-events="none">कैल्विन चक्र</text>
+    </g>
+
+    <!-- 8. Carbon Dioxide (CO₂) Input -->
+    <g class="organelle" data-part="co2">
+      <path d="M 718,218 L 718,252" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="712,250 718,261 724,250" fill="#475569"/>
+      <rect x="684" y="186" width="68" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <text x="718" y="205" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a" pointer-events="none">CO₂</text>
+    </g>
+
+    <!-- 10. Glucose (C₆H₁₂O₆) Output -->
+    <g class="organelle" data-part="glucose">
+      <path d="M 718,438 L 718,482" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="712,480 718,492 724,480" fill="#16a34a"/>
+      <rect x="652" y="492" width="132" height="32" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+      <text x="718" y="513" text-anchor="middle" font-size="12.5" font-weight="800" fill="#854d0e" pointer-events="none">C₆H₁₂O₆ (Glucose)</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="sunlight">
+        <polyline class="leader-line" points="118,142 155,215 185,215"/>
+        <circle class="leader-dot" cx="118" cy="142" r="3.5"/>
+        <text x="178" y="211" text-anchor="end" class="label-en">Sunlight &amp; Photons</text>
+        <text x="178" y="226" text-anchor="end" class="label-hi">सूर्य का प्रकाश व फोटॉन</text>
+      </g>
+      <g class="label-group" data-part="thylakoid">
+        <polyline class="leader-line" points="298,278 155,315 185,315"/>
+        <circle class="leader-dot" cx="298" cy="278" r="3.5"/>
+        <text x="178" y="311" text-anchor="end" class="label-en">Thylakoid &amp; PS I / PS II</text>
+        <text x="178" y="326" text-anchor="end" class="label-hi">थाइलैकॉयड व क्लोरोफिल</text>
+      </g>
+      <g class="label-group" data-part="water">
+        <polyline class="leader-line" points="255,405 155,415 185,415"/>
+        <circle class="leader-dot" cx="255" cy="405" r="3.5"/>
+        <text x="178" y="411" text-anchor="end" class="label-en">Water (H₂O) &amp; Photolysis</text>
+        <text x="178" y="426" text-anchor="end" class="label-hi">जल व प्रकाश-अपघटन</text>
+      </g>
+      <g class="label-group" data-part="oxygen">
+        <polyline class="leader-line" points="322,442 155,515 185,515"/>
+        <circle class="leader-dot" cx="322" cy="442" r="3.5"/>
+        <text x="178" y="511" text-anchor="end" class="label-en">Oxygen (O₂) Byproduct</text>
+        <text x="178" y="526" text-anchor="end" class="label-hi">ऑक्सीजन (O₂) का मुक्त होना</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="co2">
+        <polyline class="leader-line" points="752,200 905,155 935,155"/>
+        <circle class="leader-dot" cx="752" cy="200" r="3.5"/>
+        <text x="942" y="151" text-anchor="start" class="label-en">CO₂ Fixation</text>
+        <text x="942" y="166" text-anchor="start" class="label-hi">CO₂ स्थिरीकरण (रंध्र से)</text>
+      </g>
+      <g class="label-group" data-part="calvin">
+        <polyline class="leader-line" points="806,348 905,265 935,265"/>
+        <circle class="leader-dot" cx="806" cy="348" r="3.5"/>
+        <text x="942" y="261" text-anchor="start" class="label-en">Calvin Cycle &amp; RuBisCO</text>
+        <text x="942" y="276" text-anchor="start" class="label-hi">कैल्विन चक्र व रुबिस्को</text>
+      </g>
+      <g class="label-group" data-part="stroma">
+        <polyline class="leader-line" points="875,385 905,385 935,385"/>
+        <circle class="leader-dot" cx="875" cy="385" r="3.5"/>
+        <text x="942" y="381" text-anchor="start" class="label-en">Stroma Matrix</text>
+        <text x="942" y="396" text-anchor="start" class="label-hi">स्ट्रोमा (अंधकार अभिक्रिया)</text>
+      </g>
+      <g class="label-group" data-part="glucose">
+        <polyline class="leader-line" points="784,508 905,508 935,508"/>
+        <circle class="leader-dot" cx="784" cy="508" r="3.5"/>
+        <text x="942" y="504" text-anchor="start" class="label-en">Glucose (C₆H₁₂O₆)</text>
+        <text x="942" y="519" text-anchor="start" class="label-hi">ग्लूकोज़ / शर्करा निर्माण</text>
+      </g>
+      <g class="label-group" data-part="etc">
+        <polyline class="leader-line" points="393,336 475,585 510,585"/>
+        <circle class="leader-dot" cx="393" cy="336" r="3.5"/>
+        <text x="518" y="581" text-anchor="start" class="label-en">Electron Transport Chain (ETC)</text>
+        <text x="518" y="596" text-anchor="start" class="label-hi">इलेक्ट्रॉन परिवहन शृंखला</text>
+      </g>
+      <g class="label-group" data-part="atp-nadph">
+        <polyline class="leader-line" points="451,382 545,638 585,638"/>
+        <circle class="leader-dot" cx="451" cy="382" r="3.5"/>
+        <text x="592" y="634" text-anchor="start" class="label-en">ATP &amp; NADPH Energy</text>
+        <text x="592" y="649" text-anchor="start" class="label-hi">प्रकाश-फॉस्फोरिलीकरण ऊर्जा</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any stage or molecule above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी चरण या अणु पर क्लिक करें</div>
+  <p id="info-desc">Photosynthesis ke Light Reaction aur Calvin Cycle ke har part ki detailed jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  sunlight: { en: "Sunlight & Photons (सूर्य का प्रकाश)", hi: "प्रकाश ऊर्जा का अवशोषण", desc: "Chlorophyll pigments (Chlorophyll-a, Chlorophyll-b, carotenoids) photons ko absorb karke electrons ko excite karte hain." },
+  water: { en: "Water (H₂O) & Photolysis (जल का प्रकाश-अपघटन)", hi: "2H₂O → 4H⁺ + 4e⁻ + O₂", desc: "Photosystem II ke paas roshni ki madad se jal ke anu toot-te hain—isse milne wale electrons PS II ki kami poorti karte hain aur **O₂** banti hai." },
+  thylakoid: { en: "Thylakoid Membrane & Photosystems I & II", hi: "थाइलैकॉयड झिल्ली व प्रकाश-तंत्र", desc: "Grana ki thylakoid jhilliyon mein **PS II (P680)** aur **PS I (P700)** hote hain jahan Light-Dependent Reactions hoti hain." },
+  etc: { en: "Electron Transport Chain / Z-Scheme (ETC)", hi: "इलेक्ट्रॉन परिवहन शृंखला", desc: "Excitation ke baad electrons carriers ke zariye aage badhte hain aur thylakoid lumen mein **H⁺ (proton) gradient** banate hain." },
+  "atp-nadph": { en: "ATP & NADPH (Photophosphorylation)", hi: "रासायनिक ऊर्जा वाहक", desc: "Thylakoid membrane par **ATP Synthase** se **ATP** aur PS I ke aage **NADP⁺** se **NADPH** banta hai, jo Calvin Cycle mein kaam aata hai." },
+  oxygen: { en: "Oxygen (O₂) Release", hi: "ऑक्सीजन (O₂) का उत्सर्जन", desc: "Water splitting (photolysis) ka byproduct hai—jo stomata ke raste bahar nikalta hai aur jeevon ke shwasan ke liye zaroori hai." },
+  stroma: { en: "Stroma (स्ट्रोमा)", hi: "हरितलवक का तरल मैट्रिक्स", desc: "Thylakoids ke bahar ka fluid hissa jismein Calvin Cycle ke enzymes aur **RuBisCO** maujood hote hain." },
+  co2: { en: "Carbon Dioxide (CO₂) Fixation", hi: "CO₂ स्थिरीकरण", desc: "Stomata se aane wala CO₂ stroma mein **RuBP (5-carbon)** ke saath judkar organic carbon mein badalta hai." },
+  calvin: { en: "Calvin Cycle & RuBisCO (कैल्विन चक्र)", hi: "कार्बन स्थिरीकरण व शर्करा निर्माण", desc: "**RuBisCO** (sabse adhik paaya jaane wala enzyme) ki madad se CO₂ fix hota hai, aur ATP + NADPH ka upyog karke **Triose Phosphate / Glucose** banta hai." },
+  glucose: { en: "Glucose (C₆H₁₂O₆) Synthesis", hi: "ग्लूकोज़ / कार्बोहाइड्रेट निर्माण", desc: "Calvin cycle se banne wala mukhya energy-rich carbohydrate, jo aage **Sucrose** ya **Starch (मंड)** ke roop mein store/transport hota hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any stage or molecule above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी चरण या अणु पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Photosynthesis ke Light Reaction aur Calvin Cycle ke har part ki detailed jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
