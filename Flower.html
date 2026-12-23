@@ -1,358 +1,1035 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Flower Structure (पुष्प की संरचना) - Interactive Diagram</title>
+<title>पुष्प की संरचना (Structure of a Flower) — इंटरैक्टिव 2D आरेख व गहरे हिंदी कक्षा नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px;
+    padding: 16px 14px 56px;
+    line-height: 1.68;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 20px; color: #f472b6; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 {
+    font-size: clamp(19px, 3vw, 25px);
+    color: #f472b6;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .btn.active { background: #db2777; border-color: #f472b6; color: #fff; }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #be185d;
+    border-color: #f472b6;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.4);
+  }
+
+  /* आरेख कार्ड */
   .diagram-card {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     overflow-x: auto;
   }
-  svg {
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#flower-svg {
     width: 100%;
     height: auto;
-    min-width: 780px;
+    min-width: 860px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
+    user-select: none;
   }
+
+  /* SVG इंटरैक्शन व टच-टू-फ़ोकस हाइलाइट */
   .organelle, .label-group {
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
-  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-hi { font-size: 11.5px; font-weight: 600; fill: #be185d; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
-  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+  .label-group text {
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #be185d;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
 
-  /* Highlight & Dim States */
-  svg.has-selection .organelle { opacity: 0.2; }
-  svg.has-selection .label-group { opacity: 0.35; }
+  svg.has-selection .organelle {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.25;
+  }
   .organelle.highlighted {
     opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #db2777);
+    filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 6px #ea580c);
   }
-  .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
-  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-en { fill: #ea580c; }
-  .label-group.highlighted .label-hi { fill: #c2410c; }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
 
+  /* एकल सूचना पैनल */
   .info-panel {
     width: 100%;
-    max-width: 1120px;
-    margin-top: 12px;
+    max-width: 1160px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
     border-left: 5px solid #f472b6;
-    border-radius: 12px;
-    padding: 14px 18px;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
   }
-  .info-panel h2 { font-size: 16px; color: #f472b6; margin-bottom: 4px; }
-  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+  .info-panel.is-active {
+    border-left-color: #facc15;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #f472b6;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+
+  /* विस्तृत हिंदी कक्षा नोट्स */
+  .notes-section {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .note-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #f472b6;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #facc15;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .pink-text { color: #f472b6; font-weight: 700; }
+  .yellow-text { color: #facc15; font-weight: 700; }
+  .green-text { color: #4ade80; font-weight: 700; }
+
+  /* तुलना ग्रिड */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .compare-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .compare-box h4 {
+    color: #f472b6;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+
+  /* तालिका */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #be185d;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th { font-weight: 800; white-space: nowrap; }
+  tbody tr:hover { background: #3b0764; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(244, 114, 182, 0.16);
+    color: #f472b6;
+  }
+  .badge.green {
+    background: rgba(74, 222, 128, 0.16);
+    color: #4ade80;
+  }
+  .badge.warn {
+    background: rgba(250, 204, 21, 0.18);
+    color: #facc15;
+  }
+
+  /* निषेचन परिवर्तन प्रवाह पट्टी */
+  .change-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .change-box {
+    background: #0f172a;
+    border: 1px solid #db2777;
+    border-radius: 12px;
+    padding: 11px 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .change-box .arrow {
+    color: #facc15;
+    margin: 0 6px;
+    font-weight: 900;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
+  .trap-box {
+    margin-top: 10px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong { color: #f87171; }
+
+  /* आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover { background: #2e1065; }
+  .qa-icon {
+    color: #f472b6;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 10px 16px 14px;
+    font-size: 14px;
+    color: #cbd5e1;
+    border-top: 1px dashed #334155;
+  }
+  .qa-item.open .qa-answer { display: block; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Flower Structure (पुष्प की संरचना) — L.S. View</h1>
-    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+    <h1>पुष्प की संरचना (Structure of a Flower)</h1>
+    <p>किसी भी भाग या नाम पर छूकर देखें</p>
   </div>
   <div class="btn-group">
-    <button id="clear-hl" class="btn">Show All</button>
-    <button id="toggle-labels" class="btn active">Labels: ON</button>
+    <button id="clear-hl" class="btn">सभी दिखाएँ</button>
+    <button id="toggle-labels" class="btn active">नाम: चालू</button>
   </div>
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span> बाह्यदलपुंज, पुष्पासन व पुष्पवृंत</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#ec4899;"></span> दलपुंज (पंखुड़ियाँ)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#facc15; border:1px solid #a16207;"></span> पुंकेसर (परागकोश व पुतंतु)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#22c55e;"></span> स्त्रीकेसर (वर्तिकाग्र, वर्तिका, अंडाशय)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f97316;"></span> मकरंद ग्रंथि</span>
+  </div>
+
+  <!-- द्विलिंगी आवृतबीजी पुष्प की अनुदैर्ध्य काट (L.S.) का विस्तृत 2D SVG आरेख -->
+  <svg id="flower-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="petalGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fbcfe8"/>
-        <stop offset="55%" stop-color="#f472b6"/>
+      <linearGradient id="petalGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f9a8d4"/>
+        <stop offset="50%" stop-color="#ec4899"/>
         <stop offset="100%" stop-color="#be185d"/>
       </linearGradient>
-      <linearGradient id="petalBackGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#f9a8d4"/>
-        <stop offset="100%" stop-color="#db2777"/>
+      <linearGradient id="petalGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fbcfe8"/>
+        <stop offset="50%" stop-color="#db2777"/>
+        <stop offset="100%" stop-color="#9d174d"/>
       </linearGradient>
-      <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#15803d"/>
+      <linearGradient id="sepalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#15803d"/>
+      </linearGradient>
+      <linearGradient id="pistilGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#86efac"/>
         <stop offset="50%" stop-color="#4ade80"/>
-        <stop offset="100%" stop-color="#166534"/>
+        <stop offset="100%" stop-color="#16a34a"/>
       </linearGradient>
-      <linearGradient id="ovaryGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#dcfce7"/>
-        <stop offset="100%" stop-color="#86efac"/>
-      </linearGradient>
-      <radialGradient id="antherGrad" cx="35%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#fef08a"/>
-        <stop offset="70%" stop-color="#eab308"/>
-        <stop offset="100%" stop-color="#a16207"/>
+      <radialGradient id="ovaryInnerGrad" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="100%" stop-color="#fde68a"/>
       </radialGradient>
+      <linearGradient id="antherGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
     </defs>
 
-    <!-- 1. Pedicel (Flower Stalk) -->
-    <rect class="organelle" data-part="pedicel"
-      x="534" y="485" width="32" height="125" rx="8"
-      fill="url(#stemGrad)" stroke="#14532d" stroke-width="2.5"/>
+    <!-- हल्का शीर्षक -->
+    <text x="570" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      द्विलिंगी आवृतबीजी पुष्प की अनुदैर्ध्य काट (L.S. of a Typical Bisexual Flower)
+    </text>
 
-    <!-- 2. Petals / Corolla (Back & Side Petals) -->
-    <g class="organelle" data-part="petal">
-      <!-- Center Back Petal -->
-      <path d="M 550,420 C 480,310 470,130 550,95 C 630,130 620,310 550,420 Z"
-            fill="url(#petalBackGrad)" stroke="#9d174d" stroke-width="2.5" opacity="0.85"/>
-      <!-- Left Outer Petal -->
-      <path d="M 525,445 C 405,410 300,265 325,185 C 395,190 480,295 535,435 Z"
-            fill="url(#petalGrad)" stroke="#9d174d" stroke-width="2.5"/>
-      <!-- Right Outer Petal -->
-      <path d="M 575,445 C 695,410 800,265 775,185 C 705,190 620,295 565,435 Z"
-            fill="url(#petalGrad)" stroke="#9d174d" stroke-width="2.5"/>
-      <!-- Subtle petal veins -->
-      <path d="M 355,215 Q 445,305 518,430" fill="none" stroke="#fce7f3" stroke-width="2" opacity="0.6"/>
-      <path d="M 745,215 Q 655,305 582,430" fill="none" stroke="#fce7f3" stroke-width="2" opacity="0.6"/>
+    <!-- 1. दलपुंज / पंखुड़ियाँ (Corolla — Petals) -->
+    <g class="organelle" data-part="corolla">
+      <!-- पिछली मध्य पंखुड़ी -->
+      <path d="M 570,455 C 500,320 460,165 570,110 C 680,165 640,320 570,455 Z"
+            fill="#fbcfe8" stroke="#be185d" stroke-width="2" opacity="0.55"/>
+      <!-- बाईं बड़ी पंखुड़ी -->
+      <path d="M 550,470 C 425,440 315,345 318,225 C 320,145 405,130 456,210 C 492,268 518,370 550,470 Z"
+            fill="url(#petalGradL)" stroke="#831843" stroke-width="2.6"/>
+      <!-- पंखुड़ी की नसें (बाईं) -->
+      <path d="M 526,440 Q 430,350 358,242 M 536,438 Q 465,332 414,200" fill="none" stroke="#fce7f3" stroke-width="1.8" opacity="0.65"/>
+
+      <!-- दाईं बड़ी पंखुड़ी -->
+      <path d="M 590,470 C 715,440 825,345 822,225 C 820,145 735,130 684,210 C 648,268 622,370 590,470 Z"
+            fill="url(#petalGradR)" stroke="#831843" stroke-width="2.6"/>
+      <!-- पंखुड़ी की नसें (दाईं) -->
+      <path d="M 614,440 Q 710,350 782,242 M 604,438 Q 675,332 726,200" fill="none" stroke="#fce7f3" stroke-width="1.8" opacity="0.65"/>
     </g>
 
-    <!-- 3. Sepals / Calyx (Green leaf-like base) -->
-    <g class="organelle" data-part="sepal">
-      <!-- Left Sepal -->
-      <path d="M 518,468 C 445,468 380,445 360,398 C 415,405 478,425 530,455 Z"
-            fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
-      <!-- Right Sepal -->
-      <path d="M 582,468 C 655,468 720,445 740,398 C 685,405 622,425 570,455 Z"
-            fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+    <!-- 2. बाह्यदलपुंज / बाह्यदल (Calyx — Sepals) -->
+    <g class="organelle" data-part="calyx">
+      <!-- बायाँ बाह्यदल -->
+      <path d="M 538,506 C 456,506 382,474 344,412 C 412,418 474,444 538,488 Z"
+            fill="url(#sepalGrad)" stroke="#14532d" stroke-width="2.4"/>
+      <!-- दायाँ बाह्यदल -->
+      <path d="M 602,506 C 684,506 758,474 796,412 C 728,418 666,444 602,488 Z"
+            fill="url(#sepalGrad)" stroke="#14532d" stroke-width="2.4"/>
     </g>
 
-    <!-- 4. Receptacle / Thalamus (Swollen base) -->
-    <path class="organelle" data-part="receptacle"
-      d="M 498,448 C 498,488 525,505 550,505 C 575,505 602,488 602,448 Z"
-      fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
-
-    <!-- 5. Stamens (Filaments + Anthers) -->
-    <!-- Filaments -->
-    <g class="organelle" data-part="filament" fill="none" stroke="#eab308" stroke-width="6.5" stroke-linecap="round">
-      <path d="M 505,435 Q 455,355 432,265"/>
-      <path d="M 520,425 Q 480,340 468,238"/>
-      <path d="M 595,435 Q 645,355 668,265"/>
-      <path d="M 580,425 Q 620,340 632,238"/>
+    <!-- 3. पुष्पवृंत (Pedicel — हरा डंठल) -->
+    <g class="organelle" data-part="pedicel">
+      <rect x="550" y="544" width="40" height="106" rx="10" fill="url(#sepalGrad)" stroke="#14532d" stroke-width="2.6"/>
+      <line x1="564" y1="556" x2="564" y2="640" stroke="#bbf7d0" stroke-width="2" opacity="0.6"/>
     </g>
-    <!-- Anthers -->
+
+    <!-- 4. पुष्पासन (Receptacle / Thalamus — फूला हुआ आधार) -->
+    <g class="organelle" data-part="receptacle">
+      <path d="M 498,488 Q 570,518 642,488 Q 626,548 570,554 Q 514,548 498,488 Z"
+            fill="#4ade80" stroke="#14532d" stroke-width="2.6"/>
+    </g>
+
+    <!-- 5. मकरंद ग्रंथि (Nectary — अंडाशय के आधार पर छोटी ग्रंथियाँ) -->
+    <g class="organelle" data-part="nectary">
+      <ellipse cx="520" cy="482" rx="14" ry="8" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+      <ellipse cx="620" cy="482" rx="14" ry="8" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+    </g>
+
+    <!-- 6. पुतंतु (Filament — पुंकेसर के पतले डंठल) -->
+    <g class="organelle" data-part="filament" fill="none" stroke="#ca8a04" stroke-width="6.5" stroke-linecap="round">
+      <path d="M 526,472 Q 466,388 430,276"/>
+      <path d="M 538,468 Q 496,356 472,228"/>
+      <path d="M 614,472 Q 674,388 710,276"/>
+      <path d="M 602,468 Q 644,356 668,228"/>
+    </g>
+
+    <!-- 7. परागकोश (Anther — द्विपालिक पीले कोष व परागकण) -->
     <g class="organelle" data-part="anther">
-      <ellipse cx="430" cy="252" rx="18" ry="11" transform="rotate(-25 430 252)" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2"/>
-      <ellipse cx="468" cy="226" rx="18" ry="11" transform="rotate(-15 468 226)" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2"/>
-      <ellipse cx="670" cy="252" rx="18" ry="11" transform="rotate(25 670 252)" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2"/>
-      <ellipse cx="632" cy="226" rx="18" ry="11" transform="rotate(15 632 226)" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2"/>
+      <!-- बायाँ निचला परागकोश -->
+      <g transform="translate(426,268) rotate(-22)">
+        <ellipse cx="-10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+        <ellipse cx="10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+      </g>
+      <!-- बायाँ ऊपरी परागकोश -->
+      <g transform="translate(470,220) rotate(-14)">
+        <ellipse cx="-10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+        <ellipse cx="10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+      </g>
+      <!-- दायाँ ऊपरी परागकोश -->
+      <g transform="translate(670,220) rotate(14)">
+        <ellipse cx="-10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+        <ellipse cx="10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+      </g>
+      <!-- दायाँ निचला परागकोश -->
+      <g transform="translate(714,268) rotate(22)">
+        <ellipse cx="-10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+        <ellipse cx="10" cy="0" rx="12" ry="22" fill="url(#antherGrad)" stroke="#713f12" stroke-width="2.2"/>
+      </g>
+      <!-- मुक्त परागकण -->
+      <g fill="#facc15" stroke="#854d0e" stroke-width="1">
+        <circle cx="404" cy="242" r="3.5"/><circle cx="446" cy="204" r="3.5"/>
+        <circle cx="696" cy="204" r="3.5"/><circle cx="736" cy="244" r="3.5"/>
+      </g>
     </g>
 
-    <!-- 6. Pistil / Carpel (Center Female Part) -->
-    <!-- Ovary (Cutaway showing ovules inside) -->
-    <path class="organelle" data-part="ovary"
-      d="M 550,335 C 505,335 485,375 492,418 C 498,448 525,458 550,458 C 575,458 602,448 608,418 C 615,375 595,335 550,335 Z"
-      fill="url(#ovaryGrad)" stroke="#15803d" stroke-width="3.5"/>
-
-    <!-- Style (Long neck) -->
-    <path class="organelle" data-part="style"
-      d="M 538,340 L 542,190 L 558,190 L 562,340 Z"
-      fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
-
-    <!-- Stigma (Sticky lobed top) -->
-    <path class="organelle" data-part="stigma"
-      d="M 526,182 C 522,162 544,155 550,172 C 556,155 578,162 574,182 C 570,196 530,196 526,182 Z"
-      fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
-
-    <!-- Ovules inside Ovary -->
-    <g class="organelle" data-part="ovule" fill="#fef08a" stroke="#a16207" stroke-width="2">
-      <ellipse cx="534" cy="382" rx="12" ry="9" transform="rotate(-15 534 382)"/>
-      <ellipse cx="566" cy="382" rx="12" ry="9" transform="rotate(15 566 382)"/>
-      <ellipse cx="532" cy="408" rx="13" ry="9" transform="rotate(-10 532 408)"/>
-      <ellipse cx="568" cy="408" rx="13" ry="9" transform="rotate(10 568 408)"/>
-      <ellipse cx="550" cy="432" rx="12" ry="9"/>
+    <!-- 8. वर्तिका (Style — लंबी नलीनुमा गर्दन) -->
+    <g class="organelle" data-part="style">
+      <path d="M 552,196 L 556,374 L 584,374 L 588,196 Z"
+            fill="url(#pistilGrad)" stroke="#14532d" stroke-width="2.6"/>
     </g>
 
-    <!-- ================= LEADER LINES & LABELS ================= -->
+    <!-- 9. वर्तिकाग्र (Stigma — चिपचिपा ऊपरी मंच) -->
+    <g class="organelle" data-part="stigma">
+      <path d="M 538,176 C 538,154 560,152 570,164 C 580,152 602,154 602,176 C 602,194 584,202 570,202 C 556,202 538,194 538,176 Z"
+            fill="#f59e0b" stroke="#78350f" stroke-width="2.6"/>
+      <circle cx="556" cy="170" r="3.5" fill="#fef08a"/>
+      <circle cx="570" cy="178" r="3.5" fill="#fef08a"/>
+      <circle cx="584" cy="170" r="3.5" fill="#fef08a"/>
+    </g>
+
+    <!-- 10. अंडाशय (Ovary — फूला हुआ आधारीय भाग) -->
+    <g class="organelle" data-part="ovary">
+      <path d="M 556,368 C 516,386 508,452 538,488 L 602,488 C 632,452 624,386 584,368 Z"
+            fill="url(#pistilGrad)" stroke="#14532d" stroke-width="2.8"/>
+      <!-- कटी हुई आंतरिक गुहा (L.S. cavity) -->
+      <ellipse cx="570" cy="430" rx="34" ry="44" fill="url(#ovaryInnerGrad)" stroke="#15803d" stroke-width="2"/>
+    </g>
+
+    <!-- 11. बीजांड (Ovule — अंडाशय के भीतर अंड-युक्त रचनाएँ) -->
+    <g class="organelle" data-part="ovule">
+      <!-- बायाँ ऊपरी बीजांड -->
+      <ellipse cx="556" cy="410" rx="11" ry="13" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+      <circle cx="556" cy="410" r="4.5" fill="#ec4899"/>
+      <!-- दायाँ ऊपरी बीजांड -->
+      <ellipse cx="584" cy="410" rx="11" ry="13" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+      <circle cx="584" cy="410" r="4.5" fill="#ec4899"/>
+      <!-- बायाँ निचला बीजांड -->
+      <ellipse cx="556" cy="448" rx="11" ry="13" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+      <circle cx="556" cy="448" r="4.5" fill="#ec4899"/>
+      <!-- दायाँ निचला बीजांड -->
+      <ellipse cx="584" cy="448" rx="11" ry="13" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+      <circle cx="584" cy="448" r="4.5" fill="#ec4899"/>
+    </g>
+
+    <!-- संकेतक रेखाएँ व द्विभाषी हिंदी/अंग्रेज़ी लेबल -->
     <g id="labels-layer">
-      <!-- LEFT SIDE -->
-      <!-- Stigma -->
-      <g class="label-group" data-part="stigma">
-        <polyline class="leader-line" points="532,174 300,110 245,110"/>
-        <circle class="leader-dot" cx="532" cy="174" r="3.5"/>
-        <text x="238" y="106" text-anchor="end" class="label-en">Stigma</text>
-        <text x="238" y="121" text-anchor="end" class="label-hi">वर्तिकाग्र</text>
-      </g>
-      <!-- Anther -->
+      <!-- बाईं ओर के लेबल -->
       <g class="label-group" data-part="anther">
-        <polyline class="leader-line" points="416,248 280,210 245,210"/>
-        <circle class="leader-dot" cx="416" cy="248" r="3.5"/>
-        <text x="238" y="206" text-anchor="end" class="label-en">Anther (Male)</text>
-        <text x="238" y="221" text-anchor="end" class="label-hi">परागकोश (पुंकेसर)</text>
-      </g>
-      <!-- Filament -->
-      <g class="label-group" data-part="filament">
-        <polyline class="leader-line" points="452,330 280,315 245,315"/>
-        <circle class="leader-dot" cx="452" cy="330" r="3.5"/>
-        <text x="238" y="311" text-anchor="end" class="label-en">Filament</text>
-        <text x="238" y="326" text-anchor="end" class="label-hi">पुंतंतु / तंतु</text>
-      </g>
-      <!-- Sepal -->
-      <g class="label-group" data-part="sepal">
-        <polyline class="leader-line" points="392,430 280,430 245,430"/>
-        <circle class="leader-dot" cx="392" cy="430" r="3.5"/>
-        <text x="238" y="426" text-anchor="end" class="label-en">Sepal (Calyx)</text>
-        <text x="238" y="441" text-anchor="end" class="label-hi">बाह्यदल (कैलिक्स)</text>
-      </g>
-      <!-- Pedicel -->
-      <g class="label-group" data-part="pedicel">
-        <polyline class="leader-line" points="536,545 280,545 245,545"/>
-        <circle class="leader-dot" cx="536" cy="545" r="3.5"/>
-        <text x="238" y="541" text-anchor="end" class="label-en">Pedicel (Stalk)</text>
-        <text x="238" y="556" text-anchor="end" class="label-hi">पुष्पवृंत / डंठल</text>
+        <polyline class="leader-line" points="452,216 250,152 212,152"/>
+        <circle class="leader-dot" cx="452" cy="216" r="3.5"/>
+        <text x="204" y="148" text-anchor="end" class="label-hi">परागकोश (परागकण)</text>
+        <text x="204" y="163" text-anchor="end" class="label-en">Anther</text>
       </g>
 
-      <!-- RIGHT SIDE -->
-      <!-- Style -->
+      <g class="label-group" data-part="filament">
+        <polyline class="leader-line" points="454,322 250,248 212,248"/>
+        <circle class="leader-dot" cx="454" cy="322" r="3.5"/>
+        <text x="204" y="244" text-anchor="end" class="label-hi">पुतंतु</text>
+        <text x="204" y="259" text-anchor="end" class="label-en">Filament</text>
+      </g>
+
+      <g class="label-group" data-part="corolla">
+        <polyline class="leader-line" points="356,348 250,348 212,348"/>
+        <circle class="leader-dot" cx="356" cy="348" r="3.5"/>
+        <text x="204" y="344" text-anchor="end" class="label-hi">दलपुंज (पंखुड़ियाँ)</text>
+        <text x="204" y="359" text-anchor="end" class="label-en">Corolla (Petals)</text>
+      </g>
+
+      <g class="label-group" data-part="calyx">
+        <polyline class="leader-line" points="392,442 250,446 212,446"/>
+        <circle class="leader-dot" cx="392" cy="442" r="3.5"/>
+        <text x="204" y="442" text-anchor="end" class="label-hi">बाह्यदलपुंज (बाह्यदल)</text>
+        <text x="204" y="457" text-anchor="end" class="label-en">Calyx (Sepals)</text>
+      </g>
+
+      <g class="label-group" data-part="nectary">
+        <polyline class="leader-line" points="508,482 250,530 212,530"/>
+        <circle class="leader-dot" cx="508" cy="482" r="3.5"/>
+        <text x="204" y="526" text-anchor="end" class="label-hi">मकरंद ग्रंथि</text>
+        <text x="204" y="541" text-anchor="end" class="label-en">Nectary Gland</text>
+      </g>
+
+      <g class="label-group" data-part="pedicel">
+        <polyline class="leader-line" points="550,602 250,608 212,608"/>
+        <circle class="leader-dot" cx="550" cy="602" r="3.5"/>
+        <text x="204" y="604" text-anchor="end" class="label-hi">पुष्पवृंत</text>
+        <text x="204" y="619" text-anchor="end" class="label-en">Pedicel (डंठल)</text>
+      </g>
+
+      <!-- दाईं ओर के लेबल -->
+      <g class="label-group" data-part="stigma">
+        <polyline class="leader-line" points="598,172 872,148 912,148"/>
+        <circle class="leader-dot" cx="598" cy="172" r="3.5"/>
+        <text x="920" y="144" text-anchor="start" class="label-hi">वर्तिकाग्र</text>
+        <text x="920" y="159" text-anchor="start" class="label-en">Stigma (चिपचिपा मंच)</text>
+      </g>
+
       <g class="label-group" data-part="style">
-        <polyline class="leader-line" points="558,242 795,125 845,125"/>
-        <circle class="leader-dot" cx="558" cy="242" r="3.5"/>
-        <text x="852" y="121" text-anchor="start" class="label-en">Style</text>
-        <text x="852" y="136" text-anchor="start" class="label-hi">वर्तिका</text>
+        <polyline class="leader-line" points="586,286 872,262 912,262"/>
+        <circle class="leader-dot" cx="586" cy="286" r="3.5"/>
+        <text x="920" y="258" text-anchor="start" class="label-hi">वर्तिका</text>
+        <text x="920" y="273" text-anchor="start" class="label-en">Style (लंबी नलिका)</text>
       </g>
-      <!-- Petal -->
-      <g class="label-group" data-part="petal">
-        <polyline class="leader-line" points="735,235 815,225 845,225"/>
-        <circle class="leader-dot" cx="735" cy="235" r="3.5"/>
-        <text x="852" y="221" text-anchor="start" class="label-en">Petal (Corolla)</text>
-        <text x="852" y="236" text-anchor="start" class="label-hi">दल / पंखुड़ी</text>
-      </g>
-      <!-- Ovary -->
+
       <g class="label-group" data-part="ovary">
-        <polyline class="leader-line" points="605,365 815,345 845,345"/>
-        <circle class="leader-dot" cx="605" cy="365" r="3.5"/>
-        <text x="852" y="341" text-anchor="start" class="label-en">Ovary (Female)</text>
-        <text x="852" y="356" text-anchor="start" class="label-hi">अंडाशय (स्त्रीकेसर)</text>
+        <polyline class="leader-line" points="620,404 872,374 912,374"/>
+        <circle class="leader-dot" cx="620" cy="404" r="3.5"/>
+        <text x="920" y="370" text-anchor="start" class="label-hi">अंडाशय</text>
+        <text x="920" y="385" text-anchor="start" class="label-en">Ovary (फल बनता है)</text>
       </g>
-      <!-- Ovule -->
+
       <g class="label-group" data-part="ovule">
-        <polyline class="leader-line" points="578,408 815,430 845,430"/>
-        <circle class="leader-dot" cx="578" cy="408" r="3.5"/>
-        <text x="852" y="426" text-anchor="start" class="label-en">Ovule</text>
-        <text x="852" y="441" text-anchor="start" class="label-hi">बीजांड (बीज बनता है)</text>
+        <polyline class="leader-line" points="595,448 872,464 912,464"/>
+        <circle class="leader-dot" cx="595" cy="448" r="3.5"/>
+        <text x="920" y="460" text-anchor="start" class="label-hi">बीजांड</text>
+        <text x="920" y="475" text-anchor="start" class="label-en">Ovule (बीज बनता है)</text>
       </g>
-      <!-- Receptacle -->
+
       <g class="label-group" data-part="receptacle">
-        <polyline class="leader-line" points="590,480 815,525 845,525"/>
-        <circle class="leader-dot" cx="590" cy="480" r="3.5"/>
-        <text x="852" y="521" text-anchor="start" class="label-en">Receptacle (Thalamus)</text>
-        <text x="852" y="536" text-anchor="start" class="label-hi">पुष्पासन</text>
+        <polyline class="leader-line" points="626,522 872,554 912,554"/>
+        <circle class="leader-dot" cx="626" cy="522" r="3.5"/>
+        <text x="920" y="550" text-anchor="start" class="label-hi">पुष्पासन</text>
+        <text x="920" y="565" text-anchor="start" class="label-en">Thalamus / Receptacle</text>
       </g>
     </g>
   </svg>
 </div>
 
+<!-- एकल सूचना पैनल -->
 <div class="info-panel" id="info-panel">
-  <h2 id="info-en">Tap any name or part above</h2>
-  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
-  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.</p>
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप पुष्पवृंत, पुष्पासन, बाह्यदलपुंज, दलपुंज, पुतंतु, परागकोश, वर्तिकाग्र, वर्तिका, अंडाशय, बीजांड या मकरंद ग्रंथि पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।</p>
 </div>
 
+<!-- गहरे शुद्ध हिंदी कक्षा नोट्स (SSC CGL स्तर) -->
+<section class="notes-section">
+
+  <!-- 1. अवधारणा -->
+  <article class="note-card">
+    <h2>1. अवधारणा: पुष्प क्या है और यह क्यों ज़रूरी है?</h2>
+    <p>सोचिए—पौधे एक जगह जड़ों से बंधे रहते हैं, फिर भी वे अपनी संतानें दूर-दूर तक कैसे फैलाते हैं और फल व बीज कैसे बनाते हैं? <span class="pink-text">आवृतबीजी (Angiosperms)</span> पौधों में यह पूरा कार्य <strong>पुष्प (Flower)</strong> द्वारा संपन्न होता है।</p>
+    <ul>
+      <li><strong>लैंगिक जनन अंग:</strong> पुष्प आवृतबीजी पौधों का मुख्य <strong>लैंगिक जनन अंग (Sexual Reproductive Organ)</strong> है।</li>
+      <li><strong>रूपान्तरित प्ररोह (Modified Shoot):</strong> वनस्पति विज्ञान की दृष्टि से पुष्प एक <strong>रूपान्तरित प्ररोह</strong> है, जिसमें तने की पर्वसंधियाँ (Internodes) अत्यंत छोटी होकर <strong>पुष्पासन (Thalamus)</strong> बनाती हैं और पत्तियाँ रूपान्तरित होकर बाह्यदल, दल, पुंकेसर व स्त्रीकेसर का रूप लेती हैं।</li>
+    </ul>
+  </article>
+
+  <!-- 2. पुष्प के चारों चक्र -->
+  <article class="note-card">
+    <h2>2. पुष्प के चारों चक्र (सहायक बनाम आवश्यक चक्र)</h2>
+    <p>एक पूर्ण द्विलिंगी पुष्प में पुष्पासन पर <strong>चार चक्र (Whorls)</strong> क्रमबद्ध रूप से सजे होते हैं:</p>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>सहायक चक्र (Accessory Whorls)</h4>
+        <p>ये सीधे जनन में भाग नहीं लेते, बल्कि रक्षा और परागण हेतु आकर्षण का काम करते हैं:</p>
+        <ul style="padding-left:18px; margin-top:6px;">
+          <li><strong>बाह्यदलपुंज (Calyx):</strong> सबसे बाहरी हरा चक्र (इकाई: बाह्यदल / Sepal) — कली अवस्था में रक्षा व प्रकाश संश्लेषण।</li>
+          <li><strong>दलपुंज (Corolla):</strong> रंगीन पंखुड़ियों का चक्र (इकाई: दल / Petal) — कीटों व पक्षियों को परागण हेतु आकर्षित करना।</li>
+        </ul>
+      </div>
+      <div class="compare-box">
+        <h4>आवश्यक / जनन चक्र (Essential Whorls)</h4>
+        <p>ये सीधे लैंगिक जनन (युग्मक निर्माण व निषेचन) में भाग लेते हैं:</p>
+        <ul style="padding-left:18px; margin-top:6px;">
+          <li><strong>पुमंग (Androecium):</strong> नर जनन चक्र (इकाई: पुंकेसर / Stamen — परागकोश + पुतंतु)।</li>
+          <li><strong>जायांग (Gynoecium):</strong> मादा जनन चक्र (इकाई: स्त्रीकेसर / Carpel — वर्तिकाग्र + वर्तिका + अंडाशय)।</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. तुलना तालिका -->
+  <article class="note-card">
+    <h2>3. तुलना तालिका: सहायक बनाम आवश्यक चक्र एवं पुंकेसर बनाम स्त्रीकेसर</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>सहायक चक्र (Calyx व Corolla)</th>
+            <th>आवश्यक चक्र (Androecium व Gynoecium)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>मुख्य भूमिका</strong></td>
+            <td>पुष्प की रक्षा और परागणकर्ताओं को आकर्षित करना</td>
+            <td>युग्मक निर्माण, निषेचन, फल व बीज का निर्माण</td>
+          </tr>
+          <tr>
+            <td><strong>जनन में भागीदारी</strong></td>
+            <td><span class="badge warn">अप्रत्यक्ष</span></td>
+            <td><span class="badge green">प्रत्यक्ष व अनिवार्य</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap" style="margin-top:14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>पुंकेसर (Stamen — नर भाग)</th>
+            <th>स्त्रीकेसर (Pistil / Carpel — मादा भाग)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>चक्र का नाम</strong></td>
+            <td>पुमंग (Androecium)</td>
+            <td>जायांग (Gynoecium)</td>
+          </tr>
+          <tr>
+            <td><strong>मुख्य हिस्से</strong></td>
+            <td>परागकोश (Anther) व पुतंतु (Filament)</td>
+            <td>वर्तिकाग्र (Stigma), वर्तिका (Style) व अंडाशय (Ovary)</td>
+          </tr>
+          <tr>
+            <td><strong>निर्मित संरचना</strong></td>
+            <td><strong>परागकण (Pollen grains)</strong> — नर युग्मक</td>
+            <td>अंडाशय के भीतर <strong>बीजांड (Ovule)</strong> — अंडकोशिका</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 4. अंडाशय की स्थिति के आधार पर पुष्पों के प्रकार -->
+  <article class="note-card">
+    <h2>4. पुष्पों के प्रकार व अंडाशय की स्थिति (Hypogynous, Perigynous, Epigynous)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>पुष्प का प्रकार</th>
+            <th>अंडाशय की स्थिति</th>
+            <th>अन्य चक्रों की स्थिति</th>
+            <th>प्रमुख उदाहरण (SSC में बार-बार पूछे जाने वाले)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>अधोजायांगी (Hypogynous)</strong></td>
+            <td><span class="badge green">ऊर्ध्ववर्ती (Superior)</span></td>
+            <td>अन्य सभी चक्र अंडाशय के <strong>नीचे</strong> स्थित होते हैं</td>
+            <td><strong>सरसों, गुड़हल, बैंगन</strong></td>
+          </tr>
+          <tr>
+            <td><strong>परिजायांगी (Perigynous)</strong></td>
+            <td><span class="badge warn">अर्ध-अधोवर्ती (Half-inferior)</span></td>
+            <td>पुष्पासन प्यालेनुमा होता है; अन्य चक्र <strong>किनारे पर</strong></td>
+            <td><strong>गुलाब, आड़ू (Peach), आलूबुखारा</strong></td>
+          </tr>
+          <tr>
+            <td><strong>अधिजायांगी (Epigynous)</strong></td>
+            <td><span class="badge">अधोवर्ती (Inferior)</span></td>
+            <td>पुष्पासन अंडाशय को घेर लेता है; अन्य चक्र <strong>ऊपर</strong></td>
+            <td><strong>अमरूद, खीरा, सूरजमुखी</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 5. परागण व द्विनिषेचन -->
+  <article class="note-card">
+    <h2>5. परागण व द्विनिषेचन (Pollination &amp; Double Fertilization)</h2>
+    <h3>(क) परागण (Pollination)</h3>
+    <p>परागकोश से परागकणों का वर्तिकाग्र तक पहुँचना <strong>परागण</strong> कहलाता है:</p>
+    <ul>
+      <li><strong>स्व-परागण (Autogamy):</strong> एक ही पुष्प के परागकोश से उसी पुष्प के वर्तिकाग्र पर परागकण पहुँचना।</li>
+      <li><strong>पर-परागण (Allogamy):</strong> एक पौधे के पुष्प से उसी जाति के दूसरे पौधे के पुष्प के वर्तिकाग्र पर परागकण पहुँचना।</li>
+      <li><strong>परागण के मुख्य माध्यम:</strong> <strong>वायु</strong> (अनिमोफिली), <strong>जल</strong> (हाइड्रोफिली), <strong>कीट</strong> (एंटोमोफिली) और <strong>पक्षी</strong> (ऑर्निथोफिली)।</li>
+    </ul>
+
+    <h3>(ख) निषेचन के बाद होने वाले परिवर्तन</h3>
+    <div class="change-grid">
+      <div class="change-box">अंडाशय (Ovary) <span class="arrow">→</span> <span class="green-text">फल (Fruit)</span></div>
+      <div class="change-box">बीजांड (Ovule) <span class="arrow">→</span> <span class="yellow-text">बीज (Seed)</span></div>
+      <div class="change-box">अंडकोशिका <span class="arrow">→</span> <span class="pink-text">भ्रूण (Embryo — 2n)</span></div>
+      <div class="change-box">द्वितीयक केंद्रक <span class="arrow">→</span> <span class="yellow-text">भ्रूणपोष (3n)</span></div>
+    </div>
+  </article>
+
+  <!-- 6. परीक्षा में फँसाने वाले बिंदु -->
+  <article class="note-card">
+    <h2>6. परीक्षा में फँसाने वाले बिंदु (Exam Traps)</h2>
+    <div class="trap-box">
+      <strong>SSC CGL में सबसे ज़्यादा पूछे जाने वाले तथ्य व अपवाद:</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>सबसे छोटा व सबसे बड़ा पुष्प:</strong> सबसे छोटा पुष्प <strong>वोल्फिया (Wolffia)</strong> और सबसे बड़ा पुष्प <strong>रैफ्लेशिया (Rafflesia)</strong> होता है।</li>
+        <li><strong>चिरस्थायी बाह्यदलपुंज (Persistent Calyx):</strong> मिर्च, टमाटर और बैंगन जैसे पौधों में फल बनने के बाद भी बाह्यदल सूखकर नहीं गिरते और फल से चिपके रहते हैं।</li>
+        <li><strong>असत्य फल (False Fruit):</strong> <strong>सेब</strong> और <strong>नाशपाती</strong> में फल अंडाशय के बजाय <strong>पुष्पासन (Thalamus)</strong> से विकसित होता है।</li>
+        <li><strong>द्विनिषेचन (Double Fertilization):</strong> यह केवल <strong>आवृतबीजी (Angiosperms)</strong> पौधों की अनूठी विशेषता है, जिससे त्रिगुणित <strong>भ्रूणपोष (3n)</strong> बनता है।</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 7. इंटरैक्टिव आत्म-जाँच प्रश्नोत्तरी -->
+  <article class="note-card">
+    <h2>7. इंटरैक्टिव आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h2>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. विश्व का सबसे छोटा और सबसे बड़ा पुष्प क्रमशः कौन-से हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> सबसे छोटा पुष्प <strong>वोल्फिया (Wolffia)</strong> और सबसे बड़ा पुष्प <strong>रैफ्लेशिया (Rafflesia)</strong> है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. निषेचन के बाद अंडाशय और बीजांड क्रमशः किसमें बदल जाते हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: अंडाशय (Ovary) → फल (Fruit)</strong> में तथा <strong>बीजांड (Ovule) → बीज (Seed)</strong> में विकसित हो जाता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. सेब और नाशपाती को 'असत्य फल' (False Fruit) क्यों कहा जाता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> क्योंकि इनमें खाने योग्य फल का निर्माण अंडाशय से नहीं, बल्कि <strong>पुष्पासन (Thalamus)</strong> से होता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. बैंगन, टमाटर और मिर्च में फल बनने के बाद भी हरे बाह्यदल जुड़े रहना क्या कहलाता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: चिरस्थायी बाह्यदलपुंज (Persistent Calyx)।</strong> यह सोलेनेसी कुल के पौधों का प्रमुख लक्षण है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. आवृतबीजी पौधों में द्विनिषेचन से बना भ्रूणपोष (Endosperm) किस गुणित अवस्था में होता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: त्रिगुणित (Triploid — 3n)।</strong> यह द्वितीयक केंद्रक (2n) और एक नर युग्मक (n) के संलयन से बनता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>6. अमरूद और खीरा किस प्रकार के पुष्प (अंडाशय की स्थिति के आधार पर) के उदाहरण हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: अधिजायांगी (Epigynous) पुष्प।</strong> इनमें अंडाशय <strong>अधोवर्ती (Inferior)</strong> होता है और अन्य चक्र उसके ऊपर स्थित होते हैं।
+        </div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
 <script>
-const INFO = {
-  stigma: { en: "Stigma", hi: "वर्तिकाग्र", desc: "Pistil (स्त्रीकेसर) ka upari chipchipa hissa jo pollination ke dauran pollen grains (परागकण) ko pakadta hai." },
-  style: { en: "Style", hi: "वर्तिका", desc: "Patli nali jo Stigma aur Ovary ko jodti hai. Pollen tube isi se hokar ovule tak jaati hai." },
-  ovary: { en: "Ovary", hi: "अंडाशय", desc: "Pistil ka niche wala phula hua hissa jiske andar Ovules hote hain. Fertilization ke baad yahi fal (fruit) ban jata hai." },
-  ovule: { en: "Ovule", hi: "बीजांड", desc: "Ovary ke andar maujood chhote gol structure—fertilization ke baad yahi beej (seed) ban jata hai." },
-  anther: { en: "Anther (Stamen)", hi: "परागकोश (पुंकेसर)", desc: "Phool ka male reproductive part jismein pollen grains (परागकण) bante hain." },
-  filament: { en: "Filament", hi: "पुंतंतु / तंतु", desc: "Patla danthal jo Anther ko sahara deta hai aur upar uthaye rakhta hai." },
-  petal: { en: "Petal (Corolla)", hi: "दल / पंखुड़ी", desc: "Rangeen pankhudiyan jo pollination ke liye keedon (insects) aur pakshiyon ko aakarshit karti hain." },
-  sepal: { en: "Sepal (Calyx)", hi: "बाह्यदल (कैलिक्स)", desc: "Hare rang ke patte jaise hisse jo kali (bud) avastha mein phool ki suraksha karte hain." },
-  receptacle: { en: "Receptacle (Thalamus)", hi: "पुष्पासन", desc: "Pedicel ka phula hua upari hissa jis par phool ke saare bhag (sepal, petal, stamen, pistil) tike rehte hain." },
-  pedicel: { en: "Pedicel (Stalk)", hi: "पुष्पवृंत / डंठल", desc: "Wo danthal jo phool ko paudhe ki daali (stem) se jodkar rakhta hai." }
-};
+  const PART_DETAILS = {
+    pedicel: {
+      title: "पुष्पवृंत (Pedicel)",
+      sub: "पुष्प को सहारा देने वाला हरा डंठल",
+      desc: "यह पुष्प का आधारीय डंठल है जो पुष्प को पौधे के तने या शाखा से जोड़कर रखता है और जल व पोषक तत्व पुष्प तक पहुँचाता है।"
+    },
+    receptacle: {
+      title: "पुष्पासन (Thalamus / Receptacle)",
+      sub: "चारों पुष्पीय चक्रों को थामने वाला फूला हुआ आधार",
+      desc: "पुष्पवृंत का ऊपरी फूला हुआ भाग पुष्पासन कहलाता है। बाह्यदल, दल, पुंकेसर व स्त्रीकेसर सभी इसी पर स्थित होते हैं। सेब और नाशपाती में यही फल का निर्माण करता है।"
+    },
+    calyx: {
+      title: "बाह्यदलपुंज (Calyx — Sepals)",
+      sub: "सबसे बाहरी हरा सुरक्षात्मक सहायक चक्र",
+      desc: "यह पत्तीनुमा हरे भागों (बाह्यदलों) का चक्र है जो कली अवस्था में पुष्प के भीतरी जनन अंगों की रक्षा करता है और प्रकाश संश्लेषण भी करता है।"
+    },
+    corolla: {
+      title: "दलपुंज (Corolla — Petals)",
+      sub: "रंगीन पंखुड़ियों का आकर्षक सहायक चक्र",
+      desc: "चमकीली गुलाबी/लाल पंखुड़ियाँ कीटों और पक्षियों को परागण के लिए आकर्षित करती हैं तथा भीतर के पुंकेसर व स्त्रीकेसर को सुरक्षा देती हैं।"
+    },
+    filament: {
+      title: "पुतंतु (Filament)",
+      sub: "पुंकेसर का पतला डंठल",
+      desc: "यह नर जनन अंग (पुंकेसर) का लंबा, पतला भाग है जो परागकोश को ऊँचाई पर टिकाकर रखता है ताकि परागकण आसानी से फैल सकें।"
+    },
+    anther: {
+      title: "परागकोश (Anther)",
+      sub: "नर युग्मक (परागकण) उत्पन्न करने वाला द्विपालिक कोष",
+      desc: "पुतंतु के शीर्ष पर स्थित पीले रंग की द्विपालिक रचना, जिसके भीतर परागकण (Pollen grains) बनते और परिपक्व होकर बाहर निकलते हैं।"
+    },
+    stigma: {
+      title: "वर्तिकाग्र (Stigma)",
+      sub: "परागकण ग्रहण करने वाला चिपचिपा मंच",
+      desc: "यह स्त्रीकेसर का सबसे ऊपरी, थोड़ा फूला हुआ व चिपचिपा भाग है जहाँ परागण के समय परागकण आकर चिपकते और अंकुरित होते हैं।"
+    },
+    style: {
+      title: "वर्तिका (Style)",
+      sub: "वर्तिकाग्र और अंडाशय को जोड़ने वाली नलीनुमा गर्दन",
+      desc: "यह लंबी पतली नलिका है जिससे होकर पराग नलिका (Pollen tube) नीचे अंडाशय में स्थित बीजांड तक पहुँचती है।"
+    },
+    ovary: {
+      title: "अंडाशय (Ovary)",
+      sub: "स्त्रीकेसर का फूला हुआ आधारीय भाग — फल का स्रोत",
+      desc: "अंडाशय के भीतर बीजांड सुरक्षित रहते हैं। निषेचन के बाद अंडाशय ही विकसित होकर फल (Fruit) बन जाता है।"
+    },
+    ovule: {
+      title: "बीजांड (Ovule)",
+      sub: "अंडाशय की गुहा के भीतर अंडकोशिका युक्त संरचनाएँ",
+      desc: "प्रत्येक बीजांड में अंडकोशिका होती है। निषेचन के बाद बीजांड बीज (Seed) में और अंडकोशिका भ्रूण (Embryo) में बदल जाती है।"
+    },
+    nectary: {
+      title: "मकरंद ग्रंथि (Nectary Gland)",
+      sub: "अंडाशय के आधार पर स्थित मकरंद स्रावी ग्रंथि",
+      desc: "ये छोटी ग्रंथियाँ मीठा तरल मकरंद (Nectar) स्रावित करती हैं, जिसे पीने के लिए तितलियाँ, मधुमक्खियाँ व पक्षी आते हैं और परागण संपन्न होता है।"
+    }
+  };
 
-const svg = document.getElementById('main-svg');
+  const svg = document.getElementById("flower-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
 
-function clearHighlight() {
-  svg.classList.remove('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.getElementById('info-en').textContent = "Tap any name or part above";
-  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
-  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.";
-}
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप पुष्पवृंत, पुष्पासन, बाह्यदलपुंज, दलपुंज, पुतंतु, परागकोश, वर्तिकाग्र, वर्तिका, अंडाशय, बीजांड या मकरंद ग्रंथि पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।";
+  }
 
-function selectPart(partId) {
-  const data = INFO[partId];
-  if (!data) return;
-  svg.classList.add('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  document.getElementById('info-en').textContent = data.en;
-  document.getElementById('info-hi').textContent = data.hi;
-  document.getElementById('info-desc').textContent = data.desc;
-}
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
 
-document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    selectPart(el.dataset.part);
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
   });
-});
 
-document.getElementById('clear-hl').addEventListener('click', clearHighlight);
-svg.addEventListener('click', clearHighlight);
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
 
-const toggleBtn = document.getElementById('toggle-labels');
-const labelsLayer = document.getElementById('labels-layer');
-let labelsOn = true;
-toggleBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
-  toggleBtn.classList.toggle('active', labelsOn);
-});
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".qa-item").classList.toggle("open");
+    });
+  });
 </script>
 </body>
 </html>
+```
