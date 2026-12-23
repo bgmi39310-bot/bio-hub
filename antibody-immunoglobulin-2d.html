@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Structure of Antibody / Immunoglobulin (प्रतिरक्षी की संरचना) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1140px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1140px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Structure of Antibody / Immunoglobulin — IgG (प्रतिरक्षी की संरचना)</h1>
+    <p>H₂L₂ Y-Shaped Molecule: Heavy &amp; Light Chains, Variable &amp; Constant Domains, Fab, Fc &amp; S-S Bonds</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 710" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="heavyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#93c5fd"/>
+        <stop offset="55%" stop-color="#3b82f6"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </linearGradient>
+      <linearGradient id="lightGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#86efac"/>
+        <stop offset="100%" stop-color="#16a34a"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Formula Header -->
+    <text x="560" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#475569" pointer-events="none">
+      IMMUNOGLOBULIN (H₂L₂): 2 Heavy Chains + 2 Light Chains • Disulfide Bonds (-S-S-)
+    </text>
+
+    <!-- ================= 7. Fc REGION (Bottom Stem of Y: CH2 & CH3) ================= -->
+    <g class="organelle" data-part="fc">
+      <!-- Left Heavy Stem -->
+      <rect x="516" y="345" width="36" height="235" rx="10" fill="url(#heavyGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+      <line x1="516" y1="462" x2="552" y2="462" stroke="#1e3a8a" stroke-width="2"/>
+      <!-- Right Heavy Stem -->
+      <rect x="568" y="345" width="36" height="235" rx="10" fill="url(#heavyGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+      <line x1="568" y1="462" x2="604" y2="462" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="534" y="408" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">C_H2</text>
+      <text x="586" y="408" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">C_H2</text>
+      <text x="534" y="525" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">C_H3</text>
+      <text x="586" y="525" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">C_H3</text>
+    </g>
+
+    <!-- ================= 1. HEAVY CHAINS (Upper Arms VH & CH1) ================= -->
+    <g class="organelle" data-part="heavy">
+      <!-- Left Heavy Arm (tilted -38 deg around hinge 534, 345) -->
+      <g transform="rotate(-38 534 345)">
+        <rect x="516" y="135" width="36" height="210" rx="10" fill="url(#heavyGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="516" y1="240" x2="552" y2="240" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="534" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">V_H</text>
+        <text x="534" y="295" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">C_H1</text>
+      </g>
+      <!-- Right Heavy Arm (tilted +38 deg around hinge 586, 345) -->
+      <g transform="rotate(38 586 345)">
+        <rect x="568" y="135" width="36" height="210" rx="10" fill="url(#heavyGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="568" y1="240" x2="604" y2="240" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="586" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">V_H</text>
+        <text x="586" y="295" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">C_H1</text>
+      </g>
+    </g>
+
+    <!-- ================= 2. LIGHT CHAINS (VL & CL outside Heavy Arms) ================= -->
+    <g class="organelle" data-part="light">
+      <!-- Left Light Chain -->
+      <g transform="rotate(-38 534 345)">
+        <rect x="484" y="142" width="28" height="190" rx="8" fill="url(#lightGrad)" stroke="#14532d" stroke-width="2.2"/>
+        <line x1="484" y1="237" x2="512" y2="237" stroke="#14532d" stroke-width="2"/>
+        <text x="498" y="195" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" pointer-events="none">V_L</text>
+        <text x="498" y="288" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" pointer-events="none">C_L</text>
+      </g>
+      <!-- Right Light Chain -->
+      <g transform="rotate(38 586 345)">
+        <rect x="608" y="142" width="28" height="190" rx="8" fill="url(#lightGrad)" stroke="#14532d" stroke-width="2.2"/>
+        <line x1="608" y1="237" x2="636" y2="237" stroke="#14532d" stroke-width="2"/>
+        <text x="622" y="195" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" pointer-events="none">V_L</text>
+        <text x="622" y="288" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" pointer-events="none">C_L</text>
+      </g>
+    </g>
+
+    <!-- ================= 3 & 4. VARIABLE & CONSTANT HIGHLIGHTS ================= -->
+    <g class="organelle" data-part="variable">
+      <circle cx="425" cy="182" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <circle cx="695" cy="182" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    </g>
+    <g class="organelle" data-part="constant">
+      <circle cx="560" cy="485" r="10" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+    </g>
+
+    <!-- ================= 5. ANTIGEN-BINDING SITES (Fab Tips) ================= -->
+    <g class="organelle" data-part="fab">
+      <!-- Left antigen binding pocket -->
+      <path d="M 382,158 Q 395,148 408,162" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="384,152 378,162 390,162" fill="#dc2626"/>
+      <!-- Right antigen binding pocket -->
+      <path d="M 738,158 Q 725,148 712,162" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="736,152 742,162 730,162" fill="#dc2626"/>
+    </g>
+
+    <!-- ================= 6. HINGE REGION ================= -->
+    <g class="organelle" data-part="hinge">
+      <circle cx="534" cy="345" r="9" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+      <circle cx="586" cy="345" r="9" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+    </g>
+
+    <!-- ================= 8 & 9. DISULFIDE BONDS (-S-S-) ================= -->
+    <g class="organelle" data-part="disulfide" stroke="#ef4444" stroke-width="3">
+      <!-- Inter-chain S-S between Heavy chains at hinge -->
+      <line x1="543" y1="345" x2="577" y2="345"/>
+      <line x1="543" y1="355" x2="577" y2="355"/>
+      <!-- Intra-chain S-S indicator ticks -->
+      <circle cx="560" cy="350" r="5" fill="#fef08a" stroke="#b91c1c" stroke-width="1.5"/>
+    </g>
+
+    <!-- ================= 10. CARBOHYDRATE / GLYCAN CHAIN ================= -->
+    <g class="organelle" data-part="glycan" fill="#a855f7" stroke="#581c87" stroke-width="1.5">
+      <circle cx="556" cy="405" r="6"/><circle cx="564" cy="405" r="6"/><circle cx="560" cy="415" r="6"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="fab">
+        <polyline class="leader-line" points="382,158 235,105 195,105"/>
+        <circle class="leader-dot" cx="382" cy="158" r="3.5"/>
+        <text x="188" y="101" text-anchor="end" class="label-en">Antigen-Binding Site (Fab)</text>
+        <text x="188" y="116" text-anchor="end" class="label-hi">प्रतिजन-बंधन स्थल</text>
+      </g>
+      <g class="label-group" data-part="variable">
+        <polyline class="leader-line" points="425,182 235,205 195,205"/>
+        <circle class="leader-dot" cx="425" cy="182" r="3.5"/>
+        <text x="188" y="201" text-anchor="end" class="label-en">Variable Regions (V_H, V_L)</text>
+        <text x="188" y="216" text-anchor="end" class="label-hi">परिवर्तनीय क्षेत्र</text>
+      </g>
+      <g class="label-group" data-part="light">
+        <polyline class="leader-line" points="445,255 235,315 195,315"/>
+        <circle class="leader-dot" cx="445" cy="255" r="3.5"/>
+        <text x="188" y="311" text-anchor="end" class="label-en">Light Chain (L — ~25 kDa)</text>
+        <text x="188" y="326" text-anchor="end" class="label-hi">हल्की शृंखला (L)</text>
+      </g>
+      <g class="label-group" data-part="hinge">
+        <polyline class="leader-line" points="534,345 235,425 195,425"/>
+        <circle class="leader-dot" cx="534" cy="345" r="3.5"/>
+        <text x="188" y="421" text-anchor="end" class="label-en">Hinge Region</text>
+        <text x="188" y="436" text-anchor="end" class="label-hi">हिंग / काज क्षेत्र (लचीलापन)</text>
+      </g>
+      <g class="label-group" data-part="disulfide">
+        <polyline class="leader-line" points="556,350 235,535 195,535"/>
+        <circle class="leader-dot" cx="556" cy="350" r="3.5"/>
+        <text x="188" y="531" text-anchor="end" class="label-en">Disulfide Bonds (-S-S-)</text>
+        <text x="188" y="546" text-anchor="end" class="label-hi">डाइसल्फाइड बंध</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="heavy">
+        <polyline class="leader-line" points="655,245 885,135 915,135"/>
+        <circle class="leader-dot" cx="655" cy="245" r="3.5"/>
+        <text x="922" y="131" text-anchor="start" class="label-en">Heavy Chain (H — ~50 kDa)</text>
+        <text x="922" y="146" text-anchor="start" class="label-hi">भारी शृंखला (H)</text>
+      </g>
+      <g class="label-group" data-part="glycan">
+        <polyline class="leader-line" points="564,405 885,245 915,245"/>
+        <circle class="leader-dot" cx="564" cy="405" r="3.5"/>
+        <text x="922" y="241" text-anchor="start" class="label-en">Carbohydrate / Glycan</text>
+        <text x="922" y="256" text-anchor="start" class="label-hi">कार्बोहाइड्रेट शृंखला</text>
+      </g>
+      <g class="label-group" data-part="constant">
+        <polyline class="leader-line" points="568,485 885,355 915,355"/>
+        <circle class="leader-dot" cx="568" cy="485" r="3.5"/>
+        <text x="922" y="351" text-anchor="start" class="label-en">Constant Domains (C_H, C_L)</text>
+        <text x="922" y="366" text-anchor="start" class="label-hi">स्थिर क्षेत्र (Isotype)</text>
+      </g>
+      <g class="label-group" data-part="fc">
+        <polyline class="leader-line" points="604,525 885,475 915,475"/>
+        <circle class="leader-dot" cx="604" cy="525" r="3.5"/>
+        <text x="922" y="471" text-anchor="start" class="label-en">Fc Region (Effector Stem)</text>
+        <text x="922" y="486" text-anchor="start" class="label-hi">Fc क्षेत्र (प्रतिरक्षा क्रिया)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any antibody chain, domain, or bond above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी शृंखला, क्षेत्र या बंध पर क्लिक करें</div>
+  <p id="info-desc">Antibody / Immunoglobulin (IgG) ki sanrachna aur har hisse ke kaam ki detailed jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  heavy: { en: "Heavy Chains — H₂ (~50 kDa each)", hi: "भारी पॉलीपेप्टाइड शृंखलाएँ", desc: "Har antibody mein do lambi Heavy chains hoti hain; IgG mein inmein ek **Variable (V_H)** aur teen **Constant (C_H1, C_H2, C_H3)** domains hote hain." },
+  light: { en: "Light Chains — L₂ (~25 kDa each)", hi: "हल्की पॉलीपेप्टाइड शृंखलाएँ (κ या λ)", desc: "Do chhoti Light chains (Kappa या Lambda) hoti hain, jinmein ek **Variable (V_L)** aur ek **Constant (C_L)** domain hota hai." },
+  variable: { en: "Variable Regions — V_H & V_L (Paratope)", hi: "परिवर्तनीय क्षेत्र (अमीनो अम्ल भिन्नता)", desc: "N-terminal ke paas sthit ye hisse alag-alag antigens ko pehchanne ke liye badalte rehte hain; inmein **CDRs (Hypervariable loops)** hote hain." },
+  constant: { en: "Constant Regions — C_H & C_L", hi: "स्थिर क्षेत्र (IgG, IgA, IgM, IgE, IgD निर्धारण)", desc: "C-terminal ki taraf sthit ye domains samprakar (isotype/class—jaise IgG, IgA, IgM, IgE, IgD) aur effector functions tay karte hain." },
+  fab: { en: "Antigen-Binding Sites — Fab (Fragment, antigen binding)", hi: "प्रतिजन-बंधन स्थल", desc: "V_H aur V_L domains milkar antigen ke **Epitope** se judne wala specific site banate hain; IgG bivalent hota hai (2 antigen binding sites)." },
+  hinge: { en: "Hinge Region (हिंग / काज क्षेत्र)", hi: "दोनों भुजाओं को लचीलापन देने वाला भाग", desc: "C_H1 aur C_H2 ke beech ka lachila hissa jisse antibody apni donon arms ko alag-alag doori ke epitopes se judne ke liye moad sakti hai." },
+  fc: { en: "Fc Region — Fragment, crystallizable (C_H2 + C_H3)", hi: "Fc क्षेत्र (प्रतिरक्षा प्रतिक्रिया का मुख्य भाग)", desc: "Y ka nichla tana (stem) jo **Fc receptors** (macrophages, NK cells आदि par) aur **Complement system** se judkar opsonization व neutralization mein madad karta hai." },
+  disulfide: { en: "Disulfide Bonds — -S-S- (डाइसल्फाइड बंध)", hi: "शृंखलाओं को जोड़ने वाले सहसंयोजक बंध", desc: "**Inter-chain disulfide bonds** heavy aur light chains tatha dono heavy chains ko jodte hain; **intra-chain bonds** har domain ko fold/stabilize karte hain." },
+  glycan: { en: "Carbohydrate / Glycan Chain", hi: "ग्लूकोप्रोटीन की शर्करा शृंखला", desc: "Antibodies glycoproteins hote hain; C_H2 domain se judi glycan chain structural stability aur Fc receptor binding ko niyantrit karti hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any antibody chain, domain, or bond above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी शृंखला, क्षेत्र या बंध पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Antibody / Immunoglobulin (IgG) ki sanrachna aur har hisse ke kaam ki detailed jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
