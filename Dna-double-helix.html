@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DNA Double Helix (डीएनए डबल हेलिक्स) - Interactive Diagram</title>
+<title>डीएनए द्विकुंडलिनी (DNA Double Helix) (DNA Double Helix) — इंटरैक्टिव 2D आरेख व हिंदी कक्षा नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px;
+    padding: 14px 14px 48px;
   }
   header {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -26,7 +26,7 @@
     gap: 10px;
     margin-bottom: 12px;
   }
-  header h1 { font-size: 20px; color: #38bdf8; }
+  header h1 { font-size: 20px; color: #22d3ee; }
   header p { font-size: 13px; color: #94a3b8; }
   .btn-group { display: flex; gap: 8px; }
   .btn {
@@ -39,10 +39,10 @@
     font-size: 13px;
     font-weight: 600;
   }
-  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.active { background: #0891b2; border-color: #22d3ee; color: #fff; }
   .diagram-card {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
@@ -53,7 +53,7 @@
   svg {
     width: 100%;
     height: auto;
-    min-width: 780px;
+    min-width: 840px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
@@ -62,280 +62,156 @@
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
-  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
+  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-en { font-size: 11px; font-weight: 600; fill: #0891b2; }
   .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
   .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
 
-  /* Highlight & Dim States */
-  svg.has-selection .organelle { opacity: 0.2; }
-  svg.has-selection .label-group { opacity: 0.35; }
+  svg.has-selection .organelle { opacity: 0.18; }
+  svg.has-selection .label-group { opacity: 0.3; }
   .organelle.highlighted {
     opacity: 1 !important;
-    filter: drop-shadow(0 0 8px #facc15) drop-shadow(0 0 4px #0284c7);
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0891b2);
   }
   .label-group.highlighted { opacity: 1 !important; }
   .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
   .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-en { fill: #ea580c; }
-  .label-group.highlighted .label-hi { fill: #c2410c; }
+  .label-group.highlighted .label-hi { fill: #ea580c; }
+  .label-group.highlighted .label-en { fill: #c2410c; }
 
   .info-panel {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     margin-top: 12px;
     background: #1e293b;
     border: 1px solid #334155;
-    border-left: 5px solid #38bdf8;
+    border-left: 5px solid #22d3ee;
     border-radius: 12px;
     padding: 14px 18px;
   }
-  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
-  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+  .info-panel h2 { font-size: 16.5px; color: #22d3ee; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 16px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
+  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
+  .notes-section li { margin-bottom: 6px; }
+  .trap-box {
+    margin-top: 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>DNA Double Helix (डीएनए डबल हेलिक्स)</h1>
-    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+    <h1>डीएनए द्विकुंडलिनी (DNA Double Helix) (DNA Double Helix)</h1>
+    <p>प्रतिसमानांतर शृंखलाएँ, शर्करा-फॉस्फेट रीढ़, क्षार युग्म (A=T, G≡C) व प्रमुख-गौण खाँचें — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
-    <button id="clear-hl" class="btn">Show All</button>
-    <button id="toggle-labels" class="btn active">Labels: ON</button>
+    <button id="clear-hl" class="btn">सभी दिखाएँ</button>
+    <button id="toggle-labels" class="btn active">नाम: चालू</button>
   </div>
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="strandA" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#0284c7"/>
-        <stop offset="50%" stop-color="#38bdf8"/>
-        <stop offset="100%" stop-color="#0369a1"/>
-      </linearGradient>
-      <linearGradient id="strandB" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#7e22ce"/>
-        <stop offset="50%" stop-color="#c084fc"/>
-        <stop offset="100%" stop-color="#581c87"/>
-      </linearGradient>
-    </defs>
-
-    <!-- DNA Direction Markers (5' and 3') -->
-    <g class="organelle" data-part="antiparallel" font-weight="800" font-size="16">
-      <circle cx="435" cy="64" r="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-      <text x="435" y="70" text-anchor="middle" fill="#0369a1">5'</text>
-      <circle cx="665" cy="64" r="16" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
-      <text x="665" y="70" text-anchor="middle" fill="#6b21a8">3'</text>
-
-      <circle cx="435" cy="602" r="16" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
-      <text x="435" y="608" text-anchor="middle" fill="#6b21a8">3'</text>
-      <circle cx="665" cy="602" r="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-      <text x="665" y="608" text-anchor="middle" fill="#0369a1">5'</text>
+  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    
+    <g class="organelle" data-part="backbone" fill="none" stroke-width="6" stroke-linecap="round">
+      <path d="M460,90 C680,150 460,230 680,310 C460,390 680,470 460,550" stroke="#0284c7"/>
+      <path d="M680,90 C460,150 680,230 460,310 C680,390 460,470 680,550" stroke="#dc2626"/>
     </g>
-
-    <!-- Base Pairs & Hydrogen Bonds (Generated cleanly via JS) -->
-    <g id="bases-layer"></g>
-
-    <!-- Sugar-Phosphate Backbone Strands (drawn over base ends) -->
-    <g class="organelle" data-part="backbone" fill="none" stroke-linecap="round">
-      <!-- Strand 1 (Blue 5' -> 3') -->
-      <path id="ribbon1"
-        d="M 435,88 C 435,140 665,175 665,245 C 665,315 435,350 435,420 C 435,490 665,525 665,578"
-        stroke="url(#strandA)" stroke-width="18"/>
-      <!-- Strand 2 (Purple 3' -> 5') -->
-      <path id="ribbon2"
-        d="M 665,88 C 665,140 435,175 435,245 C 435,315 665,350 665,420 C 665,490 435,525 435,578"
-        stroke="url(#strandB)" stroke-width="18"/>
+    <g class="organelle" data-part="basepairs" stroke="#475569" stroke-width="3">
+      <line x1="505" y1="125" x2="635" y2="125"/><line x1="530" y1="165" x2="610" y2="165"/>
+      <line x1="505" y1="225" x2="635" y2="225"/><line x1="530" y1="275" x2="610" y2="275"/>
+      <line x1="505" y1="345" x2="635" y2="345"/><line x1="530" y1="405" x2="610" y2="405"/>
+      <line x1="505" y1="475" x2="635" y2="475"/>
     </g>
-
-    <!-- Major & Minor Groove Brackets -->
-    <g class="organelle" data-part="major" stroke="#15803d" stroke-width="2.5" fill="none">
-      <path d="M 405,270 Q 385,332 405,395"/>
-    </g>
-    <g class="organelle" data-part="minor" stroke="#db2777" stroke-width="2.5" fill="none">
-      <path d="M 695,212 Q 715,245 695,278"/>
-    </g>
-
-    <!-- Legend for Nitrogen Bases (Bottom Center inside white SVG) -->
-    <g transform="translate(360, 628)" font-size="11.5" font-weight="700">
-      <rect x="0" y="0" width="14" height="14" rx="3" fill="#ef4444"/><text x="20" y="11" fill="#0f172a">A (Adenine)</text>
-      <rect x="105" y="0" width="14" height="14" rx="3" fill="#eab308"/><text x="125" y="11" fill="#0f172a">T (Thymine)</text>
-      <rect x="210" y="0" width="14" height="14" rx="3" fill="#22c55e"/><text x="230" y="11" fill="#0f172a">G (Guanine)</text>
-      <rect x="315" y="0" width="14" height="14" rx="3" fill="#3b82f6"/><text x="335" y="11" fill="#0f172a">C (Cytosine)</text>
-    </g>
-
-    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g class="organelle" data-part="major-groove"><ellipse cx="570" cy="195" rx="58" ry="22" fill="#fef08a" opacity="0.55"/></g>
+    <g class="organelle" data-part="minor-groove"><ellipse cx="570" cy="310" rx="28" ry="14" fill="#bbf7d0" opacity="0.65"/></g>
     <g id="labels-layer">
-      <!-- Antiparallel Strands -->
-      <g class="label-group" data-part="antiparallel">
-        <polyline class="leader-line" points="420,64 265,64 215,64"/>
-        <circle class="leader-dot" cx="420" cy="64" r="3.5"/>
-        <text x="208" y="60" text-anchor="end" class="label-en">Antiparallel Strands (5' → 3')</text>
-        <text x="208" y="75" text-anchor="end" class="label-hi">प्रतिसमानांतर श्रृंखलाएँ</text>
-      </g>
-      <!-- Sugar-Phosphate Backbone -->
-      <g class="label-group" data-part="backbone">
-        <polyline class="leader-line" points="658,125 815,105 865,105"/>
-        <circle class="leader-dot" cx="658" cy="125" r="3.5"/>
-        <text x="872" y="101" text-anchor="start" class="label-en">Sugar-Phosphate Backbone</text>
-        <text x="872" y="116" text-anchor="start" class="label-hi">शर्करा-फॉस्फेट आधार</text>
-      </g>
-      <!-- Minor Groove -->
-      <g class="label-group" data-part="minor">
-        <polyline class="leader-line" points="706,245 815,245 865,245"/>
-        <circle class="leader-dot" cx="706" cy="245" r="3.5"/>
-        <text x="872" y="241" text-anchor="start" class="label-en">Minor Groove</text>
-        <text x="872" y="256" text-anchor="start" class="label-hi">लघु खाँच (छोटा घुमाव)</text>
-      </g>
-      <!-- Major Groove -->
-      <g class="label-group" data-part="major">
-        <polyline class="leader-line" points="394,332 265,332 215,332"/>
-        <circle class="leader-dot" cx="394" cy="332" r="3.5"/>
-        <text x="208" y="328" text-anchor="end" class="label-en">Major Groove</text>
-        <text x="208" y="343" text-anchor="end" class="label-hi">दीर्घ खाँच (बड़ा घुमाव)</text>
-      </g>
-      <!-- A-T Base Pair -->
-      <g class="label-group" data-part="at">
-        <polyline class="leader-line" points="500,192 265,192 215,192"/>
-        <circle class="leader-dot" cx="500" cy="192" r="3.5"/>
-        <text x="208" y="188" text-anchor="end" class="label-en">A = T Base Pair (2 H-Bonds)</text>
-        <text x="208" y="203" text-anchor="end" class="label-hi">एडिनीन – थाइमीन युग्म</text>
-      </g>
-      <!-- G-C Base Pair -->
-      <g class="label-group" data-part="gc">
-        <polyline class="leader-line" points="600,368 815,368 865,368"/>
-        <circle class="leader-dot" cx="600" cy="368" r="3.5"/>
-        <text x="872" y="364" text-anchor="start" class="label-en">G ≡ C Base Pair (3 H-Bonds)</text>
-        <text x="872" y="379" text-anchor="start" class="label-hi">गुआनीन – साइटोसीन युग्म</text>
-      </g>
-      <!-- Hydrogen Bonds -->
-      <g class="label-group" data-part="hbonds">
-        <polyline class="leader-line" points="550,470 815,470 865,470"/>
-        <circle class="leader-dot" cx="550" cy="470" r="3.5"/>
-        <text x="872" y="466" text-anchor="start" class="label-en">Hydrogen Bonds</text>
-        <text x="872" y="481" text-anchor="start" class="label-hi">हाइड्रोजन बंध</text>
-      </g>
+      <g class="label-group" data-part="backbone"><polyline class="leader-line" points="465,120 215,150 185,150"/><circle class="leader-dot" cx="465" cy="120" r="3.5"/><text x="177" y="146" text-anchor="end" class="label-hi">शर्करा-फॉस्फेट रीढ़</text><text x="177" y="161" text-anchor="end" class="label-en">Sugar-Phosphate Backbone</text></g>
+      <g class="label-group" data-part="basepairs"><polyline class="leader-line" points="545,275 215,320 185,320"/><circle class="leader-dot" cx="545" cy="275" r="3.5"/><text x="177" y="316" text-anchor="end" class="label-hi">नाइट्रोजनी क्षार युग्म</text><text x="177" y="331" text-anchor="end" class="label-en">Base Pairs (A=T, G≡C)</text></g>
+      <g class="label-group" data-part="major-groove"><polyline class="leader-line" points="625,195 895,180 925,180"/><circle class="leader-dot" cx="625" cy="195" r="3.5"/><text x="933" y="176" text-anchor="start" class="label-hi">प्रमुख खाँच (Major Groove)</text><text x="933" y="191" text-anchor="start" class="label-en">Major Groove</text></g>
+      <g class="label-group" data-part="minor-groove"><polyline class="leader-line" points="598,310 895,340 925,340"/><circle class="leader-dot" cx="598" cy="310" r="3.5"/><text x="933" y="336" text-anchor="start" class="label-hi">गौण खाँच (Minor Groove)</text><text x="933" y="351" text-anchor="start" class="label-en">Minor Groove</text></g>
     </g>
+    
   </svg>
 </div>
 
 <div class="info-panel" id="info-panel">
-  <h2 id="info-en">Tap any name or part above</h2>
-  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
-  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.</p>
+  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
+  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
 </div>
 
+<section class="notes-section">
+  <h2>डीएनए द्विकुंडलिनी — कक्षा नोट्स</h2>
+    <h3>1. अवधारणा</h3>
+    <p>वाटसन और क्रिक (1953) के अनुसार DNA दो प्रतिसमानांतर रज्जुकों से बनी द्विकुंडलिनी है, जिसमें क्षार युग्म अंदर की ओर और शर्करा-फॉस्फेट बाहर की ओर होते हैं।</p>
+    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> DNA में थायमीन (T) होता है, जबकि RNA में थायमीन के स्थान पर यूरेसिल (U) पाया जाता है। G और C के बीच तीन हाइड्रोजन बंध होते हैं।</div>
+</section>
+
 <script>
-// Generate DNA Base Pairs dynamically along the helix
-const basesLayer = document.getElementById('bases-layer');
-const ns = "http://www.w3.org/2000/svg";
-
-const rows = [
-  { y: 112, x1: 465, x2: 635, type: 'at', l: 'A', r: 'T', c1: '#ef4444', c2: '#eab308' },
-  { y: 148, x1: 525, x2: 575, type: 'gc', l: 'G', r: 'C', c1: '#22c55e', c2: '#3b82f6' },
-  { y: 192, x1: 485, x2: 615, type: 'at', l: 'T', r: 'A', c1: '#eab308', c2: '#ef4444' },
-  { y: 238, x1: 438, x2: 662, type: 'gc', l: 'C', r: 'G', c1: '#3b82f6', c2: '#22c55e' },
-  { y: 282, x1: 462, x2: 638, type: 'at', l: 'A', r: 'T', c1: '#ef4444', c2: '#eab308' },
-  { y: 326, x1: 522, x2: 578, type: 'gc', l: 'G', r: 'C', c1: '#22c55e', c2: '#3b82f6' },
-  { y: 368, x1: 472, x2: 628, type: 'gc', l: 'C', r: 'G', c1: '#3b82f6', c2: '#22c55e' },
-  { y: 416, x1: 438, x2: 662, type: 'at', l: 'T', r: 'A', c1: '#eab308', c2: '#ef4444' },
-  { y: 468, x1: 475, x2: 625, type: 'at', l: 'A', r: 'T', c1: '#ef4444', c2: '#eab308' },
-  { y: 506, x1: 525, x2: 575, type: 'gc', l: 'G', r: 'C', c1: '#22c55e', c2: '#3b82f6' },
-  { y: 548, x1: 465, x2: 635, type: 'at', l: 'T', r: 'A', c1: '#eab308', c2: '#ef4444' }
-];
-
-rows.forEach(row => {
-  const mid = 550;
-  const g = document.createElementNS(ns, 'g');
-  g.setAttribute('class', 'organelle');
-  g.setAttribute('data-part', row.type);
-
-  // Left base bar
-  const r1 = document.createElementNS(ns, 'rect');
-  r1.setAttribute('x', row.x1);
-  r1.setAttribute('y', row.y - 8);
-  r1.setAttribute('width', (mid - row.x1) - 10);
-  r1.setAttribute('height', 16);
-  r1.setAttribute('rx', 4);
-  r1.setAttribute('fill', row.c1);
-  g.appendChild(r1);
-
-  // Right base bar
-  const r2 = document.createElementNS(ns, 'rect');
-  r2.setAttribute('x', mid + 10);
-  r2.setAttribute('y', row.y - 8);
-  r2.setAttribute('width', (row.x2 - mid) - 10);
-  r2.setAttribute('height', 16);
-  r2.setAttribute('rx', 4);
-  r2.setAttribute('fill', row.c2);
-  g.appendChild(r2);
-
-  basesLayer.appendChild(g);
-
-  // Hydrogen Bonds dashed lines in center
-  const hb = document.createElementNS(ns, 'g');
-  hb.setAttribute('class', 'organelle');
-  hb.setAttribute('data-part', 'hbonds');
-  const count = row.type === 'at' ? 2 : 3;
-  for (let i = 0; i < count; i++) {
-    const dy = (i - (count - 1) / 2) * 5;
-    const line = document.createElementNS(ns, 'line');
-    line.setAttribute('x1', mid - 9);
-    line.setAttribute('x2', mid + 9);
-    line.setAttribute('y1', row.y + dy);
-    line.setAttribute('y2', row.y + dy);
-    line.setAttribute('stroke', '#334155');
-    line.setAttribute('stroke-width', '2');
-    line.setAttribute('stroke-dasharray', '3 2');
-    hb.appendChild(line);
-  }
-  basesLayer.appendChild(hb);
-});
-
-const INFO = {
-  backbone: { en: "Sugar-Phosphate Backbone", hi: "शर्करा-फॉस्फेट आधार", desc: "Deoxyribose sugar aur phosphate group se bani dono bahari rails jo DNA ko majbooti deti hain." },
-  antiparallel: { en: "Antiparallel Strands (5' → 3' & 3' → 5')", hi: "प्रतिसमानांतर श्रृंखलाएँ", desc: "DNA ki dono strands ek-dusre ke opposite (ulti) disha mein chalti hain." },
-  at: { en: "Adenine – Thymine (A = T)", hi: "एडिनीन – थाइमीन युग्म", desc: "Adenine hamesha Thymine ke saath 2 Hydrogen Bonds dwara judta hai." },
-  gc: { en: "Guanine – Cytosine (G ≡ C)", hi: "गुआनीन – साइटोसीन युग्म", desc: "Guanine hamesha Cytosine ke saath 3 Hydrogen Bonds dwara judta hai (zyada majboot)." },
-  hbonds: { en: "Hydrogen Bonds", hi: "हाइड्रोजन बंध", desc: "Kamzor bonds jo dono strands ko beech mein jodkar rakhte hain aur replication ke waqt aasani se khul jaate hain." },
-  major: { en: "Major Groove", hi: "दीर्घ खाँच (बड़ा घुमाव)", desc: "Helix ke ghumne se bani badi khali jagah jahan proteins DNA se aakar judte hain." },
-  minor: { en: "Minor Groove", hi: "लघु खाँच (छोटा घुमाव)", desc: "Helix ke ghumne se bani chhoti aur sakri khali jagah." }
-};
-
+const PART_DETAILS = {
+      backbone: { title: "शर्करा-फॉस्फेट रीढ़ (Sugar-Phosphate Backbone)", sub: "डीऑक्सीराइबोज शर्करा व फॉस्फेट समूह", desc: "दोनों रज्जुकें परस्पर प्रतिसमानांतर (5'→3' और 3'→5') दिशा में चलती हैं और बाहरी ढाँचा बनाती हैं।" },
+      basepairs: { title: "क्षार युग्म (Base Pairs)", sub: "एडेनीन-थायमीन (2 H-बंध) व ग्वानीन-साइटोसीन (3 H-बंध)", desc: "डीएनए में एडेनीन हमेशा थायमीन के साथ और ग्वानीन हमेशा साइटोसीन के साथ हाइड्रोजन बंध से जुड़ता है।" },
+      "major-groove": { title: "प्रमुख खाँच (Major Groove)", sub: "कुंडली की चौड़ी खाँच", desc: "प्रोटीन और अनुलेखन कारकों के जुड़ने के लिए अधिक स्थान उपलब्ध कराती है।" },
+      "minor-groove": { title: "गौण खाँच (Minor Groove)", sub: "कुंडली की संकरी खाँच", desc: "द्विकुंडलिनी की दूसरी वैकल्पिक खाँच।" }
+    };
 const svg = document.getElementById('main-svg');
+const infoTitle = document.getElementById('info-title');
+const infoSub = document.getElementById('info-sub');
+const infoDesc = document.getElementById('info-desc');
 
-function clearHighlight() {
+function showDefaultInfo() {
   svg.classList.remove('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.getElementById('info-en').textContent = "Tap any name or part above";
-  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
-  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.";
+  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
+  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
+  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
 }
 
-function selectPart(partId) {
-  const data = INFO[partId];
-  if (!data) return;
+function focusPart(partId) {
+  const item = PART_DETAILS[partId];
+  if (!item) return;
   svg.classList.add('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
   document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  document.getElementById('info-en').textContent = data.en;
-  document.getElementById('info-hi').textContent = data.hi;
-  document.getElementById('info-desc').textContent = data.desc;
+  infoTitle.textContent = item.title;
+  infoSub.textContent = item.sub;
+  infoDesc.textContent = item.desc;
 }
 
 document.querySelectorAll('[data-part]').forEach(el => {
   el.addEventListener('click', (e) => {
     e.stopPropagation();
-    selectPart(el.dataset.part);
+    focusPart(el.dataset.part);
   });
 });
 
-document.getElementById('clear-hl').addEventListener('click', clearHighlight);
-svg.addEventListener('click', clearHighlight);
+document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
+svg.addEventListener('click', showDefaultInfo);
 
 const toggleBtn = document.getElementById('toggle-labels');
 const labelsLayer = document.getElementById('labels-layer');
@@ -343,7 +219,7 @@ let labelsOn = true;
 toggleBtn.addEventListener('click', () => {
   labelsOn = !labelsOn;
   labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
   toggleBtn.classList.toggle('active', labelsOn);
 });
 </script>

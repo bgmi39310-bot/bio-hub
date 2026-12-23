@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mitosis & Meiosis (कोशिका विभाजन) - Interactive Diagram</title>
+<title>समसूत्री व अर्धसूत्री विभाजन (Mitosis & Meiosis) (Mitosis vs Meiosis) — इंटरैक्टिव 2D आरेख व हिंदी कक्षा नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px;
+    padding: 14px 14px 48px;
   }
   header {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -26,7 +26,7 @@
     gap: 10px;
     margin-bottom: 12px;
   }
-  header h1 { font-size: 20px; color: #38bdf8; }
+  header h1 { font-size: 20px; color: #fbbf24; }
   header p { font-size: 13px; color: #94a3b8; }
   .btn-group { display: flex; gap: 8px; }
   .btn {
@@ -39,10 +39,10 @@
     font-size: 13px;
     font-weight: 600;
   }
-  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.active { background: #b45309; border-color: #fbbf24; color: #fff; }
   .diagram-card {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
@@ -53,7 +53,7 @@
   svg {
     width: 100%;
     height: auto;
-    min-width: 820px;
+    min-width: 840px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
@@ -62,358 +62,161 @@
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
-  .label-en { font-size: 12px; font-weight: 700; fill: #0f172a; }
-  .label-hi { font-size: 11px; font-weight: 600; fill: #0369a1; }
-  .label-hi-m { font-size: 11px; font-weight: 600; fill: #9333ea; }
+  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
+  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-en { font-size: 11px; font-weight: 600; fill: #b45309; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
 
-  /* Highlight & Dim States */
-  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .organelle { opacity: 0.18; }
   svg.has-selection .label-group { opacity: 0.3; }
   .organelle.highlighted {
     opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #0284c7);
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #b45309);
   }
   .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .label-en { fill: #ea580c; }
-  .label-group.highlighted .label-hi,
-  .label-group.highlighted .label-hi-m { fill: #c2410c; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-hi { fill: #ea580c; }
+  .label-group.highlighted .label-en { fill: #c2410c; }
 
   .info-panel {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     margin-top: 12px;
     background: #1e293b;
     border: 1px solid #334155;
-    border-left: 5px solid #38bdf8;
+    border-left: 5px solid #fbbf24;
     border-radius: 12px;
     padding: 14px 18px;
   }
-  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
-  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+  .info-panel h2 { font-size: 16.5px; color: #fbbf24; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 16px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
+  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
+  .notes-section li { margin-bottom: 6px; }
+  .trap-box {
+    margin-top: 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Mitosis &amp; Meiosis (समसूत्री व अर्धसूत्री विभाजन)</h1>
-    <p>Kisi bhi stage ya naam par click karein — wo glow/highlight ho jayega</p>
+    <h1>समसूत्री व अर्धसूत्री विभाजन (Mitosis & Meiosis) (Mitosis vs Meiosis)</h1>
+    <p>गुणसूत्र संख्या का संरक्षण (2n→2n) बनाम आधा होना (2n→n) व जीन विनिमय — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
-    <button id="clear-hl" class="btn">Show All</button>
-    <button id="toggle-labels" class="btn active">Labels: ON</button>
+    <button id="clear-hl" class="btn">सभी दिखाएँ</button>
+    <button id="toggle-labels" class="btn active">नाम: चालू</button>
   </div>
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1100 680" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="cellMit" cx="40%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="#f0f9ff"/>
-        <stop offset="100%" stop-color="#bae6fd"/>
-      </radialGradient>
-      <radialGradient id="cellMei" cx="40%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="#faf5ff"/>
-        <stop offset="100%" stop-color="#e9d5ff"/>
-      </radialGradient>
-      <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7"/>
-      </marker>
-      <marker id="arrowPurple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#7e22ce"/>
-      </marker>
-    </defs>
-
-    <!-- ================= TOP BAND: MITOSIS ================= -->
-    <rect x="20" y="18" width="1060" height="305" rx="14" fill="#f8fafc" stroke="#bae6fd" stroke-width="2" pointer-events="none"/>
-    <text x="40" y="46" font-size="16" font-weight="800" fill="#0369a1">1. MITOSIS (समसूत्री विभाजन) — Somatic Cells • 2n → Two 2n Cells</text>
-
-    <!-- Connecting Arrows (Mitosis) -->
-    <g stroke="#0284c7" stroke-width="3" fill="none" marker-end="url(#arrowBlue)" pointer-events="none">
-      <line x1="186" y1="165" x2="228" y2="165"/>
-      <line x1="396" y1="165" x2="438" y2="165"/>
-      <line x1="606" y1="165" x2="648" y2="165"/>
-      <line x1="822" y1="165" x2="862" y2="165"/>
+  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    
+    <rect x="230" y="70" width="315" height="440" rx="16" fill="#fefce8" stroke="#ca8a04" stroke-width="2" pointer-events="none"/>
+    <rect x="595" y="70" width="315" height="440" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" pointer-events="none"/>
+    <g class="organelle" data-part="mitosis">
+      <circle cx="387" cy="145" r="42" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/><text x="387" y="149" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e" pointer-events="none">जनक (2n)</text>
+      <path d="M387,187 L387,255" stroke="#ca8a04" stroke-width="3"/>
+      <circle cx="325" cy="310" r="42" fill="#fde047" stroke="#854d0e" stroke-width="2.5"/><text x="325" y="314" text-anchor="middle" font-size="12" font-weight="800" fill="#713f12" pointer-events="none">संतति (2n)</text>
+      <circle cx="449" cy="310" r="42" fill="#fde047" stroke="#854d0e" stroke-width="2.5"/><text x="449" y="314" text-anchor="middle" font-size="12" font-weight="800" fill="#713f12" pointer-events="none">संतति (2n)</text>
     </g>
-
-    <!-- Stage 1: Interphase (Parent Cell 2n) -->
-    <g class="organelle" data-part="interphase">
-      <circle cx="115" cy="165" r="64" fill="url(#cellMit)" stroke="#0284c7" stroke-width="3"/>
-      <circle cx="115" cy="165" r="34" fill="#e0f2fe" stroke="#0369a1" stroke-width="2" stroke-dasharray="5 3"/>
-      <!-- Chromatin threads -->
-      <path d="M 96,155 Q 112,140 128,158 T 105,180" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
-      <path d="M 102,174 Q 118,162 132,175" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
-      <text x="115" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">2n</text>
+    <g class="organelle" data-part="meiosis">
+      <circle cx="752" cy="145" r="42" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="752" y="149" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" pointer-events="none">जनक (2n)</text>
+      <path d="M752,187 L752,245" stroke="#2563eb" stroke-width="3"/>
+      <circle cx="655" cy="405" r="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/><text x="655" y="409" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">n</text>
+      <circle cx="720" cy="405" r="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/><text x="720" y="409" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">n</text>
+      <circle cx="785" cy="405" r="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/><text x="785" y="409" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">n</text>
+      <circle cx="850" cy="405" r="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/><text x="850" y="409" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">n</text>
     </g>
-
-    <!-- Stage 2: Prophase -->
-    <g class="organelle" data-part="prophase">
-      <circle cx="312" cy="165" r="64" fill="url(#cellMit)" stroke="#0284c7" stroke-width="3"/>
-      <!-- Centrosomes moving to poles -->
-      <circle cx="272" cy="128" r="5" fill="#f59e0b"/>
-      <circle cx="352" cy="202" r="5" fill="#f59e0b"/>
-      <!-- Condensed X-shaped Chromosomes (Blue & Red) -->
-      <g stroke-width="5" stroke-linecap="round">
-        <path d="M 294,142 L 310,162 M 310,142 L 294,162" stroke="#2563eb"/>
-        <path d="M 318,168 L 334,188 M 334,168 L 318,188" stroke="#dc2626"/>
-      </g>
+    <g class="organelle" data-part="crossing-over">
+      <rect x="675" y="252" width="155" height="44" rx="10" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+      <text x="752" y="278" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350f" pointer-events="none">जीन विनिमय (Crossing Over)</text>
     </g>
-
-    <!-- Stage 3: Metaphase -->
-    <g class="organelle" data-part="metaphase">
-      <circle cx="522" cy="165" r="64" fill="url(#cellMit)" stroke="#0284c7" stroke-width="3"/>
-      <!-- Poles & Spindle Fibers -->
-      <circle cx="468" cy="165" r="5" fill="#f59e0b"/>
-      <circle cx="576" cy="165" r="5" fill="#f59e0b"/>
-      <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 2">
-        <line x1="468" y1="165" x2="522" y2="140"/><line x1="576" y1="165" x2="522" y2="140"/>
-        <line x1="468" y1="165" x2="522" y2="190"/><line x1="576" y1="165" x2="522" y2="190"/>
-      </g>
-      <!-- Chromosomes aligned at Metaphase Plate (Center vertical line) -->
-      <g stroke-width="5" stroke-linecap="round">
-        <path d="M 514,130 L 530,150 M 530,130 L 514,150" stroke="#2563eb"/>
-        <path d="M 514,180 L 530,200 M 530,180 L 514,200" stroke="#dc2626"/>
-      </g>
-    </g>
-
-    <!-- Stage 4: Anaphase -->
-    <g class="organelle" data-part="anaphase">
-      <ellipse cx="735" cy="165" rx="74" ry="60" fill="url(#cellMit)" stroke="#0284c7" stroke-width="3"/>
-      <circle cx="672" cy="165" r="5" fill="#f59e0b"/>
-      <circle cx="798" cy="165" r="5" fill="#f59e0b"/>
-      <!-- Spindle fibers pulling sister chromatids apart -->
-      <g stroke="#94a3b8" stroke-width="1.5">
-        <line x1="672" y1="165" x2="704" y2="142"/><line x1="672" y1="165" x2="704" y2="188"/>
-        <line x1="798" y1="165" x2="766" y2="142"/><line x1="798" y1="165" x2="766" y2="188"/>
-      </g>
-      <!-- V-shaped Sister Chromatids moving to opposite poles -->
-      <g fill="none" stroke-width="4.5" stroke-linecap="round">
-        <path d="M 714,132 L 702,142 L 714,152" stroke="#2563eb"/>
-        <path d="M 714,178 L 702,188 L 714,198" stroke="#dc2626"/>
-        <path d="M 756,132 L 768,142 L 756,152" stroke="#2563eb"/>
-        <path d="M 756,178 L 768,188 L 756,198" stroke="#dc2626"/>
-      </g>
-    </g>
-
-    <!-- Stage 5: Telophase & Cytokinesis (2 Identical Diploid Cells 2n) -->
-    <g class="organelle" data-part="telophase">
-      <!-- Top Daughter Cell -->
-      <circle cx="965" cy="116" r="44" fill="url(#cellMit)" stroke="#0284c7" stroke-width="3"/>
-      <path d="M 952,106 L 964,122" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M 970,106 L 980,122" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="965" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">2n</text>
-
-      <!-- Bottom Daughter Cell -->
-      <circle cx="965" cy="214" r="44" fill="url(#cellMit)" stroke="#0284c7" stroke-width="3"/>
-      <path d="M 952,204 L 964,220" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M 970,204 L 980,220" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="965" y="246" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">2n</text>
-    </g>
-
-    <!-- ================= BOTTOM BAND: MEIOSIS ================= -->
-    <rect x="20" y="342" width="1060" height="320" rx="14" fill="#fdf4ff" stroke="#e9d5ff" stroke-width="2" pointer-events="none"/>
-    <text x="40" y="370" font-size="16" font-weight="800" fill="#7e22ce">2. MEIOSIS (अर्धसूत्री विभाजन) — Germ Cells / Gametes • 2n → Four n Cells</text>
-
-    <!-- Connecting Arrows (Meiosis) -->
-    <g stroke="#7e22ce" stroke-width="3" fill="none" marker-end="url(#arrowPurple)" pointer-events="none">
-      <line x1="186" y1="505" x2="228" y2="505"/>
-      <line x1="396" y1="505" x2="438" y2="505"/>
-      <line x1="606" y1="505" x2="648" y2="505"/>
-      <line x1="822" y1="505" x2="862" y2="505"/>
-    </g>
-
-    <!-- Stage 6: Prophase I (Synapsis & Crossing Over) -->
-    <g class="organelle" data-part="prophase1">
-      <circle cx="115" cy="505" r="64" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="3"/>
-      <!-- Homologous Pair Crossing Over (Blue & Red overlapping arms) -->
-      <g stroke-width="5" stroke-linecap="round">
-        <path d="M 92,482 L 114,522 M 114,482 L 92,522" stroke="#2563eb"/>
-        <path d="M 116,482 L 138,522 M 138,482 L 116,522" stroke="#dc2626"/>
-        <!-- Chiasma highlight dot -->
-        <circle cx="115" cy="502" r="6" fill="#facc15" stroke="#854d0e" stroke-width="1.5"/>
-      </g>
-      <text x="115" y="458" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9333ea">Crossing Over</text>
-    </g>
-
-    <!-- Stage 7: Metaphase I & Anaphase I (Homologous Chromosomes Separate) -->
-    <g class="organelle" data-part="anaphase1">
-      <ellipse cx="312" cy="505" rx="72" ry="60" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="3"/>
-      <circle cx="252" cy="505" r="5" fill="#f59e0b"/>
-      <circle cx="372" cy="505" r="5" fill="#f59e0b"/>
-      <!-- Whole X-chromosomes moving to opposite poles (with swapped tips!) -->
-      <g stroke-width="5" stroke-linecap="round">
-        <!-- Left moving Blue with Red tip -->
-        <path d="M 278,488 L 296,522 M 296,488 L 278,522" stroke="#2563eb"/>
-        <path d="M 290,510 L 296,522" stroke="#dc2626"/>
-        <!-- Right moving Red with Blue tip -->
-        <path d="M 328,488 L 346,522 M 346,488 L 328,522" stroke="#dc2626"/>
-        <path d="M 328,510 L 334,522" stroke="#2563eb"/>
-      </g>
-    </g>
-
-    <!-- Stage 8: Telophase I (2 Haploid Cells - n) -->
-    <g class="organelle" data-part="telophase1">
-      <!-- Top Haploid Cell -->
-      <circle cx="522" cy="456" r="44" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="3"/>
-      <g stroke-width="4.5" stroke-linecap="round">
-        <path d="M 514,442 L 530,466 M 530,442 L 514,466" stroke="#2563eb"/>
-        <path d="M 524,458 L 530,466" stroke="#dc2626"/>
-      </g>
-      <text x="522" y="488" text-anchor="middle" font-size="11" font-weight="800" fill="#7e22ce">n</text>
-
-      <!-- Bottom Haploid Cell -->
-      <circle cx="522" cy="554" r="44" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="3"/>
-      <g stroke-width="4.5" stroke-linecap="round">
-        <path d="M 514,540 L 530,564 M 530,540 L 514,564" stroke="#dc2626"/>
-        <path d="M 514,556 L 520,564" stroke="#2563eb"/>
-      </g>
-      <text x="522" y="586" text-anchor="middle" font-size="11" font-weight="800" fill="#7e22ce">n</text>
-    </g>
-
-    <!-- Stage 9: Meiosis II (Sister Chromatids Separate in Both Cells) -->
-    <g class="organelle" data-part="meiosis2">
-      <!-- Top Dividing Cell -->
-      <ellipse cx="735" cy="456" rx="56" ry="38" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="2.5"/>
-      <g fill="none" stroke-width="4" stroke-linecap="round">
-        <path d="M 718,444 L 708,456 L 718,468" stroke="#2563eb"/>
-        <path d="M 752,444 L 762,456 L 752,468" stroke="#2563eb"/>
-        <path d="M 758,462 L 752,468" stroke="#dc2626"/>
-      </g>
-      <!-- Bottom Dividing Cell -->
-      <ellipse cx="735" cy="554" rx="56" ry="38" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="2.5"/>
-      <g fill="none" stroke-width="4" stroke-linecap="round">
-        <path d="M 718,542 L 708,554 L 718,566" stroke="#dc2626"/>
-        <path d="M 752,542 L 762,554 L 752,566" stroke="#dc2626"/>
-        <path d="M 712,560 L 718,566" stroke="#2563eb"/>
-      </g>
-    </g>
-
-    <!-- Stage 10: 4 Genetically Different Haploid Gametes (n) -->
-    <g class="organelle" data-part="gametes4">
-      <!-- Gamete 1 -->
-      <circle cx="932" cy="442" r="32" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="2.5"/>
-      <path d="M 926,432 L 938,450" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="932" y="466" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7e22ce">n</text>
-
-      <!-- Gamete 2 (Recombinant) -->
-      <circle cx="1012" cy="442" r="32" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="2.5"/>
-      <path d="M 1006,432 L 1014,444" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M 1014,444 L 1018,450" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="1012" y="466" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7e22ce">n</text>
-
-      <!-- Gamete 3 (Recombinant) -->
-      <circle cx="932" cy="548" r="32" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="2.5"/>
-      <path d="M 926,538 L 934,550" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M 934,550 L 938,556" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="932" y="572" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7e22ce">n</text>
-
-      <!-- Gamete 4 -->
-      <circle cx="1012" cy="548" r="32" fill="url(#cellMei)" stroke="#7e22ce" stroke-width="2.5"/>
-      <path d="M 1006,538 L 1018,556" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="1012" y="572" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7e22ce">n</text>
-    </g>
-
-    <!-- ================= LABELS LAYER ================= -->
     <g id="labels-layer">
-      <!-- MITOSIS LABELS -->
-      <g class="label-group" data-part="interphase">
-        <text x="115" y="255" text-anchor="middle" class="label-en">Interphase (2n)</text>
-        <text x="115" y="271" text-anchor="middle" class="label-hi">अंतरावस्था (मातृ कोशिका)</text>
-      </g>
-      <g class="label-group" data-part="prophase">
-        <text x="312" y="255" text-anchor="middle" class="label-en">Prophase</text>
-        <text x="312" y="271" text-anchor="middle" class="label-hi">पूर्वावस्था</text>
-      </g>
-      <g class="label-group" data-part="metaphase">
-        <text x="522" y="255" text-anchor="middle" class="label-en">Metaphase</text>
-        <text x="522" y="271" text-anchor="middle" class="label-hi">मध्यावस्था</text>
-      </g>
-      <g class="label-group" data-part="anaphase">
-        <text x="735" y="255" text-anchor="middle" class="label-en">Anaphase</text>
-        <text x="735" y="271" text-anchor="middle" class="label-hi">पश्चावस्था</text>
-      </g>
-      <g class="label-group" data-part="telophase">
-        <text x="965" y="282" text-anchor="middle" class="label-en">Telophase → 2 Diploid Cells</text>
-        <text x="965" y="298" text-anchor="middle" class="label-hi">2 द्विगुणित संतति कोशिकाएँ</text>
-      </g>
-
-      <!-- MEIOSIS LABELS -->
-      <g class="label-group" data-part="prophase1">
-        <text x="115" y="605" text-anchor="middle" class="label-en">Prophase I (Crossing Over)</text>
-        <text x="115" y="621" text-anchor="middle" class="label-hi-m">पूर्वावस्था-I (जीन विनिमय)</text>
-      </g>
-      <g class="label-group" data-part="anaphase1">
-        <text x="312" y="605" text-anchor="middle" class="label-en">Metaphase I &amp; Anaphase I</text>
-        <text x="312" y="621" text-anchor="middle" class="label-hi-m">समजात गुणसूत्रों का पृथक्करण</text>
-      </g>
-      <g class="label-group" data-part="telophase1">
-        <text x="522" y="622" text-anchor="middle" class="label-en">Telophase I (2 Haploid)</text>
-        <text x="522" y="638" text-anchor="middle" class="label-hi-m">अंत्यावस्था-I (2 अगुणित)</text>
-      </g>
-      <g class="label-group" data-part="meiosis2">
-        <text x="735" y="622" text-anchor="middle" class="label-en">Meiosis II</text>
-        <text x="735" y="638" text-anchor="middle" class="label-hi-m">अर्धसूत्री विभाजन-II</text>
-      </g>
-      <g class="label-group" data-part="gametes4">
-        <text x="972" y="612" text-anchor="middle" class="label-en">4 Haploid Gametes (n)</text>
-        <text x="972" y="628" text-anchor="middle" class="label-hi-m">4 अगुणित युग्मक (विविधता)</text>
-      </g>
+      <g class="label-group" data-part="mitosis"><text x="387" y="102" text-anchor="middle" class="label-hi">समसूत्री विभाजन (कायिक कोशिका)</text></g>
+      <g class="label-group" data-part="meiosis"><text x="752" y="102" text-anchor="middle" class="label-hi">अर्धसूत्री विभाजन (युग्मक निर्माण)</text></g>
     </g>
+    
   </svg>
 </div>
 
 <div class="info-panel" id="info-panel">
-  <h2 id="info-en">Tap any stage or label above</h2>
-  <div class="hi-sub" id="info-hi">ऊपर किसी भी अवस्था (Stage) या नाम पर क्लिक करें</div>
-  <p id="info-desc">Jis stage par touch karoge wo glow/highlight ho jayega aur Mitosis व Meiosis ka antar yahan dikhega.</p>
+  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
+  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
 </div>
 
+<section class="notes-section">
+  <h2>समसूत्री व अर्धसूत्री विभाजन — कक्षा नोट्स</h2>
+    <h3>1. अवधारणा</h3>
+    <p>शरीर की वृद्धि और घाव भरने के लिए समसूत्री विभाजन होता है (2n से 2n), जबकि युग्मक निर्माण के समय गुणसूत्र संख्या को आधा करने के लिए अर्धसूत्री विभाजन होता है (2n से n)।</p>
+    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> समसूत्री में 2 संतति कोशिकाएँ (द्विगुणित) और अर्धसूत्री में 4 संतति कोशिकाएँ (अगुणित) बनती हैं।</div>
+</section>
+
 <script>
-const INFO = {
-  interphase: { en: "Interphase / Parent Cell (2n)", hi: "अंतरावस्था / मातृ कोशिका", desc: "Vibhajan se pehle ki taiyari ki avastha—ismein cell apna **DNA replicate (दोहराना)** karta hai aur growth karta hai." },
-  prophase: { en: "Mitosis — Prophase", hi: "समसूत्री — पूर्वावस्था", desc: "Chromatin sikudkar **Chromosomes (गुणसूत्र)** banata hai, nuclear membrane ghulne lagti hai aur spindle fibers banna shuru hote hain." },
-  metaphase: { en: "Mitosis — Metaphase", hi: "समसूत्री — मध्यावस्था", desc: "Sabhi chromosomes cell ke bilkul beech (**Equatorial / Metaphase Plate**) par ek seedhi line mein aa jaate hain." },
-  anaphase: { en: "Mitosis — Anaphase", hi: "समसूत्री — पश्चावस्था", desc: "Centromere toot-ta hai aur **Sister Chromatids** alag hokar opposite poles (विपरीत ध्रुवों) ki taraf khinch jaate hain." },
-  telophase: { en: "Mitosis — Telophase & Cytokinesis (2 × 2n)", hi: "अंत्यावस्था व 2 द्विगुणित कोशिकाएँ", desc: "Ek diploid (2n) cell se **2 bilkul ek jaisi (identical) diploid (2n) daughter cells** banti hain—ye shareer ki growth aur repair (घाव भरना) ke liye hota hai." },
-  prophase1: { en: "Meiosis — Prophase I (Crossing Over)", hi: "अर्धसूत्री — पूर्वावस्था-I (जीन विनिमय)", desc: "Homologous chromosomes joda (Synapsis) banate hain aur aapas mein DNA ke tukde badalte hain (**Crossing Over**)—isi se genetic variation (विविधता) aati hai." },
-  anaphase1: { en: "Meiosis — Metaphase I & Anaphase I", hi: "मध्यावस्था-I व पश्चावस्था-I", desc: "Ismein sister chromatids nahi toot-te, balki poore **Homologous Chromosomes** alag hokar opposite poles par jaate hain (Reductional Division)." },
-  telophase1: { en: "Meiosis — Telophase I (2 Haploid Cells)", hi: "अंत्यावस्था-I (2 अगुणित कोशिकाएँ)", desc: "Pehle vibhajan ke baad chromosomes ki sankhya **aadhi (2n → n)** ho jaati hai aur 2 haploid cells banti hain." },
-  meiosis2: { en: "Meiosis II (Equational Division)", hi: "अर्धसूत्री विभाजन-II", desc: "Ye bilkul Mitosis jaisa hota hai—dono haploid cells mein ab **Sister Chromatids** alag hokar opposite poles par jaate hain." },
-  gametes4: { en: "4 Haploid Gametes (n)", hi: "4 अगुणित युग्मक (शुक्राणु / अंडाणु)", desc: "Meiosis ke ant mein ek diploid (2n) cell se **4 genetically different haploid (n) gametes** bante hain jo sexual reproduction mein kaam aate hain." }
-};
-
+const PART_DETAILS = {
+      mitosis: { title: "समसूत्री विभाजन (Mitosis)", sub: "एक विभाजन • दो समान संतति कोशिकाएँ (2n)", desc: "कायिक कोशिकाओं में वृद्धि व मरम्मत के लिए होता है; गुणसूत्र संख्या जनक के समान बनी रहती है।" },
+      meiosis: { title: "अर्धसूत्री विभाजन (Meiosis)", sub: "दो विभाजन • चार अगुणित कोशिकाएँ (n)", desc: "लैंगिक जनन में युग्मक बनते समय गुणसूत्र संख्या आधी (2n → n) हो जाती है ताकि निषेचन के बाद संख्या स्थिर रहे।" },
+      "crossing-over": { title: "जीन विनिमय (Crossing Over)", sub: "समजात गुणसूत्रों के बीच खंडों का आदान-प्रदान", desc: "अर्धसूत्री विभाजन-I की पैकीटीन अवस्था में होता है और जीवों में आनुवंशिक विविधता लाता है।" }
+    };
 const svg = document.getElementById('main-svg');
+const infoTitle = document.getElementById('info-title');
+const infoSub = document.getElementById('info-sub');
+const infoDesc = document.getElementById('info-desc');
 
-function clearHighlight() {
+function showDefaultInfo() {
   svg.classList.remove('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.getElementById('info-en').textContent = "Tap any stage or label above";
-  document.getElementById('info-hi').textContent = "ऊपर किसी भी अवस्था (Stage) या नाम पर क्लिक करें";
-  document.getElementById('info-desc').textContent = "Jis stage par touch karoge wo glow/highlight ho jayega aur Mitosis व Meiosis ka antar yahan dikhega.";
+  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
+  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
+  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
 }
 
-function selectPart(partId) {
-  const data = INFO[partId];
-  if (!data) return;
+function focusPart(partId) {
+  const item = PART_DETAILS[partId];
+  if (!item) return;
   svg.classList.add('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
   document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  document.getElementById('info-en').textContent = data.en;
-  document.getElementById('info-hi').textContent = data.hi;
-  document.getElementById('info-desc').textContent = data.desc;
+  infoTitle.textContent = item.title;
+  infoSub.textContent = item.sub;
+  infoDesc.textContent = item.desc;
 }
 
 document.querySelectorAll('[data-part]').forEach(el => {
   el.addEventListener('click', (e) => {
     e.stopPropagation();
-    selectPart(el.dataset.part);
+    focusPart(el.dataset.part);
   });
 });
 
-document.getElementById('clear-hl').addEventListener('click', clearHighlight);
-svg.addEventListener('click', clearHighlight);
+document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
+svg.addEventListener('click', showDefaultInfo);
 
 const toggleBtn = document.getElementById('toggle-labels');
 const labelsLayer = document.getElementById('labels-layer');
@@ -421,7 +224,7 @@ let labelsOn = true;
 toggleBtn.addEventListener('click', () => {
   labelsOn = !labelsOn;
   labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
   toggleBtn.classList.toggle('active', labelsOn);
 });
 </script>

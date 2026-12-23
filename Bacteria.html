@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bacteria (Prokaryotic Cell) - Interactive Diagram</title>
+<title>जीवाणु कोशिका (Bacteria) (Prokaryotic Bacterium) — इंटरैक्टिव 2D आरेख व हिंदी कक्षा नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px;
+    padding: 14px 14px 48px;
   }
   header {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,7 +42,7 @@
   .btn.active { background: #059669; border-color: #34d399; color: #fff; }
   .diagram-card {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
@@ -53,7 +53,7 @@
   svg {
     width: 100%;
     height: auto;
-    min-width: 780px;
+    min-width: 840px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
@@ -62,28 +62,27 @@
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
-  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-hi { font-size: 11.5px; font-weight: 600; fill: #047857; }
+  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
+  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-en { font-size: 11px; font-weight: 600; fill: #059669; }
   .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
   .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
 
-  /* Highlight & Dim States */
-  svg.has-selection .organelle { opacity: 0.2; }
-  svg.has-selection .label-group { opacity: 0.35; }
+  svg.has-selection .organelle { opacity: 0.18; }
+  svg.has-selection .label-group { opacity: 0.3; }
   .organelle.highlighted {
     opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 4px #10b981);
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #059669);
   }
   .label-group.highlighted { opacity: 1 !important; }
   .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
   .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-en { fill: #ea580c; }
-  .label-group.highlighted .label-hi { fill: #c2410c; }
+  .label-group.highlighted .label-hi { fill: #ea580c; }
+  .label-group.highlighted .label-en { fill: #c2410c; }
 
   .info-panel {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     margin-top: 12px;
     background: #1e293b;
     border: 1px solid #334155;
@@ -91,259 +90,125 @@
     border-radius: 12px;
     padding: 14px 18px;
   }
-  .info-panel h2 { font-size: 16px; color: #34d399; margin-bottom: 4px; }
-  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+  .info-panel h2 { font-size: 16.5px; color: #34d399; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 16px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
+  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
+  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.65; }
+  .notes-section li { margin-bottom: 6px; }
+  .trap-box {
+    margin-top: 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Bacteria — Prokaryotic Cell (जीवाणु)</h1>
-    <p>Kisi bhi naam ya part par click karein — wo glow/highlight ho jayega</p>
+    <h1>जीवाणु कोशिका (Bacteria) (Prokaryotic Bacterium)</h1>
+    <p>कोशिका भित्ति, प्लाज़्मा झिल्ली, न्यूक्लियॉइड DNA, प्लाज़्मिड, राइबोसोम व कशाभिका — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
-    <button id="clear-hl" class="btn">Show All</button>
-    <button id="toggle-labels" class="btn active">Labels: ON</button>
+    <button id="clear-hl" class="btn">सभी दिखाएँ</button>
+    <button id="toggle-labels" class="btn active">नाम: चालू</button>
   </div>
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1100 650" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="capsuleGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#6ee7b7"/>
-        <stop offset="50%" stop-color="#10b981"/>
-        <stop offset="100%" stop-color="#047857"/>
-      </linearGradient>
-      <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fde047"/>
-        <stop offset="100%" stop-color="#ca8a04"/>
-      </linearGradient>
-      <linearGradient id="memGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fb923c"/>
-        <stop offset="100%" stop-color="#c2410c"/>
-      </linearGradient>
-      <radialGradient id="cytoGrad" cx="45%" cy="45%" r="60%">
-        <stop offset="0%" stop-color="#ecfdf5"/>
-        <stop offset="70%" stop-color="#a7f3d0"/>
-        <stop offset="100%" stop-color="#34d399"/>
-      </radialGradient>
-    </defs>
-
-    <!-- Soft Shadow -->
-    <ellipse cx="485" cy="468" rx="255" ry="22" fill="#0f172a" opacity="0.12"/>
-
-    <!-- 1. Flagellum (Whip-like tail on right) -->
-    <g class="organelle" data-part="flagellum" fill="none" stroke-linecap="round">
-      <!-- Basal body / Hook -->
-      <rect x="720" y="302" width="18" height="22" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
-      <path d="M 736,313 C 775,260 825,365 875,305 C 920,250 965,355 1015,295"
-            stroke="#0284c7" stroke-width="10"/>
-      <path d="M 736,313 C 775,260 825,365 875,305 C 920,250 965,355 1015,295"
-            stroke="#7dd3fc" stroke-width="3.5"/>
-    </g>
-
-    <!-- 2. Pili / Fimbriae (Hair-like projections around Capsule) -->
-    <g class="organelle" data-part="pili" stroke="#065f46" stroke-width="3" stroke-linecap="round">
-      <!-- Top -->
-      <line x1="330" y1="205" x2="315" y2="178"/>
-      <line x1="385" y1="196" x2="380" y2="165"/>
-      <line x1="450" y1="194" x2="452" y2="164"/>
-      <line x1="515" y1="194" x2="520" y2="164"/>
-      <line x1="585" y1="196" x2="594" y2="166"/>
-      <line x1="648" y1="208" x2="665" y2="180"/>
-      <!-- Left -->
-      <line x1="258" y1="245" x2="228" y2="228"/>
-      <line x1="232" y1="302" x2="198" y2="298"/>
-      <line x1="236" y1="355" x2="202" y2="365"/>
-      <line x1="270" y1="402" x2="242" y2="424"/>
-      <!-- Bottom -->
-      <line x1="345" y1="428" x2="332" y2="458"/>
-      <line x1="415" y1="434" x2="412" y2="465"/>
-      <line x1="485" y1="434" x2="490" y2="466"/>
-      <line x1="560" y1="434" x2="568" y2="464"/>
-      <line x1="635" y1="424" x2="652" y2="452"/>
-    </g>
-
-    <!-- 3. Capsule / Slime Layer (Outermost green shell) -->
-    <rect class="organelle" data-part="capsule"
-      x="230" y="194" width="500" height="240" rx="120"
-      fill="url(#capsuleGrad)" stroke="#064e3b" stroke-width="4.5"/>
-
-    <!-- 4. Cell Wall (Peptidoglycan - Yellow middle layer) -->
-    <rect class="organelle" data-part="cellwall"
-      x="252" y="216" width="456" height="196" rx="98"
-      fill="url(#wallGrad)" stroke="#854d0e" stroke-width="3"/>
-
-    <!-- 5. Plasma Membrane (Orange inner layer) -->
-    <rect class="organelle" data-part="membrane"
-      x="268" y="232" width="424" height="164" rx="82"
-      fill="url(#memGrad)" stroke="#9a3412" stroke-width="2.5"/>
-
-    <!-- 6. Cytoplasm (Interior fluid) -->
-    <rect class="organelle" data-part="cytoplasm"
-      x="280" y="244" width="400" height="140" rx="70"
-      fill="url(#cytoGrad)"/>
-
-    <!-- 7. Mesosome (Infolding of Plasma Membrane) -->
-    <path class="organelle" data-part="mesosome"
-      d="M 555,244 C 555,275 572,285 578,268 C 584,250 598,275 595,292 C 590,305 612,295 612,244"
-      fill="#fdba74" stroke="#c2410c" stroke-width="3.5" stroke-linejoin="round"/>
-
-    <!-- 8. Nucleoid (Tangled circular DNA without nuclear membrane) -->
-    <g class="organelle" data-part="nucleoid" fill="none" stroke-linecap="round">
-      <path d="M 380,315 C 365,275 425,260 445,295 C 465,330 410,360 435,320 C 460,280 515,275 510,318 C 505,360 445,355 465,305 C 485,265 420,270 398,315 C 378,358 430,362 415,315 Z"
-            stroke="#7c3aed" stroke-width="5"/>
-      <path d="M 390,318 C 380,288 430,275 448,305 C 466,335 422,348 445,318 C 468,288 502,285 498,318"
-            stroke="#c084fc" stroke-width="2.5"/>
-    </g>
-
-    <!-- 9. Plasmid (Small extra circular DNA ring) -->
-    <g class="organelle" data-part="plasmid" fill="none">
-      <circle cx="595" cy="340" r="22" stroke="#e11d48" stroke-width="5"/>
-      <circle cx="595" cy="340" r="15" stroke="#fda4af" stroke-width="2"/>
-    </g>
-
-    <!-- 10. Ribosomes (70S - small dark dots scattered in cytoplasm) -->
-    <g class="organelle" data-part="ribosomes" fill="#1e293b">
-      <circle cx="322" cy="295" r="4.5"/><circle cx="338" cy="335" r="4.5"/>
-      <circle cx="362" cy="358" r="4.5"/><circle cx="355" cy="272" r="4.5"/>
-      <circle cx="528" cy="278" r="4.5"/><circle cx="536" cy="352" r="4.5"/>
-      <circle cx="645" cy="285" r="4.5"/><circle cx="655" cy="322" r="4.5"/>
-      <circle cx="638" cy="355" r="4.5"/><circle cx="495" cy="364" r="4.5"/>
-    </g>
-
-    <!-- ================= LEADER LINES & LABELS ================= -->
+  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    
+    <g class="organelle" data-part="cellwall"><rect x="315" y="210" width="510" height="230" rx="115" fill="#d1fae5" stroke="#059669" stroke-width="7"/></g>
+    <g class="organelle" data-part="membrane"><rect x="329" y="224" width="482" height="202" rx="101" fill="#ecfdf5" stroke="#10b981" stroke-width="3"/></g>
+    <g class="organelle" data-part="nucleoid"><path d="M470,310 Q510,275 545,320 T610,305 T580,365 T490,350" fill="none" stroke="#dc2626" stroke-width="3.5"/></g>
+    <g class="organelle" data-part="plasmid"><circle cx="660" cy="295" r="24" fill="none" stroke="#9333ea" stroke-width="4"/></g>
+    <g class="organelle" data-part="ribosome" fill="#1d4ed8"><circle cx="410" cy="285" r="4"/><circle cx="425" cy="300" r="4"/><circle cx="715" cy="355" r="4"/><circle cx="730" cy="340" r="4"/></g>
+    <g class="organelle" data-part="flagellum"><path d="M825,325 Q865,295 900,325 T975,325" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></g>
     <g id="labels-layer">
-      <!-- TOP LABELS -->
-      <!-- Pili -->
-      <g class="label-group" data-part="pili">
-        <polyline class="leader-line" points="315,178 265,100 220,100"/>
-        <circle class="leader-dot" cx="315" cy="178" r="3.5"/>
-        <text x="212" y="96" text-anchor="end" class="label-en">Pili / Fimbriae</text>
-        <text x="212" y="111" text-anchor="end" class="label-hi">पिली / रोम</text>
-      </g>
-      <!-- Capsule -->
-      <g class="label-group" data-part="capsule">
-        <polyline class="leader-line" points="420,204 420,85 455,85"/>
-        <circle class="leader-dot" cx="420" cy="204" r="3.5"/>
-        <text x="462" y="81" text-anchor="start" class="label-en">Capsule / Slime Layer</text>
-        <text x="462" y="96" text-anchor="start" class="label-hi">कैप्सूल / अवपंक परत</text>
-      </g>
-      <!-- Mesosome -->
-      <g class="label-group" data-part="mesosome">
-        <polyline class="leader-line" points="588,268 655,100 705,100"/>
-        <circle class="leader-dot" cx="588" cy="268" r="3.5"/>
-        <text x="712" y="96" text-anchor="start" class="label-en">Mesosome</text>
-        <text x="712" y="111" text-anchor="start" class="label-hi">मीसोसोम (श्वसन व विभाजन)</text>
-      </g>
-      <!-- Cell Wall -->
-      <g class="label-group" data-part="cellwall">
-        <polyline class="leader-line" points="675,222 795,165 845,165"/>
-        <circle class="leader-dot" cx="675" cy="222" r="3.5"/>
-        <text x="852" y="161" text-anchor="start" class="label-en">Cell Wall (Peptidoglycan)</text>
-        <text x="852" y="176" text-anchor="start" class="label-hi">कोशिका भित्ति</text>
-      </g>
-      <!-- Flagellum -->
-      <g class="label-group" data-part="flagellum">
-        <polyline class="leader-line" points="875,305 875,245 905,245"/>
-        <circle class="leader-dot" cx="875" cy="305" r="3.5"/>
-        <text x="912" y="241" text-anchor="start" class="label-en">Flagellum</text>
-        <text x="912" y="256" text-anchor="start" class="label-hi">कशाभिका (गति के लिए)</text>
-      </g>
-
-      <!-- BOTTOM LABELS -->
-      <!-- Plasma Membrane -->
-      <g class="label-group" data-part="membrane">
-        <polyline class="leader-line" points="282,360 205,495 170,495"/>
-        <circle class="leader-dot" cx="282" cy="360" r="3.5"/>
-        <text x="162" y="491" text-anchor="end" class="label-en">Plasma Membrane</text>
-        <text x="162" y="506" text-anchor="end" class="label-hi">प्लाज़्मा झिल्ली</text>
-      </g>
-      <!-- Ribosomes -->
-      <g class="label-group" data-part="ribosomes">
-        <polyline class="leader-line" points="362,358 345,545 305,545"/>
-        <circle class="leader-dot" cx="362" cy="358" r="3.5"/>
-        <text x="298" y="541" text-anchor="end" class="label-en">Ribosomes (70S)</text>
-        <text x="298" y="556" text-anchor="end" class="label-hi">राइबोसोम (70S)</text>
-      </g>
-      <!-- Nucleoid -->
-      <g class="label-group" data-part="nucleoid">
-        <polyline class="leader-line" points="455,335 455,565 490,565"/>
-        <circle class="leader-dot" cx="455" cy="335" r="3.5"/>
-        <text x="498" y="561" text-anchor="start" class="label-en">Nucleoid (Circular DNA)</text>
-        <text x="498" y="576" text-anchor="start" class="label-hi">न्यूक्लियॉइड (आनुवंशिक पदार्थ)</text>
-      </g>
-      <!-- Plasmid -->
-      <g class="label-group" data-part="plasmid">
-        <polyline class="leader-line" points="602,360 665,515 715,515"/>
-        <circle class="leader-dot" cx="602" cy="360" r="3.5"/>
-        <text x="722" y="511" text-anchor="start" class="label-en">Plasmid (Extra DNA)</text>
-        <text x="722" y="526" text-anchor="start" class="label-hi">प्लाज्मिड (अतिरिक्त डीएनए)</text>
-      </g>
-      <!-- Cytoplasm -->
-      <g class="label-group" data-part="cytoplasm">
-        <polyline class="leader-line" points="658,340 775,435 825,435"/>
-        <circle class="leader-dot" cx="658" cy="340" r="3.5"/>
-        <text x="832" y="431" text-anchor="start" class="label-en">Cytoplasm</text>
-        <text x="832" y="446" text-anchor="start" class="label-hi">कोशिका द्रव्य</text>
-      </g>
+      <g class="label-group" data-part="cellwall"><polyline class="leader-line" points="345,235 215,155 185,155"/><circle class="leader-dot" cx="345" cy="235" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">कोशिका भित्ति (पेप्टिडोग्लाइकन)</text><text x="177" y="166" text-anchor="end" class="label-en">Cell Wall</text></g>
+      <g class="label-group" data-part="nucleoid"><polyline class="leader-line" points="510,310 215,310 185,310"/><circle class="leader-dot" cx="510" cy="310" r="3.5"/><text x="177" y="306" text-anchor="end" class="label-hi">न्यूक्लियॉइड (केवल DNA)</text><text x="177" y="321" text-anchor="end" class="label-en">Nucleoid</text></g>
+      <g class="label-group" data-part="ribosome"><polyline class="leader-line" points="410,285 215,445 185,445"/><circle class="leader-dot" cx="410" cy="285" r="3.5"/><text x="177" y="441" text-anchor="end" class="label-hi">70S राइबोसोम</text><text x="177" y="456" text-anchor="end" class="label-en">70S Ribosomes</text></g>
+      <g class="label-group" data-part="plasmid"><polyline class="leader-line" points="684,295 895,215 925,215"/><circle class="leader-dot" cx="684" cy="295" r="3.5"/><text x="933" y="211" text-anchor="start" class="label-hi">प्लाज़्मिड DNA</text><text x="933" y="226" text-anchor="start" class="label-en">Plasmid</text></g>
+      <g class="label-group" data-part="flagellum"><polyline class="leader-line" points="920,325 925,365 940,365"/><circle class="leader-dot" cx="920" cy="325" r="3.5"/><text x="945" y="361" text-anchor="start" class="label-hi">कशाभिका (गति)</text><text x="945" y="376" text-anchor="start" class="label-en">Flagellum</text></g>
     </g>
+    
   </svg>
 </div>
 
 <div class="info-panel" id="info-panel">
-  <h2 id="info-en">Tap any name or part above</h2>
-  <div class="hi-sub" id="info-hi">ऊपर किसी भी नाम या भाग पर क्लिक करें</div>
-  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.</p>
+  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
+  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
 </div>
 
+<section class="notes-section">
+  <h2>जीवाणु कोशिका — कक्षा नोट्स</h2>
+    <h3>1. अवधारणा</h3>
+    <p>जीवाणु प्रोकैरियोटिक जीव हैं—इनमें सुस्पष्ट केंद्रक और झिल्लीबद्ध कोशिकांग नहीं होते, जबकि राइबोसोम 70S प्रकार का होता है।</p>
+    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> जीवाणु प्रोकैरियोट हैं, फिर भी प्लाज़्मिड की उपस्थिति और तेज़ विभाजन के कारण ये आनुवंशिकी व जैव प्रौद्योगिकी में अत्यंत उपयोगी हैं।</div>
+</section>
+
 <script>
-const INFO = {
-  capsule: { en: "Capsule / Slime Layer", hi: "कैप्सूल / अवपंक परत", desc: "Sabse bahari chipchipi layer jo bacteria ko sukha hone (dehydration) aur host ke immune system se bachati hai." },
-  cellwall: { en: "Cell Wall (Peptidoglycan)", hi: "कोशिका भित्ति", desc: "Peptidoglycan se bani majboot layer jo bacteria ko shape deti hai aur phatne se bachati hai." },
-  membrane: { en: "Plasma Membrane", hi: "प्लाज़्मा झिल्ली", desc: "Selectively permeable membrane jo substances ko andar-bahar jaane se control karti hai." },
-  cytoplasm: { en: "Cytoplasm", hi: "कोशिका द्रव्य", desc: "Fluid matrix jismein nucleoid, plasmid aur ribosomes tairte hain." },
-  nucleoid: { en: "Nucleoid (Circular DNA)", hi: "न्यूक्लियॉइड (आनुवंशिक पदार्थ)", desc: "Bacteria mein asli nucleus (nuclear membrane) nahi hota; iska DNA seedha cytoplasm mein khula rehta hai." },
-  plasmid: { en: "Plasmid (Extrachromosomal DNA)", hi: "प्लाज्मिड (अतिरिक्त डीएनए)", desc: "Chhota circular DNA jo bacteria ko antibiotic resistance jaise special gun deta hai." },
-  ribosomes: { en: "Ribosomes (70S)", hi: "राइबोसोम (70S)", desc: "Prokaryotic bacteria mein 70S type ke ribosomes hote hain jo protein synthesis karte hain." },
-  mesosome: { en: "Mesosome", hi: "मीसोसोम", desc: "Plasma membrane ke andar mude hue folds jo cell respiration, DNA replication aur cell division mein madad karte hain." },
-  pili: { en: "Pili / Fimbriae", hi: "पिली / रोम", desc: "Chhote baal jaise structures jo bacteria ko kisi satah (surface) se chipakne aur conjugation mein madad karte hain." },
-  flagellum: { en: "Flagellum", hi: "कशाभिका", desc: "Chabuk (whip) jaisi lambi poonch jo bacteria ko liquid medium mein tairne (locomotion) mein madad karti hai." }
-};
-
+const PART_DETAILS = {
+      cellwall: { title: "जीवाणु कोशिका भित्ति (Cell Wall)", sub: "पेप्टिडोग्लाइकन / म्यूरिन से बनी", desc: "यह कोशिका को आकार व सुरक्षा देती है; ग्राम-पॉज़िटिव और ग्राम-नेगेटिव जीवाणुओं में इसकी संरचना भिन्न होती है।" },
+      membrane: { title: "प्लाज़्मा झिल्ली (Plasma Membrane)", sub: "अर्धपारगम्य झिल्ली", desc: "कोशिका द्रव्य को घेरती है और श्वसन व परिवहन से जुड़ी क्रियाओं में भाग लेती है।" },
+      nucleoid: { title: "न्यूक्लियॉइड (Nucleoid)", sub: "सुस्पष्ट केंद्रक झिल्ली का अभाव", desc: "जीवाणु में केंद्रक झिल्ली नहीं होती; मुख्य वृत्ताकार DNA कोशिका द्रव्य के एक क्षेत्र में स्थित रहता है।" },
+      plasmid: { title: "प्लाज़्मिड (Plasmid)", sub: "अतिरिक्त वृत्ताकार DNA", desc: "मुख्य गुणसूत्रीय DNA से अलग यह छोटा DNA अक्सर प्रतिजैविक प्रतिरोध जैसे गुण देता है और जैव प्रौद्योगिकी में वाहक बनता है।" },
+      ribosome: { title: "70S राइबोसोम (70S Ribosomes)", sub: "प्रोटीन संश्लेषण स्थल", desc: "जीवाणुओं में 70S राइबोसोम (50S + 30S उप-इकाइयाँ) पाए जाते हैं।" },
+      flagellum: { title: "कशाभिका (Flagellum)", sub: "गति प्रदान करने वाला तंतु", desc: "जीवाणु को तरल माध्यम में गति करने में सहायता करता है।" }
+    };
 const svg = document.getElementById('main-svg');
+const infoTitle = document.getElementById('info-title');
+const infoSub = document.getElementById('info-sub');
+const infoDesc = document.getElementById('info-desc');
 
-function clearHighlight() {
+function showDefaultInfo() {
   svg.classList.remove('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.getElementById('info-en').textContent = "Tap any name or part above";
-  document.getElementById('info-hi').textContent = "ऊपर किसी भी नाम या भाग पर क्लिक करें";
-  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur baaki sab dim ho jayega.";
+  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
+  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
+  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
 }
 
-function selectPart(partId) {
-  const data = INFO[partId];
-  if (!data) return;
+function focusPart(partId) {
+  const item = PART_DETAILS[partId];
+  if (!item) return;
   svg.classList.add('has-selection');
   document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
   document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  document.getElementById('info-en').textContent = data.en;
-  document.getElementById('info-hi').textContent = data.hi;
-  document.getElementById('info-desc').textContent = data.desc;
+  infoTitle.textContent = item.title;
+  infoSub.textContent = item.sub;
+  infoDesc.textContent = item.desc;
 }
 
 document.querySelectorAll('[data-part]').forEach(el => {
   el.addEventListener('click', (e) => {
     e.stopPropagation();
-    selectPart(el.dataset.part);
+    focusPart(el.dataset.part);
   });
 });
 
-document.getElementById('clear-hl').addEventListener('click', clearHighlight);
-svg.addEventListener('click', clearHighlight);
+document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
+svg.addEventListener('click', showDefaultInfo);
 
 const toggleBtn = document.getElementById('toggle-labels');
 const labelsLayer = document.getElementById('labels-layer');
@@ -351,7 +216,7 @@ let labelsOn = true;
 toggleBtn.addEventListener('click', () => {
   labelsOn = !labelsOn;
   labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
   toggleBtn.classList.toggle('active', labelsOn);
 });
 </script>
