@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nitrogen Cycle (नाइट्रोजन चक्र) — Detailed 2D Ecosystem Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1160px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1160px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Nitrogen Cycle (नाइट्रोजन चक्र) — Atmospheric, Root &amp; Soil Pathways</h1>
+    <p>N₂ Fixation, Nitrification, Assimilation, Ammonification &amp; Denitrification — Click to highlight</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1140 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="70%" stop-color="#e0f2fe"/>
+        <stop offset="100%" stop-color="#f0fdf4"/>
+      </linearGradient>
+      <linearGradient id="topSoilGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#78350f"/>
+        <stop offset="100%" stop-color="#5c280a"/>
+      </linearGradient>
+      <linearGradient id="subSoilGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#92400e"/>
+        <stop offset="100%" stop-color="#451a03"/>
+      </linearGradient>
+      <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#15803d"/>
+        <stop offset="50%" stop-color="#22c55e"/>
+        <stop offset="100%" stop-color="#14532d"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Sky & Atmosphere Backdrop -->
+    <rect x="235" y="42" width="670" height="258" rx="16" fill="url(#skyGrad)" stroke="#cbd5e1" stroke-width="2" pointer-events="none"/>
+
+    <!-- Soil Profile Cross-Section (Topsoil + Subsoil) -->
+    <rect x="235" y="300" width="670" height="175" fill="url(#topSoilGrad)" pointer-events="none"/>
+    <rect x="235" y="475" width="670" height="185" rx="16" fill="url(#subSoilGrad)" pointer-events="none"/>
+    <line x1="235" y1="300" x2="905" y2="300" stroke="#365314" stroke-width="4" pointer-events="none"/>
+    <line x1="235" y1="475" x2="905" y2="475" stroke="#291003" stroke-width="2.5" stroke-dasharray="8 5" pointer-events="none"/>
+
+    <!-- 1. Atmospheric Nitrogen Reservoir (N2 ~78%) & Storm Cloud -->
+    <g class="organelle" data-part="atmosphere">
+      <path d="M 325,112 C 305,112 292,98 298,80 C 303,65 322,60 335,68 C 344,54 368,54 378,68 C 392,62 408,74 405,92 C 403,106 390,112 375,112 Z"
+            fill="#64748b" stroke="#334155" stroke-width="2"/>
+      <text x="565" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a" pointer-events="none">Atmosphere — N₂ (~78%)</text>
+      <text x="565" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1" pointer-events="none">वायुमंडलीय नाइट्रोजन (N≡N)</text>
+    </g>
+
+    <!-- 2. Atmospheric Fixation (Lightning Bolt ─▶ Nitrates in Rain) -->
+    <g class="organelle" data-part="lightning">
+      <polyline points="352,112 336,144 354,144 334,182" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linejoin="round"/>
+      <polyline points="352,112 336,144 354,144 334,182" fill="none" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Rain/nitrate droplets falling into soil -->
+      <path d="M 332,196 L 326,216 M 348,202 L 342,222 M 364,194 L 358,214" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+    </g>
+
+    <!-- 3. Legume Plant, Roots & Rhizobium Nodules (Biological N2 Fixation) -->
+    <g class="organelle" data-part="nodules">
+      <!-- Plant stem & trifoliate leaves above ground -->
+      <path d="M 555,300 L 555,155" fill="none" stroke="url(#stemGrad)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 555,215 C 515,185 485,192 495,218 C 505,235 538,228 555,215 Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+      <path d="M 555,195 C 595,165 625,172 615,198 C 605,215 572,208 555,195 Z" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+      <path d="M 555,162 C 538,132 562,122 574,142 C 582,155 566,166 555,162 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+
+      <!-- Branching Root System in Topsoil -->
+      <path d="M 555,300 C 550,345 525,385 495,425 M 555,325 C 575,365 605,395 632,425 M 555,345 L 555,445"
+            fill="none" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Root Nodules with Rhizobium bacteroids -->
+      <circle cx="522" cy="378" r="9" fill="#fb7185" stroke="#881337" stroke-width="2"/>
+      <circle cx="502" cy="412" r="8" fill="#fb7185" stroke="#881337" stroke-width="2"/>
+      <circle cx="585" cy="375" r="9" fill="#fb7185" stroke="#881337" stroke-width="2"/>
+      <circle cx="615" cy="408" r="8" fill="#fb7185" stroke="#881337" stroke-width="2"/>
+    </g>
+
+    <!-- 4. Free-Living Soil N2 Fixers (Azotobacter / Cyanobacteria) -->
+    <g class="organelle" data-part="free-fixers">
+      <ellipse cx="408" cy="355" rx="18" ry="10" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/>
+      <ellipse cx="445" cy="388" rx="15" ry="9" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/>
+      <circle cx="408" cy="355" r="3" fill="#ffffff"/><circle cx="445" cy="388" r="3" fill="#ffffff"/>
+    </g>
+
+    <!-- 5. Ammonification & Detritus / Decomposers (NH4+ formation) -->
+    <g class="organelle" data-part="ammonification">
+      <!-- Fallen leaf litter / organic detritus on soil surface -->
+      <path d="M 685,296 Q 705,282 726,296 Q 705,306 685,296 Z" fill="#a16207" stroke="#451a03" stroke-width="1.8"/>
+      <path d="M 732,297 Q 752,285 770,297 Q 752,306 732,297 Z" fill="#b45309" stroke="#451a03" stroke-width="1.8"/>
+      <!-- Decomposer microbes & NH4+ zone -->
+      <circle cx="722" cy="355" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+      <text x="722" y="353" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e" pointer-events="none">NH₄⁺</text>
+      <text x="722" y="367" text-anchor="middle" font-size="9" font-weight="700" fill="#a16207" pointer-events="none">Ammonium</text>
+    </g>
+
+    <!-- 6. Nitrification (Nitrosomonas: NH4+ ─▶ NO2- ; Nitrobacter: NO2- ─▶ NO3-) -->
+    <g class="organelle" data-part="nitrification">
+      <!-- Nitrosomonas cluster -->
+      <ellipse cx="788" cy="388" rx="22" ry="12" fill="#fde047" stroke="#854d0e" stroke-width="2"/>
+      <text x="788" y="392" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f" pointer-events="none">NO₂⁻</text>
+
+      <!-- Nitrobacter cluster -->
+      <ellipse cx="765" cy="442" rx="26" ry="14" fill="#86efac" stroke="#14532d" stroke-width="2.2"/>
+      <text x="765" y="446" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d" pointer-events="none">NO₃⁻</text>
+
+      <!-- Pathway arrows NH4+ -> NO2- -> NO3- -->
+      <path d="M 744,365 L 768,378" fill="none" stroke="#fef08a" stroke-width="2.5"/>
+      <path d="M 782,400 L 772,426" fill="none" stroke="#bbf7d0" stroke-width="2.5"/>
+    </g>
+
+    <!-- 7. Assimilation (Root uptake of NO3- & NH4+ into Plant Proteins/Nucleic Acids) -->
+    <g class="organelle" data-part="assimilation">
+      <path d="M 738,442 C 675,442 632,418 595,382" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-dasharray="6 3"/>
+      <polygon points="602,380 590,377 594,389" fill="#4ade80"/>
+    </g>
+
+    <!-- 8. Denitrification (Pseudomonas / Paracoccus: NO3- ─▶ N2 back to Atmosphere) -->
+    <g class="organelle" data-part="denitrification">
+      <!-- Deep soil denitrifying bacteria -->
+      <ellipse cx="425" cy="535" rx="24" ry="13" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.2"/>
+      <text x="425" y="539" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7f1d1d" pointer-events="none">NO₃⁻ ─▶ N₂</text>
+      <!-- Upward return arrow of N2 gas into Atmosphere -->
+      <path d="M 425,520 C 425,365 445,215 475,102" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-dasharray="7 4"/>
+      <polygon points="469,104 477,93 481,106" fill="#e2e8f0"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="atmosphere">
+        <polyline class="leader-line" points="298,80 215,95 185,95"/>
+        <circle class="leader-dot" cx="298" cy="80" r="3.5"/>
+        <text x="178" y="91" text-anchor="end" class="label-en">Atmospheric N₂ (~78%)</text>
+        <text x="178" y="106" text-anchor="end" class="label-hi">वायुमंडलीय नाइट्रोजन</text>
+      </g>
+      <g class="label-group" data-part="lightning">
+        <polyline class="leader-line" points="338,158 215,195 185,195"/>
+        <circle class="leader-dot" cx="338" cy="158" r="3.5"/>
+        <text x="178" y="191" text-anchor="end" class="label-en">Lightning &amp; Rain Nitrates</text>
+        <text x="178" y="206" text-anchor="end" class="label-hi">तड़ित स्थिरीकरण (वायुमंडलीय)</text>
+      </g>
+      <g class="label-group" data-part="free-fixers">
+        <polyline class="leader-line" points="392,355 215,325 185,325"/>
+        <circle class="leader-dot" cx="392" cy="355" r="3.5"/>
+        <text x="178" y="321" text-anchor="end" class="label-en">Free-Living N₂ Fixers</text>
+        <text x="178" y="336" text-anchor="end" class="label-hi">मुक्तजीवी स्थिरीकारक (एज़ोबैक्टर)</text>
+      </g>
+      <g class="label-group" data-part="nodules">
+        <polyline class="leader-line" points="502,412 215,435 185,435"/>
+        <circle class="leader-dot" cx="502" cy="412" r="3.5"/>
+        <text x="178" y="431" text-anchor="end" class="label-en">Root Nodules (Rhizobium)</text>
+        <text x="178" y="446" text-anchor="end" class="label-hi">मूल ग्रंथिकाएँ (राइजोबियम)</text>
+      </g>
+      <g class="label-group" data-part="denitrification">
+        <polyline class="leader-line" points="402,535 215,545 185,545"/>
+        <circle class="leader-dot" cx="402" cy="535" r="3.5"/>
+        <text x="178" y="541" text-anchor="end" class="label-en">Denitrification (NO₃⁻ ─▶ N₂)</text>
+        <text x="178" y="556" text-anchor="end" class="label-hi">विनाइट्रीकरण (N₂ वापसी)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="nodules">
+        <polyline class="leader-line" points="615,198 925,135 955,135"/>
+        <circle class="leader-dot" cx="615" cy="198" r="3.5"/>
+        <text x="962" y="131" text-anchor="start" class="label-en">Legume Crop &amp; Symbiosis</text>
+        <text x="962" y="146" text-anchor="start" class="label-hi">फलीदार पौधा व सहजीवन</text>
+      </g>
+      <g class="label-group" data-part="ammonification">
+        <polyline class="leader-line" points="746,355 925,255 955,255"/>
+        <circle class="leader-dot" cx="746" cy="355" r="3.5"/>
+        <text x="962" y="251" text-anchor="start" class="label-en">Ammonification (NH₄⁺)</text>
+        <text x="962" y="266" text-anchor="start" class="label-hi">अमोनीकरण (अमोनियम निर्माण)</text>
+      </g>
+      <g class="label-group" data-part="nitrification">
+        <polyline class="leader-line" points="791,442 925,375 955,375"/>
+        <circle class="leader-dot" cx="791" cy="442" r="3.5"/>
+        <text x="962" y="371" text-anchor="start" class="label-en">Nitrification (NO₂⁻ ─▶ NO₃⁻)</text>
+        <text x="962" y="386" text-anchor="start" class="label-hi">नाइट्रीकरण (नाइट्राइट व नाइट्रेट)</text>
+      </g>
+      <g class="label-group" data-part="assimilation">
+        <polyline class="leader-line" points="645,422 925,495 955,495"/>
+        <circle class="leader-dot" cx="645" cy="422" r="3.5"/>
+        <text x="962" y="491" text-anchor="start" class="label-en">Nitrogen Assimilation</text>
+        <text x="962" y="506" text-anchor="start" class="label-hi">नाइट्रोजन स्वांगीकरण</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any ecological stage, microbe, or chemical conversion above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी चरण, सूक्ष्मजीव या रूपांतरण पर क्लिक करें</div>
+  <p id="info-desc">Nitrogen Cycle ke har step ki detailed ecology aur biochemistry jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  atmosphere: { en: "Atmospheric Nitrogen (N₂ — ~78% of Air)", hi: "वायुमंडलीय नाइट्रोजन गैस", desc: "Vayumandal mein N₂ sabse adhik matra mein hai, par triple covalent bond (N≡N) ke kaaran paudhe ise seedhe absorb nahi kar paate—pehle fixation zaroori hai." },
+  lightning: { en: "Atmospheric Nitrogen Fixation (Lightning & Rain)", hi: "तड़ित व वर्षा द्वारा नाइट्रोजन स्थिरीकरण", desc: "Bijli chamakne (lightning) ki uchch urja se N₂ oxygen se judkar nitrogen oxides banati hai aur varsha ke jal ke saath nitrates ke roop mein mitti mein aati hai." },
+  nodules: { en: "Biological N₂ Fixation — Legume Root Nodules (Rhizobium)", hi: "मूल ग्रंथिकाओं में सहजीवी नाइट्रोजन स्थिरीकरण", desc: "Dalhani (legume) paudhon ki jaddon ki ganthon mein **Rhizobium** (bacteroids) **Nitrogenase** enzyme ki madad se N₂ ko **Ammonia (NH₃ / NH₄⁺)** mein badalta hai." },
+  "free-fixers": { en: "Free-Living Nitrogen Fixers", hi: "मुक्तजीवी नाइट्रोजन स्थिरीकारक जीव", desc: "Mitti ya jal mein swतंत्र roop se paaye jaane wale microbes (jaise aerobic **Azotobacter**, anaerobic **Clostridium**, aur **Anabaena / Nostoc** cyanobacteria) bhi N₂ fix karte hain." },
+  ammonification: { en: "Ammonification (अमोनीकरण)", hi: "मृत जैव पदार्थों से अमोनिया/अमोनियम बनना", desc: "Decomposers (saprophytic bacteria aur fungi) dead plants, animals aur waste ke organic nitrogen compounds ko todkar **Ammonium (NH₄⁺)** banate hain." },
+  nitrification: { en: "Nitrification (नाइट्रीकरण — 2-Step Oxidation)", hi: "अमोनिया से नाइट्राइट व नाइट्रेट का बनना", desc: "Pehle **Nitrosomonas** NH₄⁺ ko **Nitrite (NO₂⁻)** mein oxidise karta hai, phir **Nitrobacter** NO₂⁻ ko **Nitrate (NO₃⁻)** mein badalta hai—jo paudhon ke liye sabse aasan upalabdh roop hai." },
+  assimilation: { en: "Nitrogen Assimilation (नाइट्रोजन स्वांगीकरण)", hi: "अकार्बनिक नाइट्रोजन से जैविक अणु बनना", desc: "Paudhe mitti se **NO₃⁻** aur **NH₄⁺** sokhkar amino acids, **proteins**, **DNA/RNA** aur **chlorophyll** banate hain; aage ye food chain se animals mein pahunchta hai." },
+  denitrification: { en: "Denitrification (विनाइट्रीकरण — NO₃⁻ ─▶ N₂)", hi: "नाइट्रेट का वापस नाइट्रोजन गैस में बदलना", desc: "Anaerobic soil conditions mein **Pseudomonas** aur **Paracoccus** jaise denitrifying bacteria nitrates ko reduce karke wapas **N₂** (aur thoda N₂O) vayumandal mein bhejte hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any ecological stage, microbe, or chemical conversion above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी चरण, सूक्ष्मजीव या रूपांतरण पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Nitrogen Cycle ke har step ki detailed ecology aur biochemistry jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
