@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cellular Respiration (कोशिकीय श्वसन) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #fb923c; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #ea580c; border-color: #fb923c; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1140px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #c2410c; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #ea580c);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1140px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #fb923c;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #fb923c; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Cellular Respiration (कोशिकीय श्वसन) — Glycolysis &amp; Krebs Cycle</h1>
+    <p>C₆H₁₂O₆ + 6O₂ ─▶ 6CO₂ + 6H₂O + Energy (ATP) • Click any step to highlight</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="cytoGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#f1f5f9"/>
+      </linearGradient>
+      <radialGradient id="mitoGrad" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#fff7ed"/>
+        <stop offset="65%" stop-color="#ffedd5"/>
+        <stop offset="100%" stop-color="#fed7aa"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Overall Equation Header -->
+    <text x="560" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#475569" pointer-events="none">
+      C₆H₁₂O₆ (Glucose) + 6O₂  ──▶  6CO₂ + 6H₂O + ATP (Cellular Energy)
+    </text>
+
+    <!-- ================= OUTER CELL / CYTOPLASM ZONE ================= -->
+    <rect x="235" y="55" width="650" height="605" rx="34"
+          fill="url(#cytoGrad)" stroke="#cbd5e1" stroke-width="3" pointer-events="none"/>
+    <text x="385" y="82" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569" pointer-events="none">
+      CYTOPLASM (कोशिका द्रव्य)
+    </text>
+
+    <!-- 1. Glucose (6-Carbon Molecule) -->
+    <g class="organelle" data-part="glucose">
+      <rect x="315" y="102" width="142" height="38" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+      <text x="386" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e" pointer-events="none">Glucose (6C)</text>
+      <text x="386" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a16207" pointer-events="none">ग्लूकोज़ (C₆H₁₂O₆)</text>
+    </g>
+
+    <!-- Arrow Glucose -> Glycolysis -->
+    <path d="M 386,140 L 386,168" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="380,166 386,177 392,166" fill="#334155"/>
+
+    <!-- 2. Glycolysis (EMP Pathway in Cytoplasm) -->
+    <g class="organelle" data-part="glycolysis">
+      <rect x="292" y="178" width="188" height="68" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+      <text x="386" y="202" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1" pointer-events="none">Glycolysis (EMP)</text>
+      <text x="386" y="219" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c4a6e" pointer-events="none">ग्लाइकोलिसिस (10 Steps)</text>
+      <text x="386" y="236" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d" pointer-events="none">Net: 2 ATP + 2 NADH</text>
+    </g>
+
+    <!-- Arrow Glycolysis -> Pyruvate -->
+    <path d="M 386,246 L 386,274" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="380,272 386,283 392,272" fill="#334155"/>
+
+    <!-- 3. Pyruvate (2 x 3C molecules) -->
+    <g class="organelle" data-part="pyruvate">
+      <rect x="305" y="284" width="162" height="38" rx="12" fill="#ede9fe" stroke="#7e22ce" stroke-width="2.5"/>
+      <text x="386" y="301" text-anchor="middle" font-size="12.5" font-weight="800" fill="#581c87" pointer-events="none">2 × Pyruvate (3C)</text>
+      <text x="386" y="315" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8" pointer-events="none">पाइरूविक अम्ल</text>
+    </g>
+
+    <!-- ================= MITOCHONDRION CONTAINER ================= -->
+    <rect x="262" y="345" width="596" height="295" rx="44"
+          fill="url(#mitoGrad)" stroke="#ea580c" stroke-width="4" pointer-events="none"/>
+    <text x="560" y="370" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c" pointer-events="none">
+      MITOCHONDRION (माइटोकॉन्ड्रिया) — Link Reaction, Krebs Cycle &amp; ETC
+    </text>
+
+    <!-- Arrow Pyruvate -> Link Reaction -->
+    <path d="M 386,322 L 386,386" fill="none" stroke="#7e22ce" stroke-width="3.5" stroke-dasharray="5 3"/>
+    <polygon points="380,384 386,395 392,384" fill="#7e22ce"/>
+
+    <!-- 4. Link Reaction (Pyruvate Oxidation -> Acetyl-CoA) -->
+    <g class="organelle" data-part="link">
+      <rect x="285" y="396" width="202" height="58" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+      <text x="386" y="418" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e" pointer-events="none">Link Reaction (2C)</text>
+      <text x="386" y="435" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f" pointer-events="none">Acetyl-CoA + CO₂ + NADH</text>
+      <text x="386" y="448" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309" pointer-events="none">संयोजी अभिक्रिया</text>
+    </g>
+
+    <!-- Arrow Acetyl-CoA -> Krebs Cycle -->
+    <path d="M 487,425 C 515,425 520,455 540,468" fill="none" stroke="#ea580c" stroke-width="3.5"/>
+    <polygon points="535,471 548,474 541,462" fill="#ea580c"/>
+
+    <!-- 5. Krebs Cycle / Citric Acid Cycle (Circular ring inside Matrix) -->
+    <g class="organelle" data-part="krebs">
+      <circle cx="602" cy="495" r="76" fill="#ffffff" stroke="#dc2626" stroke-width="5.5" stroke-dasharray="22 7"/>
+      <circle cx="602" cy="495" r="48" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+      <text x="602" y="488" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b" pointer-events="none">Krebs Cycle</text>
+      <text x="602" y="505" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c" pointer-events="none">(TCA / Citric Acid)</text>
+      <text x="602" y="520" text-anchor="middle" font-size="10" font-weight="600" fill="#7f1d1d" pointer-events="none">क्रेब्स चक्र</text>
+    </g>
+
+    <!-- 6. CO2 Release from Krebs / Link -->
+    <g class="organelle" data-part="co2">
+      <path d="M 658,442 L 686,412" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="681,410 692,405 689,418" fill="#475569"/>
+      <rect x="688" y="388" width="66" height="24" rx="7" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+      <text x="721" y="404" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" pointer-events="none">CO₂ ↑</text>
+    </g>
+
+    <!-- 7. Electron Carriers (NADH & FADH2) -->
+    <g class="organelle" data-part="carriers">
+      <path d="M 678,512 C 708,525 718,545 735,555" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="5 3"/>
+      <polygon points="731,559 744,560 737,549" fill="#2563eb"/>
+      <rect x="655" y="542" width="126" height="26" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="718" y="559" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">NADH &amp; FADH₂</text>
+    </g>
+
+    <!-- 8. Electron Transport Chain (ETC - Inner Membrane / Cristae) -->
+    <g class="organelle" data-part="etc">
+      <rect x="285" y="582" width="295" height="44" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+      <text x="432" y="601" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d" pointer-events="none">Electron Transport Chain (ETC)</text>
+      <text x="432" y="617" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" pointer-events="none">इलेक्ट्रॉन परिवहन शृंखला (क्रिस्टी)</text>
+    </g>
+
+    <!-- 9. Oxygen (O2) & Water (H2O) -->
+    <g class="organelle" data-part="water">
+      <rect x="595" y="586" width="112" height="36" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="651" y="602" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1" pointer-events="none">O₂ ─▶ H₂O</text>
+      <text x="651" y="615" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c4a6e" pointer-events="none">अंतिम इलेक्ट्रॉन ग्राही</text>
+    </g>
+
+    <!-- 10. ATP Yield / Oxidative Phosphorylation -->
+    <g class="organelle" data-part="atp">
+      <rect x="720" y="586" width="122" height="36" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+      <text x="781" y="602" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e" pointer-events="none">ATP (~30–32)</text>
+      <text x="781" y="615" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a16207" pointer-events="none">ऑक्सीडेटिव फॉस्फोरिलीकरण</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="glucose">
+        <polyline class="leader-line" points="315,121 215,105 185,105"/>
+        <circle class="leader-dot" cx="315" cy="121" r="3.5"/>
+        <text x="178" y="101" text-anchor="end" class="label-en">Glucose (6C Substrate)</text>
+        <text x="178" y="116" text-anchor="end" class="label-hi">ग्लूकोज़ (6-कार्बन शर्करा)</text>
+      </g>
+      <g class="label-group" data-part="glycolysis">
+        <polyline class="leader-line" points="292,212 215,212 185,212"/>
+        <circle class="leader-dot" cx="292" cy="212" r="3.5"/>
+        <text x="178" y="208" text-anchor="end" class="label-en">Glycolysis (Cytoplasm)</text>
+        <text x="178" y="223" text-anchor="end" class="label-hi">ग्लाइकोलिसिस (कोशिका द्रव्य)</text>
+      </g>
+      <g class="label-group" data-part="pyruvate">
+        <polyline class="leader-line" points="305,303 215,318 185,318"/>
+        <circle class="leader-dot" cx="305" cy="303" r="3.5"/>
+        <text x="178" y="314" text-anchor="end" class="label-en">Pyruvate (2 × 3C)</text>
+        <text x="178" y="329" text-anchor="end" class="label-hi">पाइरूविक अम्ल (2 अणु)</text>
+      </g>
+      <g class="label-group" data-part="link">
+        <polyline class="leader-line" points="285,425 215,430 185,430"/>
+        <circle class="leader-dot" cx="285" cy="425" r="3.5"/>
+        <text x="178" y="426" text-anchor="end" class="label-en">Link Reaction (Acetyl-CoA)</text>
+        <text x="178" y="441" text-anchor="end" class="label-hi">संयोजी अभिक्रिया (2C)</text>
+      </g>
+      <g class="label-group" data-part="etc">
+        <polyline class="leader-line" points="285,604 215,545 185,545"/>
+        <circle class="leader-dot" cx="285" cy="604" r="3.5"/>
+        <text x="178" y="541" text-anchor="end" class="label-en">Electron Transport Chain</text>
+        <text x="178" y="556" text-anchor="end" class="label-hi">इलेक्ट्रॉन परिवहन शृंखला</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="co2">
+        <polyline class="leader-line" points="754,400 895,215 925,215"/>
+        <circle class="leader-dot" cx="754" cy="400" r="3.5"/>
+        <text x="932" y="211" text-anchor="start" class="label-en">CO₂ Release (Decarboxylation)</text>
+        <text x="932" y="226" text-anchor="start" class="label-hi">CO₂ का मुक्त होना</text>
+      </g>
+      <g class="label-group" data-part="krebs">
+        <polyline class="leader-line" points="678,495 895,325 925,325"/>
+        <circle class="leader-dot" cx="678" cy="495" r="3.5"/>
+        <text x="932" y="321" text-anchor="start" class="label-en">Krebs Cycle (Matrix)</text>
+        <text x="932" y="336" text-anchor="start" class="label-hi">क्रेब्स चक्र (माइटोकॉन्ड्रियल मैट्रिक्स)</text>
+      </g>
+      <g class="label-group" data-part="carriers">
+        <polyline class="leader-line" points="781,555 895,435 925,435"/>
+        <circle class="leader-dot" cx="781" cy="555" r="3.5"/>
+        <text x="932" y="431" text-anchor="start" class="label-en">NADH &amp; FADH₂ Carriers</text>
+        <text x="932" y="446" text-anchor="start" class="label-hi">इलेक्ट्रॉन वाहक अणु</text>
+      </g>
+      <g class="label-group" data-part="water">
+        <polyline class="leader-line" points="707,604 895,525 925,525"/>
+        <circle class="leader-dot" cx="707" cy="604" r="3.5"/>
+        <text x="932" y="521" text-anchor="start" class="label-en">O₂ Acceptor &amp; H₂O Formation</text>
+        <text x="932" y="536" text-anchor="start" class="label-hi">ऑक्सीजन ग्राही व जल निर्माण</text>
+      </g>
+      <g class="label-group" data-part="atp">
+        <polyline class="leader-line" points="842,604 895,615 925,615"/>
+        <circle class="leader-dot" cx="842" cy="604" r="3.5"/>
+        <text x="932" y="611" text-anchor="start" class="label-en">ATP Synthesis (Energy)</text>
+        <text x="932" y="626" text-anchor="start" class="label-hi">ATP ऊर्जा उत्पादन</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any respiration step or molecule above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी चरण या अणु पर क्लिक करें</div>
+  <p id="info-desc">Glycolysis, Krebs Cycle aur ETC ke har step ki detailed jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  glucose: { en: "Glucose (C₆H₁₂O₆ — 6-Carbon Sugar)", hi: "ग्लूकोज़ (श्वसन का मुख्य आधार)", desc: "Cellular respiration ka mukhya energy substrate. Cytoplasm mein iska incomplete oxidation (Glycolysis) shuru hota hai." },
+  glycolysis: { en: "Glycolysis / EMP Pathway (Cytoplasm)", hi: "ग्लाइकोलिसिस (कोशिका द्रव्य में)", desc: "10-step process jismein 6-carbon Glucose tootkar **2 molecules of Pyruvate (3C)** banata hai. Ismein **O₂ ki zaroorat nahi hoti**; net **2 ATP** aur **2 NADH** bante hain." },
+  pyruvate: { en: "Pyruvate / Pyruvic Acid (2 × 3C)", hi: "पाइरूविक अम्ल (3-कार्बन यौगिक)", desc: "Glycolysis ka antim utpad (end product). Aerobic respiration mein ye Mitochondria mein jaata hai." },
+  link: { en: "Link Reaction / Pyruvate Oxidation", hi: "संयोजी अभिक्रिया (Acetyl-CoA निर्माण)", desc: "Mitochondrial matrix mein Pyruvate (3C) se ek CO₂ nikalta hai aur **2-carbon Acetyl-CoA** banta hai (saath mein NADH banta hai)." },
+  krebs: { en: "Krebs Cycle / Citric Acid / TCA Cycle", hi: "क्रेब्स चक्र (माइटोकॉन्ड्रियल मैट्रिक्स)", desc: "Acetyl-CoA (2C) Oxaloacetate (4C) se judkar **Citric Acid (6C)** banata hai. Har turn se **CO₂, NADH, FADH₂** aur **ATP/GTP** bante hain." },
+  co2: { en: "Carbon Dioxide (CO₂) Release", hi: "कार्बन डाइऑक्साइड का निकलना", desc: "Decarboxylation ke dauran (Link reaction aur Krebs cycle mein) carbon atoms CO₂ ke roop mein bahar nikalte hain." },
+  carriers: { en: "Electron Carriers — NADH & FADH₂", hi: "इलेक्ट्रॉन वाहक अणु", desc: "Glycolysis, Link reaction aur Krebs cycle mein bane **NADH** aur **FADH₂** high-energy electrons ko ETC tak le jaate hain." },
+  etc: { en: "Electron Transport Chain (Inner Membrane)", hi: "इलेक्ट्रॉन परिवहन शृंखला", desc: "Cristae ki jhilli par sthit complexes electrons ko aage bhejte hain aur proton (H⁺) gradient banakar **Chemiosmosis** se ATP banwate hain." },
+  water: { en: "Terminal Electron Acceptor (O₂ ─▶ H₂O)", hi: "ऑक्सीजन व जल (H₂O) निर्माण", desc: "ETC ke aakhir mein **Oxygen (O₂)** electrons aur H⁺ ions ko lekar **Water (H₂O)** banati hai—isi wajah se aerobic respiration ke liye O₂ anivarya hai." },
+  atp: { en: "ATP Synthesis (Oxidative Phosphorylation)", hi: "ATP ऊर्जा उत्पादन", desc: "ATP Synthase enzyme ke zariye ADP + Pi se **ATP** banta hai, jo cell ki metabolic kriyaon ko ऊर्जा deta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any respiration step or molecule above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी चरण या अणु पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Glycolysis, Krebs Cycle aur ETC ke har step ki detailed jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
