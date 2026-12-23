@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Lymphatic & Immune System (लसीका व प्रतिरक्षा तंत्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #4ade80; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #16a34a);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #4ade80;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Lymphatic &amp; Immune System (मानव लसीका व प्रतिरक्षा तंत्र)</h1>
+    <p>Lymph Vessels, Lymph Nodes, Thymus, Spleen &amp; Bone Marrow — Click to highlight</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1100 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="silBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#f1f5f9"/>
+      </linearGradient>
+      <linearGradient id="lymphGreen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#86efac"/>
+        <stop offset="65%" stop-color="#22c55e"/>
+        <stop offset="100%" stop-color="#15803d"/>
+      </linearGradient>
+      <linearGradient id="thymusBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#93c5fd"/>
+        <stop offset="100%" stop-color="#2563eb"/>
+      </linearGradient>
+      <radialGradient id="spleenRed" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fda4af"/>
+        <stop offset="65%" stop-color="#e11d48"/>
+        <stop offset="100%" stop-color="#881337"/>
+      </radialGradient>
+      <linearGradient id="marrowAmber" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Human Body Outline -->
+    <path d="M 550,24 C 502,24 476,58 476,102 C 476,136 492,158 514,170 L 514,202 C 435,212 372,248 358,318 L 325,485 L 352,495 L 392,345 L 402,490 L 478,490 L 474,702 L 532,702 L 542,545 L 558,545 L 568,702 L 626,702 L 622,490 L 698,490 L 708,345 L 748,495 L 775,485 L 742,318 C 728,248 665,212 586,202 L 586,170 C 608,158 624,136 624,102 C 624,58 598,24 550,24 Z"
+          fill="url(#silBody)" stroke="#cbd5e1" stroke-width="3.5" pointer-events="none"/>
+
+    <!-- 1. Bone Marrow (Inside right femur / thigh bone) -->
+    <g class="organelle" data-part="marrow">
+      <rect x="582" y="518" width="24" height="155" rx="10" fill="url(#marrowAmber)" stroke="#78350f" stroke-width="2.5"/>
+      <g fill="#fef9c3" opacity="0.75">
+        <circle cx="594" cy="540" r="4"/><circle cx="594" cy="575" r="4.5"/><circle cx="594" cy="610" r="4"/><circle cx="594" cy="645" r="4.5"/>
+      </g>
+    </g>
+
+    <!-- 2. Lymph Vessels & Capillaries Network -->
+    <g class="organelle" data-part="vessels" fill="none" stroke="#22c55e" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Neck & Head vessels -->
+      <path d="M 518,125 L 512,188 M 582,125 L 588,188" stroke-width="3.5"/>
+      <!-- Chest & Arm vessels -->
+      <path d="M 488,218 C 425,228 388,265 342,482" stroke-width="3.5"/>
+      <path d="M 612,218 C 675,228 712,265 758,482" stroke-width="3.5"/>
+      <!-- Abdomen & Leg vessels -->
+      <path d="M 522,330 C 495,385 496,465 498,688" stroke-width="3.5"/>
+      <path d="M 578,330 C 605,385 604,465 602,688" stroke-width="3.5"/>
+      <!-- Fine branch capillaries -->
+      <path d="M 505,390 L 455,425 M 595,390 L 645,425 M 500,520 L 484,545 M 600,520 L 616,545" stroke-width="2.5"/>
+    </g>
+
+    <!-- 3. Subclavian Veins (Drainage junction near collarbone) -->
+    <g class="organelle" data-part="subclavian" fill="#38bdf8" stroke="#0369a1" stroke-width="2">
+      <ellipse cx="508" cy="198" rx="14" ry="7"/>
+      <ellipse cx="592" cy="198" rx="14" ry="7"/>
+    </g>
+
+    <!-- 4. Right Lymphatic Duct (Upper viewer-left drainage duct) -->
+    <path class="organelle" data-part="right-duct"
+      d="M 516,198 L 526,216"
+      fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- 5. Thoracic Duct (Long main lymphatic duct rising from abdomen to left subclavian) -->
+    <path class="organelle" data-part="thoracic-duct"
+      d="M 552,415 L 552,232 C 552,210 572,198 584,198"
+      fill="none" stroke="#16a34a" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Cisterna Chyli (Dilated sac at base of Thoracic Duct) -->
+    <ellipse class="organelle" data-part="thoracic-duct"
+      cx="552" cy="422" rx="14" ry="9" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+
+    <!-- 6. Tonsils (Palatine & Pharyngeal in throat/neck region) -->
+    <g class="organelle" data-part="tonsils" fill="#fb7185" stroke="#881337" stroke-width="2">
+      <circle cx="524" cy="112" r="7"/>
+      <circle cx="576" cy="112" r="7"/>
+      <circle cx="550" cy="96" r="6.5"/>
+    </g>
+
+    <!-- 7. Thymus Gland (Bilobed gland in upper chest) -->
+    <path class="organelle" data-part="thymus"
+      d="M 550,225 C 532,220 518,242 525,268 C 530,282 544,280 550,268 C 556,280 570,282 575,268 C 582,242 568,220 550,225 Z"
+      fill="url(#thymusBlue)" stroke="#1e3a8a" stroke-width="2.5"/>
+
+    <!-- 8. Spleen (Bean-shaped organ on viewer's right / anatomical left upper abdomen) -->
+    <path class="organelle" data-part="spleen"
+      d="M 618,312 C 646,304 662,332 652,358 C 642,378 614,372 608,348 C 605,332 608,318 618,312 Z"
+      fill="url(#spleenRed)" stroke="#4c0519" stroke-width="2.5"/>
+
+    <!-- 9. Peyer's Patches (Lymphoid nodules in lower small intestine / abdomen) -->
+    <g class="organelle" data-part="peyers" fill="#facc15" stroke="#854d0e" stroke-width="1.8">
+      <ellipse cx="522" cy="455" rx="9" ry="5"/>
+      <ellipse cx="542" cy="466" rx="9" ry="5"/>
+      <ellipse cx="566" cy="458" rx="9" ry="5"/>
+    </g>
+
+    <!-- 10. Lymph Nodes (Cervical, Axillary, Inguinal clusters) -->
+    <g class="organelle" data-part="nodes" fill="url(#lymphGreen)" stroke="#14532d" stroke-width="1.8">
+      <!-- Cervical (Neck) -->
+      <circle cx="508" cy="152" r="6"/><circle cx="592" cy="152" r="6"/>
+      <!-- Axillary (Armpits) -->
+      <circle cx="432" cy="248" r="6.5"/><circle cx="424" cy="260" r="6"/>
+      <circle cx="668" cy="248" r="6.5"/><circle cx="676" cy="260" r="6"/>
+      <!-- Inguinal (Groin) -->
+      <circle cx="505" cy="488" r="6.5"/><circle cx="518" cy="494" r="6"/>
+      <circle cx="595" cy="488" r="6.5"/><circle cx="582" cy="494" r="6"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="tonsils">
+        <polyline class="leader-line" points="518,112 285,95 235,95"/>
+        <circle class="leader-dot" cx="518" cy="112" r="3.5"/>
+        <text x="228" y="91" text-anchor="end" class="label-en">Tonsils</text>
+        <text x="228" y="106" text-anchor="end" class="label-hi">टॉन्सिल (गले की सुरक्षा)</text>
+      </g>
+      <g class="label-group" data-part="right-duct">
+        <polyline class="leader-line" points="520,208 285,185 235,185"/>
+        <circle class="leader-dot" cx="520" cy="208" r="3.5"/>
+        <text x="228" y="181" text-anchor="end" class="label-en">Right Lymphatic Duct</text>
+        <text x="228" y="196" text-anchor="end" class="label-hi">दाईं लसीका वाहिनी</text>
+      </g>
+      <g class="label-group" data-part="nodes">
+        <polyline class="leader-line" points="428,255 285,280 235,280"/>
+        <circle class="leader-dot" cx="428" cy="255" r="3.5"/>
+        <text x="228" y="276" text-anchor="end" class="label-en">Lymph Nodes</text>
+        <text x="228" y="291" text-anchor="end" class="label-hi">लसीका ग्रंथियाँ (छनन केंद्र)</text>
+      </g>
+      <g class="label-group" data-part="vessels">
+        <polyline class="leader-line" points="375,355 285,380 235,380"/>
+        <circle class="leader-dot" cx="375" cy="355" r="3.5"/>
+        <text x="228" y="376" text-anchor="end" class="label-en">Lymph Vessels</text>
+        <text x="228" y="391" text-anchor="end" class="label-hi">लसीका वाहिकाएँ</text>
+      </g>
+      <g class="label-group" data-part="peyers">
+        <polyline class="leader-line" points="516,455 285,485 235,485"/>
+        <circle class="leader-dot" cx="516" cy="455" r="3.5"/>
+        <text x="228" y="481" text-anchor="end" class="label-en">Peyer's Patches</text>
+        <text x="228" y="496" text-anchor="end" class="label-hi">पेयर पैचेज़ (आंत की प्रतिरक्षा)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="subclavian">
+        <polyline class="leader-line" points="602,198 805,125 845,125"/>
+        <circle class="leader-dot" cx="602" cy="198" r="3.5"/>
+        <text x="852" y="121" text-anchor="start" class="label-en">Subclavian Veins</text>
+        <text x="852" y="136" text-anchor="start" class="label-hi">अधोजत्रुक शिराएँ</text>
+      </g>
+      <g class="label-group" data-part="thymus">
+        <polyline class="leader-line" points="574,252 805,220 845,220"/>
+        <circle class="leader-dot" cx="574" cy="252" r="3.5"/>
+        <text x="852" y="216" text-anchor="start" class="label-en">Thymus Gland</text>
+        <text x="852" y="231" text-anchor="start" class="label-hi">थाइमस ग्रंथि (T-कोशिका)</text>
+      </g>
+      <g class="label-group" data-part="thoracic-duct">
+        <polyline class="leader-line" points="554,315 805,315 845,315"/>
+        <circle class="leader-dot" cx="554" cy="315" r="3.5"/>
+        <text x="852" y="311" text-anchor="start" class="label-en">Thoracic Duct</text>
+        <text x="852" y="326" text-anchor="start" class="label-hi">वक्षीय लसीका वाहिनी</text>
+      </g>
+      <g class="label-group" data-part="spleen">
+        <polyline class="leader-line" points="652,345 805,405 845,405"/>
+        <circle class="leader-dot" cx="652" cy="345" r="3.5"/>
+        <text x="852" y="401" text-anchor="start" class="label-en">Spleen</text>
+        <text x="852" y="416" text-anchor="start" class="label-hi">प्लीहा / तिल्ली (रक्त संग्रह)</text>
+      </g>
+      <g class="label-group" data-part="marrow">
+        <polyline class="leader-line" points="605,585 805,545 845,545"/>
+        <circle class="leader-dot" cx="605" cy="585" r="3.5"/>
+        <text x="852" y="541" text-anchor="start" class="label-en">Bone Marrow</text>
+        <text x="852" y="556" text-anchor="start" class="label-hi">अस्थि मज्जा (B व T सेल निर्माण)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any organ or vessel above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी अंग या वाहिनी पर क्लिक करें</div>
+  <p id="info-desc">Jis naam par touch karoge uska part glow/highlight ho jayega aur immune system mein uska role yahan dikhega.</p>
+</div>
+
+<script>
+const INFO = {
+  vessels: { en: "Lymph Vessels & Capillaries", hi: "लसीका वाहिकाएँ व केशिकाएँ", desc: "Tissues se extra interstitial fluid (Lymph / लसीका) aur fats (Lacteals ke zariye) ko ikattha karke lymph nodes aur blood circulation tak pahunchati hain." },
+  nodes: { en: "Lymph Nodes", hi: "लसीका ग्रंथियाँ", desc: "Chhoti bean-shaped filters jahan **Lymphocytes (B & T cells)** aur Macrophages bacteria, viruses aur foreign particles ko chhankar nasht karte hain." },
+  thymus: { en: "Thymus Gland (Primary Lymphoid Organ)", hi: "थाइमस ग्रंथि", desc: "Yahan **T-Lymphocytes** mature hokar antigen pehchanne aur cellular immunity dene ke liye taiyar hote hain. Umr badhne ke saath ye chhoti hoti jaati hai." },
+  spleen: { en: "Spleen (Secondary Lymphoid Organ)", hi: "प्लीहा / तिल्ली", desc: "Shareer ka sabse bada secondary lymphoid organ jo blood ke pathogens ko chhanta hai, purani RBCs ko destroy karta hai ('Graveyard of RBCs') aur platelets/RBCs ka reservoir hai." },
+  marrow: { en: "Bone Marrow (Primary Lymphoid Organ)", hi: "अस्थि मज्जा", desc: "Yahan stem cells se sabhi blood cells aur **B-Lymphocytes** bante hain (B-cells yहीं mature bhi hote hain)." },
+  tonsils: { en: "Tonsils", hi: "टॉन्सिल", desc: "Mukh aur nasika ke peeche sthit lymphoid tissues jo saans ya bhojan ke saath aane wale microbes ko shuruat mein hi rokte hain." },
+  "peyers": { en: "Peyer's Patches", hi: "पेयर पैचेज़", desc: "Chhoti aant (Small Intestine) ki deewar mein paayi jaane wali lymphoid nodules jo gut immunity aur microbes ki nigrani karti hain." },
+  "thoracic-duct": { en: "Thoracic Duct", hi: "वक्षीय लसीका वाहिनी", desc: "Shareer ki sabse badi lymphatic vessel jo neeche ke hisse, dono pairon, pet aur baayein (left) hisse ki lymph lekar Left Subclavian Vein mein daalti hai." },
+  "right-duct": { en: "Right Lymphatic Duct", hi: "दाईं लसीका वाहिनी", desc: "Shareer ke upari daayein (right upper) hisse—sir, daaye haath aur daayi chaati—ki lymph ko Right Subclavian Vein mein pahunchati hai." },
+  subclavian: { en: "Subclavian Veins", hi: "अधोजत्रुक शिराएँ", desc: "Woh points jahan lymph ducts apna chhana hua lymph fluid wapas **blood circulation** mein milati hain." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any organ or vessel above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी अंग या वाहिनी पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Jis naam par touch karoge uska part glow/highlight ho jayega aur immune system mein uska role yahan dikhega.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
