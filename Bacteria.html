@@ -1,21 +1,26 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>जीवाणु कोशिका (Bacteria) (Prokaryotic Bacterium) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
+<title>जीवाणु कोशिका (Bacteria — Prokaryotic Cell) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 14px 48px;
+    padding: 16px 14px 56px;
+    line-height: 1.68;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
     max-width: 1160px;
@@ -23,101 +28,362 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 20px; color: #34d399; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 {
+    font-size: clamp(19px, 3vw, 25px);
+    color: #34d399;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .btn.active { background: #059669; border-color: #34d399; color: #fff; }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #059669;
+    border-color: #34d399;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+  }
+
+  /* आरेख कार्ड */
   .diagram-card {
     width: 100%;
     max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     overflow-x: auto;
   }
-  svg {
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#bacteria-svg {
     width: 100%;
     height: auto;
-    min-width: 840px;
+    min-width: 860px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
+    user-select: none;
   }
+
+  /* SVG इंटरैक्शन व टच-टू-फ़ोकस हाइलाइट */
   .organelle, .label-group {
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
-  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-en { font-size: 11px; font-weight: 600; fill: #059669; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
-  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+  .label-group text {
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #059669;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
 
-  svg.has-selection .organelle { opacity: 0.18; }
-  svg.has-selection .label-group { opacity: 0.3; }
+  svg.has-selection .organelle {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.3;
+  }
   .organelle.highlighted {
     opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #059669);
+    filter: drop-shadow(0 0 10px #f59e0b) drop-shadow(0 0 6px #fb923c);
   }
-  .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
-  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-hi { fill: #ea580c; }
-  .label-group.highlighted .label-en { fill: #c2410c; }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
 
+  /* एकल सूचना पैनल */
   .info-panel {
     width: 100%;
     max-width: 1160px;
-    margin-top: 12px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
     border-left: 5px solid #34d399;
-    border-radius: 12px;
-    padding: 14px 18px;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
   }
-  .info-panel h2 { font-size: 16.5px; color: #34d399; margin-bottom: 4px; }
-  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
+  .info-panel.is-active {
+    border-left-color: #f59e0b;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #34d399;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
 
+  /* विस्तृत हिंदी कक्षा नोट्स */
   .notes-section {
     width: 100%;
     max-width: 1160px;
-    margin-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .note-card {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 16px;
     padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
-  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
-  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
-  .notes-section li { margin-bottom: 7px; }
-  .trap-box {
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #34d399;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #facc15;
     margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .mint-text { color: #34d399; font-weight: 700; }
+  .yellow-text { color: #facc15; font-weight: 700; }
+  .red-text { color: #f87171; font-weight: 700; }
+  .blue-text { color: #38bdf8; font-weight: 700; }
+
+  /* तालिका */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #059669;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th { font-weight: 800; white-space: nowrap; }
+  tbody tr:hover { background: #064e3b; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(52, 211, 153, 0.16);
+    color: #34d399;
+  }
+  .badge.warn {
+    background: rgba(250, 204, 21, 0.18);
+    color: #facc15;
+  }
+
+  /* तुलना ग्रिड */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .compare-box {
     background: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #f87171;
-    border-radius: 10px;
-    padding: 12px 15px;
-    font-size: 13.5px;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .compare-box h4 {
+    color: #34d399;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
+  .trap-box {
+    margin-top: 10px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong { color: #f87171; }
+
+  /* आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover { background: #064e3b; }
+  .qa-icon {
+    color: #34d399;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 10px 16px 14px;
+    font-size: 14px;
     color: #cbd5e1;
-    line-height: 1.65;
+    border-top: 1px dashed #334155;
+  }
+  .qa-item.open .qa-answer { display: block; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
   }
 </style>
 </head>
@@ -125,8 +391,8 @@
 
 <header>
   <div>
-    <h1>जीवाणु कोशिका (Bacteria) (Prokaryotic Bacterium)</h1>
-    <p>कोशिका भित्ति, न्यूक्लियॉइड, प्लाज़्मिड, 70S राइबोसोम व कशाभिका — किसी भी भाग पर छूकर देखें</p>
+    <h1>जीवाणु कोशिका (Bacteria — Prokaryotic Cell)</h1>
+    <p>छड़ाकार जीवाणु (Bacillus) की आंतरिक संरचना — किसी भी भाग या नाम पर छूकर विस्तृत हिंदी जानकारी देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -135,86 +401,613 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    <g class="organelle" data-part="cellwall"><rect x="315" y="210" width="510" height="230" rx="115" fill="#d1fae5" stroke="#059669" stroke-width="7"/></g>
-     <g class="organelle" data-part="nucleoid"><path d="M470,310 Q510,275 545,320 T610,305 T580,365 T490,350" fill="none" stroke="#dc2626" stroke-width="3.5"/></g>
-     <g class="organelle" data-part="plasmid"><circle cx="660" cy="295" r="24" fill="none" stroke="#9333ea" stroke-width="4"/></g>
-     <g class="organelle" data-part="ribosome" fill="#1d4ed8"><circle cx="410" cy="285" r="4"/><circle cx="425" cy="300" r="4"/><circle cx="715" cy="355" r="4"/><circle cx="730" cy="340" r="4"/></g>
-     <g class="organelle" data-part="flagellum"><path d="M825,325 Q865,295 900,325 T975,325" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></g>
-     <g id="labels-layer">
-       <g class="label-group" data-part="cellwall"><polyline class="leader-line" points="345,235 215,155 185,155"/><circle class="leader-dot" cx="345" cy="235" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">कोशिका भित्ति</text><text x="177" y="166" text-anchor="end" class="label-en">Cell Wall</text></g>
-       <g class="label-group" data-part="nucleoid"><polyline class="leader-line" points="510,310 215,310 185,310"/><circle class="leader-dot" cx="510" cy="310" r="3.5"/><text x="177" y="306" text-anchor="end" class="label-hi">न्यूक्लियॉइड DNA</text><text x="177" y="321" text-anchor="end" class="label-en">Nucleoid</text></g>
-       <g class="label-group" data-part="ribosome"><polyline class="leader-line" points="410,285 215,445 185,445"/><circle class="leader-dot" cx="410" cy="285" r="3.5"/><text x="177" y="441" text-anchor="end" class="label-hi">70S राइबोसोम</text><text x="177" y="456" text-anchor="end" class="label-en">70S Ribosomes</text></g>
-       <g class="label-group" data-part="plasmid"><polyline class="leader-line" points="684,295 895,215 925,215"/><circle class="leader-dot" cx="684" cy="295" r="3.5"/><text x="933" y="211" text-anchor="start" class="label-hi">प्लाज़्मिड</text><text x="933" y="226" text-anchor="start" class="label-en">Plasmid</text></g>
-       <g class="label-group" data-part="flagellum"><polyline class="leader-line" points="920,325 925,365 940,365"/><circle class="leader-dot" cx="920" cy="325" r="3.5"/><text x="945" y="361" text-anchor="start" class="label-hi">कशाभिका</text><text x="945" y="376" text-anchor="start" class="label-en">Flagellum</text></g>
-     </g>
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#a7f3d0; border:1px solid #059669;"></span> कैप्सूल परत</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#059669;"></span> कोशिका भित्ति</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> प्लाज़्मा झिल्ली व मीसोसोम</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#7e22ce;"></span> न्यूक्लियॉइड (DNA)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#ec4899;"></span> प्लाज़्मिड</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1e293b;"></span> 70S राइबोसोम</span>
+  </div>
+
+  <!-- छड़ाकार जीवाणु (Bacillus) का विस्तृत 2D SVG अनुप्रस्थ काट आरेख -->
+  <svg id="bacteria-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d1fae5"/>
+        <stop offset="100%" stop-color="#6ee7b7"/>
+      </linearGradient>
+      <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#10b981"/>
+        <stop offset="100%" stop-color="#047857"/>
+      </linearGradient>
+      <radialGradient id="cytoGrad" cx="45%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#f0fdf4"/>
+        <stop offset="70%" stop-color="#dcfce7"/>
+        <stop offset="100%" stop-color="#bbf7d0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- हल्का शीर्षक -->
+    <text x="570" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      छड़ाकार जीवाणु (Bacillus) का अनुदैर्ध्य काट-दृश्य (Prokaryotic Cell)
+    </text>
+
+    <!-- 1. पिलाई / फिम्ब्री (Pili — सतह पर छोटे बाल जैसे उभार) -->
+    <g class="organelle" data-part="pili" stroke="#047857" stroke-width="3" stroke-linecap="round">
+      <!-- ऊपर की ओर पिलाई -->
+      <line x1="336" y1="210" x2="318" y2="178"/>
+      <line x1="382" y1="202" x2="374" y2="168"/>
+      <line x1="438" y1="202" x2="438" y2="166"/>
+      <line x1="496" y1="202" x2="504" y2="168"/>
+      <line x1="556" y1="202" x2="558" y2="166"/>
+      <line x1="614" y1="202" x2="626" y2="168"/>
+      <line x1="676" y1="202" x2="692" y2="170"/>
+      <line x1="728" y1="212" x2="752" y2="180"/>
+      <!-- नीचे की ओर पिलाई -->
+      <line x1="336" y1="470" x2="316" y2="504"/>
+      <line x1="392" y1="478" x2="382" y2="512"/>
+      <line x1="454" y1="478" x2="454" y2="514"/>
+      <line x1="518" y1="478" x2="526" y2="512"/>
+      <line x1="582" y1="478" x2="584" y2="514"/>
+      <line x1="646" y1="478" x2="660" y2="512"/>
+      <line x1="712" y1="474" x2="732" y2="508"/>
+    </g>
+
+    <!-- 2. कशाभिका (Flagellum — आधारीय पिंड, हुक व लंबा तंतु) -->
+    <g class="organelle" data-part="flagellum">
+      <!-- आधारीय पिंड (Basal body) -->
+      <rect x="786" y="324" width="18" height="32" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+      <!-- हुक (Hook) -->
+      <path d="M 804,340 Q 828,340 832,320" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+      <!-- लंबा लहरदार तंतु (Filament) -->
+      <path d="M 832,320 C 858,288 898,358 936,318 C 974,278 1004,364 1044,322"
+            fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round"/>
+    </g>
+
+    <!-- 3. कैप्सूल / श्लेष्मा परत (Capsule — सबसे बाहरी जिलेटिन जैसी परत) -->
+    <g class="organelle" data-part="capsule">
+      <rect x="260" y="200" width="540" height="280" rx="140" fill="url(#capGrad)" stroke="#059669" stroke-width="3" stroke-dasharray="10 4"/>
+    </g>
+
+    <!-- 4. कोशिका भित्ति (Cell Wall — पेप्टिडोग्लाइकन / म्यूरिन की कठोर परत) -->
+    <g class="organelle" data-part="cellwall">
+      <rect x="282" y="220" width="496" height="240" rx="120" fill="url(#wallGrad)" stroke="#064e3b" stroke-width="4"/>
+    </g>
+
+    <!-- 5. प्लाज़्मा झिल्ली (Plasma Membrane — भीतरी अर्धपारगम्य झिल्ली) -->
+    <g class="organelle" data-part="membrane">
+      <rect x="298" y="236" width="464" height="208" rx="104" fill="url(#cytoGrad)" stroke="#f59e0b" stroke-width="5"/>
+    </g>
+
+    <!-- 6. मीसोसोम (Mesosome — प्लाज़्मा झिल्ली का भीतरी अंतर्वलन) -->
+    <g class="organelle" data-part="mesosome">
+      <path d="M 418,238 L 418,266 C 418,284 440,284 440,266 C 440,254 456,254 456,272 C 456,292 480,292 480,268 L 480,238"
+            fill="#fef3c7" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="449" cy="272" r="5" fill="#d97706"/>
+    </g>
+
+    <!-- 7. न्यूक्लियॉइड / केंद्रकाभ (Nucleoid — झिल्ली रहित नग्न वृत्ताकार DNA) -->
+    <g class="organelle" data-part="nucleoid">
+      <path d="M 454,328 C 440,292 498,274 522,306 C 546,276 606,292 590,328 C 632,334 624,386 584,380 C 570,412 512,404 510,374 C 468,402 436,368 454,328 Z"
+            fill="none" stroke="#7e22ce" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 476,336 C 492,312 528,358 552,320 C 572,302 586,356 562,366 C 534,378 498,350 476,336 Z"
+            fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="6 3"/>
+    </g>
+
+    <!-- 8. प्लाज़्मिड (Plasmid — अतिरिक्त-गुणसूत्रीय छोटा वृत्ताकार DNA) -->
+    <g class="organelle" data-part="plasmid">
+      <circle cx="678" cy="316" r="24" fill="none" stroke="#ec4899" stroke-width="4.5"/>
+      <circle cx="678" cy="316" r="17" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="378" cy="368" r="16" fill="none" stroke="#ec4899" stroke-width="4"/>
+    </g>
+
+    <!-- 9. 70S राइबोसोम (Ribosomes — बिखरे हुए सूक्ष्म कण) -->
+    <g class="organelle" data-part="ribosomes" fill="#1e293b">
+      <circle cx="348" cy="296" r="4.5"/><circle cx="384" cy="278" r="4.5"/><circle cx="404" cy="322" r="4.5"/>
+      <circle cx="346" cy="340" r="4.5"/><circle cx="428" cy="388" r="4.5"/><circle cx="468" cy="408" r="4.5"/>
+      <circle cx="526" cy="278" r="4.5"/><circle cx="606" cy="272" r="4.5"/><circle cx="634" cy="306" r="4.5"/>
+      <circle cx="642" cy="364" r="4.5"/><circle cx="672" cy="388" r="4.5"/><circle cx="718" cy="356" r="4.5"/>
+      <circle cx="722" cy="284" r="4.5"/><circle cx="586" cy="414" r="4.5"/>
+    </g>
+
+    <!-- 10. संचित कणिकाएँ / समावेशन पिंड (Inclusion Bodies — ग्लाइकोजन/फॉस्फेट) -->
+    <g class="organelle" data-part="inclusion">
+      <ellipse cx="364" cy="316" rx="14" ry="10" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+      <ellipse cx="708" cy="396" rx="15" ry="10" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+      <circle cx="626" cy="402" r="9" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+    </g>
+
+    <!-- संकेतक रेखाएँ व हिंदी/अंग्रेज़ी लेबल -->
+    <g id="labels-layer">
+      <!-- ऊपरी व बाईं ओर के लेबल -->
+      <g class="label-group" data-part="pili">
+        <polyline class="leader-line" points="374,168 242,102 204,102"/>
+        <circle class="leader-dot" cx="374" cy="168" r="3.5"/>
+        <text x="196" y="98" text-anchor="end" class="label-hi">पिलाई / फिम्ब्री</text>
+        <text x="196" y="113" text-anchor="end" class="label-en">Pili / Fimbriae</text>
+      </g>
+
+      <g class="label-group" data-part="capsule">
+        <polyline class="leader-line" points="282,248 228,194 204,194"/>
+        <circle class="leader-dot" cx="282" cy="248" r="3.5"/>
+        <text x="196" y="190" text-anchor="end" class="label-hi">कैप्सूल (श्लेष्मा परत)</text>
+        <text x="196" y="205" text-anchor="end" class="label-en">Capsule Layer</text>
+      </g>
+
+      <g class="label-group" data-part="cellwall">
+        <polyline class="leader-line" points="286,304 228,284 204,284"/>
+        <circle class="leader-dot" cx="286" cy="304" r="3.5"/>
+        <text x="196" y="280" text-anchor="end" class="label-hi">कोशिका भित्ति</text>
+        <text x="196" y="295" text-anchor="end" class="label-en">Cell Wall (Peptidoglycan)</text>
+      </g>
+
+      <g class="label-group" data-part="membrane">
+        <polyline class="leader-line" points="300,356 228,368 204,368"/>
+        <circle class="leader-dot" cx="300" cy="356" r="3.5"/>
+        <text x="196" y="364" text-anchor="end" class="label-hi">प्लाज़्मा झिल्ली</text>
+        <text x="196" y="379" text-anchor="end" class="label-en">Plasma Membrane</text>
+      </g>
+
+      <g class="label-group" data-part="inclusion">
+        <polyline class="leader-line" points="354,322 228,456 204,456"/>
+        <circle class="leader-dot" cx="354" cy="322" r="3.5"/>
+        <text x="196" y="452" text-anchor="end" class="label-hi">संचित कणिकाएँ</text>
+        <text x="196" y="467" text-anchor="end" class="label-en">Inclusion Bodies</text>
+      </g>
+
+      <g class="label-group" data-part="ribosomes">
+        <polyline class="leader-line" points="428,388 228,540 204,540"/>
+        <circle class="leader-dot" cx="428" cy="388" r="3.5"/>
+        <text x="196" y="536" text-anchor="end" class="label-hi">70S राइबोसोम</text>
+        <text x="196" y="551" text-anchor="end" class="label-en">70S Ribosomes</text>
+      </g>
+
+      <!-- दाईं व निचली ओर के लेबल -->
+      <g class="label-group" data-part="mesosome">
+        <polyline class="leader-line" points="452,256 488,122 528,122"/>
+        <circle class="leader-dot" cx="452" cy="256" r="3.5"/>
+        <text x="536" y="118" text-anchor="start" class="label-hi">मीसोसोम (अंतर्वलन)</text>
+        <text x="536" y="133" text-anchor="start" class="label-en">Mesosome (श्वसन व प्रतिकृति)</text>
+      </g>
+
+      <g class="label-group" data-part="nucleoid">
+        <polyline class="leader-line" points="560,298 698,122 738,122"/>
+        <circle class="leader-dot" cx="560" cy="298" r="3.5"/>
+        <text x="746" y="118" text-anchor="start" class="label-hi">न्यूक्लियॉइड (केंद्रकाभ)</text>
+        <text x="746" y="133" text-anchor="start" class="label-en">Nucleoid (नग्न वृत्ताकार DNA)</text>
+      </g>
+
+      <g class="label-group" data-part="plasmid">
+        <polyline class="leader-line" points="700,304 868,214 912,214"/>
+        <circle class="leader-dot" cx="700" cy="304" r="3.5"/>
+        <text x="920" y="210" text-anchor="start" class="label-hi">प्लाज़्मिड (वृत्ताकार DNA)</text>
+        <text x="920" y="225" text-anchor="start" class="label-en">Plasmid (वाहक / प्रतिरोध)</text>
+      </g>
+
+      <g class="label-group" data-part="flagellum">
+        <polyline class="leader-line" points="936,318 936,422 958,422"/>
+        <circle class="leader-dot" cx="936" cy="318" r="3.5"/>
+        <text x="966" y="418" text-anchor="start" class="label-hi">कशाभिका (Flagellum)</text>
+        <text x="966" y="433" text-anchor="start" class="label-en">आधारीय पिंड, हुक व तंतु</text>
+      </g>
+
+      <g class="label-group" data-part="inclusion">
+        <polyline class="leader-line" points="722,402 858,538 912,538"/>
+        <circle class="leader-dot" cx="722" cy="402" r="3.5"/>
+        <text x="920" y="534" text-anchor="start" class="label-hi">समावेशन पिंड (भंडारण)</text>
+        <text x="920" y="549" text-anchor="start" class="label-en">Glycogen / Phosphate Granules</text>
+      </g>
+    </g>
   </svg>
 </div>
 
+<!-- एकल सूचना पैनल -->
 <div class="info-panel" id="info-panel">
-  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
-  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
-  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप कैप्सूल, कोशिका भित्ति, प्लाज़्मा झिल्ली, मीसोसोम, न्यूक्लियॉइड, प्लाज़्मिड, 70S राइबोसोम, संचित कणिकाएँ, पिलाई या कशाभिका पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।</p>
 </div>
 
+<!-- गहरे शुद्ध हिंदी कक्षा नोट्स -->
 <section class="notes-section">
-  <h2>जीवाणु कोशिका — गहरे कक्षा नोट्स</h2>
-     <h3>1. अवधारणा</h3>
-     <p>जीवाणु एककोशिकीय प्रोकैरियोटिक जीव हैं। इनमें केंद्रक झिल्ली व झिल्लीबद्ध अंगक नहीं होते, परंतु प्लाज़्मिड और 70S राइबोसोम पाए जाते हैं।</p>
-     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> जीवाणु प्रोकैरियोटिक हैं और इनमें 70S राइबोसोम पाया जाता है।</div>
+
+  <!-- खंड 1 -->
+  <article class="note-card">
+    <h2>1. अवधारणा: जीवाणु प्रोकैरियोटिक जीव क्यों हैं?</h2>
+    <p>सोचिए—पृथ्वी पर जीवन की शुरुआत कैसी सूक्ष्म कोशिकाओं से हुई होगी? <strong>जीवाणु (Bacteria)</strong> एककोशिकीय, सरल और सबसे प्राचीन <span class="mint-text">प्रोकैरियोटिक (Prokaryotic)</span> जीव हैं। 'प्रो' का अर्थ है <strong>आदिम/पुराना</strong> और 'कैरियॉन' का अर्थ है <strong>केंद्रक</strong>—अर्थात् ऐसी कोशिका जिसमें सुविकसित केंद्रक नहीं होता।</p>
+    <ul>
+      <li><strong>केंद्रक झिल्ली का अभाव:</strong> जीवाणु के DNA के चारों ओर कोई केंद्रक झिल्ली नहीं होती; उसका नग्न DNA सीधे कोशिकाद्रव्य में एक क्षेत्र में पड़ा रहता है, जिसे <strong>न्यूक्लियॉइड (केंद्रकाभ)</strong> कहते हैं।</li>
+      <li><strong>झिल्लीबद्ध अंगकों का अभाव:</strong> इनमें माइटोकॉन्ड्रिया, हरितलवक, गॉल्जीकाय, लाइसोसोम और अंतर्द्रव्यी जालिका (ER) जैसे झिल्ली से घिरे कोशिकांग <strong>नहीं पाए जाते</strong>।</li>
+      <li><strong>खोज व नामकरण:</strong> सन् <strong>1676</strong> में <strong>एंटोनी वॉन ल्यूवेनहॉक (Antonie van Leeuwenhoek)</strong> ने पहली बार जीवाणुओं की खोज की (और उन्हें 'एनिमलक्यूल्स' कहा)। बाद में सन् <strong>1828–29</strong> में <strong>एहरेनबर्ग (Ehrenberg)</strong> ने इन्हें <strong>'बैक्टीरिया' (Bacteria)</strong> नाम दिया।</li>
+    </ul>
+  </article>
+
+  <!-- खंड 2 -->
+  <article class="note-card">
+    <h2>2. जीवाणु कोशिका के प्रमुख भागों की विस्तृत बनावट व कार्य</h2>
+    <ul>
+      <li><span class="mint-text">कैप्सूल / श्लेष्मा परत (Capsule / Slime Layer):</span> यह कोशिका भित्ति के बाहर स्थित जिलेटिन जैसी सुरक्षात्मक परत है। यह जीवाणु को सूखने से बचाती है और पोषी शरीर की प्रतिरक्षा कोशिकाओं (जैसे श्वेत रक्त कणिकाओं) द्वारा निगले जाने से सुरक्षा देती है।</li>
+      <li><span class="mint-text">कोशिका भित्ति (Cell Wall):</span> यह <strong>पेप्टिडोग्लाइकन / म्यूरिन (Peptidoglycan / Murein)</strong> से बनी कठोर परत है जो जीवाणु को निश्चित आकार प्रदान करती है और कोशिका को फटने से बचाती है।</li>
+      <li><strong>प्लाज़्मा झिल्ली (Plasma Membrane):</span> कोशिका भित्ति के भीतर स्थित अर्धपारगम्य झिल्ली, जो पदार्थों के आवागमन को नियंत्रित करती है।</li>
+      <li><span class="yellow-text">मीसोसोम (Mesosome):</span> यह प्लाज़्मा झिल्ली का भीतर की ओर मुड़ा हुआ विशेष अंतर्वलन है। चूँकि जीवाणु में माइटोकॉन्ड्रिया नहीं होता, इसलिए <strong>कोशिकीय श्वसन, DNA प्रतिकृति</strong> और कोशिका विभाजन में मीसोसोम मदद करता है।</li>
+      <li><strong>न्यूक्लियॉइड / केंद्रकाभ (Nucleoid):</span> यह झिल्ली-रहित क्षेत्र है जहाँ जीवाणु का मुख्य <strong>नग्न, द्विरज्जुकी वृत्ताकार DNA</strong> स्थित होता है (इसमें हिस्टोन प्रोटीन नहीं होते)।</li>
+      <li><span class="yellow-text">प्लाज़्मिड (Plasmid):</span> मुख्य DNA के अलावा जीवाणु में छोटे-छोटे अतिरिक्त-गुणसूत्रीय वृत्ताकार DNA छल्ले होते हैं। ये जीवाणु को <strong>प्रतिजैविक प्रतिरोध (Antibiotic resistance)</strong> देते हैं और <strong>आनुवंशिक अभियांत्रिकी (rDNA तकनीक)</strong> में सबसे अच्छे वाहक (Vector) के रूप में उपयोग होते हैं।</li>
+      <li><strong>70S राइबोसोम (Ribosomes):</span> कोशिकाद्रव्य में बिखरे ये सूक्ष्म कण <strong>प्रोटीन संश्लेषण</strong> का कार्य करते हैं।</li>
+      <li><strong>पिलाई (Pili) व कशाभिका (Flagellum):</strong> <strong>पिलाई</strong> छोटे बाल जैसे उभार हैं जो सतह से चिपकने और <strong>संयुग्मन (Conjugation)</strong> में काम आते हैं। <strong>कशाभिका</strong> (आधारीय पिंड, हुक व तंतु से बनी) जीवाणु को तैरने/गति करने में सहायता करती है।</li>
+    </ul>
+  </article>
+
+  <!-- खंड 3 -->
+  <article class="note-card">
+    <h2>3. जीवाणुओं का वर्गीकरण: आकृति व ग्राम अभिरंजन</h2>
+    <h3>(क) आकृति के आधार पर जीवाणुओं के 4 मुख्य प्रकार</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>प्रकार (हिंदी व अंग्रेज़ी नाम)</th>
+            <th>आकृति (Shape)</th>
+            <th>प्रमुख उदाहरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>गोलाकार (Coccus)</strong></td>
+            <td>गोल गेंद जैसा (अकेले या गुच्छे/शृंखला में)</td>
+            <td><em>स्टैफिलोकोकस</em>, <em>स्ट्रेप्टोकोकस</em></td>
+          </tr>
+          <tr>
+            <td><strong>छड़ाकार (Bacillus)</strong></td>
+            <td>छड़ या डंडे जैसी आकृति</td>
+            <td><em>लैक्टोबैसिलस</em>, <em>ई. कोलाई</em>, <em>बैसिलस एंथ्रेसिस</em></td>
+          </tr>
+          <tr>
+            <td><strong>सर्पिलाकार (Spirillum)</strong></td>
+            <td>सर्प या स्प्रिंग जैसी मुड़ी हुई आकृति</td>
+            <td><em>स्पाइरिलम</em>, <em>ट्रेपोनेमा पैलिडम</em></td>
+          </tr>
+          <tr>
+            <td><strong>कॉमा आकार (Vibrio)</strong></td>
+            <td>अल्पविराम (कॉमा — ,) जैसी मुड़ी आकृति</td>
+            <td><em>विब्रियो कोलेरी</em> (हैजा उत्पन्न करने वाला)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>(ख) ग्राम अभिरंजन (Gram Staining): ग्राम-धनात्मक बनाम ग्राम-ऋणात्मक</h3>
+    <p>वैज्ञानिक <strong>हैंस क्रिश्चियन ग्राम (1884)</strong> द्वारा विकसित इस तकनीक से जीवाणुओं को कोशिका भित्ति की बनावट के आधार पर दो वर्गों में बाँटा जाता है:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>ग्राम-धनात्मक (Gram-Positive)</th>
+            <th>ग्राम-ऋणात्मक (Gram-Negative)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>पेप्टिडोग्लाइकन परत</strong></td>
+            <td>अत्यधिक <strong>मोटी परत</strong></td>
+            <td><strong>पतली परत</strong></td>
+          </tr>
+          <tr>
+            <td><strong>बाहरी लिपिड झिल्ली</strong></td>
+            <td>अनुपस्थित</td>
+            <td>उपस्थित (लिपोपॉलीसैकेराइड युक्त)</td>
+          </tr>
+          <tr>
+            <td><strong>अभिरंजन के बाद अंतिम रंग</strong></td>
+            <td><span class="badge">बैंगनी / नीला (Purple/Violet)</span></td>
+            <td><span class="badge warn">गुलाबी / लाल (Pink/Red)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- खंड 4 -->
+  <article class="note-card">
+    <h2>4. पोषण व श्वसन के तरीके तथा आर्कबैक्टीरिया व यूबैक्टीरिया</h2>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>पोषण व श्वसन</h4>
+        <ul style="padding-left:18px;">
+          <li><strong>स्वपोषी (Autotrophic):</strong> प्रकाश-संश्लेषी (जैसे साइनोबैक्टीरिया) या रसायन-संश्लेषी।</li>
+          <li><strong>परपोषी (Heterotrophic):</strong> मृतजीवी (सड़े-गले पदार्थों से) या परजीवी (रोग कारक)।</li>
+          <li><strong>श्वसन:</strong> कुछ <strong>वायवीय</strong> (ऑक्सीजन सहित) और कुछ <strong>अवायवीय</strong> (ऑक्सीजन के बिना) श्वसन करते हैं।</li>
+        </ul>
+      </div>
+      <div class="compare-box">
+        <h4>आर्कबैक्टीरिया व यूबैक्टीरिया</h4>
+        <ul style="padding-left:18px;">
+          <li><strong>आर्कबैक्टीरिया (Archaebacteria):</strong> प्राचीन जीवाणु जो अत्यधिक विषम स्थानों (उबलते झरने, अत्यधिक नमक, दलदल) में रहते हैं; उदाहरण: <strong>मीथेनोजेन्स</strong> (गोबर गैस निर्माण)।</li>
+          <li><strong>यूबैक्टीरिया (Eubacteria):</strong> वास्तविक जीवाणु जिनमें कठोर पेप्टिडोग्लाइकन कोशिका भित्ति होती है।</li>
+          <li><strong>माइकोप्लाज़्मा (अपवाद):</strong> सबसे छोटी जीवित कोशिका जिसमें <strong>कोशिका भित्ति नहीं होती</strong> और यह बिना ऑक्सीजन जीवित रह सकती है।</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- खंड 5 -->
+  <article class="note-card">
+    <h2>5. प्रोकैरियोटिक (जीवाणु) बनाम यूकैरियोटिक कोशिका तुलना तालिका</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>प्रोकैरियोटिक (जीवाणु)</th>
+            <th>यूकैरियोटिक (पौधे / जंतु / कवक)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>केंद्रक झिल्ली</strong></td>
+            <td><span class="badge warn">अनुपस्थित</span> (न्यूक्लियॉइड क्षेत्र)</td>
+            <td><span class="badge">उपस्थित</span> (सुविकसित केंद्रक)</td>
+          </tr>
+          <tr>
+            <td><strong>झिल्लीबद्ध कोशिकांग</strong></td>
+            <td>अनुपस्थित (माइटोकॉन्ड्रिया, ER आदि नहीं)</td>
+            <td>उपस्थित</td>
+          </tr>
+          <tr>
+            <td><strong>राइबोसोम का प्रकार</strong></td>
+            <td>केवल <strong>70S</strong></td>
+            <td>मुख्यतः <strong>80S</strong> (अंगकों में 70S)</td>
+          </tr>
+          <tr>
+            <td><strong>DNA व हिस्टोन प्रोटीन</strong></td>
+            <td>वृत्ताकार, हिस्टोन रहित</td>
+            <td>रैखिक, हिस्टोन प्रोटीन युक्त</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- खंड 6 -->
+  <article class="note-card">
+    <h2>6. आर्थिक महत्व व प्रमुख जीवाणु जनित रोग</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>वर्ग</th>
+            <th>जीवाणु का नाम</th>
+            <th>उपयोग / उत्पन्न रोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge">लाभदायक</span></td>
+            <td><strong>लैक्टोबैसिलस (Lactobacillus)</strong></td>
+            <td>दूध को दही में बदलने के लिए (लैक्टिक अम्ल निर्माण)</td>
+          </tr>
+          <tr>
+            <td><span class="badge">लाभदायक</span></td>
+            <td><strong>राइजोबियम (Rhizobium)</strong></td>
+            <td>दलहनी फसलों की जड़ों में वायुमंडलीय <strong>नाइट्रोजन स्थिरीकरण</strong></td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">रोग कारक</span></td>
+            <td><strong>माइकोबैक्टीरियम ट्यूबरकुलोसिस</strong></td>
+            <td>क्षय रोग / टीबी (TB) — मुख्यतः फेफड़े प्रभावित</td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">रोग कारक</span></td>
+            <td><strong>विब्रियो कोलेरी (Vibrio cholerae)</strong></td>
+            <td>हैजा (Cholera) — दूषित जल व भोजन से</td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">रोग कारक</span></td>
+            <td><strong>क्लॉस्ट्रिडियम टिटैनी</strong></td>
+            <td>टिटनेस / धनुस्तंभ (Tetanus) — तंत्रिका तंत्र प्रभावित</td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">रोग कारक</span></td>
+            <td><strong>साल्मोनेला टाइफी</strong></td>
+            <td>टाइफाइड / मियादी बुखार (Typhoid) — आँत प्रभावित</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- खंड 7 -->
+  <article class="note-card">
+    <h2>7. परीक्षा में फँसाने वाले बिंदु (SSC CGL Exam Traps)</h2>
+    <div class="trap-box">
+      <strong>ध्यान रखने योग्य उच्च-स्तरीय बिंदु:</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>कोशिका भित्ति:</strong> जीवाणुओं की कोशिका भित्ति सेलुलोज़ की नहीं, बल्कि <strong>पेप्टिडोग्लाइकन (म्यूरिन)</strong> की बनी होती है।</li>
+        <li><strong>मीसोसोम:</strong> यह माइटोकॉन्ड्रिया का कार्यात्मक विकल्प माना जाता है (श्वसन व DNA प्रतिकृति में सहायक)।</li>
+        <li><strong>70S राइबोसोम:</strong> जीवाणुओं में केवल <strong>70S प्रकार</strong> का राइबोसोम पाया जाता है।</li>
+        <li><strong>प्लाज़्मिड:</strong> मुख्य गुणसूत्र के बाहर पाया जाने वाला वृत्ताकार DNA, जो <strong>प्रतिजैविक प्रतिरोध</strong> व rDNA क्लोनिंग में काम आता है।</li>
+        <li><strong>माइकोप्लाज़्मा (Mycoplasma):</strong> यह सबसे छोटी जीवित कोशिका है और इसमें <strong>कोशिका भित्ति बिल्कुल नहीं होती</strong>।</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- खंड 8 -->
+  <article class="note-card">
+    <h2>8. इंटरैक्टिव आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h2>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. जीवाणुओं की सर्वप्रथम खोज किसने और किस वर्ष की थी?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: एंटोनी वॉन ल्यूवेनहॉक (1676)</strong> ने। बाद में <strong>एहरेनबर्ग</strong> ने इन्हें 'बैक्टीरिया' नाम दिया।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. जीवाणुओं की कोशिका भित्ति किस पदार्थ की बनी होती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: पेप्टिडोग्लाइकन / म्यूरिन (Peptidoglycan / Murein)</strong> की।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. जीवाणु में श्वसन और DNA प्रतिकृति के लिए प्लाज़्मा झिल्ली का अंतर्वलन क्या कहलाता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: मीसोसोम (Mesosome)।</strong> यह यूकैरियोट्स के माइटोकॉन्ड्रिया के समान श्वसन में भूमिका निभाता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. हैजा उत्पन्न करने वाला 'विब्रियो कोलेरी' आकृति के आधार पर किस प्रकार का जीवाणु है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: कॉमा आकार (Vibrio)</strong> जीवाणु।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. ग्राम अभिरंजन के बाद ग्राम-धनात्मक और ग्राम-ऋणात्मक जीवाणु क्रमशः किस रंग के दिखाई देते हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: ग्राम-धनात्मक</strong> जीवाणु <strong>बैंगनी/नीले</strong> और <strong>ग्राम-ऋणात्मक</strong> जीवाणु <strong>गुलाबी/लाल</strong> रंग के दिखाई देते हैं।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>6. किस प्रोकैरियोटिक जीव में कोशिका भित्ति पूरी तरह अनुपस्थित होती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: माइकोप्लाज़्मा (Mycoplasma)।</strong> यह सबसे छोटी जीवित कोशिका भी मानी जाती है।
+        </div>
+      </div>
+    </div>
+  </article>
+
 </section>
 
 <script>
-const PART_DETAILS = {
-       cellwall: { title: "जीवाणु कोशिका भित्ति", sub: "पेप्टिडोग्लाइकन संरचना", desc: "कोशिका को आकार व संरक्षण देती है।" },
-       nucleoid: { title: "न्यूक्लियॉइड", sub: "केंद्रक झिल्ली रहित DNA क्षेत्र", desc: "प्रोकैरियोट्स में सुस्पष्ट केंद्रक झिल्ली नहीं होती।" },
-       plasmid: { title: "प्लाज़्मिड", sub: "अतिरिक्त वृत्ताकार DNA", desc: "आनुवंशिक अभियांत्रिकी में वाहक के रूप में उपयोगी।" },
-       ribosome: { title: "70S राइबोसोम", sub: "प्रोटीन निर्माण", desc: "प्रोकैरियोटिक कोशिकाओं में 70S राइबोसोम पाया जाता है।" },
-       flagellum: { title: "कशाभिका", sub: "गति अंगक", desc: "जीवाणु को चलने में सहायता देती है।" }
-     };
-const svg = document.getElementById('main-svg');
-const infoTitle = document.getElementById('info-title');
-const infoSub = document.getElementById('info-sub');
-const infoDesc = document.getElementById('info-desc');
+  const PART_DETAILS = {
+    capsule: {
+      title: "कैप्सूल / श्लेष्मा परत (Capsule / Slime Layer)",
+      sub: "सबसे बाहरी सुरक्षात्मक जिलेटिन जैसी परत",
+      desc: "यह कोशिका भित्ति के बाहर मौजूद चिपचिपी परत है जो जीवाणु को सूखने से बचाती है और पोषी के प्रतिरक्षा तंत्र (WBC) द्वारा नष्ट होने से सुरक्षा प्रदान करती है।"
+    },
+    cellwall: {
+      title: "कोशिका भित्ति (Cell Wall)",
+      sub: "पेप्टिडोग्लाइकन / म्यूरिन से बनी कठोर परत",
+      desc: "यह जीवाणु को निश्चित आकार देती है और परासरणी दाब के कारण कोशिका को फटने से बचाती है। ग्राम-धनात्मक जीवाणुओं में यह परत मोटी होती है।"
+    },
+    membrane: {
+      title: "प्लाज़्मा झिल्ली (Plasma Membrane)",
+      sub: "कोशिका भित्ति के भीतर स्थित अर्धपारगम्य झिल्ली",
+      desc: "यह लिपिड व प्रोटीन की बनी अर्धपारगम्य झिल्ली है जो कोशिका के भीतर और बाहर पदार्थों के आवागमन को नियंत्रित करती है।"
+    },
+    mesosome: {
+      title: "मीसोसोम (Mesosome)",
+      sub: "प्लाज़्मा झिल्ली का भीतरी अंतर्वलन",
+      desc: "माइटोकॉन्ड्रिया के अभाव में मीसोसोम जीवाणु में कोशिकीय श्वसन, DNA प्रतिकृति और कोशिका भित्ति निर्माण में प्रमुख भूमिका निभाता है।"
+    },
+    nucleoid: {
+      title: "न्यूक्लियॉइड / केंद्रकाभ (Nucleoid)",
+      sub: "केंद्रक झिल्ली रहित नग्न वृत्ताकार DNA क्षेत्र",
+      desc: "जीवाणु में सुविकसित केंद्रक नहीं होता। इसका मुख्य द्विरज्जुकी वृत्ताकार DNA (हिस्टोन रहित) सीधे कोशिकाद्रव्य के इस क्षेत्र में स्थित रहता है।"
+    },
+    plasmid: {
+      title: "प्लाज़्मिड (Plasmid)",
+      sub: "अतिरिक्त-गुणसूत्रीय छोटा वृत्ताकार DNA छल्ला",
+      desc: "यह जीवाणु को प्रतिजैविक प्रतिरोध (Antibiotic resistance) जैसे विशेष गुण देता है और पुनर्योगज डीएनए (rDNA) तकनीक में सबसे प्रमुख वाहक (Vector) है।"
+    },
+    ribosomes: {
+      title: "70S राइबोसोम (70S Ribosomes)",
+      sub: "प्रोटीन संश्लेषण के सूक्ष्म केंद्र",
+      desc: "जीवाणु कोशिकाद्रव्य में बिखरे हुए ये 70S प्रकार के राइबोसोम mRNA से प्रोटीन संश्लेषण का कार्य करते हैं।"
+    },
+    inclusion: {
+      title: "संचित कणिकाएँ / समावेशन पिंड (Inclusion Bodies)",
+      sub: "ग्लाइकोजन व फॉस्फेट भंडारण कणिकाएँ",
+      desc: "जीवाणु अपने अतिरिक्त भोजन और पोषक तत्वों (जैसे ग्लाइकोजन, फॉस्फेट कणिकाएँ) को झिल्ली-रहित समावेशन पिंडों के रूप में संचित रखते हैं।"
+    },
+    pili: {
+      title: "पिलाई / फिम्ब्री (Pili / Fimbriae)",
+      sub: "सतह पर छोटे बाल जैसे उभार",
+      desc: "ये जीवाणु को किसी सतह या पोषी ऊतक से चिपकने में मदद करते हैं और कुछ पिलाई (सेक्स पिलाई) संयुग्मन द्वारा DNA आदान-प्रदान में काम आते हैं।"
+    },
+    flagellum: {
+      title: "कशाभिका (Flagellum)",
+      sub: "आधारीय पिंड, हुक व लंबे तंतु से बनी गति संरचना",
+      desc: "यह चाबुक जैसी लंबी संरचना जीवाणु को तरल माध्यम में गति करने (तैरने) की क्षमता प्रदान करती है।"
+    }
+  };
 
-function showDefaultInfo() {
-  svg.classList.remove('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
-  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
-  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
-}
+  const svg = document.getElementById("bacteria-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
 
-function focusPart(partId) {
-  const item = PART_DETAILS[partId];
-  if (!item) return;
-  svg.classList.add('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  infoTitle.textContent = item.title;
-  infoSub.textContent = item.sub;
-  infoDesc.textContent = item.desc;
-}
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप कैप्सूल, कोशिका भित्ति, प्लाज़्मा झिल्ली, मीसोसोम, न्यूक्लियॉइड, प्लाज़्मिड, 70S राइबोसोम, संचित कणिकाएँ, पिलाई या कशाभिका पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।";
+  }
 
-document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    focusPart(el.dataset.part);
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
   });
-});
 
-document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
-svg.addEventListener('click', showDefaultInfo);
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
 
-const toggleBtn = document.getElementById('toggle-labels');
-const labelsLayer = document.getElementById('labels-layer');
-let labelsOn = true;
-toggleBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
-  toggleBtn.classList.toggle('active', labelsOn);
-});
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".qa-item").classList.toggle("open");
+    });
+  });
 </script>
 </body>
 </html>
+```
