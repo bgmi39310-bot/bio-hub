@@ -1,21 +1,26 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>हरितलवक (Chloroplast) (Chloroplast) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
+<title>हरितलवक (Chloroplast) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 14px 48px;
+    padding: 16px 14px 56px;
+    line-height: 1.65;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
     max-width: 1160px;
@@ -23,101 +28,363 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 20px; color: #4ade80; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 {
+    font-size: clamp(19px, 3vw, 24px);
+    color: #4ade80;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .btn.active { background: #15803d; border-color: #4ade80; color: #fff; }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #16a34a;
+    border-color: #4ade80;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
+  }
+
+  /* आरेख कार्ड */
   .diagram-card {
     width: 100%;
     max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     overflow-x: auto;
   }
-  svg {
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#chloro-svg {
     width: 100%;
     height: auto;
-    min-width: 840px;
+    min-width: 860px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
+    user-select: none;
   }
-  .organelle, .label-group {
+
+  /* SVG इंटरैक्शन व टच-टू-फ़ोकस हाइलाइट */
+  .chl-part, .label-group {
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
-  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-en { font-size: 11px; font-weight: 600; fill: #15803d; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
-  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
-
-  svg.has-selection .organelle { opacity: 0.18; }
-  svg.has-selection .label-group { opacity: 0.3; }
-  .organelle.highlighted {
-    opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #15803d);
+  .label-group text {
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
   }
-  .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
-  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-hi { fill: #ea580c; }
-  .label-group.highlighted .label-en { fill: #c2410c; }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #15803d;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
 
+  svg.has-selection .chl-part {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.25;
+  }
+  .chl-part.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 6px #22c55e);
+  }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
+
+  /* एकल सूचना पैनल */
   .info-panel {
     width: 100%;
     max-width: 1160px;
-    margin-top: 12px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
-    border-left: 5px solid #4ade80;
-    border-radius: 12px;
-    padding: 14px 18px;
+    border-left: 5px solid #22c55e;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
   }
-  .info-panel h2 { font-size: 16.5px; color: #4ade80; margin-bottom: 4px; }
-  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
+  .info-panel.is-active {
+    border-left-color: #facc15;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #4ade80;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
 
-  .notes-section {
+  /* विस्तृत हिंदी कक्षा नोट्स */
+  .notes-container {
     width: 100%;
     max-width: 1160px;
-    margin-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .note-card {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 16px;
     padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
-  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
-  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
-  .notes-section li { margin-bottom: 7px; }
-  .trap-box {
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #4ade80;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #facc15;
     margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .green-text { color: #4ade80; font-weight: 700; }
+  .yellow-text { color: #facc15; font-weight: 700; }
+  .red-text { color: #f87171; font-weight: 700; }
+
+  /* तालिका */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #15803d;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th { font-weight: 800; white-space: nowrap; }
+  tbody tr:hover { background: #14532d; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(74, 222, 128, 0.16);
+    color: #4ade80;
+  }
+  .badge.warn {
+    background: rgba(250, 204, 21, 0.18);
+    color: #facc15;
+  }
+
+  /* आँकड़ों की ग्रिड */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .stat-box {
     background: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #f87171;
-    border-radius: 10px;
-    padding: 12px 15px;
-    font-size: 13.5px;
+    border-top: 3px solid #22c55e;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .stat-box .stat-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: #4ade80;
+    margin-bottom: 4px;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
+  .trap-box {
+    margin-top: 10px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong { color: #f87171; }
+
+  /* आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover { background: #14532d; }
+  .qa-icon {
+    color: #4ade80;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 10px 16px 14px;
+    font-size: 14px;
     color: #cbd5e1;
-    line-height: 1.65;
+    border-top: 1px dashed #334155;
+  }
+  .qa-item.open .qa-answer { display: block; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
   }
 </style>
 </head>
@@ -125,8 +392,8 @@
 
 <header>
   <div>
-    <h1>हरितलवक (Chloroplast) (Chloroplast)</h1>
-    <p>बाहरी व भीतरी झिल्ली, स्ट्रोमा, ग्रेना, थायलाकॉइड व स्ट्रोमा लैमेली — किसी भी भाग पर छूकर देखें</p>
+    <h1>हरितलवक (Chloroplast) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</h1>
+    <p>किसी भी भाग पर छूकर देखें — केवल उसी चयनित हिस्से की विस्तृत जानकारी नीचे खुलेगी</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -135,88 +402,590 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    <g class="organelle" data-part="outer-env"><rect x="295" y="180" width="550" height="300" rx="150" fill="#bbf7d0" stroke="#15803d" stroke-width="5"/></g>
-     <g class="organelle" data-part="inner-env"><rect x="309" y="194" width="522" height="272" rx="136" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/></g>
-     <g class="organelle" data-part="stroma"><rect x="322" y="207" width="496" height="246" rx="123" fill="#f0fdf4"/></g>
-     <g class="organelle" data-part="thylakoid" fill="#22c55e" stroke="#14532d" stroke-width="1.8"><ellipse cx="445" cy="275" rx="44" ry="10"/><ellipse cx="445" cy="291" rx="44" ry="10"/><ellipse cx="445" cy="307" rx="44" ry="10"/><ellipse cx="445" cy="323" rx="44" ry="10"/><ellipse cx="570" cy="285" rx="44" ry="10"/><ellipse cx="570" cy="301" rx="44" ry="10"/><ellipse cx="570" cy="317" rx="44" ry="10"/></g>
-     <g class="organelle" data-part="lamellae"><line x1="489" y1="291" x2="526" y2="301" stroke="#15803d" stroke-width="5"/></g>
-     <g class="organelle" data-part="grana"><rect x="395" y="262" width="100" height="74" rx="10" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4"/></g>
-     <g id="labels-layer">
-       <g class="label-group" data-part="outer-env"><polyline class="leader-line" points="325,220 215,155 185,155"/><circle class="leader-dot" cx="325" cy="220" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">बाहरी झिल्ली</text><text x="177" y="166" text-anchor="end" class="label-en">Outer Membrane</text></g>
-       <g class="label-group" data-part="grana"><polyline class="leader-line" points="400,295 215,295 185,295"/><circle class="leader-dot" cx="400" cy="295" r="3.5"/><text x="177" y="291" text-anchor="end" class="label-hi">ग्रेनम (प्रकाश अभिक्रिया)</text><text x="177" y="306" text-anchor="end" class="label-en">Granum</text></g>
-       <g class="label-group" data-part="thylakoid"><polyline class="leader-line" points="445,323 215,435 185,435"/><circle class="leader-dot" cx="445" cy="323" r="3.5"/><text x="177" y="431" text-anchor="end" class="label-hi">थायलाकॉइड डिस्क</text><text x="177" y="446" text-anchor="end" class="label-en">Thylakoid</text></g>
-       <g class="label-group" data-part="stroma"><polyline class="leader-line" points="735,280 895,215 925,215"/><circle class="leader-dot" cx="735" cy="280" r="3.5"/><text x="933" y="211" text-anchor="start" class="label-hi">स्ट्रोमा (केल्विन चक्र)</text><text x="933" y="226" text-anchor="start" class="label-en">Stroma</text></g>
-       <g class="label-group" data-part="lamellae"><polyline class="leader-line" points="510,296 895,380 925,380"/><circle class="leader-dot" cx="510" cy="296" r="3.5"/><text x="933" y="376" text-anchor="start" class="label-hi">स्ट्रोमा लैमेली</text><text x="933" y="391" text-anchor="start" class="label-en">Stroma Lamellae</text></g>
-     </g>
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#14532d;"></span> बाहरी व भीतरी झिल्ली</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#bbf7d0; border:1px solid #16a34a;"></span> स्ट्रोमा</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span> ग्रेना व थायलाकॉइड</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#15803d;"></span> स्ट्रोमा लैमेली</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#9333ea;"></span> वृत्ताकार cpDNA</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1e293b;"></span> 70S राइबोसोम</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#fde047; border:1px solid #ca8a04;"></span> स्टार्च व लिपिड</span>
+  </div>
+
+  <!-- हरितलवक का विस्तृत 2D SVG अनुदैर्ध्य काट आरेख -->
+  <svg id="chloro-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="outerChloroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4ade80"/>
+        <stop offset="50%" stop-color="#16a34a"/>
+        <stop offset="100%" stop-color="#14532d"/>
+      </linearGradient>
+      <linearGradient id="imsChloroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#dcfce7"/>
+        <stop offset="100%" stop-color="#bbf7d0"/>
+      </linearGradient>
+      <radialGradient id="stromaGrad" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#f0fdf4"/>
+        <stop offset="65%" stop-color="#dcfce7"/>
+        <stop offset="100%" stop-color="#86efac"/>
+      </radialGradient>
+      <linearGradient id="thylGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#15803d"/>
+      </linearGradient>
+    </defs>
+
+    <!-- हल्का शीर्षक -->
+    <text x="570" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      हरितलवक (क्लोरोप्लास्ट) का अनुदैर्ध्य काट-दृश्य (Longitudinal Cut-away of Chloroplast)
+    </text>
+
+    <!-- 1. बाहरी झिल्ली (Outer Membrane) -->
+    <g class="chl-part" data-part="outer">
+      <ellipse cx="570" cy="346" rx="346" ry="192" fill="url(#outerChloroGrad)" stroke="#14532d" stroke-width="6"/>
+    </g>
+
+    <!-- 2. अंतराझिल्ली अवकाश (Intermembrane Space) -->
+    <g class="chl-part" data-part="ims">
+      <ellipse cx="570" cy="346" rx="328" ry="174" fill="url(#imsChloroGrad)" stroke="#16a34a" stroke-width="2"/>
+    </g>
+
+    <!-- 3. भीतरी झिल्ली (Inner Membrane) -->
+    <g class="chl-part" data-part="inner">
+      <ellipse cx="570" cy="346" rx="314" ry="160" fill="url(#stromaGrad)" stroke="#15803d" stroke-width="5"/>
+    </g>
+
+    <!-- 4. स्ट्रोमा (Stroma — भीतरी तरल आधार) -->
+    <g class="chl-part" data-part="stroma">
+      <ellipse cx="570" cy="346" rx="308" ry="154" fill="url(#stromaGrad)"/>
+      <g fill="#22c55e" opacity="0.28">
+        <circle cx="330" cy="276" r="4"/><circle cx="420" cy="228" r="3.5"/><circle cx="520" cy="222" r="4"/>
+        <circle cx="655" cy="228" r="3.5"/><circle cx="780" cy="272" r="4"/><circle cx="805" cy="398" r="3.5"/>
+        <circle cx="662" cy="468" r="4"/><circle cx="496" cy="472" r="3.5"/><circle cx="362" cy="422" r="4"/>
+      </g>
+    </g>
+
+    <!-- 5. स्ट्रोमा लैमेली / फ्रेट (Stroma Lamellae — ग्रेना को जोड़ने वाली नलिकाएँ) -->
+    <g class="chl-part" data-part="lamellae" fill="#16a34a" stroke="#14532d" stroke-width="1.8">
+      <rect x="404" y="318" width="98" height="14" rx="5"/>
+      <rect x="404" y="376" width="114" height="13" rx="5" transform="rotate(-12 404 376)"/>
+      <rect x="562" y="294" width="110" height="14" rx="5" transform="rotate(8 562 294)"/>
+      <rect x="562" y="366" width="106" height="14" rx="5"/>
+      <rect x="706" y="324" width="66" height="13" rx="5" transform="rotate(-8 706 324)"/>
+    </g>
+
+    <!-- 6. ग्रेनम / ग्रेना (Granum — थायलाकॉइड के ढेर) -->
+    <g class="chl-part" data-part="grana">
+      <!-- बायाँ ग्रेनम (6 सिक्के) -->
+      <g transform="translate(362,368)">
+        <ellipse cx="0" cy="44" rx="46" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="30" rx="46" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="16" rx="46" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="2" rx="46" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-12" rx="46" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-26" rx="46" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      </g>
+      <!-- मध्य मुख्य ग्रेनम (8 सिक्के) -->
+      <g transform="translate(534,344)">
+        <ellipse cx="0" cy="58" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="43" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="28" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="13" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-2" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-17" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-32" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-47" rx="48" ry="13" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      </g>
+      <!-- दायाँ ग्रेनम (5 सिक्के) -->
+      <g transform="translate(698,354)">
+        <ellipse cx="0" cy="36" rx="44" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="22" rx="44" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="8" rx="44" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-6" rx="44" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+        <ellipse cx="0" cy="-20" rx="44" ry="12" fill="url(#thylGrad)" stroke="#14532d" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- 7. एकल थायलाकॉइड (Thylakoid — स्पष्ट रूप से चयन योग्य डिस्क) -->
+    <g class="chl-part" data-part="thylakoid">
+      <ellipse cx="534" cy="282" rx="48" ry="13" fill="#4ade80" stroke="#14532d" stroke-width="2.6"/>
+      <ellipse cx="534" cy="282" rx="34" ry="6" fill="#bbf7d0" opacity="0.6" pointer-events="none"/>
+      <ellipse cx="792" cy="322" rx="32" ry="10" fill="#4ade80" stroke="#14532d" stroke-width="2.4"/>
+    </g>
+
+    <!-- 8. वृत्ताकार DNA (cpDNA) -->
+    <g class="chl-part" data-part="cpdna">
+      <g transform="translate(448,256)">
+        <circle cx="0" cy="0" r="21" fill="none" stroke="#7e22ce" stroke-width="3.8"/>
+        <circle cx="0" cy="0" r="14" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-dasharray="5 3"/>
+      </g>
+      <g transform="translate(650,434)">
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#7e22ce" stroke-width="3.4"/>
+        <circle cx="0" cy="0" r="12" fill="none" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 3"/>
+      </g>
+    </g>
+
+    <!-- 9. 70S राइबोसोम (स्ट्रोमा में बिखरे छोटे गहरे कण) -->
+    <g class="chl-part" data-part="ribosomes" fill="#1e293b">
+      <circle cx="312" cy="306" r="4.2"/><circle cx="344" cy="288" r="4.2"/><circle cx="412" cy="282" r="4.2"/>
+      <circle cx="476" cy="434" r="4.2"/><circle cx="516" cy="448" r="4.2"/><circle cx="586" cy="436" r="4.2"/>
+      <circle cx="628" cy="248" r="4.2"/><circle cx="678" cy="274" r="4.2"/><circle cx="754" cy="282" r="4.2"/>
+      <circle cx="776" cy="382" r="4.2"/><circle cx="732" cy="422" r="4.2"/><circle cx="430" cy="428" r="4.2"/>
+    </g>
+
+    <!-- 10. स्टार्च कण व लिपिड बूँदें (Starch Granules & Plastoglobuli) -->
+    <g class="chl-part" data-part="starch">
+      <!-- बड़े सफेद/क्रीम स्टार्च कण -->
+      <ellipse cx="628" cy="278" rx="22" ry="13" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+      <ellipse cx="458" cy="446" rx="24" ry="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+      <!-- छोटी पीली लिपिड बूँदें (Plastoglobuli) -->
+      <circle cx="672" cy="252" r="8" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+      <circle cx="748" cy="402" r="9" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+      <circle cx="310" cy="382" r="7.5" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+    </g>
+
+    <!-- संकेतक रेखाएँ व द्विभाषी हिंदी/अंग्रेज़ी लेबल -->
+    <g id="labels-layer">
+      <!-- बाईं ओर के लेबल -->
+      <g class="label-group" data-part="outer">
+        <polyline class="leader-line" points="354,198 228,118 190,118"/>
+        <circle class="leader-dot" cx="354" cy="198" r="3.5"/>
+        <text x="182" y="114" text-anchor="end" class="label-hi">बाहरी झिल्ली</text>
+        <text x="182" y="129" text-anchor="end" class="label-en">Outer Membrane</text>
+      </g>
+
+      <g class="label-group" data-part="ims">
+        <polyline class="leader-line" points="318,228 228,194 190,194"/>
+        <circle class="leader-dot" cx="318" cy="228" r="3.5"/>
+        <text x="182" y="190" text-anchor="end" class="label-hi">अंतराझिल्ली अवकाश</text>
+        <text x="182" y="205" text-anchor="end" class="label-en">Intermembrane Space</text>
+      </g>
+
+      <g class="label-group" data-part="inner">
+        <polyline class="leader-line" points="298,274 228,268 190,268"/>
+        <circle class="leader-dot" cx="298" cy="274" r="3.5"/>
+        <text x="182" y="264" text-anchor="end" class="label-hi">भीतरी झिल्ली</text>
+        <text x="182" y="279" text-anchor="end" class="label-en">Inner Membrane</text>
+      </g>
+
+      <g class="label-group" data-part="cpdna">
+        <polyline class="leader-line" points="427,256 228,342 190,342"/>
+        <circle class="leader-dot" cx="427" cy="256" r="3.5"/>
+        <text x="182" y="338" text-anchor="end" class="label-hi">वृत्ताकार DNA (cpDNA)</text>
+        <text x="182" y="353" text-anchor="end" class="label-en">Chloroplast DNA</text>
+      </g>
+
+      <g class="label-group" data-part="grana">
+        <polyline class="leader-line" points="316,382 228,422 190,422"/>
+        <circle class="leader-dot" cx="316" cy="382" r="3.5"/>
+        <text x="182" y="418" text-anchor="end" class="label-hi">ग्रेनम / ग्रेना</text>
+        <text x="182" y="433" text-anchor="end" class="label-en">Granum (थायलाकॉइड ढेर)</text>
+      </g>
+
+      <g class="label-group" data-part="starch">
+        <polyline class="leader-line" points="434,448 228,512 190,512"/>
+        <circle class="leader-dot" cx="434" cy="448" r="3.5"/>
+        <text x="182" y="508" text-anchor="end" class="label-hi">स्टार्च कण व लिपिड बूँदें</text>
+        <text x="182" y="523" text-anchor="end" class="label-en">Starch &amp; Plastoglobuli</text>
+      </g>
+
+      <!-- दाईं ओर के लेबल -->
+      <g class="label-group" data-part="thylakoid">
+        <polyline class="leader-line" points="582,282 908,136 942,136"/>
+        <circle class="leader-dot" cx="582" cy="282" r="3.5"/>
+        <text x="950" y="132" text-anchor="start" class="label-hi">थायलाकॉइड</text>
+        <text x="950" y="147" text-anchor="start" class="label-en">Thylakoid (प्रकाश अभिक्रिया)</text>
+      </g>
+
+      <g class="label-group" data-part="lamellae">
+        <polyline class="leader-line" points="668,308 908,242 942,242"/>
+        <circle class="leader-dot" cx="668" cy="308" r="3.5"/>
+        <text x="950" y="238" text-anchor="start" class="label-hi">स्ट्रोमा लैमेली / फ्रेट</text>
+        <text x="950" y="253" text-anchor="start" class="label-en">Stroma Lamellae</text>
+      </g>
+
+      <g class="label-group" data-part="stroma">
+        <polyline class="leader-line" points="802,356 908,348 942,348"/>
+        <circle class="leader-dot" cx="802" cy="356" r="3.5"/>
+        <text x="950" y="344" text-anchor="start" class="label-hi">स्ट्रोमा (मैट्रिक्स)</text>
+        <text x="950" y="359" text-anchor="start" class="label-en">Stroma (केल्विन चक्र)</text>
+      </g>
+
+      <g class="label-group" data-part="ribosomes">
+        <polyline class="leader-line" points="776,382 908,448 942,448"/>
+        <circle class="leader-dot" cx="776" cy="382" r="3.5"/>
+        <text x="950" y="444" text-anchor="start" class="label-hi">70S राइबोसोम</text>
+        <text x="950" y="459" text-anchor="start" class="label-en">70S Ribosomes</text>
+      </g>
+    </g>
   </svg>
 </div>
 
+<!-- एकल सूचना पैनल -->
 <div class="info-panel" id="info-panel">
-  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
-  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
-  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप बाहरी/भीतरी झिल्ली, अंतराझिल्ली अवकाश, स्ट्रोमा, ग्रेना, थायलाकॉइड, स्ट्रोमा लैमेली, वृत्ताकार cpDNA, 70S राइबोसोम या स्टार्च कण पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।</p>
 </div>
 
-<section class="notes-section">
-  <h2>हरितलवक — गहरे कक्षा नोट्स</h2>
-     <h3>1. अवधारणा: प्रकाश ऊर्जा से रासायनिक ऊर्जा</h3>
-     <p>हरे पौधों के हरितलवक में क्लोरोफिल होता है, जो सूर्य के प्रकाश को अवशोषित कर जल और CO₂ से कार्बोहाइड्रेट बनाता है। प्रकाश अभिक्रिया ग्रेना में और कार्बन स्थिरीकरण स्ट्रोमा में होता है।</p>
-     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> प्रकाश अभिक्रिया ग्रेनम में और केल्विन चक्र स्ट्रोमा में चलता है; हरितलवक में भी 70S राइबोसोम होता है।</div>
-</section>
+<!-- गहरे शुद्ध हिंदी कक्षा नोट्स (360° Revision) -->
+<main class="notes-container">
+
+  <!-- खंड 1 -->
+  <section class="note-card">
+    <h2>1. हरितलवक की ज़रूरत क्यों है? ('पौधों की रसोई' का वास्तविक अर्थ)</h2>
+    <p>मनुष्य और अन्य जीव भोजन के लिए दूसरों पर निर्भर रहते हैं, लेकिन हरे पौधे <span class="green-text">सूर्य के प्रकाश, जल (H₂O) और कार्बन डाइऑक्साइड (CO₂)</span> की मदद से अपना भोजन (ग्लूकोज़) स्वयं बना लेते हैं। यह जादुई रासायनिक क्रिया पादप कोशिकाओं के अंदर एक विशेष हरे कोशिकांग में संपन्न होती है—जिसे <strong>हरितलवक (Chloroplast)</strong> या <strong>'कोशिका का रसोईघर' (Kitchen of the Cell)</strong> कहते हैं।</p>
+    <ul>
+      <li><strong>अंतःसहजीवी उत्पत्ति (Endosymbiotic Origin Concept):</strong> वैज्ञानिकों के अनुसार लाखों वर्ष पहले स्वतंत्र रूप से रहने वाले प्रकाश-संश्लेषी जीवाणु (जैसे <em>साइनोबैक्टीरिया / नील-हरित शैवाल</em>) को किसी प्रारंभिक यूकैरियोटिक कोशिका ने निगल लिया। पचने के बजाय वे दोनों आपसी सहयोग में रहने लगे—इसीलिए आज भी हरितलवक में जीवाणुओं की तरह <strong>दोहरी झिल्ली</strong>, अपना <strong>वृत्ताकार DNA (cpDNA)</strong> और <strong>70S राइबोसोम</strong> पाया जाता है।</li>
+    </ul>
+  </section>
+
+  <!-- खंड 2 -->
+  <section class="note-card">
+    <h2>2. लवक (Plastids) के प्रकार की तुलना तालिका</h2>
+    <p>पौधों और शैवाल में पाए जाने वाले दोहरी झिल्ली युक्त कोशिकांगों को <strong>लवक (Plastids)</strong> कहते हैं। रंग और कार्य के आधार पर ये तीन प्रकार के होते हैं:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>लवक का प्रकार</th>
+            <th>रंग / वर्णक (Pigment)</th>
+            <th>मुख्य कार्य</th>
+            <th>उदाहरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. हरितलवक (Chloroplast)</strong></td>
+            <td>हरा — <span class="badge">क्लोरोफिल</span> व कैरोटिनॉयड्स</td>
+            <td>प्रकाश संश्लेषण द्वारा भोजन (ग्लूकोज़) निर्माण</td>
+            <td>हरी पत्तियाँ, हरा तना</td>
+          </tr>
+          <tr>
+            <td><strong>2. वर्णलवक (Chromoplast)</strong></td>
+            <td>रंगीन (लाल, नारंगी, पीला) — <span class="badge warn">कैरोटीन, लाइकोपीन, ज़ैंथोफिल</span></td>
+            <td>परागण व बीज प्रकीर्णन के लिए कीटों/पक्षियों को आकर्षित करना</td>
+            <td>फूल की पंखुड़ियाँ, पका टमाटर (लाइकोपीन), गाजर (कैरोटीन)</td>
+          </tr>
+          <tr>
+            <td><strong>3. अवर्णीलवक (Leucoplast)</strong></td>
+            <td>रंगहीन (कोई वर्णक नहीं)</td>
+            <td>भोज्य पदार्थों का संग्रहण (Storage)</td>
+            <td>
+              <strong>• एमाइलोप्लास्ट:</strong> स्टार्च संग्रहण (आलू, चावल)<br/>
+              <strong>• एलाइओप्लास्ट:</strong> तेल/वसा संग्रहण (सरसों, नारियल)<br/>
+              <strong>• एल्यूरोप्लास्ट:</strong> प्रोटीन संग्रहण (दालें, मक्का)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- खंड 3 -->
+  <section class="note-card">
+    <h2>3. वैज्ञानिक इतिहास व मुख्य आँकड़े</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val">अर्नस्ट हेकेल (1866)</div>
+        <div><strong>'प्लास्टिड' (Plastid)</strong> शब्द दिया।</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">ए. एफ. डब्ल्यू. शिम्पर (1883)</div>
+        <div><strong>'क्लोरोप्लास्ट' (Chloroplast)</strong> नाम दिया।</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">5–10 µm × 2–4 µm</div>
+        <div>सामान्य आकार: लंबाई 5–10 माइक्रोमीटर व चौड़ाई 2–4 माइक्रोमीटर।</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">1 बनाम 20–40 प्रति कोशिका</div>
+        <div><em>क्लैमाइडोमोनस</em> (शैवाल) में केवल <strong>1</strong>; पत्ती की <strong>मीज़ोफिल कोशिका</strong> में <strong>20–40</strong>।</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">क्लोरोफिल-a (Chlorophyll-a)</div>
+        <div>प्रकाश संश्लेषण का <strong>मुख्य / सार्वभौमिक वर्णक</strong> केंद्र।</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">मैग्नीशियम (Mg²⁺)</div>
+        <div>क्लोरोफिल अणु के पोरफाइरिन वलय के केंद्र में स्थित मुख्य धातु परमाणु।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- खंड 4 -->
+  <section class="note-card">
+    <h2>4. हरितलवक के दो मुख्य कार्य: प्रकाश अभिक्रिया बनाम अंधकार अभिक्रिया</h2>
+    <p>प्रकाश संश्लेषण दो अलग-अलग स्थानों पर पूर्ण होने वाली क्रियाओं का मेल है:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>प्रकाश अभिक्रिया (Light Reaction)</th>
+            <th>अंधकार अभिक्रिया / केल्विन चक्र (Dark Reaction)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>संपन्न होने का स्थान</strong></td>
+            <td><span class="badge">ग्रेना / थायलाकॉइड झिल्ली</span></td>
+            <td><span class="badge warn">स्ट्रोमा (Stroma)</span></td>
+          </tr>
+          <tr>
+            <td><strong>प्रकाश की आवश्यकता</strong></td>
+            <td>प्रत्यक्ष रूप से सूर्य का प्रकाश आवश्यक है</td>
+            <td>प्रकाश की प्रत्यक्ष ज़रूरत नहीं, पर प्रकाश अभिक्रिया के उत्पाद (ATP/NADPH) चाहिए</td>
+          </tr>
+          <tr>
+            <td><strong>मुख्य क्रिया</strong></td>
+            <td>सौर ऊर्जा का अवशोषण, <strong>जल का प्रकाश अपघटन (Photolysis)</strong> व <strong>O₂ गैस का निकलना</strong></td>
+            <td>वायुमंडलीय <strong>CO₂ का स्थिरीकरण</strong> करके ग्लूकोज़ (C₆H₁₂O₆) का निर्माण</td>
+          </tr>
+          <tr>
+            <td><strong>मुख्य उत्पाद / एंज़ाइम</strong></td>
+            <td><strong>ATP</strong>, <strong>NADPH</strong> और <strong>O₂</strong></td>
+            <td><strong>ग्लूकोज़ / स्टार्च</strong> (मुख्य एंज़ाइम: <strong>RuBisCO</strong>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- खंड 5 -->
+  <section class="note-card">
+    <h2>5. हरितलवक बनाम माइटोकॉन्ड्रिया (दोनों अर्ध-स्वायत्त अंगक)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का आधार</th>
+            <th>हरितलवक (Chloroplast)</th>
+            <th>माइटोकॉन्ड्रिया (Mitochondria)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>मुख्य कार्य</strong></td>
+            <td>प्रकाश संश्लेषण (ऊर्जा संग्रह व भोजन निर्माण)</td>
+            <td>कोशिकीय श्वसन (भोजन तोड़कर ATP ऊर्जा मुक्ति)</td>
+          </tr>
+          <tr>
+            <td><strong>उपस्थिति</strong></td>
+            <td>केवल पौधों व शैवाल (यूकैरियोट्स) में</td>
+            <td>पौधों व जंतुओं (दोनों यूकैरियोट्स) में</td>
+          </tr>
+          <tr>
+            <td><strong>आंतरिक झिल्ली संरचना</strong></td>
+            <td>थायलाकॉइड, ग्रेना और स्ट्रोमा लैमेली</td>
+            <td>वलित क्रिस्टी व F0-F1 ऑक्सीसोम कण</td>
+          </tr>
+          <tr>
+            <td><strong>DNA व राइबोसोम</strong></td>
+            <td><span class="badge">वृत्ताकार DNA + 70S राइबोसोम</span></td>
+            <td><span class="badge">वृत्ताकार DNA + 70S राइबोसोम</span></td>
+          </tr>
+          <tr>
+            <td><strong>अर्ध-स्वायत्तता</strong></td>
+            <td>हाँ (अपने कुछ प्रोटीन स्वयं बनाता है)</td>
+            <td>हाँ (अपने कुछ प्रोटीन स्वयं बनाता है)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- खंड 6 -->
+  <section class="note-card">
+    <h2>6. परीक्षा में फँसाने वाले बिंदु (SSC CGL Exam Traps)</h2>
+    <div class="trap-box">
+      <strong>अत्यंत महत्वपूर्ण अपवाद व तथ्य:</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>RuBisCO एंज़ाइम:</strong> <em>रिबुलोज़ बाईफॉस्फेट कार्बोक्सिलेज़-ऑक्सीजनेज़ (RuBisCO)</em> संपूर्ण पृथ्वी (जीवमंडल) पर पाया जाने वाला <strong>सबसे प्रचुर प्रोटीन / एंज़ाइम</strong> है।</li>
+        <li><strong>क्लोरोफिल का केंद्रीय परमाणु:</strong> क्लोरोफिल अणु के केंद्र में <strong>मैग्नीशियम (Mg / Mg²⁺)</strong> धातु पाई जाती है (जबकि हीमोग्लोबिन में लोहा / Fe होता है)।</li>
+        <li><strong>70S राइबोसोम:</strong> यूकैरियोटिक कोशिकाद्रव्य में 80S राइबोसोम होते हैं, पर हरितलवक (और माइटोकॉन्ड्रिया) के भीतर <strong>70S राइबोसोम</strong> पाया जाता है।</li>
+        <li><strong>कच्चे हरे टमाटर का पककर लाल होना:</strong> इसमें <strong>हरितलवक (क्लोरोप्लास्ट)</strong> बदलकर <strong>वर्णलवक (क्रोमोप्लास्ट — लाइकोपीन)</strong> बन जाता है।</li>
+        <li><strong>जल अपघटन से O₂:</strong> प्रकाश संश्लेषण में निकलने वाली ऑक्सीजन (O₂) गैस <strong>CO₂ से नहीं, बल्कि जल (H₂O) के टूटने से</strong> निकलती है।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- खंड 7 -->
+  <section class="note-card">
+    <h2>7. इंटरैक्टिव आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h2>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. 'प्लास्टिड' और 'क्लोरोप्लास्ट' शब्द क्रमशः किन वैज्ञानिकों ने दिए थे?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: अर्नस्ट हेकेल (1866)</strong> ने 'प्लास्टिड' शब्द और <strong>ए. एफ. डब्ल्यू. शिम्पर (1883)</strong> ने 'क्लोरोप्लास्ट' नाम दिया था।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. क्लोरोफिल अणु के केंद्र में कौन-सा धातु परमाणु पाया जाता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: मैग्नीशियम (Mg²⁺)।</strong> इसकी कमी से पत्तियाँ पीली पड़ने लगती हैं (क्लोरोसिस)।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. प्रकाश अभिक्रिया और अंधकार अभिक्रिया (केल्विन चक्र) हरितलवक के किन भागों में संपन्न होती हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: प्रकाश अभिक्रिया</strong> ग्रेना / थायलाकॉइड में और <strong>अंधकार अभिक्रिया (केल्विन चक्र)</strong> स्ट्रोमा में संपन्न होती है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. पृथ्वी पर सबसे प्रचुर मात्रा में पाया जाने वाला प्रोटीन/एंज़ाइम कौन-सा है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: RuBisCO</strong> (जो हरितलवक के स्ट्रोमा में CO₂ स्थिरीकरण करता है)।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. कच्चा हरा टमाटर पकने पर लाल किस परिवर्तन के कारण होता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: हरितलवक (क्लोरोप्लास्ट)</strong> का <strong>वर्णलवक (क्रोमोप्लास्ट — लाइकोपीन)</strong> में रूपांतरण होने के कारण।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>6. स्टार्च, तेल/वसा और प्रोटीन संचित करने वाले अवर्णीलवकों (Leucoplasts) के नाम क्या हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> स्टार्च संग्रहण = <strong>एमाइलोप्लास्ट</strong>, तेल/वसा संग्रहण = <strong>एलाइओप्लास्ट</strong>, तथा प्रोटीन संग्रहण = <strong>एल्यूरोप्लास्ट</strong>।
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <script>
-const PART_DETAILS = {
-       "outer-env": { title: "बाहरी झिल्ली", sub: "हरितलवक का बाहरी आवरण", desc: "दोहरी झिल्ली तंत्र की बाहरी झिल्ली।" },
-       "inner-env": { title: "भीतरी झिल्ली", sub: "स्ट्रोमा को घेरने वाली झिल्ली", desc: "अपेक्षाकृत कम पारगम्य आंतरिक झिल्ली।" },
-       stroma: { title: "स्ट्रोमा (Stroma)", sub: "कार्बन स्थिरीकरण (केल्विन चक्र)", desc: "यहाँ CO₂ से शर्करा निर्माण के एंज़ाइम, DNA और 70S राइबोसोम पाए जाते हैं।" },
-       grana: { title: "ग्रेनम (Granum)", sub: "प्रकाश अभिक्रिया का स्थल", desc: "थायलाकॉइड्स के ढेर; यहाँ क्लोरोफिल द्वारा प्रकाश ऊर्जा से ATP व NADPH बनता है।" },
-       thylakoid: { title: "थायलाकॉइड (Thylakoid)", sub: "पर्णहरित युक्त झिल्ली थैली", desc: "प्रकाश-संश्लेषी वर्णक इन झिल्लियों में स्थित रहते हैं।" },
-       lamellae: { title: "स्ट्रोमा लैमेली", sub: "ग्रेना को जोड़ने वाली पट्टिका", desc: "विभिन्न ग्रेना को जोड़ती है।" }
-     };
-const svg = document.getElementById('main-svg');
-const infoTitle = document.getElementById('info-title');
-const infoSub = document.getElementById('info-sub');
-const infoDesc = document.getElementById('info-desc');
+  const PART_DETAILS = {
+    outer: {
+      title: "बाहरी झिल्ली (Outer Membrane)",
+      sub: "हरितलवक का चिकना व अधिक पारगम्य बाह्य आवरण",
+      desc: "यह दोहरी झिल्ली प्रणाली की बाहरी सुरक्षा परत है। इसमें बड़े पोरिन चैनल होते हैं, जिनसे छोटे अणु और आयन आसानी से आर-पार निकल सकते हैं।"
+    },
+    inner: {
+      title: "भीतरी झिल्ली (Inner Membrane)",
+      sub: "चयनात्मक पारगम्य आंतरिक सीमा",
+      desc: "यह बाहरी झिल्ली की तुलना में कम पारगम्य होती है। इसमें विशेष वाहक प्रोटीन लगे होते हैं जो यह तय करते हैं कि कौन-से अणु स्ट्रोमा के भीतर जाएँगे या बाहर निकलेंगे।"
+    },
+    ims: {
+      title: "अंतराझिल्ली अवकाश (Intermembrane Space)",
+      sub: "बाहरी और भीतरी झिल्ली के बीच का संकरा खाली स्थान",
+      desc: "दोनों झिल्लियों के बीच स्थित लगभग 10–20 नैनोमीटर चौड़ा यह अवकाश हरितलवक के भीतर के स्ट्रोमा को कोशिकाद्रव्य से स्पष्ट रूप से पृथक करता है।"
+    },
+    stroma: {
+      title: "स्ट्रोमा (Stroma)",
+      sub: "अंधकार अभिक्रिया / केल्विन चक्र का प्रमुख स्थल",
+      desc: "भीतरी झिल्ली के भीतर भरा तरल व प्रोटीन-युक्त आधार है। यहाँ RuBisCO एंज़ाइम, वृत्ताकार cpDNA, 70S राइबोसोम तथा स्टार्च कण पाए जाते हैं और CO₂ स्थिरीकरण द्वारा ग्लूकोज़ बनता है।"
+    },
+    grana: {
+      title: "ग्रेनम / ग्रेना (Granum)",
+      sub: "सिक्कों की तरह एक के ऊपर एक सजे थायलाकॉइड के ढेर",
+      desc: "कई थायलाकॉइड डिस्क आपस में ढेर बनाकर ग्रेनम बनाती हैं (बहुवचन: ग्रेना)। इन झिल्लियों में क्लोरोफिल वर्णक स्थित होते हैं और यहाँ प्रकाश अभिक्रिया (ATP व NADPH निर्माण) संपन्न होती है।"
+    },
+    thylakoid: {
+      title: "थायलाकॉइड (Thylakoid)",
+      sub: "प्रकाश अभिक्रिया की मूल संरचनात्मक व कार्यात्मक इकाई",
+      desc: "यह चपटी झिल्लीनुमा थैली है जिसकी झिल्ली में क्लोरोफिल-a व अन्य प्रकाश संश्लेषी वर्णक लगे रहते हैं। यहीं जल का प्रकाश अपघटन होकर ऑक्सीजन (O₂) मुक्त होती है।"
+    },
+    lamellae: {
+      title: "स्ट्रोमा लैमेली / फ्रेट (Stroma Lamellae)",
+      sub: "विभिन्न ग्रेना को आपस में जोड़ने वाली नलिकाएँ",
+      desc: "ये पतली झिल्लीनुमा सेतु-नलिकाएँ एक ग्रेनम को दूसरे ग्रेनम से जोड़ती हैं, जिससे संपूर्ण हरितलवक में ऊर्जा और अणुओं का सुगम आदान-प्रदान बना रहता है।"
+    },
+    cpdna: {
+      title: "वृत्ताकार DNA / क्लोरोप्लास्ट DNA (cpDNA)",
+      sub: "अर्ध-स्वायत्तता का प्रमाण",
+      desc: "हरितलवक में केंद्रक से अलग अपना द्विरज्जुकी वृत्ताकार DNA होता है, जो जीवाणुओं के DNA से मिलता-जुलता है। इसी कारण यह अंगक अपने कुछ प्रोटीन स्वयं बना पाता है।"
+    },
+    ribosomes: {
+      title: "70S राइबोसोम (70S Ribosomes)",
+      sub: "हरितलवक का अपना प्रोटीन संश्लेषण यंत्र",
+      desc: "यूकैरियोटिक कोशिका के कोशिकाद्रव्य में 80S राइबोसोम होते हैं, जबकि हरितलवक के स्ट्रोमा में प्रोकैरियोट्स के समान 70S राइबोसोम पाए जाते हैं।"
+    },
+    starch: {
+      title: "स्टार्च कण व लिपिड बूँदें (Starch Granules & Plastoglobuli)",
+      sub: "प्रकाश संश्लेषण से बने भोजन व वसा का अस्थायी संग्रहण",
+      desc: "अंधकार अभिक्रिया में बना ग्लूकोज़ आगे स्टार्च कणों के रूप में स्ट्रोमा में जमा होता है। साथ ही पीली लिपिड बूँदें (प्लास्टोग्लोब्यूली) वसा और वर्णकों का भंडारण करती हैं।"
+    }
+  };
 
-function showDefaultInfo() {
-  svg.classList.remove('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
-  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
-  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
-}
+  const svg = document.getElementById("chloro-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
 
-function focusPart(partId) {
-  const item = PART_DETAILS[partId];
-  if (!item) return;
-  svg.classList.add('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  infoTitle.textContent = item.title;
-  infoSub.textContent = item.sub;
-  infoDesc.textContent = item.desc;
-}
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप बाहरी/भीतरी झिल्ली, अंतराझिल्ली अवकाश, स्ट्रोमा, ग्रेना, थायलाकॉइड, स्ट्रोमा लैमेली, वृत्ताकार cpDNA, 70S राइबोसोम या स्टार्च कण पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।";
+  }
 
-document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    focusPart(el.dataset.part);
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
   });
-});
 
-document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
-svg.addEventListener('click', showDefaultInfo);
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
 
-const toggleBtn = document.getElementById('toggle-labels');
-const labelsLayer = document.getElementById('labels-layer');
-let labelsOn = true;
-toggleBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
-  toggleBtn.classList.toggle('active', labelsOn);
-});
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".qa-item").classList.toggle("open");
+    });
+  });
 </script>
 </body>
 </html>
+```
