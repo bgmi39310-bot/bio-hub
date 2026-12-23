@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DNA Replication & Central Dogma (डीएनए प्रतिकृति व सेंट्रल डॉग्मा) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1140px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1140px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>DNA Replication &amp; Central Dogma (डीएनए प्रतिकृति व सेंट्रल डॉग्मा)</h1>
+    <p>DNA ─▶ RNA ─▶ Protein (Crick) &amp; Semi-Conservative Replication Fork</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 710" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="flowArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+      </marker>
+    </defs>
+
+    <!-- ================= TOP BAND: CENTRAL DOGMA ================= -->
+    <g class="organelle" data-part="dogma">
+      <rect x="255" y="48" width="610" height="126" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+      <text x="560" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1" pointer-events="none">
+        CENTRAL DOGMA OF MOLECULAR BIOLOGY (आणविक जीवविज्ञान का सेंट्रल डॉग्मा)
+      </text>
+
+      <!-- DNA Box -->
+      <rect x="282" y="88" width="136" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="350" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" pointer-events="none">DNA (डीएनए)</text>
+      <text x="350" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8" pointer-events="none">Replication (प्रतिकृति)</text>
+
+      <!-- Transcription Arrow -->
+      <line x1="418" y1="111" x2="486" y2="111" stroke="#0f172a" stroke-width="2.5" marker-end="url(#flowArrow)"/>
+      <text x="454" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" pointer-events="none">Transcription</text>
+
+      <!-- mRNA Box -->
+      <rect x="492" y="88" width="136" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+      <text x="560" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d" pointer-events="none">mRNA (एम-RNA)</text>
+      <text x="560" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d" pointer-events="none">अनुलेखन (Transcription)</text>
+
+      <!-- Translation Arrow -->
+      <line x1="628" y1="111" x2="696" y2="111" stroke="#0f172a" stroke-width="2.5" marker-end="url(#flowArrow)"/>
+      <text x="664" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" pointer-events="none">Translation</text>
+
+      <!-- Protein Box -->
+      <rect x="702" y="88" width="142" height="46" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+      <text x="773" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e" pointer-events="none">Protein (प्रोटीन)</text>
+      <text x="773" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#a16207" pointer-events="none">अनुवादन (Translation)</text>
+    </g>
+
+    <!-- ================= BOTTOM ZONE: DNA REPLICATION FORK ================= -->
+    <rect x="255" y="192" width="610" height="468" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2.5" pointer-events="none"/>
+    <text x="560" y="218" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569" pointer-events="none">
+      SEMI-CONSERVATIVE DNA REPLICATION FORK (अर्ध-संरक्षी प्रतिकृति शाख)
+    </text>
+
+    <!-- 2. Parental Double-Stranded DNA (Right side entering fork) -->
+    <g class="organelle" data-part="parental">
+      <path d="M 655,345 C 685,315 715,375 745,345 C 775,315 805,375 835,345"
+            fill="none" stroke="#2563eb" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 655,375 C 685,405 715,345 745,375 C 775,405 805,345 835,375"
+            fill="none" stroke="#1e40af" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Base pair rungs -->
+      <g stroke="#94a3b8" stroke-width="2">
+        <line x1="685" y1="335" x2="685" y2="385"/><line x1="715" y1="355" x2="715" y2="365"/>
+        <line x1="745" y1="345" x2="745" y2="375"/><line x1="775" y1="335" x2="775" y2="385"/>
+        <line x1="805" y1="355" x2="805" y2="365"/>
+      </g>
+    </g>
+
+    <!-- 3. DNA Helicase (Unzipping wedge at fork apex x=652) -->
+    <g class="organelle" data-part="helicase">
+      <polygon points="635,360 662,336 662,384" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+      <text x="652" y="364" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff" pointer-events="none">HEL</text>
+    </g>
+
+    <!-- 4. Single-Strand Binding Proteins (SSB) -->
+    <g class="organelle" data-part="ssb" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5">
+      <circle cx="595" cy="272" r="7"/><circle cx="535" cy="264" r="7"/><circle cx="475" cy="260" r="7"/>
+      <circle cx="595" cy="448" r="7"/><circle cx="535" cy="456" r="7"/><circle cx="475" cy="460" r="7"/>
+    </g>
+
+    <!-- Template Strands opening leftwards from Fork (652, 360) -->
+    <!-- Top Template (3' -> 5' going left) -->
+    <path d="M 655,345 C 585,275 445,262 315,262" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" pointer-events="none"/>
+    <text x="305" y="256" text-anchor="end" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">3'</text>
+    <text x="845" y="340" text-anchor="start" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">5'</text>
+
+    <!-- Bottom Template (5' -> 3' going left) -->
+    <path d="M 655,375 C 585,445 445,458 315,458" fill="none" stroke="#1e40af" stroke-width="4.5" stroke-linecap="round" pointer-events="none"/>
+    <text x="305" y="468" text-anchor="end" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">5'</text>
+    <text x="845" y="385" text-anchor="start" font-size="11" font-weight="800" fill="#1e3a8a" pointer-events="none">3'</text>
+
+    <!-- 5. RNA Primase & RNA Primers -->
+    <g class="organelle" data-part="primase">
+      <!-- Primase enzyme oval -->
+      <ellipse cx="615" cy="308" rx="14" ry="9" fill="#a855f7" stroke="#581c87" stroke-width="2"/>
+      <!-- Leading RNA Primer (green short segment) -->
+      <line x1="602" y1="298" x2="582" y2="292" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+      <!-- Lagging RNA Primers (green short segments) -->
+      <line x1="565" y1="432" x2="542" y2="436" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="455" y1="440" x2="432" y2="442" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- 6. Leading Strand (Continuous synthesis 5' -> 3' toward fork) -->
+    <g class="organelle" data-part="leading">
+      <path d="M 335,282 C 435,282 515,286 582,292" fill="none" stroke="#f97316" stroke-width="5.5" stroke-linecap="round"/>
+      <polygon points="580,287 591,293 579,297" fill="#f97316"/>
+      <text x="328" y="286" text-anchor="end" font-size="10.5" font-weight="800" fill="#c2410c" pointer-events="none">5'</text>
+      <text x="596" y="286" text-anchor="start" font-size="10.5" font-weight="800" fill="#c2410c" pointer-events="none">3'</text>
+    </g>
+
+    <!-- 7. Lagging Strand (Discontinuous synthesis away from fork) -->
+    <g class="organelle" data-part="lagging">
+      <line x1="542" y1="436" x2="478" y2="440" stroke="#fb923c" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="432" y1="442" x2="352" y2="445" stroke="#fb923c" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 8. Okazaki Fragments (Highlighted short segments on lagging strand) -->
+    <g class="organelle" data-part="okazaki">
+      <rect x="478" y="433" width="64" height="12" rx="4" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+      <rect x="352" y="437" width="80" height="12" rx="4" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+      <text x="510" y="427" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e" pointer-events="none">Okazaki 1</text>
+      <text x="392" y="431" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e" pointer-events="none">Okazaki 2</text>
+    </g>
+
+    <!-- 9. DNA Polymerase (Polymerase III / synthesizing enzymes) -->
+    <g class="organelle" data-part="polymerase" fill="#22c55e" stroke="#14532d" stroke-width="2">
+      <ellipse cx="515" cy="286" rx="18" ry="11"/>
+      <ellipse cx="495" cy="439" rx="16" ry="10"/>
+    </g>
+
+    <!-- 10. DNA Ligase (Joining Okazaki fragments at nick x=466) -->
+    <g class="organelle" data-part="ligase">
+      <circle cx="466" cy="440" r="10" fill="#ec4899" stroke="#831843" stroke-width="2"/>
+      <text x="466" y="443" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff" pointer-events="none">LIG</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="dogma">
+        <polyline class="leader-line" points="255,111 215,105 185,105"/>
+        <circle class="leader-dot" cx="255" cy="111" r="3.5"/>
+        <text x="178" y="101" text-anchor="end" class="label-en">Central Dogma Flow</text>
+        <text x="178" y="116" text-anchor="end" class="label-hi">DNA ─▶ RNA ─▶ प्रोटीन</text>
+      </g>
+      <g class="label-group" data-part="ssb">
+        <polyline class="leader-line" points="475,260 215,215 185,215"/>
+        <circle class="leader-dot" cx="475" cy="260" r="3.5"/>
+        <text x="178" y="211" text-anchor="end" class="label-en">SSB Proteins</text>
+        <text x="178" y="226" text-anchor="end" class="label-hi">एकल-रज्जुक बंधन प्रोटीन</text>
+      </g>
+      <g class="label-group" data-part="leading">
+        <polyline class="leader-line" points="435,282 215,315 185,315"/>
+        <circle class="leader-dot" cx="435" cy="282" r="3.5"/>
+        <text x="178" y="311" text-anchor="end" class="label-en">Leading Strand (5'─▶3')</text>
+        <text x="178" y="326" text-anchor="end" class="label-hi">अग्रणी रज्जुक (सतत)</text>
+      </g>
+      <g class="label-group" data-part="okazaki">
+        <polyline class="leader-line" points="392,443 215,435 185,435"/>
+        <circle class="leader-dot" cx="392" cy="443" r="3.5"/>
+        <text x="178" y="431" text-anchor="end" class="label-en">Okazaki Fragments</text>
+        <text x="178" y="446" text-anchor="end" class="label-hi">ओकाज़ाकी खंड</text>
+      </g>
+      <g class="label-group" data-part="ligase">
+        <polyline class="leader-line" points="466,450 215,555 185,555"/>
+        <circle class="leader-dot" cx="466" cy="450" r="3.5"/>
+        <text x="178" y="551" text-anchor="end" class="label-en">DNA Ligase</text>
+        <text x="178" y="566" text-anchor="end" class="label-hi">डीएनए लाइगेज़ (खंड जोड़ना)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="primase">
+        <polyline class="leader-line" points="615,299 885,235 915,235"/>
+        <circle class="leader-dot" cx="615" cy="299" r="3.5"/>
+        <text x="922" y="231" text-anchor="start" class="label-en">RNA Primase &amp; Primer</text>
+        <text x="922" y="246" text-anchor="start" class="label-hi">आरएनए प्राइमेज़ व प्राइमर</text>
+      </g>
+      <g class="label-group" data-part="helicase">
+        <polyline class="leader-line" points="662,360 885,335 915,335"/>
+        <circle class="leader-dot" cx="662" cy="360" r="3.5"/>
+        <text x="922" y="331" text-anchor="start" class="label-en">DNA Helicase (Unzipping)</text>
+        <text x="922" y="346" text-anchor="start" class="label-hi">डीएनए हेलिकेज़ (बंधन तोड़ना)</text>
+      </g>
+      <g class="label-group" data-part="parental">
+        <polyline class="leader-line" points="775,355 885,435 915,435"/>
+        <circle class="leader-dot" cx="775" cy="355" r="3.5"/>
+        <text x="922" y="431" text-anchor="start" class="label-en">Parental DNA Helix</text>
+        <text x="922" y="446" text-anchor="start" class="label-hi">जनक डीएनए द्विकुंडलिनी</text>
+      </g>
+      <g class="label-group" data-part="polymerase">
+        <polyline class="leader-line" points="515,297 885,535 915,535"/>
+        <circle class="leader-dot" cx="515" cy="297" r="3.5"/>
+        <text x="922" y="531" text-anchor="start" class="label-en">DNA Polymerase</text>
+        <text x="922" y="546" text-anchor="start" class="label-hi">डीएनए पॉलीमरेज़ (नया रज्जुक)</text>
+      </g>
+      <g class="label-group" data-part="lagging">
+        <polyline class="leader-line" points="510,440 885,615 915,615"/>
+        <circle class="leader-dot" cx="510" cy="440" r="3.5"/>
+        <text x="922" y="611" text-anchor="start" class="label-en">Lagging Strand (Discontinuous)</text>
+        <text x="922" y="626" text-anchor="start" class="label-hi">पश्चगामी रज्जुक (असतत)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any enzyme, strand, or central dogma step above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी एंज़ाइम, रज्जुक या चरण पर क्लिक करें</div>
+  <p id="info-desc">Central Dogma aur DNA Replication ke har enzyme/strand ki detailed jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  dogma: { en: "Central Dogma (Francis Crick — DNA ─▶ RNA ─▶ Protein)", hi: "आणविक सूचना का एकदिशीय प्रवाह", desc: "**Transcription (अनुलेखन)** se DNA se mRNA banta hai aur **Translation (अनुवादन)** se mRNA ke codon ke hisab se **Protein** banta hai (retroviruses mein reverse transcription bhi hota hai)." },
+  parental: { en: "Parental Double-Stranded DNA", hi: "जनक डीएनए द्विकुंडलिनी", desc: "Donon complementary strands (A=T, G≡C) hydrogen bonds se jude rehte hain aur replication mein template ka kaam karte hain." },
+  helicase: { en: "DNA Helicase (Unzipping Enzyme)", hi: "डीएनए हेलिकेज़", desc: "ATP ki madad se do DNA strands ke beech ke **hydrogen bonds** ko todta hai aur **Replication Fork (Y-shaped)** banata hai." },
+  ssb: { en: "Single-Strand Binding Proteins (SSB)", hi: "एकल-रज्जुक बंधन प्रोटीन", desc: "Khule hue single DNA strands se judkar unhe wapas aapas mein anneal/judne se rokte hain." },
+  primase: { en: "RNA Primase & RNA Primer", hi: "आरएनए प्राइमेज़ व प्राइमर", desc: "DNA polymerase naya strand shuru nahi kar sakta, isliye Primase chhota **RNA primer** banata hai jisse 3'-OH end milta hai." },
+  leading: { en: "Leading Strand (Continuous 5'─▶3')", hi: "अग्रणी रज्जुक (सतत संश्लेषण)", desc: "3'─▶5' template par replication fork ki disha mein **5'─▶3'** naya strand bina ruke (continuously) banta hai." },
+  lagging: { en: "Lagging Strand (Discontinuous 5'─▶3')", hi: "पश्चगामी रज्जुक (असतत संश्लेषण)", desc: "5'─▶3' template par fork se door ki taraf **5'─▶3'** disha mein chhote-chhote tukdon mein banta hai." },
+  okazaki: { en: "Okazaki Fragments (ओकाज़ाकी खंड)", hi: "पश्चगामी रज्जुक के छोटे DNA खंड", desc: "Lagging strand par banne wale chhote DNA segments (eukaryotes mein ~100–200 nucleotides aur prokaryotes mein ~1000–2000 nucleotides)." },
+  polymerase: { en: "DNA Polymerase", hi: "डीएनए पॉलीमरेज़", desc: "Template ke anusar complementary deoxyribonucleotides ko **5'─▶3'** disha mein jodta hai aur proofreading bhi karta hai." },
+  ligase: { en: "DNA Ligase (Molecular Glue)", hi: "डीएनए लाइगेज़", desc: "Okazaki fragments ke beech ke gaps/nicks ko **phosphodiester bond** banakar aapas mein jodta hai jisse poora continuous strand banta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any enzyme, strand, or central dogma step above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी एंज़ाइम, रज्जुक या चरण पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Central Dogma aur DNA Replication ke har enzyme/strand ki detailed jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
