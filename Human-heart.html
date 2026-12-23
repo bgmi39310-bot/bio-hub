@@ -1,21 +1,26 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>मानव हृदय (Human Heart) (Human Heart) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
+<title>मानव हृदय (Human Heart) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 14px 48px;
+    padding: 16px 14px 56px;
+    line-height: 1.65;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
     max-width: 1160px;
@@ -23,101 +28,416 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 20px; color: #f87171; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 {
+    font-size: clamp(19px, 3vw, 24px);
+    color: #38bdf8;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .btn.active { background: #dc2626; border-color: #f87171; color: #fff; }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  }
+
+  /* आरेख कार्ड */
   .diagram-card {
     width: 100%;
     max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     overflow-x: auto;
   }
-  svg {
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#heart-svg {
     width: 100%;
     height: auto;
-    min-width: 840px;
+    min-width: 820px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
+    user-select: none;
   }
-  .organelle, .label-group {
+
+  /* SVG इंटरैक्शन स्टाइल्स */
+  .heart-part, .label-group {
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
-  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-en { font-size: 11px; font-weight: 600; fill: #dc2626; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
-  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
-
-  svg.has-selection .organelle { opacity: 0.18; }
-  svg.has-selection .label-group { opacity: 0.3; }
-  .organelle.highlighted {
-    opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #dc2626);
+  .label-group text {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
   }
-  .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
-  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-hi { fill: #ea580c; }
-  .label-group.highlighted .label-en { fill: #c2410c; }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #0369a1;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
 
+  /* टच-टू-फ़ोकस हाइलाइट */
+  svg.has-selection .heart-part {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.25;
+  }
+  .heart-part.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 6px #0284c7);
+  }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
+
+  /* एकल सूचना पैनल */
   .info-panel {
     width: 100%;
     max-width: 1160px;
-    margin-top: 12px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
-    border-left: 5px solid #f87171;
-    border-radius: 12px;
-    padding: 14px 18px;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
   }
-  .info-panel h2 { font-size: 16.5px; color: #f87171; margin-bottom: 4px; }
-  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
+  .info-panel.is-active {
+    border-left-color: #facc15;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
 
-  .notes-section {
+  /* विस्तृत हिंदी कक्षा नोट्स */
+  .notes-container {
     width: 100%;
     max-width: 1160px;
-    margin-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .note-card {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 16px;
     padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
-  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
-  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
-  .notes-section li { margin-bottom: 7px; }
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #facc15;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #38bdf8;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .highlight-text {
+    color: #facc15;
+    font-weight: 700;
+  }
+  .red-text {
+    color: #f87171;
+    font-weight: 700;
+  }
+  .blue-text {
+    color: #38bdf8;
+    font-weight: 700;
+  }
+
+  /* तालिका (विभिन्न जीवों के हृदय कक्ष) */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #0284c7;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  tbody tr:hover {
+    background: #172554;
+  }
+  tbody tr.exception-row {
+    background: rgba(248, 113, 113, 0.08);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+  }
+  .badge.warn {
+    background: rgba(248, 113, 113, 0.18);
+    color: #f87171;
+  }
+
+  /* फ्लो बॉक्स (पेसमेकर पथ) */
+  .flow-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .flow-step {
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .flow-arrow {
+    color: #facc15;
+    font-weight: 900;
+    font-size: 16px;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
   .trap-box {
     margin-top: 14px;
     background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong {
+    color: #f87171;
+  }
+
+  /* इंटरैक्टिव आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #f87171;
-    border-radius: 10px;
-    padding: 12px 15px;
-    font-size: 13.5px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover {
+    background: #172033;
+  }
+  .qa-icon {
+    color: #38bdf8;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 0 16px 14px;
+    font-size: 14px;
     color: #cbd5e1;
-    line-height: 1.65;
+    border-top: 1px dashed #334155;
+    padding-top: 10px;
+  }
+  .qa-item.open .qa-answer {
+    display: block;
+  }
+
+  /* तुलना ग्रिड */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .compare-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .compare-box h4 {
+    color: #38bdf8;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
   }
 </style>
 </head>
@@ -125,8 +445,8 @@
 
 <header>
   <div>
-    <h1>मानव हृदय (Human Heart) (Human Heart)</h1>
-    <p>चार कक्ष, महाधमनी, महाशिराएँ, फुफ्फुसीय वाहिकाएँ व सेप्टम — किसी भी भाग पर छूकर देखें</p>
+    <h1>मानव हृदय (Human Heart) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</h1>
+    <p>हृदय के किसी भी कक्ष, रक्त वाहिका, कपाट या पेसमेकर को छूकर देखें — केवल उसी भाग का विवरण नीचे खुलेगा।</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -135,91 +455,602 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    <g class="organelle" data-part="ra"><path d="M495,215 Q565,205 568,310 L495,310 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/></g>
-     <g class="organelle" data-part="la"><path d="M572,215 Q645,205 645,310 L572,310 Z" fill="#f87171" stroke="#991b1b" stroke-width="2.5"/></g>
-     <g class="organelle" data-part="rv"><path d="M495,314 L568,314 L568,455 Q515,445 495,314 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/></g>
-     <g class="organelle" data-part="lv"><path d="M572,314 L645,314 Q635,455 572,462 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/></g>
-     <g class="organelle" data-part="septum"><line x1="570" y1="215" x2="570" y2="462" stroke="#1e293b" stroke-width="5"/></g>
-     <g class="organelle" data-part="aorta"><path d="M585,215 C585,135 675,135 675,235" fill="none" stroke="#e11d48" stroke-width="14" stroke-linecap="round"/></g>
-     <g class="organelle" data-part="pulm-artery"><path d="M548,215 C548,165 465,165 465,225" fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round"/></g>
-     <g id="labels-layer">
-       <g class="label-group" data-part="pulm-artery"><polyline class="leader-line" points="465,200 215,155 185,155"/><circle class="leader-dot" cx="465" cy="200" r="3.5"/><text x="177" y="151" text-anchor="end" class="label-hi">फुफ्फुसीय धमनी</text><text x="177" y="166" text-anchor="end" class="label-en">Pulmonary Artery</text></g>
-       <g class="label-group" data-part="ra"><polyline class="leader-line" points="515,260 215,295 185,295"/><circle class="leader-dot" cx="515" cy="260" r="3.5"/><text x="177" y="291" text-anchor="end" class="label-hi">दायाँ आलिंद</text><text x="177" y="306" text-anchor="end" class="label-en">Right Atrium</text></g>
-       <g class="label-group" data-part="rv"><polyline class="leader-line" points="525,385 215,435 185,435"/><circle class="leader-dot" cx="525" cy="385" r="3.5"/><text x="177" y="431" text-anchor="end" class="label-hi">दायाँ निलय</text><text x="177" y="446" text-anchor="end" class="label-en">Right Ventricle</text></g>
-       <g class="label-group" data-part="aorta"><polyline class="leader-line" points="650,155 895,155 925,155"/><circle class="leader-dot" cx="650" cy="155" r="3.5"/><text x="933" y="151" text-anchor="start" class="label-hi">महाधमनी</text><text x="933" y="166" text-anchor="start" class="label-en">Aorta</text></g>
-       <g class="label-group" data-part="la"><polyline class="leader-line" points="625,255 895,295 925,295"/><circle class="leader-dot" cx="625" cy="255" r="3.5"/><text x="933" y="291" text-anchor="start" class="label-hi">बायाँ आलिंद</text><text x="933" y="306" text-anchor="start" class="label-en">Left Atrium</text></g>
-       <g class="label-group" data-part="lv"><polyline class="leader-line" points="615,395 895,435 925,435"/><circle class="leader-dot" cx="615" cy="395" r="3.5"/><text x="933" y="431" text-anchor="start" class="label-hi">बायाँ निलय</text><text x="933" y="446" text-anchor="start" class="label-en">Left Ventricle</text></g>
-     </g>
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span> अशुद्ध रक्त (CO₂ युक्त)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> शुद्ध रक्त (O₂ युक्त)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#facc15; border:1px solid #ca8a04;"></span> पेसमेकर (SA Node)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f97316;"></span> कपाट (Valves)</span>
+  </div>
+
+  <!-- मानव हृदय का स्पष्ट व विस्तृत 2D SVG आरेख -->
+  <svg id="heart-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3b82f6"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </linearGradient>
+      <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ef4444"/>
+        <stop offset="100%" stop-color="#b91c1c"/>
+      </linearGradient>
+      <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fecaca"/>
+        <stop offset="100%" stop-color="#f87171"/>
+      </linearGradient>
+      <linearGradient id="septumGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fb7185"/>
+        <stop offset="100%" stop-color="#be123c"/>
+      </linearGradient>
+      <marker id="arrWhite" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffffff"/>
+      </marker>
+    </defs>
+
+    <!-- हल्का पृष्ठभूमि शीर्षक -->
+    <text x="570" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      मानव हृदय का अनुदैर्ध्य काट-दृश्य (सामने से देखने पर दायाँ भाग बाईं ओर व बायाँ भाग दाईं ओर)
+    </text>
+
+    <!-- पेरिकार्डियम बाह्य आवरण -->
+    <path d="M 555,170 C 445,175 375,260 390,375 C 402,475 495,565 600,602 C 685,575 760,475 752,360 C 745,250 675,165 555,170 Z"
+          fill="#fff1f2" stroke="#fda4af" stroke-width="4" stroke-dasharray="10 6" pointer-events="none"/>
+
+    <!-- बाहरी पेशीय हृदय दीवार (बाएँ निलय की दीवार स्पष्ट रूप से सबसे मोटी) -->
+    <path d="M 548,200 C 455,205 408,280 418,370 C 428,460 500,538 598,576 C 675,552 732,462 726,362 C 720,268 665,198 548,200 Z"
+          fill="url(#wallGrad)" stroke="#991b1b" stroke-width="3.2" pointer-events="none"/>
+
+    <!-- ऊर्ध्व महाशिरा (Superior Vena Cava) -->
+    <g class="heart-part" data-part="svc">
+      <path d="M 426,95 L 486,95 L 486,238 L 426,238 Z" fill="url(#blueGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+      <ellipse cx="456" cy="95" rx="30" ry="8" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+      <path d="M 456,120 L 456,185" stroke="#ffffff" stroke-width="2.8" marker-end="url(#arrWhite)"/>
+    </g>
+
+    <!-- अधः महाशिरा (Inferior Vena Cava) -->
+    <g class="heart-part" data-part="ivc">
+      <path d="M 428,395 L 482,395 L 482,575 L 428,575 Z" fill="url(#blueGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+      <ellipse cx="455" cy="575" rx="27" ry="8" fill="#1e40af" stroke="#1e3a8a" stroke-width="2"/>
+      <path d="M 455,545 L 455,465" stroke="#ffffff" stroke-width="2.8" marker-end="url(#arrWhite)"/>
+    </g>
+
+    <!-- महाधमनी (Aorta — बड़ा लाल मेहराब) -->
+    <g class="heart-part" data-part="aorta">
+      <path d="M 552,275 C 552,140 530,90 618,90 C 695,90 706,155 706,240 L 664,240 C 664,170 658,132 618,132 C 585,132 592,180 592,275 Z"
+            fill="url(#redGrad)" stroke="#7f1d1d" stroke-width="2.5"/>
+      <!-- महाधमनी की 3 ऊपरी शाखाएँ -->
+      <rect x="572" y="54" width="18" height="44" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+      <rect x="606" y="48" width="18" height="48" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+      <rect x="640" y="56" width="18" height="42" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+      <path d="M 580,175 Q 608,110 656,120" fill="none" stroke="#ffffff" stroke-width="2.6" marker-end="url(#arrWhite)"/>
+    </g>
+
+    <!-- फुफ्फुसीय धमनी (Pulmonary Artery — अशुद्ध नीली) -->
+    <g class="heart-part" data-part="pulm-artery">
+      <path d="M 516,335 C 516,240 500,195 572,182 L 690,182 L 690,218 L 574,218 C 554,222 558,265 558,335 Z"
+            fill="url(#blueGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+      <path d="M 516,188 L 410,162 L 410,194 L 520,218 Z"
+            fill="url(#blueGrad)" stroke="#1e3a8a" stroke-width="2.5"/>
+      <path d="M 580,200 L 660,200" stroke="#ffffff" stroke-width="2.6" marker-end="url(#arrWhite)"/>
+      <path d="M 495,198 L 430,182" stroke="#ffffff" stroke-width="2.6" marker-end="url(#arrWhite)"/>
+    </g>
+
+    <!-- फुफ्फुसीय शिराएँ (Pulmonary Veins — शुद्ध लाल) -->
+    <g class="heart-part" data-part="pulm-vein">
+      <rect x="688" y="256" width="94" height="24" rx="8" fill="url(#redGrad)" stroke="#7f1d1d" stroke-width="2.2"/>
+      <rect x="688" y="290" width="94" height="24" rx="8" fill="url(#redGrad)" stroke="#7f1d1d" stroke-width="2.2"/>
+      <path d="M 768,268 L 716,268" stroke="#ffffff" stroke-width="2.5" marker-end="url(#arrWhite)"/>
+      <path d="M 768,302 L 716,302" stroke="#ffffff" stroke-width="2.5" marker-end="url(#arrWhite)"/>
+    </g>
+
+    <!-- दायाँ आलिंद (Right Atrium) -->
+    <g class="heart-part" data-part="ra">
+      <path d="M 432,226 C 432,216 530,216 532,240 L 532,330 L 432,330 Z"
+            fill="url(#blueGrad)" stroke="#1e3a8a" stroke-width="2.4"/>
+      <text x="482" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">दायाँ</text>
+      <text x="482" y="302" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">आलिंद</text>
+    </g>
+
+    <!-- दायाँ निलय (Right Ventricle) -->
+    <g class="heart-part" data-part="rv">
+      <path d="M 438,348 L 548,348 L 566,538 C 495,512 444,442 438,348 Z"
+            fill="url(#blueGrad)" stroke="#1e3a8a" stroke-width="2.4"/>
+      <text x="498" y="428" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">दायाँ</text>
+      <text x="498" y="444" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">निलय</text>
+      <path d="M 484,368 L 502,402" stroke="#ffffff" stroke-width="2.5" marker-end="url(#arrWhite)"/>
+    </g>
+
+    <!-- बायाँ आलिंद (Left Atrium) -->
+    <g class="heart-part" data-part="la">
+      <path d="M 594,240 C 594,220 698,220 698,246 L 698,330 L 594,330 Z"
+            fill="url(#redGrad)" stroke="#7f1d1d" stroke-width="2.4"/>
+      <text x="646" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">बायाँ</text>
+      <text x="646" y="302" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">आलिंद</text>
+    </g>
+
+    <!-- बायाँ निलय (Left Ventricle — स्पष्ट मोटी पेशीय भित्ति के साथ) -->
+    <g class="heart-part" data-part="lv">
+      <!-- मोटी पेशीय दीवार की छाया -->
+      <path d="M 596,348 L 708,348 C 708,452 664,536 602,564 L 586,544 L 596,348 Z"
+            fill="#991b1b" opacity="0.28" pointer-events="none"/>
+      <path d="M 598,348 L 680,348 C 680,432 648,498 606,522 Z"
+            fill="url(#redGrad)" stroke="#7f1d1d" stroke-width="2.4"/>
+      <text x="636" y="422" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" pointer-events="none">बायाँ</text>
+      <text x="636" y="438" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" pointer-events="none">निलय</text>
+    </g>
+
+    <!-- अंतरा-हृदय भित्ति (Septum) -->
+    <g class="heart-part" data-part="septum">
+      <path d="M 552,320 L 594,320 L 606,568 L 570,554 Z"
+            fill="url(#septumGrad)" stroke="#881337" stroke-width="2.4"/>
+      <text x="577" y="476" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff1f2" transform="rotate(-90 577 476)" pointer-events="none">सेप्टम (भित्ति)</text>
+    </g>
+
+    <!-- त्रिवलनी व द्विवलनी कपाट (Valves) -->
+    <g class="heart-part" data-part="valves">
+      <!-- त्रिवलनी कपाट (Tricuspid) -->
+      <path d="M 436,332 L 478,354 L 530,332" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 436,332 L 478,354 L 530,332" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- द्विवलनी / मिटरल कपाट (Bicuspid) -->
+      <path d="M 596,332 L 644,354 L 692,332" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 596,332 L 644,354 L 692,332" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- पेसमेकर (SA Node — दाएँ आलिंद के ऊपरी भाग में) -->
+    <g class="heart-part" data-part="sanode">
+      <circle cx="448" cy="242" r="14" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+      <circle cx="448" cy="242" r="7" fill="#fef08a"/>
+      <path d="M 464,242 L 486,256 M 448,258 L 448,274" stroke="#facc15" stroke-width="2" stroke-dasharray="3 2"/>
+    </g>
+
+    <!-- संकेतक रेखाएँ व हिंदी लेबल -->
+    <g id="labels-layer">
+      <!-- बाईं ओर के लेबल -->
+      <g class="label-group" data-part="svc">
+        <polyline class="leader-line" points="426,125 255,100 220,100"/>
+        <circle class="leader-dot" cx="426" cy="125" r="3.5"/>
+        <text x="212" y="96" text-anchor="end" class="label-hi">ऊर्ध्व महाशिरा</text>
+        <text x="212" y="111" text-anchor="end" class="label-en">Superior Vena Cava</text>
+      </g>
+
+      <g class="label-group" data-part="pulm-artery">
+        <polyline class="leader-line" points="410,178 255,172 220,172"/>
+        <circle class="leader-dot" cx="410" cy="178" r="3.5"/>
+        <text x="212" y="168" text-anchor="end" class="label-hi">फुफ्फुसीय धमनी</text>
+        <text x="212" y="183" text-anchor="end" class="label-en">Pulmonary Artery (CO₂)</text>
+      </g>
+
+      <g class="label-group" data-part="sanode">
+        <polyline class="leader-line" points="434,242 255,244 220,244"/>
+        <circle class="leader-dot" cx="434" cy="242" r="3.5"/>
+        <text x="212" y="240" text-anchor="end" class="label-hi">एसए नोड (पेसमेकर)</text>
+        <text x="212" y="255" text-anchor="end" class="label-en">SA Node (Pacemaker)</text>
+      </g>
+
+      <g class="label-group" data-part="ra">
+        <polyline class="leader-line" points="432,296 255,316 220,316"/>
+        <circle class="leader-dot" cx="432" cy="296" r="3.5"/>
+        <text x="212" y="312" text-anchor="end" class="label-hi">दायाँ आलिंद</text>
+        <text x="212" y="327" text-anchor="end" class="label-en">Right Atrium</text>
+      </g>
+
+      <g class="label-group" data-part="valves">
+        <polyline class="leader-line" points="452,344 255,388 220,388"/>
+        <circle class="leader-dot" cx="452" cy="344" r="3.5"/>
+        <text x="212" y="384" text-anchor="end" class="label-hi">त्रिवलनी व द्विवलनी कपाट</text>
+        <text x="212" y="399" text-anchor="end" class="label-en">Tricuspid &amp; Bicuspid Valves</text>
+      </g>
+
+      <g class="label-group" data-part="rv">
+        <polyline class="leader-line" points="462,438 255,462 220,462"/>
+        <circle class="leader-dot" cx="462" cy="438" r="3.5"/>
+        <text x="212" y="458" text-anchor="end" class="label-hi">दायाँ निलय</text>
+        <text x="212" y="473" text-anchor="end" class="label-en">Right Ventricle</text>
+      </g>
+
+      <g class="label-group" data-part="ivc">
+        <polyline class="leader-line" points="428,538 255,542 220,542"/>
+        <circle class="leader-dot" cx="428" cy="538" r="3.5"/>
+        <text x="212" y="538" text-anchor="end" class="label-hi">अधः महाशिरा</text>
+        <text x="212" y="553" text-anchor="end" class="label-en">Inferior Vena Cava</text>
+      </g>
+
+      <!-- दाईं ओर के लेबल -->
+      <g class="label-group" data-part="aorta">
+        <polyline class="leader-line" points="668,120 875,112 910,112"/>
+        <circle class="leader-dot" cx="668" cy="120" r="3.5"/>
+        <text x="918" y="108" text-anchor="start" class="label-hi">महाधमनी</text>
+        <text x="918" y="123" text-anchor="start" class="label-en">Aorta (सबसे बड़ी धमनी)</text>
+      </g>
+
+      <g class="label-group" data-part="pulm-vein">
+        <polyline class="leader-line" points="782,276 875,248 910,248"/>
+        <circle class="leader-dot" cx="782" cy="276" r="3.5"/>
+        <text x="918" y="244" text-anchor="start" class="label-hi">फुफ्फुसीय शिराएँ</text>
+        <text x="918" y="259" text-anchor="start" class="label-en">Pulmonary Veins (O₂)</text>
+      </g>
+
+      <g class="label-group" data-part="la">
+        <polyline class="leader-line" points="698,308 875,326 910,326"/>
+        <circle class="leader-dot" cx="698" cy="308" r="3.5"/>
+        <text x="918" y="322" text-anchor="start" class="label-hi">बायाँ आलिंद</text>
+        <text x="918" y="337" text-anchor="start" class="label-en">Left Atrium</text>
+      </g>
+
+      <g class="label-group" data-part="lv">
+        <polyline class="leader-line" points="688,430 875,428 910,428"/>
+        <circle class="leader-dot" cx="688" cy="430" r="3.5"/>
+        <text x="918" y="424" text-anchor="start" class="label-hi">बायाँ निलय (सबसे मोटी दीवार)</text>
+        <text x="918" y="439" text-anchor="start" class="label-en">Left Ventricle</text>
+      </g>
+
+      <g class="label-group" data-part="septum">
+        <polyline class="leader-line" points="598,538 875,540 910,540"/>
+        <circle class="leader-dot" cx="598" cy="538" r="3.5"/>
+        <text x="918" y="536" text-anchor="start" class="label-hi">अंतरा-हृदय भित्ति (सेप्टम)</text>
+        <text x="918" y="551" text-anchor="start" class="label-en">Interventricular Septum</text>
+      </g>
+    </g>
   </svg>
 </div>
 
+<!-- एकल सूचना पैनल (केवल चयनित भाग का विवरण) -->
 <div class="info-panel" id="info-panel">
-  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
-  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
-  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप किसी कक्ष, वाहिका, कपाट या पेसमेकर को छुएंगे या क्लिक करेंगे, तो बाकी सभी भाग हल्के हो जाएंगे और यहाँ केवल उसी चुने हुए भाग की विस्तृत हिंदी जानकारी दिखाई देगी।</p>
 </div>
 
-<section class="notes-section">
-  <h2>मानव हृदय — गहरे कक्षा नोट्स</h2>
-     <h3>1. अवधारणा: दोहरा परिसंचरण</h3>
-     <p>मानव हृदय चार कक्षीय पेशीय पंप है। दोहरे परिसंचरण में रक्त एक चक्र में दो बार हृदय से गुजरता है, जिससे ऑक्सीजनयुक्त और कार्बन डाइऑक्साइड युक्त रक्त अलग बना रहता है।</p>
-     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> फुफ्फुसीय धमनी में अशुद्ध रक्त और फुफ्फुसीय शिरा में शुद्ध रक्त बहता है; बाएँ निलय की दीवार सबसे मोटी होती है।</div>
-</section>
+<!-- विस्तृत हिंदी कक्षा नोट्स -->
+<main class="notes-container">
+
+  <!-- खंड 1 -->
+  <section class="note-card">
+    <h2>1. हृदय की ज़रूरत, स्थिति, सुरक्षा व हृदयक पेशी</h2>
+    <p>सोचिए—शरीर की हर कोशिका को लगातार <span class="blue-text">ऑक्सीजन (O₂)</span> व पोषक तत्व चाहिए और हर कोशिका से <span class="red-text">कार्बन डाइऑक्साइड (CO₂)</span> तथा अपशिष्ट पदार्थ बाहर निकलने होते हैं। यह सारा सामान रक्त में घूमता है, लेकिन रक्त अपने आप तो बह नहीं सकता। उसे दबाव और सही दिशा देने के लिए एक शक्तिशाली पंप चाहिए—वही पंप <strong>मानव हृदय (Human Heart)</strong> है।</p>
+    <ul>
+      <li><strong>स्थिति (Location):</strong> हृदय वक्ष गुहा (Thoracic cavity) में दोनों फेफड़ों के बीच हल्का-सा <strong>बाईं ओर झुका हुआ</strong> स्थित होता है।</li>
+      <li><strong>सुरक्षा कवच (Pericardium):</strong> हृदय <strong>पेरिकार्डियम</strong> नामक दोहरी झिल्ली के थैले में सुरक्षित रहता है। दोनों झिल्लियों के बीच <strong>पेरिकार्डियल द्रव</strong> भरा होता है, जो धड़कन के समय घर्षण को कम करता है और बाहरी झटकों से हृदय को बचाता है।</li>
+      <li><strong>हृदयक पेशी (Cardiac Muscle):</strong> हृदय की दीवारें विशेष अनैच्छिक <strong>हृदयक पेशियों</strong> की बनी होती हैं। ये जीवन भर बिना थके लयबद्ध रूप से <strong>संकुचन (Systole)</strong> और <strong>शिथिलन (Diastole)</strong> करती रहती हैं।</li>
+    </ul>
+  </section>
+
+  <!-- खंड 2 -->
+  <section class="note-card">
+    <h2>2. हृदय के चार कक्ष और बाएँ निलय की दीवार सबसे मोटी क्यों होती है?</h2>
+    <p>मानव हृदय में <strong>4 कक्ष (Chambers)</strong> होते हैं—ऊपर दो <strong>आलिंद (Atria)</strong> और नीचे दो <strong>निलय (Ventricles)</strong>। दायाँ और बायाँ हिस्सा बिल्कुल अलग काम करते हैं:</p>
+    <ul>
+      <li><span class="blue-text">दायाँ भाग (Right Side):</span> पूरे शरीर से आया <strong>अशुद्ध (CO₂ युक्त) रक्त</strong> ग्रहण करता है और उसे शुद्ध होने के लिए फेफड़ों में भेजता है।</li>
+      <li><span class="red-text">बायाँ भाग (Left Side):</span> फेफड़ों से आया <strong>शुद्ध (O₂ युक्त) रक्त</strong> ग्रहण करता है और उसे पूरे शरीर में पंप करता है।</li>
+      <li><strong>अंतरा-हृदय भित्ति (Septum):</strong> दाएँ और बाएँ हिस्से के बीच की मज़बूत पेशीय दीवार शुद्ध और अशुद्ध रक्त को आपस में मिलने से रोकती है। यदि ये दोनों मिल जाएँ, तो ऊतकों को पूरी ऑक्सीजन नहीं मिल पाएगी।</li>
+      <li><strong>आलिंद बनाम निलय की दीवार:</strong> आलिंद केवल रक्त ग्रहण करके नीचे के निलय में डालते हैं, इसलिए इनकी दीवार पतली होती है। जबकि निलय रक्त को दूर तक पंप करते हैं, इसलिए इनकी दीवार मोटी होती है।</li>
+    </ul>
+    <p style="margin-top:8px; padding:10px 14px; background:#0f172a; border-left:4px solid #facc15; border-radius:8px;">
+      <strong style="color:#facc15;">मुख्य कारण:</strong> दायाँ निलय केवल पास स्थित <strong>फेफड़ों</strong> तक रक्त भेजता है, जबकि <strong>बायाँ निलय (Left Ventricle)</strong> पूरे <strong>शरीर</strong> में उच्च दाब के साथ रक्त भेजता है। इसलिए <span class="highlight-text">बाएँ निलय की पेशीय भित्ति सबसे मोटी</span> होती है।
+    </p>
+  </section>
+
+  <!-- खंड 3 -->
+  <section class="note-card">
+    <h2>3. प्रमुख रक्त वाहिकाएँ और कपाट (एकतरफ़ा दरवाज़े)</h2>
+    <h3>(क) मुख्य रक्त वाहिकाएँ</h3>
+    <ul>
+      <li><span class="blue-text">ऊर्ध्व व अधः महाशिरा (Superior &amp; Inferior Vena Cava):</span> शरीर के ऊपरी व निचले भागों से CO₂ युक्त रक्त लाकर <strong>दाएँ आलिंद</strong> में डालती हैं।</li>
+      <li><span class="blue-text">फुफ्फुसीय धमनी (Pulmonary Artery):</span> यह <strong>दाएँ निलय</strong> से अशुद्ध (CO₂) रक्त को <strong>फेफड़ों</strong> तक ले जाती है। (धमनी होने के बावजूद इसमें अशुद्ध रक्त बहता है!)</li>
+      <li><span class="red-text">फुफ्फुसीय शिराएँ (Pulmonary Veins):</span> ये <strong>फेफड़ों</strong> से शुद्ध (O₂) रक्त को लाकर <strong>बाएँ आलिंद</strong> में छोड़ती हैं। (शिरा होने के बावजूद इसमें शुद्ध रक्त बहता है!)</li>
+      <li><span class="red-text">महाधमनी (Aorta):</span> <strong>बाएँ निलय</strong> से शुद्ध (O₂) रक्त को पूरे शरीर में पहुँचाती है। यह शरीर की <strong>सबसे बड़ी धमनी</strong> है।</li>
+    </ul>
+
+    <h3>(ख) हृदय के कपाट (Valves)</h3>
+    <p>रक्त कभी भी उल्टी दिशा में न बहे, इसके लिए हृदय में एकतरफ़ा दरवाज़ों जैसे कपाट लगे होते हैं:</p>
+    <ul>
+      <li><strong>त्रिवलनी कपाट (Tricuspid Valve):</strong> दाएँ आलिंद और दाएँ निलय के बीच।</li>
+      <li><strong>द्विवलनी या मिटरल कपाट (Bicuspid / Mitral Valve):</strong> बाएँ आलिंद और बाएँ निलय के बीच।</li>
+      <li><strong>अर्धचंद्राकार कपाट (Semilunar Valves):</strong> फुफ्फुसीय धमनी और महाधमनी के आधार पर स्थित होते हैं, ताकि पंप हुआ रक्त वापस निलय में न लौटे।</li>
+    </ul>
+  </section>
+
+  <!-- खंड 4 -->
+  <section class="note-card">
+    <h2>4. दोहरा परिसंचरण, प्राकृतिक पेसमेकर व हृदय ध्वनियाँ</h2>
+    <h3>(क) दोहरा परिसंचरण (Double Circulation)</h3>
+    <p>मनुष्य में रक्त के एक पूर्ण चक्र के दौरान रक्त को <strong>दो बार हृदय से गुज़रना</strong> पड़ता है:</p>
+    <ol>
+      <li><strong>फुफ्फुसीय परिसंचरण (Pulmonary Circulation):</strong> दायाँ निलय → फुफ्फुसीय धमनी → फेफड़े (गैस विनिमय) → फुफ्फुसीय शिरा → बायाँ आलिंद।</li>
+      <li><strong>दैहिक परिसंचरण (Systemic Circulation):</strong> बायाँ निलय → महाधमनी व धमनियाँ → शरीर के ऊतक → शिराएँ व महाशिरा → दायाँ आलिंद।</li>
+    </ol>
+
+    <h3>(ख) हृदय स्पंदन व प्राकृतिक पेसमेकर (SA Node)</h3>
+    <p>हृदय की धड़कन मस्तिष्क के सीधे आदेश की बजाय हृदय के अंदर ही स्वतः उत्पन्न विद्युत आवेग से शुरू होती है। <strong>एसए नोड (SA Node)</strong> दाएँ आलिंद के ऊपरी कोने में स्थित होता है और यही आवेग पैदा करता है—इसलिए इसे <strong>हृदय का प्राकृतिक पेसमेकर</strong> कहते हैं।</p>
+    <div class="flow-strip" aria-label="हृदय आवेग संचरण पथ">
+      <span class="flow-step">SA Node (पेसमेकर)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">AV Node</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">बंडल ऑफ हिस (Bundle of His)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">पुर्किंजे तंतु (Purkinje Fibres)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">निलय संकुचन</span>
+    </div>
+
+    <h3>(ग) हृदय गति व ध्वनियाँ ('लब्ब-डब' / Lub-Dub)</h3>
+    <ul>
+      <li><strong>सामान्य हृदय गति:</strong> विश्राम अवस्था में एक स्वस्थ वयस्क का हृदय लगभग <strong>72 बार प्रति मिनट</strong> धड़कता है।</li>
+      <li><strong>पहली ध्वनि ('लब्ब' / Lub):</strong> त्रिवलनी और द्विवलनी कपाटों के बंद होने से आती है।</li>
+      <li><strong>दूसरी ध्वनि ('डब' / Dub):</strong> अर्धचंद्राकार कपाटों (Semilunar Valves) के बंद होने से आती है।</li>
+    </ul>
+  </section>
+
+  <!-- खंड 5: विभिन्न जीवों के हृदय में कक्षों की संख्या (तालिका) -->
+  <section class="note-card">
+    <h2>5. विभिन्न जीवों के हृदय में कक्षों की संख्या (अत्यंत महत्वपूर्ण तालिका)</h2>
+    <p>किसी जीव के हृदय में कितने कक्ष होंगे, यह उसकी शारीरिक जटिलता, ऊर्जा की आवश्यकता और इस बात पर निर्भर करता है कि उसे अपना शरीर का तापमान स्थिर (समतापी) रखना पड़ता है या नहीं।</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>जीव / वर्ग (Group / Organism)</th>
+            <th>हृदय के कक्ष (Chambers)</th>
+            <th>परिसंचरण का प्रकार</th>
+            <th>मुख्य उदाहरण व परीक्षा बिंदु</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>मछलियाँ (Pisces)</strong></td>
+            <td><span class="badge">2 कक्ष</span> (1 आलिंद + 1 निलय)</td>
+            <td>एकल परिसंचरण (Single)</td>
+            <td><strong>रोहू, शार्क</strong> — हृदय से केवल अशुद्ध (CO₂) रक्त गलफड़ों में जाता है; इसे <strong>'Venous Heart'</strong> कहते हैं।</td>
+          </tr>
+          <tr>
+            <td><strong>उभयचर (Amphibians)</strong></td>
+            <td><span class="badge">3 कक्ष</span> (2 आलिंद + 1 निलय)</td>
+            <td>अपूर्ण दोहरा परिसंचरण</td>
+            <td><strong>मेंढक, सैलामैंडर</strong> — एक ही निलय होने से शुद्ध व अशुद्ध रक्त आंशिक रूप से मिल जाता है।</td>
+          </tr>
+          <tr class="exception-row">
+            <td><strong>सरीसृप (Reptiles)</strong></td>
+            <td><span class="badge warn">3 कक्ष</span> (आंशिक विभाजित निलय)<br/><strong>अपवाद: मगरमच्छ में 4 कक्ष</strong></td>
+            <td>अपूर्ण दोहरा परिसंचरण<br/>*(मगरमच्छ में पूर्ण दोहरा)*</td>
+            <td><strong>छिपकली, साँप, कछुआ</strong> — परीक्षा का प्रसिद्ध अपवाद: <strong>मगरमच्छ (Crocodile)</strong> में <strong>4 कक्ष</strong> होते हैं।</td>
+          </tr>
+          <tr>
+            <td><strong>पक्षी (Aves)</strong></td>
+            <td><span class="badge">4 कक्ष</span> (2 आलिंद + 2 निलय)</td>
+            <td>पूर्ण दोहरा परिसंचरण</td>
+            <td><strong>कबूतर, मोर</strong> — उड़ने हेतु अत्यधिक ऊर्जा चाहिए, अतः O₂ व CO₂ रक्त बिल्कुल नहीं मिलते।</td>
+          </tr>
+          <tr>
+            <td><strong>स्तनधारी (Mammals)</strong></td>
+            <td><span class="badge">4 कक्ष</span> (2 आलिंद + 2 निलय)</td>
+            <td>पूर्ण दोहरा परिसंचरण</td>
+            <td><strong>मनुष्य, गाय, नीली व्हेल</strong> — उच्च उपापचय व समतापी (Warm-blooded) होने हेतु पूर्ण विभाजन।</td>
+          </tr>
+          <tr class="exception-row">
+            <td><strong>तिलचट्टा / कीट (Cockroach)</strong></td>
+            <td><span class="badge warn">13 कक्ष</span> (नलीनुमा हृदय)</td>
+            <td>खुला परिसंचरण तंत्र (Open)</td>
+            <td>प्रत्येक कक्ष में <strong>ऑस्टिया (Ostia)</strong> छिद्र होते हैं; हीमोग्लोबिन न होने से रक्त रंगहीन होता है।</td>
+          </tr>
+          <tr>
+            <td><strong>केंचुआ (Earthworm)</strong></td>
+            <td><span class="badge">4 जोड़ी पार्श्व हृदय</span></td>
+            <td>बंद परिसंचरण तंत्र (Closed)</td>
+            <td>पार्श्व हृदय <strong>खंड 7, 9, 12, 13</strong> में स्थित होते हैं; हीमोग्लोबिन प्लाज़्मा में घुला रहता है।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- खंड 6: 360° त्वरित पुनरावृत्ति व आत्म-जाँच प्रश्नोत्तरी -->
+  <section class="note-card">
+    <h2>6. 360° त्वरित पुनरावृत्ति (Revision) व आत्म-जाँच प्रश्नोत्तरी</h2>
+
+    <h3>(क) अवधारणा व तुलना</h3>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>धमनी बनाम शिरा</h4>
+        <p>सामान्यतः धमनी में शुद्ध (O₂) व शिरा में अशुद्ध (CO₂) रक्त बहता है, लेकिन <strong>फुफ्फुसीय धमनी</strong> (अशुद्ध) और <strong>फुफ्फुसीय शिरा</strong> (शुद्ध) इसके विपरीत कार्य करती हैं।</p>
+      </div>
+      <div class="compare-box">
+        <h4>आलिंद बनाम निलय</h4>
+        <p>आलिंद रक्त ग्रहण करते हैं (पतली दीवार), जबकि निलय रक्त पंप करते हैं (मोटी दीवार)। पूरे शरीर में रक्त भेजने के कारण <strong>बायाँ निलय</strong> सबसे मोटी दीवार वाला है।</p>
+      </div>
+      <div class="compare-box">
+        <h4>समतापी बनाम असमतापी</h4>
+        <p>पक्षी व स्तनधारी समतापी (Warm-blooded) होते हैं जिन्हें स्थिर तापमान व अधिक ऊर्जा चाहिए—इसलिए इनमें 4 कक्षीय हृदय होता है। उभयचर व अधिकांश सरीसृप असमतापी होते हैं।</p>
+      </div>
+    </div>
+
+    <div class="trap-box">
+      <strong>परीक्षा में फँसाने वाले बिंदु (Exam Traps):</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>फुफ्फुसीय अपवाद:</strong> नाम 'धमनी' देखकर शुद्ध रक्त न समझें—फुफ्फुसीय धमनी में अशुद्ध (CO₂) और फुफ्फुसीय शिरा में शुद्ध (O₂) रक्त होता है।</li>
+        <li><strong>मगरमच्छ:</strong> सरीसृप होते हुए भी इसमें <strong>4 कक्षीय हृदय</strong> होता है।</li>
+        <li><strong>तिलचट्टा:</strong> इसमें <strong>13 कक्षीय</strong> नलीनुमा हृदय व खुला परिसंचरण तंत्र होता है।</li>
+        <li><strong>पेसमेकर:</strong> प्राकृतिक पेसमेकर <strong>SA Node</strong> है (दाएँ आलिंद में स्थित)।</li>
+        <li><strong>हृदय ध्वनियाँ:</strong> 'लब्ब' (AV कपाट बंद) और 'डब' (अर्धचंद्राकार कपाट बंद)।</li>
+        <li><strong>रक्तचाप (BP):</strong> सामान्य मान <strong>120/80 mmHg</strong> होता है और इसे <strong>स्फिग्मोमैनोमीटर (Sphygmomanometer)</strong> से मापा जाता है।</li>
+      </ul>
+    </div>
+
+    <h3>(ख) आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h3>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. मानव हृदय के किस कक्ष की दीवार सबसे मोटी होती है और क्यों?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: बायाँ निलय (Left Ventricle)।</strong> क्योंकि इसे केवल फेफड़ों तक नहीं, बल्कि महाधमनी के माध्यम से पूरे शरीर में उच्च दाब के साथ शुद्ध रक्त पंप करना होता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. कौन-सी धमनी अशुद्ध (CO₂ युक्त) रक्त को हृदय से फेफड़ों तक ले जाती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: फुफ्फुसीय धमनी (Pulmonary Artery)।</strong> यह दाएँ निलय से निकलती है और अशुद्ध रक्त को शुद्धिकरण के लिए फेफड़ों में पहुँचाती है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. हृदय का प्राकृतिक पेसमेकर किसे कहते हैं और यह कहाँ स्थित होता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: एसए नोड (SA Node / Sino-atrial Node)।</strong> यह दाएँ आलिंद के ऊपरी भाग में स्थित होता है और हृदय स्पंदन के लिए विद्युत आवेग उत्पन्न करता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. कौन-सा सरीसृप 4 कक्षीय हृदय वाला अपवाद है और तिलचट्टे में कितने हृदय कक्ष होते हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> सरीसृपों में <strong>मगरमच्छ (Crocodile)</strong> में 4 कक्षीय हृदय होता है, जबकि <strong>तिलचट्टे (Cockroach)</strong> में <strong>13 कक्षीय</strong> नलीनुमा हृदय होता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. सामान्य रक्तचाप कितना होता है और इसे किस यंत्र से मापा जाता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> स्वस्थ वयस्क का सामान्य रक्तचाप लगभग <strong>120/80 mmHg</strong> होता है (सिस्टोलिक 120, डायस्टोलिक 80) और इसे <strong>स्फिग्मोमैनोमीटर</strong> से मापा जाता है।
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <script>
-const PART_DETAILS = {
-       ra: { title: "दायाँ आलिंद", sub: "अशुद्ध रक्त ग्रहण करता है", desc: "शरीर से महाशिराओं द्वारा आया रक्त यहाँ एकत्र होता है।" },
-       rv: { title: "दायाँ निलय", sub: "फेफड़ों में रक्त भेजता है", desc: "फुफ्फुसीय धमनी के जरिए रक्त को फेफड़ों तक पंप करता है।" },
-       la: { title: "बायाँ आलिंद", sub: "शुद्ध (O₂) रक्त ग्रहण करता है", desc: "फुफ्फुसीय शिराओं से ऑक्सीजनयुक्त रक्त यहाँ आता है।" },
-       lv: { title: "बायाँ निलय", sub: "पूरे शरीर में रक्त पंप करता है", desc: "उच्च दाब से शरीर में रक्त भेजने के कारण इसकी दीवार सबसे मोटी होती है।" },
-       septum: { title: "अंतरा-हृदय भित्ति", sub: "दाएँ व बाएँ कक्षों का विभाजन", desc: "ऑक्सीजनयुक्त व अनॉक्सीकृत रक्त को मिलने से रोकती है।" },
-       aorta: { title: "महाधमनी", sub: "सबसे बड़ी धमनी", desc: "बाएँ निलय से शुद्ध रक्त पूरे शरीर में ले जाती है।" },
-       "pulm-artery": { title: "फुफ्फुसीय धमनी", sub: "CO₂ युक्त रक्त ले जाती है", desc: "दाएँ निलय से अशुद्ध रक्त फेफड़ों तक ले जाती है।" }
-     };
-const svg = document.getElementById('main-svg');
-const infoTitle = document.getElementById('info-title');
-const infoSub = document.getElementById('info-sub');
-const infoDesc = document.getElementById('info-desc');
+  // प्रत्येक भाग का विस्तृत हिंदी विवरण
+  const PART_DETAILS = {
+    ra: {
+      title: "दायाँ आलिंद (Right Atrium)",
+      sub: "अशुद्ध (CO₂) रक्त ग्रहण करने वाला ऊपरी दायाँ कक्ष",
+      desc: "यह ऊर्ध्व व अधः महाशिरा के माध्यम से पूरे शरीर से लौटा अशुद्ध (CO₂ युक्त) रक्त ग्रहण करता है और त्रिवलनी कपाट से होकर इसे दाएँ निलय में भेजता है।"
+    },
+    rv: {
+      title: "दायाँ निलय (Right Ventricle)",
+      sub: "अशुद्ध रक्त को फेफड़ों में पंप करने वाला कक्ष",
+      desc: "यह दाएँ आलिंद से आया अशुद्ध रक्त प्राप्त करता है और उसे फुफ्फुसीय धमनी के द्वारा शुद्धिकरण के लिए केवल पास स्थित फेफड़ों में भेजता है।"
+    },
+    la: {
+      title: "बायाँ आलिंद (Left Atrium)",
+      sub: "शुद्ध (O₂) रक्त ग्रहण करने वाला ऊपरी बायाँ कक्ष",
+      desc: "यह फुफ्फुसीय शिराओं के माध्यम से फेफड़ों से आया शुद्ध (ऑक्सीजनयुक्त) रक्त ग्रहण करता है और द्विवलनी (मिटरल) कपाट से बाएँ निलय में भेजता है।"
+    },
+    lv: {
+      title: "बायाँ निलय (Left Ventricle)",
+      sub: "हृदय का सबसे मोटी पेशीय भित्ति वाला कक्ष",
+      desc: "इसे पूरे शरीर में उच्च दाब के साथ शुद्ध रक्त पंप करना होता है। इसी भारी कार्यभार के कारण बाएँ निलय की पेशीय दीवार अन्य सभी कक्षों से सबसे मोटी होती है।"
+    },
+    septum: {
+      title: "अंतरा-हृदय भित्ति / सेप्टम (Septum)",
+      sub: "शुद्ध व अशुद्ध रक्त को अलग रखने वाली दीवार",
+      desc: "यह हृदय के दाएँ और बाएँ हिस्सों के बीच की मज़बूत पेशीय विभाजक दीवार है। यह अशुद्ध (CO₂) और शुद्ध (O₂) रक्त को आपस में मिलने से पूरी तरह रोकती है।"
+    },
+    svc: {
+      title: "ऊर्ध्व महाशिरा (Superior Vena Cava)",
+      sub: "शरीर के ऊपरी भाग से अशुद्ध रक्त लाने वाली वाहिका",
+      desc: "यह सिर, गर्दन, दोनों भुजाओं और वक्ष के ऊपरी भागों से CO₂ युक्त अशुद्ध रक्त एकत्र करके सीधे दाएँ आलिंद में पहुँचाती है।"
+    },
+    ivc: {
+      title: "अधः महाशिरा (Inferior Vena Cava)",
+      sub: "शरीर के निचले भाग से अशुद्ध रक्त लाने वाली वाहिका",
+      desc: "यह पेट, पैरों और शरीर के निचले अंगों से CO₂ युक्त अशुद्ध रक्त लाकर दाएँ आलिंद में छोड़ती है।"
+    },
+    "pulm-artery": {
+      title: "फुफ्फुसीय धमनी (Pulmonary Artery)",
+      sub: "अपवाद — धमनी होकर भी अशुद्ध (CO₂) रक्त ले जाती है",
+      desc: "यह दाएँ निलय से निकलती है और अशुद्ध (CO₂ युक्त) रक्त को ऑक्सीजन लेने के लिए दोनों फेफड़ों तक पहुँचाती है।"
+    },
+    "pulm-vein": {
+      title: "फुफ्फुसीय शिराएँ (Pulmonary Veins)",
+      sub: "अपवाद — शिरा होकर भी शुद्ध (O₂) रक्त लाती हैं",
+      desc: "ये फेफड़ों में शुद्ध हो चुके ऑक्सीजनयुक्त रक्त को वापस लाकर हृदय के बाएँ आलिंद में डालती हैं।"
+    },
+    aorta: {
+      title: "महाधमनी (Aorta)",
+      sub: "शरीर की सबसे बड़ी धमनी (शुद्ध रक्त वाहिका)",
+      desc: "यह बाएँ निलय से शुद्ध (O₂ युक्त) रक्त लेकर मेहराब की तरह घूमती हुई पूरे शरीर के सभी अंगों व ऊतकों तक पहुँचाती है।"
+    },
+    valves: {
+      title: "त्रिवलनी व द्विवलनी कपाट (Tricuspid & Bicuspid Valves)",
+      sub: "रक्त को उल्टी दिशा में बहने से रोकने वाले एकतरफ़ा दरवाज़े",
+      desc: "त्रिवलनी कपाट दाएँ आलिंद व निलय के बीच और द्विवलनी (मिटरल) कपाट बाएँ आलिंद व निलय के बीच होता है। इनके बंद होने से पहली हृदय ध्वनि ('लब्ब' / Lub) उत्पन्न होती है।"
+    },
+    sanode: {
+      title: "एसए नोड — प्राकृतिक पेसमेकर (SA Node)",
+      sub: "हृदय स्पंदन की शुरुआत करने वाला केंद्र",
+      desc: "यह दाएँ आलिंद के ऊपरी भाग में स्थित होता है। यह स्वतः विद्युत आवेग उत्पन्न करके हृदय की धड़कन (लगभग 72 बार/मिनट) शुरू और नियंत्रित करता है।"
+    }
+  };
 
-function showDefaultInfo() {
-  svg.classList.remove('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
-  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
-  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
-}
+  const svg = document.getElementById("heart-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
 
-function focusPart(partId) {
-  const item = PART_DETAILS[partId];
-  if (!item) return;
-  svg.classList.add('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  infoTitle.textContent = item.title;
-  infoSub.textContent = item.sub;
-  infoDesc.textContent = item.desc;
-}
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप किसी कक्ष, वाहिका, कपाट या पेसमेकर को छुएंगे या क्लिक करेंगे, तो बाकी सभी भाग हल्के हो जाएंगे और यहाँ केवल उसी चुने हुए भाग की विस्तृत हिंदी जानकारी दिखाई देगी।";
+  }
 
-document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    focusPart(el.dataset.part);
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
   });
-});
 
-document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
-svg.addEventListener('click', showDefaultInfo);
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
 
-const toggleBtn = document.getElementById('toggle-labels');
-const labelsLayer = document.getElementById('labels-layer');
-let labelsOn = true;
-toggleBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
-  toggleBtn.classList.toggle('active', labelsOn);
-});
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".qa-item");
+      item.classList.toggle("open");
+    });
+  });
 </script>
 </body>
 </html>
+```
