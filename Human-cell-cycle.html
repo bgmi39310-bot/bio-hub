@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Cell Cycle (मानव कोशिका चक्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1120px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 780px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Cell Cycle (मानव कोशिका चक्र) — Interphase &amp; M-Phase</h1>
+    <p>G1, S, G2, G0, Mitosis, Cytokinesis &amp; Checkpoints — Click to highlight</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="cwArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+      </marker>
+    </defs>
+
+    <!-- Clockwise Direction Indicator Ring -->
+    <path d="M 550,115 A 205,205 0 1,1 350,260" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#cwArrow)" pointer-events="none"/>
+
+    <!-- ================= CIRCULAR CELL CYCLE RING (Center: 550, 320, R_out=255, R_in=155) ================= -->
+    <!-- 1. G1 Phase (Top-Left to Top-Right: -150 deg to -30 deg) -->
+    <path class="organelle" data-part="g1"
+      d="M 329.1,192.5 A 255,255 0 0,1 677.5,99.2 L 627.5,185.8 A 155,155 0 0,0 415.8,242.5 Z"
+      fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+    <text x="515" y="135" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a" pointer-events="none">G1 Phase</text>
+    <text x="515" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e" pointer-events="none">(Gap 1 • वृद्धि)</text>
+
+    <!-- 2. S Phase (Top-Right to Right-Bottom: -30 deg to +65 deg) -->
+    <path class="organelle" data-part="s"
+      d="M 677.5,99.2 A 255,255 0 0,1 770.9,451.1 L 684.3,401.1 A 155,155 0 0,0 627.5,185.8 Z"
+      fill="#a855f7" stroke="#581c87" stroke-width="3"/>
+    <text x="748" y="255" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" pointer-events="none">S Phase</text>
+    <text x="748" y="272" text-anchor="middle" font-size="11" font-weight="700" fill="#f3e8ff" pointer-events="none">(DNA Replication)</text>
+
+    <!-- 3. G2 Phase (Right-Bottom to Bottom: +65 deg to +115 deg) -->
+    <path class="organelle" data-part="g2"
+      d="M 770.9,451.1 A 255,255 0 0,1 657.8,551.1 L 615.3,460.8 A 155,155 0 0,0 684.3,401.1 Z"
+      fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+    <text x="682" y="492" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a" pointer-events="none">G2 Phase</text>
+    <text x="682" y="508" text-anchor="middle" font-size="10.5" font-weight="700" fill="#451a03" pointer-events="none">(Gap 2 • तैयारी)</text>
+
+    <!-- 4. M-Phase / Mitosis (Bottom to Bottom-Left: +115 deg to +185 deg) -->
+    <path class="organelle" data-part="mitosis"
+      d="M 657.8,551.1 A 255,255 0 0,1 465.0,560.5 L 498.7,466.3 A 155,155 0 0,0 615.3,460.8 Z"
+      fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+    <text x="562" y="522" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" pointer-events="none">M-Phase</text>
+    <text x="562" y="538" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fee2e2" pointer-events="none">(Mitosis • समसूत्री)</text>
+
+    <!-- 5. Cytokinesis (Bottom-Left to Left: +185 deg to +210 deg) -->
+    <path class="organelle" data-part="cytokinesis"
+      d="M 465.0,560.5 A 255,255 0 0,1 329.1,447.5 L 415.8,397.5 A 155,155 0 0,0 498.7,466.3 Z"
+      fill="#ec4899" stroke="#831843" stroke-width="3"/>
+    <text x="412" y="486" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" pointer-events="none">Cytokinesis</text>
+    <text x="412" y="501" text-anchor="middle" font-size="10" font-weight="700" fill="#fce7f3" pointer-events="none">(कोशिका द्रव्य विभाजन)</text>
+
+    <!-- 6. G0 Phase / Quiescent Loop (Branching out from G1 on upper-left) -->
+    <g class="organelle" data-part="g0">
+      <path d="M 342,202 C 275,168 232,215 255,275 C 272,315 318,312 342,295"
+            fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>
+      <polygon points="338,288 352,288 344,302" fill="#16a34a"/>
+      <circle cx="268" cy="245" r="24" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+      <text x="268" y="249" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d" pointer-events="none">G0</text>
+    </g>
+
+    <!-- ================= CENTER HUB: INTERPHASE & CYCLINS/CDKs ================= -->
+    <!-- 7. Cyclins & CDKs Core Ring -->
+    <circle class="organelle" data-part="cyclins"
+      cx="550" cy="320" r="142" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+    <circle class="organelle" data-part="cyclins"
+      cx="550" cy="320" r="78" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="550" y="314" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1" pointer-events="none">Cyclins &amp; CDKs</text>
+    <text x="550" y="332" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" pointer-events="none">(चक्र नियामक प्रोटीन)</text>
+    <text x="550" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="#475569" pointer-events="none">INTERPHASE (अंतरावस्था ~95%)</text>
+
+    <!-- ================= CHECKPOINTS (8, 9, 10) ================= -->
+    <!-- 8. G1/S Checkpoint -->
+    <g class="organelle" data-part="cp-g1s">
+      <rect x="628" y="158" width="16" height="36" rx="4" transform="rotate(30 636 176)" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+    </g>
+    <!-- 9. G2/M Checkpoint -->
+    <g class="organelle" data-part="cp-g2m">
+      <rect x="645" y="472" width="16" height="36" rx="4" transform="rotate(-25 653 490)" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+    </g>
+    <!-- 10. M / Spindle Checkpoint -->
+    <g class="organelle" data-part="cp-m">
+      <rect x="528" y="458" width="16" height="34" rx="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="g0">
+        <polyline class="leader-line" points="246,245 205,175 175,175"/>
+        <circle class="leader-dot" cx="246" cy="245" r="3.5"/>
+        <text x="168" y="171" text-anchor="end" class="label-en">G0 Phase (Quiescent)</text>
+        <text x="168" y="186" text-anchor="end" class="label-hi">जी0 प्रावस्था (विश्राम अवस्था)</text>
+      </g>
+      <g class="label-group" data-part="g1">
+        <polyline class="leader-line" points="388,162 205,275 175,275"/>
+        <circle class="leader-dot" cx="388" cy="162" r="3.5"/>
+        <text x="168" y="271" text-anchor="end" class="label-en">G1 Phase (Gap 1)</text>
+        <text x="168" y="286" text-anchor="end" class="label-hi">जी1 प्रावस्था (कोशिका वृद्धि)</text>
+      </g>
+      <g class="label-group" data-part="cytokinesis">
+        <polyline class="leader-line" points="375,492 205,415 175,415"/>
+        <circle class="leader-dot" cx="375" cy="492" r="3.5"/>
+        <text x="168" y="411" text-anchor="end" class="label-en">Cytokinesis</text>
+        <text x="168" y="426" text-anchor="end" class="label-hi">कोशिका द्रव्य विभाजन</text>
+      </g>
+      <g class="label-group" data-part="cyclins">
+        <polyline class="leader-line" points="482,365 205,535 175,535"/>
+        <circle class="leader-dot" cx="482" cy="365" r="3.5"/>
+        <text x="168" y="531" text-anchor="end" class="label-en">Cyclins &amp; CDKs</text>
+        <text x="168" y="546" text-anchor="end" class="label-hi">साइक्लिन व सीडीके प्रोटीन</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="s">
+        <polyline class="leader-line" points="782,225 895,145 925,145"/>
+        <circle class="leader-dot" cx="782" cy="225" r="3.5"/>
+        <text x="932" y="141" text-anchor="start" class="label-en">S Phase (Synthesis)</text>
+        <text x="932" y="156" text-anchor="start" class="label-hi">एस प्रावस्था (DNA प्रतिकृति)</text>
+      </g>
+      <g class="label-group" data-part="cp-g1s">
+        <polyline class="leader-line" points="645,176 895,235 925,235"/>
+        <circle class="leader-dot" cx="645" cy="176" r="3.5"/>
+        <text x="932" y="231" text-anchor="start" class="label-en">G1/S Checkpoint</text>
+        <text x="932" y="246" text-anchor="start" class="label-hi">जी1/एस चेकपॉइंट (प्रतिबंध बिंदु)</text>
+      </g>
+      <g class="label-group" data-part="g2">
+        <polyline class="leader-line" points="718,498 895,345 925,345"/>
+        <circle class="leader-dot" cx="718" cy="498" r="3.5"/>
+        <text x="932" y="341" text-anchor="start" class="label-en">G2 Phase (Gap 2)</text>
+        <text x="932" y="356" text-anchor="start" class="label-hi">जी2 प्रावस्था (प्रोटीन व स्पिंडल)</text>
+      </g>
+      <g class="label-group" data-part="cp-g2m">
+        <polyline class="leader-line" points="658,492 895,445 925,445"/>
+        <circle class="leader-dot" cx="658" cy="492" r="3.5"/>
+        <text x="932" y="441" text-anchor="start" class="label-en">G2/M Checkpoint</text>
+        <text x="932" y="456" text-anchor="start" class="label-hi">जी2/एम चेकपॉइंट (DNA जाँच)</text>
+      </g>
+      <g class="label-group" data-part="mitosis">
+        <polyline class="leader-line" points="562,546 895,545 925,545"/>
+        <circle class="leader-dot" cx="562" cy="546" r="3.5"/>
+        <text x="932" y="541" text-anchor="start" class="label-en">M-Phase (Mitosis)</text>
+        <text x="932" y="556" text-anchor="start" class="label-hi">एम प्रावस्था (समसूत्री विभाजन)</text>
+      </g>
+      <g class="label-group" data-part="cp-m">
+        <polyline class="leader-line" points="536,475 550,625 585,625"/>
+        <circle class="leader-dot" cx="536" cy="475" r="3.5"/>
+        <text x="592" y="621" text-anchor="start" class="label-en">M / Spindle Checkpoint</text>
+        <text x="592" y="636" text-anchor="start" class="label-hi">स्पिंडल चेकपॉइंट (गुणसूत्र जुड़ाव)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any phase or checkpoint above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी प्रावस्था या चेकपॉइंट पर क्लिक करें</div>
+  <p id="info-desc">Human Cell Cycle ke har phase aur niyamak (checkpoint) ki detailed jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  g1: { en: "G1 Phase (Gap 1 / First Growth Phase)", hi: "जी1 प्रावस्था (कोशिका वृद्धि)", desc: "Cell metabolically active rehti hai aur aakar mein badhti hai; RNA, proteins aur organelles bante hain, lekin **DNA replication nahi hota**." },
+  s: { en: "S Phase (Synthesis Phase)", hi: "एस प्रावस्था (DNA प्रतिकृति)", desc: "Is dauran **DNA ki copy (replication)** banti hai—DNA ki matra (amount) dugni (2C → 4C) ho jaati hai, par chromosomes ki sankhya (2n) wahi rehti hai." },
+  g2: { en: "G2 Phase (Gap 2 / Second Growth Phase)", hi: "जी2 प्रावस्था (विभाजन की तैयारी)", desc: "Mitosis ke liye zaroori proteins (jaise tubulin for spindle fibers) aur energy banayi jaati hai; cell aage ki growth karti hai." },
+  g0: { en: "G0 Phase (Quiescent / Resting Stage)", hi: "जी0 प्रावस्था (विश्राम अवस्था)", desc: "Jo cells turant divide nahi kartin (jaise mature Neurons aur Heart muscle cells) wo G1 se nikal kar G0 mein jaati hain—metabolically active rehti hain." },
+  mitosis: { en: "M-Phase / Mitosis (Karyokinesis)", hi: "एम प्रावस्था / समसूत्री विभाजन", desc: "Actual cell division phase (Prophase, Metaphase, Anaphase, Telophase) jismein chromosomes barabar bat-te hain." },
+  cytokinesis: { en: "Cytokinesis", hi: "कोशिका द्रव्य विभाजन", desc: "Nucleus ke vibhajan ke baad cytoplasm ka batwara—animal cells mein **cell furrow / cleavage** se aur plant cells mein **cell plate** se." },
+  cyclins: { en: "Cyclins & CDKs (Cyclin-Dependent Kinases)", hi: "साइक्लिन व सीडीके प्रोटीन", desc: "Ye regulatory proteins milkar cell cycle ko aage badhate hain—alag-alag stages mein cyclin ka star badhta aur ghat-ta rehta hai." },
+  "cp-g1s": { en: "G1/S Checkpoint (Restriction Point)", hi: "जी1/एस चेकपॉइंट (प्रतिबंध बिंदु)", desc: "Yeh dekhta hai ki cell ka size sahi hai, nutrients poore hain aur DNA mein koi nuksan (damage) to nahi hai—tabhi S phase shuru hota hai." },
+  "cp-g2m": { en: "G2/M Checkpoint", hi: "जी2/एम चेकपॉइंट", desc: "S phase mein bana DNA poori tarah replicate hua ya nahi aur koi error to nahi bacha, iski jaanch karta hai." },
+  "cp-m": { en: "M / Spindle Checkpoint", hi: "एम / स्पिंडल चेकपॉइंट", desc: "Metaphase mein sabhi chromosomes spindle fibers se sahi tarah jude hain ya nahi, iski jaanch karke Anaphase shuru karta hai." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any phase or checkpoint above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी प्रावस्था या चेकपॉइंट पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Human Cell Cycle ke har phase aur niyamak (checkpoint) ki detailed jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
