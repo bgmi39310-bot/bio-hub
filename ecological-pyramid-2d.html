@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ecological Pyramid (पारिस्थितिक पिरामिड) — Interactive Diagram &amp; SSC CGL Notes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 14px 48px;
+  }
+  header {
+    width: 100%;
+    max-width: 1160px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #4ade80; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1160px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.18; }
+  svg.has-selection .label-group { opacity: 0.3; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #16a34a);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #4ade80;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 16px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .notes-section h2 {
+    font-size: 18px;
+    color: #facc15;
+    margin-bottom: 10px;
+  }
+  .notes-section h3 {
+    font-size: 15px;
+    color: #38bdf8;
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+  .notes-section ul {
+    padding-left: 18px;
+    color: #e2e8f0;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .notes-section li { margin-bottom: 5px; }
+  .exam-box {
+    margin-top: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Ecological Pyramid (पारिस्थितिक पिरामिड) — Energy, Number &amp; Biomass</h1>
+    <p>10% Energy Law, Trophic Levels, Upright vs Inverted Pyramids • Click any part to focus</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1140 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="t1Grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#16a34a"/><stop offset="100%" stop-color="#4ade80"/>
+      </linearGradient>
+      <linearGradient id="t2Grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/>
+      </linearGradient>
+      <linearGradient id="t3Grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
+      </linearGradient>
+      <linearGradient id="t4Grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#dc2626"/><stop offset="100%" stop-color="#f87171"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ================= MAIN PYRAMID: PYRAMID OF ENERGY (10% LAW) ================= -->
+    <!-- T4: Top Carnivores (10 kcal) -->
+    <g class="organelle" data-part="t4">
+      <polygon points="515,115 625,115 655,185 485,185" fill="url(#t4Grad)" stroke="#7f1d1d" stroke-width="2.2"/>
+      <text x="570" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">T4 • Apex Carnivores</text>
+      <text x="570" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#fef2f2" pointer-events="none">10 kcal (तृतीयक उपभोक्ता)</text>
+    </g>
+
+    <!-- T3: Secondary Consumers / Carnivores (100 kcal) -->
+    <g class="organelle" data-part="t3">
+      <polygon points="482,192 658,192 695,272 445,272" fill="url(#t3Grad)" stroke="#78350f" stroke-width="2.2"/>
+      <text x="570" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" pointer-events="none">T3 • Secondary Consumers</text>
+      <text x="570" y="247" text-anchor="middle" font-size="11" font-weight="700" fill="#451a03" pointer-events="none">100 kcal (द्वितीयक उपभोक्ता)</text>
+    </g>
+
+    <!-- T2: Primary Consumers / Herbivores (1,000 kcal) -->
+    <g class="organelle" data-part="t2">
+      <polygon points="442,279 698,279 742,368 398,368" fill="url(#t2Grad)" stroke="#0c4a6e" stroke-width="2.2"/>
+      <text x="570" y="319" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" pointer-events="none">T2 • Primary Consumers (Herbivores)</text>
+      <text x="570" y="339" text-anchor="middle" font-size="11" font-weight="700" fill="#f0f9ff" pointer-events="none">1,000 kcal (प्राथमिक उपभोक्ता / शाकाहारी)</text>
+    </g>
+
+    <!-- T1: Primary Producers / Autotrophs (10,000 kcal) -->
+    <g class="organelle" data-part="t1">
+      <polygon points="395,375 745,375 795,472 345,472" fill="url(#t1Grad)" stroke="#14532d" stroke-width="2.5"/>
+      <text x="570" y="419" text-anchor="middle" font-size="13" font-weight="800" fill="#052e16" pointer-events="none">T1 • Primary Producers (Autotrophs)</text>
+      <text x="570" y="440" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d" pointer-events="none">10,000 kcal (उत्पादक / स्वपोषी)</text>
+    </g>
+
+    <!-- Heat Loss Arrows on Right of each Trophic Tier -->
+    <g class="organelle" data-part="heat-loss" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="4 3">
+      <path d="M 642,150 L 735,150"/><polygon points="733,145 743,150 733,155" fill="#ea580c"/>
+      <path d="M 678,232 L 752,232"/><polygon points="750,227 760,232 750,237" fill="#ea580c"/>
+      <path d="M 720,324 L 772,324"/><polygon points="770,319 780,324 770,329" fill="#ea580c"/>
+      <path d="M 770,424 L 812,424"/><polygon points="810,419 820,424 810,429" fill="#ea580c"/>
+    </g>
+
+    <!-- ================= BOTTOM COMPARISON MINI-PYRAMIDS (BIOMASS & NUMBER) ================= -->
+    <!-- Inverted Biomass Pyramid (Aquatic / Pond Ecosystem) -->
+    <g class="organelle" data-part="biomass-inv">
+      <rect x="345" y="515" width="210" height="155" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="450" y="536" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">Biomass (Aquatic — Inverted)</text>
+      <!-- Small base (Phytoplankton) -->
+      <polygon points="425,645 475,645 485,622 415,622" fill="#4ade80" stroke="#14532d" stroke-width="1.5"/>
+      <!-- Wider top (Large Fish) -->
+      <polygon points="405,616 495,616 522,582 378,582" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+      <text x="450" y="565" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1" pointer-events="none">जलीय जैवभार पिरामिड: उल्टा</text>
+    </g>
+
+    <!-- Spindle / Inverted Number Pyramid (Single Tree Ecosystem) -->
+    <g class="organelle" data-part="number-tree">
+      <rect x="585" y="515" width="210" height="155" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="690" y="536" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">Number (Single Tree — Spindle)</text>
+      <!-- Narrow base (1 Tree) -->
+      <rect x="678" y="624" width="24" height="22" rx="3" fill="#4ade80" stroke="#14532d" stroke-width="1.5"/>
+      <!-- Broad middle (Many Birds/Insects) -->
+      <polygon points="622,618 758,618 732,586 648,586" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+      <!-- Narrow top (Few Hawks) -->
+      <polygon points="668,580 712,580 700,560 680,560" fill="#f87171" stroke="#7f1d1d" stroke-width="1.5"/>
+      <text x="690" y="551" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" pointer-events="none">एक वृक्ष संख्या पिरामिड: तुर्कु</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="t4">
+        <polyline class="leader-line" points="515,148 235,130 195,130"/>
+        <circle class="leader-dot" cx="515" cy="148" r="3.5"/>
+        <text x="188" y="126" text-anchor="end" class="label-en">T4: Top Carnivores</text>
+        <text x="188" y="141" text-anchor="end" class="label-hi">शीर्ष मांसाहारी (10 kcal)</text>
+      </g>
+      <g class="label-group" data-part="t3">
+        <polyline class="leader-line" points="482,232 235,230 195,230"/>
+        <circle class="leader-dot" cx="482" cy="232" r="3.5"/>
+        <text x="188" y="226" text-anchor="end" class="label-en">T3: Secondary Consumers</text>
+        <text x="188" y="241" text-anchor="end" class="label-hi">द्वितीयक उपभोक्ता (100 kcal)</text>
+      </g>
+      <g class="label-group" data-part="t2">
+        <polyline class="leader-line" points="442,324 235,330 195,330"/>
+        <circle class="leader-dot" cx="442" cy="324" r="3.5"/>
+        <text x="188" y="326" text-anchor="end" class="label-en">T2: Herbivores</text>
+        <text x="188" y="341" text-anchor="end" class="label-hi">प्राथमिक उपभोक्ता (1,000 kcal)</text>
+      </g>
+      <g class="label-group" data-part="t1">
+        <polyline class="leader-line" points="395,424 235,435 195,435"/>
+        <circle class="leader-dot" cx="395" cy="424" r="3.5"/>
+        <text x="188" y="431" text-anchor="end" class="label-en">T1: Producers</text>
+        <text x="188" y="446" text-anchor="end" class="label-hi">उत्पादक / स्वपोषी (10,000 kcal)</text>
+      </g>
+      <g class="label-group" data-part="biomass-inv">
+        <polyline class="leader-line" points="345,595 235,565 195,565"/>
+        <circle class="leader-dot" cx="345" cy="595" r="3.5"/>
+        <text x="188" y="561" text-anchor="end" class="label-en">Inverted Biomass (Pond)</text>
+        <text x="188" y="576" text-anchor="end" class="label-hi">तालाब में उल्टा जैवभार</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="heat-loss">
+        <polyline class="leader-line" points="743,150 895,215 925,215"/>
+        <circle class="leader-dot" cx="743" cy="150" r="3.5"/>
+        <text x="932" y="211" text-anchor="start" class="label-en">Metabolic Heat Loss</text>
+        <text x="932" y="226" text-anchor="start" class="label-hi">ऊष्मा व श्वसन क्षय (~90%)</text>
+      </g>
+      <g class="label-group" data-part="number-tree">
+        <polyline class="leader-line" points="795,595 895,455 925,455"/>
+        <circle class="leader-dot" cx="795" cy="595" r="3.5"/>
+        <text x="932" y="451" text-anchor="start" class="label-en">Spindle / Tree Pyramid</text>
+        <text x="932" y="466" text-anchor="start" class="label-hi">एक पेड़ का संख्या पिरामिड</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- Focused Single-Part Detail Box (Shows ONLY the tapped part's details) -->
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any trophic level or pyramid part above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी पोषी स्तर या पिरामिड भाग पर क्लिक करें</div>
+  <p id="info-desc">Kisi bhi part par touch/click karoge to sirf usi hisse ki jankari yahan dikhegi.</p>
+</div>
+
+<!-- SSC CGL Level Easy Notes Below Diagram -->
+<section class="notes-section">
+  <h2>SSC CGL Exam Notes — Ecological Pyramid (पारिस्थितिक पिरामिड)</h2>
+  <ul>
+    <li><strong>अवधारणा (Concept):</strong> किसी पारिस्थितिक तंत्र (Ecosystem) के विभिन्न पोषी स्तरों (Trophic Levels) की संख्या, जैवभार (Biomass) या ऊर्जा (Energy) को ग्राफ़ के रूप में दिखाने की आकृति को <strong>Ecological Pyramid</strong> कहते हैं। इसकी संकल्पना <strong>Charles Elton</strong> ने दी थी (इसे <em>Eltonian Pyramid</em> भी कहते हैं)।</li>
+    <li><strong>ऊर्जा का पिरामिड (Pyramid of Energy):</strong> यह <strong>सदैव सीधा (Always Upright)</strong> होता है क्योंकि ऊर्जा एकदिशीय (Unidirectional) बहती है और हर अगले स्तर पर केवल <strong>10% ऊर्जा</strong> ही पहुँचती है।</li>
+    <li><strong>Lindeman का 10% नियम:</strong> प्रत्येक पोषी स्तर पर कुल ऊर्जा का लगभग <strong>90% हिस्सा</strong> श्वसन व ऊष्मा (Heat/Respiration) के रूप में खर्च हो जाता है और केवल <strong>10%</strong> अगले स्तर को मिलता है।</li>
+    <li><strong>जैवभार का पिरामिड (Pyramid of Biomass):</strong> स्थलीय तंत्र (Forest/Grassland) में <strong>सीधा</strong> होता है, लेकिन जलीय तंत्र (Pond/Ocean) में <strong>उल्टा (Inverted)</strong> हो सकता है क्योंकि फाइटोप्लांकटन (Phytoplankton) का तात्कालिक जैवभार कम और बड़ी मछलियों का अधिक होता है।</li>
+    <li><strong>संख्या का पिरामिड (Pyramid of Number):</strong> सामान्यतः <strong>सीधा</strong> होता है (जैसे घास का मैदान), लेकिन <strong>एक वृक्ष (Single Tree)</strong> के पारिस्थितिक तंत्र में यह <strong>उल्टा या तुर्कु-आकार (Spindle)</strong> हो सकता है।</li>
+  </ul>
+
+  <h3>SSC CGL Quick Revision Points</h3>
+  <ul>
+    <li><strong>अपघटक (Decomposers — Bacteria, Fungi):</strong> इन्हें आमतौर पर पिरामिड में स्थान नहीं दिया जाता क्योंकि ये सभी पोषी स्तरों से ऊर्जा लेते हैं।</li>
+    <li><strong>सूर्य का प्रकाश (Solar Energy):</strong> पारिस्थितिक तंत्र के लिए ऊर्जा का मुख्य प्राकृतिक स्रोत है; <strong>PAR (Photosynthetically Active Radiation)</strong> लगभग <strong>400–700 nm</strong> तरंगदैर्ध्य की होती है (सौर विकिरण का ~50% से कम हिस्सा PAR होता है)।</li>
+  </ul>
+
+  <div class="exam-box">
+    <strong>SSC CGL प्रश्न अभ्यास (Practice):</strong> यदि उत्पादक (T1) स्तर पर <strong>20,000 kJ</strong> ऊर्जा उपलब्ध है, तो 10% नियम के अनुसार तृतीयक उपभोक्ता (T4) तक कितनी ऊर्जा पहुँचेगी?
+    <br/><em>हल:</em> T2 = 2,000 kJ → T3 = 200 kJ → T4 = <strong>20 kJ</strong>.
+  </div>
+</section>
+
+<script>
+const PART_DETAILS = {
+  t1: {
+    en: "T1 — Primary Producers (Autotrophs)",
+    hi: "प्राथमिक उत्पादक (स्वपोषी जीव)",
+    desc: "हरे पौधे, शैवाल और फाइटोप्लांकटन जो प्रकाश संश्लेषण से भोजन बनाते हैं। ऊर्जा पिरामिड के आधार (Base) पर सबसे अधिक ऊर्जा यहीं होती है।"
+  },
+  t2: {
+    en: "T2 — Primary Consumers (Herbivores)",
+    hi: "प्राथमिक उपभोक्ता (शाकाहारी जीव)",
+    desc: "टिड्डा, हिरण, गाय या ज़ूप्लैंकटन जो सीधे उत्पादकों (T1) को खाते हैं और T1 की लगभग 10% ऊर्जा प्राप्त करते हैं।"
+  },
+  t3: {
+    en: "T3 — Secondary Consumers (Carnivores)",
+    hi: "द्वितीयक उपभोक्ता (मांसाहारी जीव)",
+    desc: "मेंढक, छिपकली या छोटी मछलियाँ जो शाकाहारी जीवों (T2) को खाते हैं और 10% नियम के अनुसार ऊर्जा ग्रहण करते हैं।"
+  },
+  t4: {
+    en: "T4 — Apex / Tertiary Consumers",
+    hi: "शीर्ष / तृतीयक उपभोक्ता",
+    desc: "बाज़, शेर या बड़ी शिकारी मछलियाँ जो खाद्य शृंखला के ऊपरी स्तर पर होते हैं; यहाँ उपलब्ध ऊर्जा सबसे कम बचती है।"
+  },
+  "heat-loss": {
+    en: "Metabolic Heat & Respiration Loss (~90%)",
+    hi: "ऊष्मा व श्वसन के रूप में ऊर्जा क्षय",
+    desc: "हर पोषी स्तर पर जीवों की जीवन-क्रियाओं व श्वसन से लगभग 90% ऊर्जा ऊष्मा के रूप में बाहर निकल जाती है, इसलिए खाद्य शृंखला आमतौर पर 3–4 स्तरों तक ही सीमित रहती है।"
+  },
+  "biomass-inv": {
+    en: "Biomass Pyramid in Aquatic Ecosystem (Inverted)",
+    hi: "जलीय पारिस्थितिक तंत्र में उल्टा जैवभार पिरामिड",
+    desc: "तालाब या समुद्र में आधार (फाइटोप्लांकटन) का जैवभार कम और ऊपर बड़ी मछलियों का जैवभार अधिक होने से यह पिरामिड उल्टा दिखता है।"
+  },
+  "number-tree": {
+    en: "Number Pyramid for a Single Tree",
+    hi: "एक वृक्ष का संख्या पिरामिड",
+    desc: "एक पेड़ (1) पर कई पक्षी/कीड़े (अधिक) और उन पर कुछ बाज़ (कम) होने से संख्या का पिरामिड बीच में चौड़ा (तुर्कुरूप / Spindle) हो सकता है।"
+  }
+};
+
+const svg = document.getElementById('main-svg');
+const infoEn = document.getElementById('info-en');
+const infoHi = document.getElementById('info-hi');
+const infoDesc = document.getElementById('info-desc');
+
+function showDefaultInfo() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  infoEn.textContent = "Tap any trophic level or pyramid part above";
+  infoHi.textContent = "ऊपर किसी भी पोषी स्तर या पिरामिड भाग पर क्लिक करें";
+  infoDesc.textContent = "Kisi bhi part par touch/click karoge to sirf usi hisse ki jankari yahan dikhegi.";
+}
+
+function focusPart(partId) {
+  const item = PART_DETAILS[partId];
+  if (!item) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  infoEn.textContent = item.en;
+  infoHi.textContent = item.hi;
+  infoDesc.textContent = item.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    focusPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
+svg.addEventListener('click', showDefaultInfo);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
