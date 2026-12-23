@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Human Menstrual Cycle (मानव आर्तव चक्र) - Interactive Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #f472b6; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #db2777; border-color: #f472b6; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1140px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #be185d; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #db2777);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1140px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #f472b6;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #f472b6; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Human Menstrual Cycle (मानव आर्तव चक्र) — 28-Day Overview</h1>
+    <p>Pituitary (LH/FSH), Ovarian (Follicle/Ovulation/Corpus Luteum) &amp; Uterine (Endometrium) Phases</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1120 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="endoThick" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#be185d"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Day Axis Timeline Bar (x=275 to x=845 => Days 1 to 28) -->
+    <rect x="275" y="72" width="570" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" pointer-events="none"/>
+    <text x="295" y="90" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">Day 1</text>
+    <text x="365" y="90" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">Day 5</text>
+    <text x="555" y="90" font-size="11.5" font-weight="800" fill="#dc2626" pointer-events="none">Day 14 (Ovulation)</text>
+    <text x="815" y="90" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">Day 28</text>
+    <!-- Day 14 vertical marker line -->
+    <line x1="560" y1="100" x2="560" y2="635" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 4" pointer-events="none"/>
+
+    <!-- ================= TRACK 1: PITUITARY HORMONES (LH & FSH) ================= -->
+    <rect x="275" y="112" width="570" height="128" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" pointer-events="none"/>
+    <text x="288" y="130" font-size="11" font-weight="800" fill="#475569" pointer-events="none">1. PITUITARY HORMONES (पीयूष ग्रंथि हार्मोन)</text>
+
+    <!-- 3. FSH & LH Curves + LH Surge Peak at Day 14 (x=560) -->
+    <g class="organelle" data-part="fsh-lh">
+      <!-- FSH curve (blue) -->
+      <path d="M 285,195 C 345,165 435,175 560,165 C 675,185 755,195 835,198"
+            fill="none" stroke="#2563eb" stroke-width="3.2"/>
+      <!-- LH baseline + sharp surge peak at Day 14 -->
+      <path d="M 285,205 C 380,202 475,202 525,195 L 560,132 L 595,195 C 665,202 755,204 835,206"
+            fill="none" stroke="#dc2626" stroke-width="3.5"/>
+    </g>
+
+    <!-- 4. LH Surge & Ovulation marker -->
+    <g class="organelle" data-part="ovulation">
+      <circle cx="560" cy="132" r="7" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+      <circle cx="560" cy="312" r="14" fill="#fef08a" stroke="#dc2626" stroke-width="3"/>
+      <text x="560" y="316" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b" pointer-events="none">Egg</text>
+    </g>
+
+    <!-- ================= TRACK 2: OVARIAN EVENTS ================= -->
+    <rect x="275" y="252" width="570" height="132" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" pointer-events="none"/>
+    <text x="288" y="270" font-size="11" font-weight="800" fill="#92400e" pointer-events="none">2. OVARIAN EVENTS (अंडाशयी घटनाएँ)</text>
+
+    <!-- 2. Follicular Phase (Developing follicles Days 1-13) -->
+    <g class="organelle" data-part="follicular">
+      <circle cx="315" cy="335" r="7" fill="#fde047" stroke="#b45309" stroke-width="1.8"/>
+      <circle cx="385" cy="332" r="11" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+      <circle cx="468" cy="326" r="16" fill="#fef08a" stroke="#b45309" stroke-width="2.2"/>
+      <circle cx="468" cy="326" r="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+    </g>
+
+    <!-- 5. Luteal Phase & 6. Corpus Luteum (Days 15-24) -->
+    <g class="organelle" data-part="luteal">
+      <ellipse cx="635" cy="328" rx="18" ry="14" fill="#f59e0b" stroke="#78350f" stroke-width="2.2"/>
+      <ellipse cx="705" cy="328" rx="21" ry="16" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+    </g>
+    <g class="organelle" data-part="corpus-luteum">
+      <ellipse cx="705" cy="328" rx="21" ry="16" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+    </g>
+
+    <!-- 7. Corpus Albicans (Degenerating white scar if no fertilization, ~Day 26-28) -->
+    <g class="organelle" data-part="corpus-albicans">
+      <ellipse cx="795" cy="332" rx="14" ry="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    </g>
+
+    <!-- ================= TRACK 3: OVARIAN HORMONES (ESTROGEN & PROGESTERONE) ================= -->
+    <rect x="275" y="396" width="570" height="104" rx="10" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="1.5" pointer-events="none"/>
+    <text x="288" y="414" font-size="11" font-weight="800" fill="#9d174d" pointer-events="none">3. OVARIAN HORMONES (एस्ट्रोजन व प्रोजेस्टेरोन)</text>
+
+    <!-- 8. Estrogen Curve (Peak before Ovulation & secondary rise in Luteal) -->
+    <g class="organelle" data-part="estrogen">
+      <path d="M 285,482 C 385,478 475,442 535,422 C 575,445 625,455 685,432 C 745,445 795,472 835,482"
+            fill="none" stroke="#ec4899" stroke-width="3.2"/>
+    </g>
+
+    <!-- 9. Progesterone Curve (Rises sharply in Luteal Phase, drops at end if no pregnancy) -->
+    <g class="organelle" data-part="progesterone">
+      <path d="M 285,486 L 560,485 C 615,475 655,422 708,420 C 755,422 785,468 835,485"
+            fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-dasharray="7 3"/>
+    </g>
+
+    <!-- ================= TRACK 4: UTERINE / ENDOMETRIAL CYCLE ================= -->
+    <rect x="275" y="512" width="570" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" pointer-events="none"/>
+    <text x="288" y="530" font-size="11" font-weight="800" fill="#831843" pointer-events="none">4. UTERINE ENDOMETRIUM (गर्भाशय अंतःस्तर चक्र)</text>
+
+    <!-- 1. Menstrual Phase (Days 1-5: shedding/thinning) -->
+    <g class="organelle" data-part="menstrual">
+      <rect x="280" y="588" width="95" height="32" rx="4" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+      <text x="327" y="608" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d" pointer-events="none">Menstrual (1–5)</text>
+    </g>
+
+    <!-- Proliferative Phase (Days 6-14: rebuilding) -->
+    <g class="organelle" data-part="follicular">
+      <path d="M 375,620 L 375,595 C 445,585 515,565 560,555 L 560,620 Z"
+            fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+      <text x="468" y="602" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9d174d" pointer-events="none">Proliferative (6–14)</text>
+    </g>
+
+    <!-- 10. Secretory Phase & Thick Endometrium (Days 15-28: thick & vascular) -->
+    <g class="organelle" data-part="endometrium">
+      <path d="M 560,555 C 625,542 685,538 745,540 C 785,542 815,565 840,588 L 840,620 L 560,620 Z"
+            fill="url(#endoThick)" stroke="#831843" stroke-width="2.2"/>
+      <text x="702" y="588" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" pointer-events="none">Secretory / Endometrium (15–28)</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="fsh-lh">
+        <polyline class="leader-line" points="355,175 225,125 185,125"/>
+        <circle class="leader-dot" cx="355" cy="175" r="3.5"/>
+        <text x="178" y="121" text-anchor="end" class="label-en">FSH &amp; LH Hormones</text>
+        <text x="178" y="136" text-anchor="end" class="label-hi">FSH व LH (पीयूष हार्मोन)</text>
+      </g>
+      <g class="label-group" data-part="follicular">
+        <polyline class="leader-line" points="385,332 225,245 185,245"/>
+        <circle class="leader-dot" cx="385" cy="332" r="3.5"/>
+        <text x="178" y="241" text-anchor="end" class="label-en">Follicular Phase</text>
+        <text x="178" y="256" text-anchor="end" class="label-hi">पुटकीय प्रावस्था (दिन 1–13)</text>
+      </g>
+      <g class="label-group" data-part="estrogen">
+        <polyline class="leader-line" points="475,442 225,365 185,365"/>
+        <circle class="leader-dot" cx="475" cy="442" r="3.5"/>
+        <text x="178" y="361" text-anchor="end" class="label-en">Estrogen Curve</text>
+        <text x="178" y="376" text-anchor="end" class="label-hi">एस्ट्रोजन हार्मोन</text>
+      </g>
+      <g class="label-group" data-part="menstrual">
+        <polyline class="leader-line" points="315,604 225,525 185,525"/>
+        <circle class="leader-dot" cx="315" cy="604" r="3.5"/>
+        <text x="178" y="521" text-anchor="end" class="label-en">Menstrual Phase (Days 1–5)</text>
+        <text x="178" y="536" text-anchor="end" class="label-hi">ऋतुस्राव / रजोधर्म (दिन 1–5)</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="ovulation">
+        <polyline class="leader-line" points="567,132 895,125 925,125"/>
+        <circle class="leader-dot" cx="567" cy="132" r="3.5"/>
+        <text x="932" y="121" text-anchor="start" class="label-en">LH Surge &amp; Ovulation (~Day 14)</text>
+        <text x="932" y="136" text-anchor="start" class="label-hi">LH सर्ज व अंडोत्सर्ग</text>
+      </g>
+      <g class="label-group" data-part="corpus-luteum">
+        <polyline class="leader-line" points="726,328 895,235 925,235"/>
+        <circle class="leader-dot" cx="726" cy="328" r="3.5"/>
+        <text x="932" y="231" text-anchor="start" class="label-en">Corpus Luteum</text>
+        <text x="932" y="246" text-anchor="start" class="label-hi">पीत पिंड (कॉर्पस ल्यूटियम)</text>
+      </g>
+      <g class="label-group" data-part="corpus-albicans">
+        <polyline class="leader-line" points="809,332 895,335 925,335"/>
+        <circle class="leader-dot" cx="809" cy="332" r="3.5"/>
+        <text x="932" y="331" text-anchor="start" class="label-en">Corpus Albicans</text>
+        <text x="932" y="346" text-anchor="start" class="label-hi">कॉर्पस एल्बिकेंस (श्वेत पिंड)</text>
+      </g>
+      <g class="label-group" data-part="progesterone">
+        <polyline class="leader-line" points="708,420 895,435 925,435"/>
+        <circle class="leader-dot" cx="708" cy="420" r="3.5"/>
+        <text x="932" y="431" text-anchor="start" class="label-en">Progesterone Peak</text>
+        <text x="932" y="446" text-anchor="start" class="label-hi">प्रोजेस्टेरोन हार्मोन</text>
+      </g>
+      <g class="label-group" data-part="luteal">
+        <polyline class="leader-line" points="653,328 895,525 925,525"/>
+        <circle class="leader-dot" cx="653" cy="328" r="3.5"/>
+        <text x="932" y="521" text-anchor="start" class="label-en">Luteal / Secretory Phase</text>
+        <text x="932" y="536" text-anchor="start" class="label-hi">ल्यूटियल / स्रावी प्रावस्था</text>
+      </g>
+      <g class="label-group" data-part="endometrium">
+        <polyline class="leader-line" points="825,575 895,605 925,605"/>
+        <circle class="leader-dot" cx="825" cy="575" r="3.5"/>
+        <text x="932" y="601" text-anchor="start" class="label-en">Endometrium Cycle</text>
+        <text x="932" y="616" text-anchor="start" class="label-hi">गर्भाशय अंतःस्तर (एंडोमेट्रियम)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any cycle phase, hormone, or ovarian/uterine stage above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी प्रावस्था, हार्मोन या चरण पर क्लिक करें</div>
+  <p id="info-desc">Human Menstrual Cycle ke har hormone, ovarian change aur uterine phase ki detailed jankari yahan dikhegi.</p>
+</div>
+
+<script>
+const INFO = {
+  menstrual: { en: "Menstrual Phase (Days 1–5 — ऋतुस्राव प्रावस्था)", hi: "गर्भाशय अस्तर का टूटना व रक्तस्राव", desc: "Progesterone aur Estrogen ke star mein kami aane se **Endometrium** ki functional layer (blood vessels aur tissues ke saath) tootkar menstrual flow ke roop mein bahar aati hai (aamtaur par 3–5 din)." },
+  follicular: { en: "Follicular / Proliferative Phase (Days 6–13)", hi: "पुटकीय व प्रोलीफेरेटिव प्रावस्था", desc: "FSH aur LH ke prabhav se Ovary mein primary follicle se **Graafian Follicle** banta hai; saath hi Estrogen badhne se **Endometrium** dobara moti aur glandular hoti hai." },
+  "fsh-lh": { en: "FSH & LH (Pituitary Gonadotropins)", hi: "पुटिका प्रेरक व ल्यूटिनाइजिंग हार्मोन", desc: "Anterior pituitary se nikalne wale gonadotropins—**FSH** ovarian follicles ki vriddhi karata hai aur **LH** ovulation tatha corpus luteum ke banne ko prerit karta hai." },
+  ovulation: { en: "LH Surge & Ovulation (~Day 14 — अंडोत्सर्ग)", hi: "LH के तीव्र शिखर से द्वितीयक अंडक का निकलना", desc: "Cycle ke lagbhag **14th din** LH ka teevra uchhal (**LH Surge**) aata hai, jisse mature Graafian follicle phat-ta hai aur **Secondary Oocyte (अंडक)** ovary se bahar nikalta hai." },
+  luteal: { en: "Luteal / Secretory Phase (Days 15–28 — स्रावी प्रावस्था)", hi: "पीत पिंड व गर्भाशय की तैयारी", desc: "Ovulation ke baad bacha follicle **Corpus Luteum** mein badalta hai, jo **Progesterone** banakar uterus ko संभावित निषेचन/अंतर्रोपण (implantation) ke liye taiyar karta hai." },
+  "corpus-luteum": { en: "Corpus Luteum (पीत पिंड)", hi: "प्रोजेस्टेरोन स्रावित करने वाली अस्थायी ग्रंथि", desc: "Ovulation ke baad Graafian follicle se banti hai. Fertilization hone par **hCG** ke sahare ye bani rehti hai, warna aakhir mein sikudkar नष्ट hoti hai." },
+  "corpus-albicans": { en: "Corpus Albicans (कॉर्पस एल्बिकेंस — श्वेत पिंड)", hi: "निषेचन न होने पर निष्क्रिय/क्षय होता पिंड", desc: "Yadi fertilization nahi hota, to Corpus Luteum degenerate hokar chhote fibrotic **Corpus Albicans** mein badal jaata hai aur progesterone girne se naya cycle shuru hota hai." },
+  estrogen: { en: "Estrogen Hormone (एस्ट्रोजन)", hi: "पुटकीय कोशिकाओं से स्रावित हार्मोन", desc: "Follicular phase mein badhkar **Endometrium** ki proliferation karata hai aur ovulation ke pehle LH surge ko trigger karne mein madad karta hai." },
+  progesterone: { en: "Progesterone Hormone (प्रोजेस्टेरोन)", hi: "गर्भावस्था पोषक / स्रावी हार्मोन", desc: "Corpus Luteum dwara mukhya roop se luteal phase mein s्रावित hota hai; **Endometrium** ko बनाए rakhta hai aur uterine contractions ko rokta hai." },
+  endometrium: { en: "Endometrium Thickness Cycle (एंडोमेट्रियम चक्र)", hi: "गर्भाशय की भीतरी परत का मोटा होना व झड़ना", desc: "Menstrual phase mein patli hone ke baad Estrogen se proliferative aur Progesterone se secretory/vascular ban-ti hai taaki embryo implant ho sake." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any cycle phase, hormone, or ovarian/uterine stage above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी प्रावस्था, हार्मोन या चरण पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "Human Menstrual Cycle ke har hormone, ovarian change aur uterine phase ki detailed jankari yahan dikhegi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
