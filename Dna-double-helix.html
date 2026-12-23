@@ -1,21 +1,26 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>डीएनए द्विकुंडलिनी (DNA Double Helix) (DNA Double Helix) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
+<title>गुणसूत्र की संरचना (Chromosome Structure) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 14px 48px;
+    padding: 16px 14px 56px;
+    line-height: 1.68;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
     max-width: 1160px;
@@ -23,101 +28,411 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 20px; color: #22d3ee; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 {
+    font-size: clamp(19px, 3vw, 25px);
+    color: #f472b6;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .btn.active { background: #0891b2; border-color: #22d3ee; color: #fff; }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #be185d;
+    border-color: #f472b6;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.4);
+  }
+
+  /* आरेख कार्ड */
   .diagram-card {
     width: 100%;
     max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     overflow-x: auto;
   }
-  svg {
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#chrom-svg {
     width: 100%;
     height: auto;
-    min-width: 840px;
+    min-width: 860px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
+    user-select: none;
   }
-  .organelle, .label-group {
+
+  /* SVG इंटरैक्शन व टच-टू-फ़ोकस हाइलाइट */
+  .chr-part, .label-group {
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
-  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-en { font-size: 11px; font-weight: 600; fill: #0891b2; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
-  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
-
-  svg.has-selection .organelle { opacity: 0.18; }
-  svg.has-selection .label-group { opacity: 0.3; }
-  .organelle.highlighted {
-    opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0891b2);
+  .label-group text {
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
   }
-  .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
-  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-hi { fill: #ea580c; }
-  .label-group.highlighted .label-en { fill: #c2410c; }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #be185d;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
 
+  svg.has-selection .chr-part {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.25;
+  }
+  .chr-part.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 6px #f472b6);
+  }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
+
+  /* एकल सूचना पैनल */
   .info-panel {
     width: 100%;
     max-width: 1160px;
-    margin-top: 12px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
-    border-left: 5px solid #22d3ee;
-    border-radius: 12px;
-    padding: 14px 18px;
+    border-left: 5px solid #f472b6;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
   }
-  .info-panel h2 { font-size: 16.5px; color: #22d3ee; margin-bottom: 4px; }
-  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
+  .info-panel.is-active {
+    border-left-color: #facc15;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #f472b6;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
 
-  .notes-section {
+  /* विस्तृत हिंदी कक्षा नोट्स */
+  .notes-container {
     width: 100%;
     max-width: 1160px;
-    margin-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .note-card {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 16px;
     padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
-  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
-  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
-  .notes-section li { margin-bottom: 7px; }
-  .trap-box {
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #f472b6;
     margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .pink-text { color: #f472b6; font-weight: 700; }
+  .yellow-text { color: #facc15; font-weight: 700; }
+  .blue-text { color: #38bdf8; font-weight: 700; }
+  .red-text { color: #f87171; font-weight: 700; }
+
+  /* न्यूक्लियोसोम पैकेजिंग प्रवाह पट्टी */
+  .flow-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
     background: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #f87171;
-    border-radius: 10px;
-    padding: 12px 15px;
-    font-size: 13.5px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0 12px;
+  }
+  .flow-step {
+    background: #1e293b;
+    border: 1px solid #f472b6;
+    color: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .flow-arrow {
+    color: #facc15;
+    font-weight: 900;
+    font-size: 16px;
+  }
+
+  /* तालिका */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #be185d;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th { font-weight: 800; white-space: nowrap; }
+  tbody tr:hover { background: #1e1b4b; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(244, 114, 182, 0.16);
+    color: #f472b6;
+  }
+  .badge.warn {
+    background: rgba(250, 204, 21, 0.18);
+    color: #facc15;
+  }
+
+  /* आँकड़ों की ग्रिड */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .stat-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-top: 3px solid #f472b6;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .stat-box .stat-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: #facc15;
+    margin-bottom: 4px;
+  }
+
+  /* तुलना ग्रिड */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .compare-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .compare-box h4 {
+    color: #f472b6;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
+  .trap-box {
+    margin-top: 10px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong { color: #f87171; }
+
+  /* आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover { background: #1e1b4b; }
+  .qa-icon {
+    color: #f472b6;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 10px 16px 14px;
+    font-size: 14px;
     color: #cbd5e1;
-    line-height: 1.65;
+    border-top: 1px dashed #334155;
+  }
+  .qa-item.open .qa-answer { display: block; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
   }
 </style>
 </head>
@@ -125,8 +440,8 @@
 
 <header>
   <div>
-    <h1>डीएनए द्विकुंडलिनी (DNA Double Helix) (DNA Double Helix)</h1>
-    <p>प्रतिसमानांतर रज्जुकें, शर्करा-फॉस्फेट रीढ़, क्षार युग्म व खाँचें — किसी भी भाग पर छूकर देखें</p>
+    <h1>गुणसूत्र की संरचना (Chromosome Structure)</h1>
+    <p>मध्यावस्था (Metaphase) गुणसूत्र का इंटरैक्टिव 2D आरेख — किसी भी भाग या नाम पर छूकर विस्तृत हिंदी विवरण देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -135,83 +450,591 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    <g class="organelle" data-part="backbone" fill="none" stroke-width="6" stroke-linecap="round"><path d="M460,90 C680,150 460,230 680,310 C460,390 680,470 460,550" stroke="#0284c7"/><path d="M680,90 C460,150 680,230 460,310 C680,390 460,470 680,550" stroke="#dc2626"/></g>
-     <g class="organelle" data-part="basepairs" stroke="#475569" stroke-width="3"><line x1="505" y1="125" x2="635" y2="125"/><line x1="530" y1="165" x2="610" y2="165"/><line x1="505" y1="225" x2="635" y2="225"/><line x1="530" y1="275" x2="610" y2="275"/><line x1="505" y1="345" x2="635" y2="345"/><line x1="530" y1="405" x2="610" y2="405"/><line x1="505" y1="475" x2="635" y2="475"/></g>
-     <g class="organelle" data-part="major-groove"><ellipse cx="570" cy="195" rx="58" ry="22" fill="#fef08a" opacity="0.55"/></g>
-     <g class="organelle" data-part="minor-groove"><ellipse cx="570" cy="310" rx="28" ry="14" fill="#bbf7d0" opacity="0.65"/></g>
-     <g id="labels-layer">
-       <g class="label-group" data-part="backbone"><polyline class="leader-line" points="465,120 215,150 185,150"/><circle class="leader-dot" cx="465" cy="120" r="3.5"/><text x="177" y="146" text-anchor="end" class="label-hi">शर्करा-फॉस्फेट रीढ़</text><text x="177" y="161" text-anchor="end" class="label-en">Backbone</text></g>
-       <g class="label-group" data-part="basepairs"><polyline class="leader-line" points="545,275 215,320 185,320"/><circle class="leader-dot" cx="545" cy="275" r="3.5"/><text x="177" y="316" text-anchor="end" class="label-hi">क्षार युग्म (A=T, G≡C)</text><text x="177" y="331" text-anchor="end" class="label-en">Base Pairs</text></g>
-       <g class="label-group" data-part="major-groove"><polyline class="leader-line" points="625,195 895,180 925,180"/><circle class="leader-dot" cx="625" cy="195" r="3.5"/><text x="933" y="176" text-anchor="start" class="label-hi">प्रमुख खाँच</text><text x="933" y="191" text-anchor="start" class="label-en">Major Groove</text></g>
-       <g class="label-group" data-part="minor-groove"><polyline class="leader-line" points="598,310 895,340 925,340"/><circle class="leader-dot" cx="598" cy="310" r="3.5"/><text x="933" y="336" text-anchor="start" class="label-hi">गौण खाँच</text><text x="933" y="351" text-anchor="start" class="label-en">Minor Groove</text></g>
-     </g>
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#f472b6;"></span> अर्ध-गुणसूत्र (Chromatids)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#facc15; border:1px solid #ca8a04;"></span> गुणसूत्र बिंदु व टेलोमियर</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#0284c7;"></span> काइनेटोकोर प्रोटीन</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#7e22ce;"></span> द्वितीयक संकीर्णन (NOR)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span> क्रोमोनीमा कुंडलन</span>
+  </div>
+
+  <!-- मध्यावस्था गुणसूत्र का विस्तृत 2D SVG आरेख -->
+  <svg id="chrom-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="chrBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fbcfe8"/>
+        <stop offset="50%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#be185d"/>
+      </linearGradient>
+      <linearGradient id="pArmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f9a8d4"/>
+        <stop offset="100%" stop-color="#db2777"/>
+      </linearGradient>
+      <linearGradient id="qArmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#9d174d"/>
+      </linearGradient>
+      <radialGradient id="centGrad" cx="45%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="60%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </radialGradient>
+      <linearGradient id="kinetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0369a1"/>
+        <stop offset="50%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0c4a6e"/>
+      </linearGradient>
+    </defs>
+
+    <!-- हल्का शीर्षक -->
+    <text x="570" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#475569" pointer-events="none">
+      मध्यावस्था (Metaphase) गुणसूत्र की आंतरिक व बाह्य संरचना
+    </text>
+
+    <!-- 1. मैट्रिक्स व पेलिकल (Matrix & Pellicle — बाहरी पारदर्शी झिल्ली आवरण) -->
+    <g class="chr-part" data-part="matrix">
+      <!-- बाएँ अर्ध-गुणसूत्र का पेलिकल आवरण -->
+      <path d="M 480,108 C 446,108 426,136 432,168 L 444,274 C 448,296 472,302 522,302 C 516,302 454,312 444,344 L 424,522 C 418,566 446,594 484,594 C 520,594 544,562 544,520 L 548,348 C 550,316 558,308 564,302 C 556,294 550,284 546,264 L 538,162 C 534,126 512,108 480,108 Z"
+            fill="#fdf2f8" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="8 5"/>
+      <!-- दाएँ अर्ध-गुणसूत्र का पेलिकल आवरण -->
+      <path d="M 660,108 C 694,108 714,136 708,168 L 696,274 C 692,296 668,302 618,302 C 624,302 686,312 696,344 L 716,522 C 722,566 694,594 656,594 C 620,594 596,562 596,520 L 592,348 C 590,316 582,308 576,302 C 584,294 590,284 594,264 L 602,162 C 606,126 628,108 660,108 Z"
+            fill="#fdf2f8" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="8 5"/>
+    </g>
+
+    <!-- 2. भगिनी अर्ध-गुणसूत्र (Sister Chromatids — मूल मुख्य शरीर) -->
+    <g class="chr-part" data-part="chromatid">
+      <!-- बायाँ अर्ध-गुणसूत्र -->
+      <path d="M 482,118 C 456,118 440,140 444,168 L 458,274 C 462,296 490,302 526,302 C 492,302 464,316 456,344 L 436,520 C 432,556 454,580 484,580 C 512,580 532,556 534,520 L 540,348 C 542,320 554,308 564,302 C 552,294 542,282 538,262 L 528,162 C 524,132 508,118 482,118 Z"
+            fill="url(#chrBodyGrad)" stroke="#9d174d" stroke-width="2.5"/>
+      <!-- दायाँ अर्ध-गुणसूत्र -->
+      <path d="M 658,118 C 684,118 700,140 696,168 L 682,274 C 678,296 650,302 614,302 C 648,302 676,316 684,344 L 704,520 C 708,556 686,580 656,580 C 628,580 608,556 606,520 L 600,348 C 598,320 586,308 576,302 C 588,294 598,282 602,262 L 612,162 C 616,132 632,118 658,118 Z"
+            fill="url(#chrBodyGrad)" stroke="#9d174d" stroke-width="2.5"/>
+    </g>
+
+    <!-- 3. छोटी भुजा (p-arm — ऊपरी दोनों भुजाएँ) -->
+    <g class="chr-part" data-part="p-arm">
+      <path d="M 482,130 C 460,130 448,148 452,172 L 464,268 C 466,282 486,288 524,288 L 530,168 C 526,142 508,130 482,130 Z"
+            fill="url(#pArmGrad)" stroke="#9d174d" stroke-width="2" opacity="0.92"/>
+      <path d="M 658,130 C 680,130 692,148 688,172 L 676,268 C 674,282 654,288 616,288 L 610,168 C 614,142 632,130 658,130 Z"
+            fill="url(#pArmGrad)" stroke="#9d174d" stroke-width="2" opacity="0.92"/>
+      <text x="491" y="216" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" pointer-events="none">p</text>
+      <text x="649" y="216" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" pointer-events="none">p</text>
+    </g>
+
+    <!-- 4. लंबी भुजा (q-arm — निचली दोनों भुजाएँ) -->
+    <g class="chr-part" data-part="q-arm">
+      <path d="M 464,334 L 444,514 C 440,546 458,566 484,566 C 508,566 524,546 526,514 L 532,334 Z"
+            fill="url(#qArmGrad)" stroke="#831843" stroke-width="2" opacity="0.92"/>
+      <path d="M 676,334 L 696,514 C 700,546 682,566 656,566 C 632,566 616,546 614,514 L 608,334 Z"
+            fill="url(#qArmGrad)" stroke="#831843" stroke-width="2" opacity="0.92"/>
+      <text x="488" y="458" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" pointer-events="none">q</text>
+      <text x="652" y="458" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" pointer-events="none">q</text>
+    </g>
+
+    <!-- 5. क्रोमोनीमा / क्रोमैटिन कुंडलन (Chromonema Coils inside arms) -->
+    <g class="chr-part" data-part="chromonema" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round">
+      <!-- बाईं p-arm कुंडलन -->
+      <path d="M 466,158 C 512,164 468,178 514,186 C 470,196 516,212 472,226 C 516,238 474,254 518,266"/>
+      <!-- बाईं q-arm कुंडलन -->
+      <path d="M 476,356 C 520,368 468,386 518,402 C 464,418 518,438 460,458 C 516,474 458,494 514,512 C 462,526 508,542 480,552"/>
+      <!-- दाईं q-arm कुंडलन -->
+      <path d="M 664,356 C 620,368 672,386 622,402 C 676,418 622,438 680,458 C 624,474 682,494 626,512 C 678,526 632,542 660,552"/>
+    </g>
+
+    <!-- 6. द्वितीयक संकीर्णन व NOR (Secondary Constriction on top-right arm) -->
+    <g class="chr-part" data-part="secondary">
+      <rect x="630" y="96" width="38" height="32" rx="6" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2.6"/>
+      <line x1="642" y1="96" x2="642" y2="128" stroke="#6b21a8" stroke-width="2"/>
+      <line x1="656" y1="96" x2="656" y2="128" stroke="#6b21a8" stroke-width="2"/>
+    </g>
+
+    <!-- 7. सैटेलाइट गुणसूत्र (SAT-Chromosome knob above secondary constriction) -->
+    <g class="chr-part" data-part="satellite">
+      <ellipse cx="649" cy="74" rx="34" ry="20" fill="#c084fc" stroke="#581c87" stroke-width="2.5"/>
+      <text x="649" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" pointer-events="none">SAT</text>
+    </g>
+
+    <!-- 8. टेलोमियर अंतिम सिरे (Telomere Protective Caps) -->
+    <g class="chr-part" data-part="telomere">
+      <!-- ऊपरी बायाँ सिरा -->
+      <path d="M 454,138 C 460,116 504,116 512,138 L 512,148 L 454,148 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.2"/>
+      <!-- निचला बायाँ सिरा -->
+      <path d="M 442,548 L 520,548 C 516,580 450,582 442,548 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.2"/>
+      <!-- निचला दायाँ सिरा -->
+      <path d="M 620,548 L 698,548 C 690,582 624,580 620,548 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.2"/>
+    </g>
+
+    <!-- 9. गुणसूत्र बिंदु / प्राथमिक संकीर्णन (Centromere) -->
+    <g class="chr-part" data-part="centromere">
+      <ellipse cx="570" cy="302" rx="46" ry="22" fill="url(#centGrad)" stroke="#a16207" stroke-width="3"/>
+      <circle cx="570" cy="302" r="10" fill="#fef08a" stroke="#854d0e" stroke-width="2"/>
+    </g>
+
+    <!-- 10. काइनेटोकोर प्रोटीन डिस्क (Kinetochore on both sides of centromere + spindle fibres) -->
+    <g class="chr-part" data-part="kinetochore">
+      <!-- बायाँ काइनेटोकोर व तर्कु तंतु -->
+      <rect x="508" y="284" width="16" height="36" rx="7" fill="url(#kinetGrad)" stroke="#0c4a6e" stroke-width="2"/>
+      <line x1="508" y1="296" x2="424" y2="296" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6 4"/>
+      <line x1="508" y1="308" x2="424" y2="308" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6 4"/>
+      <!-- दायाँ काइनेटोकोर व तर्कु तंतु -->
+      <rect x="616" y="284" width="16" height="36" rx="7" fill="url(#kinetGrad)" stroke="#0c4a6e" stroke-width="2"/>
+      <line x1="632" y1="296" x2="716" y2="296" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6 4"/>
+      <line x1="632" y1="308" x2="716" y2="308" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6 4"/>
+    </g>
+
+    <!-- संकेतक रेखाएँ व हिंदी/अंग्रेज़ी लेबल -->
+    <g id="labels-layer">
+      <!-- बाईं ओर के लेबल -->
+      <g class="label-group" data-part="telomere">
+        <polyline class="leader-line" points="454,128 242,102 206,102"/>
+        <circle class="leader-dot" cx="454" cy="128" r="3.5"/>
+        <text x="198" y="98" text-anchor="end" class="label-hi">टेलोमियर (अंतिम सिरा)</text>
+        <text x="198" y="113" text-anchor="end" class="label-en">Telomere Protective Cap</text>
+      </g>
+
+      <g class="label-group" data-part="p-arm">
+        <polyline class="leader-line" points="452,196 242,192 206,192"/>
+        <circle class="leader-dot" cx="452" cy="196" r="3.5"/>
+        <text x="198" y="188" text-anchor="end" class="label-hi">छोटी भुजा (p-arm)</text>
+        <text x="198" y="203" text-anchor="end" class="label-en">Short Arm (petit)</text>
+      </g>
+
+      <g class="label-group" data-part="kinetochore">
+        <polyline class="leader-line" points="424,302 242,296 206,296"/>
+        <circle class="leader-dot" cx="424" cy="302" r="3.5"/>
+        <text x="198" y="292" text-anchor="end" class="label-hi">काइनेटोकोर प्रोटीन डिस्क</text>
+        <text x="198" y="307" text-anchor="end" class="label-en">Kinetochore &amp; Spindle Fibres</text>
+      </g>
+
+      <g class="label-group" data-part="chromonema">
+        <polyline class="leader-line" points="462,402 242,402 206,402"/>
+        <circle class="leader-dot" cx="462" cy="402" r="3.5"/>
+        <text x="198" y="398" text-anchor="end" class="label-hi">क्रोमोनीमा (कुंडलन)</text>
+        <text x="198" y="413" text-anchor="end" class="label-en">Chromonema Coils</text>
+      </g>
+
+      <g class="label-group" data-part="q-arm">
+        <polyline class="leader-line" points="444,492 242,492 206,492"/>
+        <circle class="leader-dot" cx="444" cy="492" r="3.5"/>
+        <text x="198" y="488" text-anchor="end" class="label-hi">लंबी भुजा (q-arm)</text>
+        <text x="198" y="503" text-anchor="end" class="label-en">Long Arm</text>
+      </g>
+
+      <g class="label-group" data-part="matrix">
+        <polyline class="leader-line" points="434,562 242,576 206,576"/>
+        <circle class="leader-dot" cx="434" cy="562" r="3.5"/>
+        <text x="198" y="572" text-anchor="end" class="label-hi">मैट्रिक्स व पेलिकल</text>
+        <text x="198" y="587" text-anchor="end" class="label-en">Matrix &amp; Pellicle</text>
+      </g>
+
+      <!-- दाईं ओर के लेबल -->
+      <g class="label-group" data-part="satellite">
+        <polyline class="leader-line" points="682,74 882,82 918,82"/>
+        <circle class="leader-dot" cx="682" cy="74" r="3.5"/>
+        <text x="926" y="78" text-anchor="start" class="label-hi">सैटेलाइट गुणसूत्र (SAT)</text>
+        <text x="926" y="93" text-anchor="start" class="label-en">SAT-Chromosome</text>
+      </g>
+
+      <g class="label-group" data-part="secondary">
+        <polyline class="leader-line" points="668,112 882,162 918,162"/>
+        <circle class="leader-dot" cx="668" cy="112" r="3.5"/>
+        <text x="926" y="158" text-anchor="start" class="label-hi">द्वितीयक संकीर्णन व NOR</text>
+        <text x="926" y="173" text-anchor="start" class="label-en">Secondary Constriction</text>
+      </g>
+
+      <g class="label-group" data-part="chromatid">
+        <polyline class="leader-line" points="694,202 882,238 918,238"/>
+        <circle class="leader-dot" cx="694" cy="202" r="3.5"/>
+        <text x="926" y="234" text-anchor="start" class="label-hi">भगिनी अर्ध-गुणसूत्र</text>
+        <text x="926" y="249" text-anchor="start" class="label-en">Sister Chromatids</text>
+      </g>
+
+      <g class="label-group" data-part="centromere">
+        <polyline class="leader-line" points="614,302 882,340 918,340"/>
+        <circle class="leader-dot" cx="614" cy="302" r="3.5"/>
+        <text x="926" y="336" text-anchor="start" class="label-hi">गुणसूत्र बिंदु (सेंट्रोमियर)</text>
+        <text x="926" y="351" text-anchor="start" class="label-en">Primary Constriction</text>
+      </g>
+
+      <g class="label-group" data-part="telomere">
+        <polyline class="leader-line" points="690,564 882,538 918,538"/>
+        <circle class="leader-dot" cx="690" cy="564" r="3.5"/>
+        <text x="926" y="534" text-anchor="start" class="label-hi">टेलोमियर (टेलोमरेज़ स्थल)</text>
+        <text x="926" y="549" text-anchor="start" class="label-en">Telomere End Cap</text>
+      </g>
+    </g>
   </svg>
 </div>
 
+<!-- एकल सूचना पैनल -->
 <div class="info-panel" id="info-panel">
-  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
-  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
-  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप भगिनी अर्ध-गुणसूत्र, छोटी भुजा (p-arm), लंबी भुजा (q-arm), गुणसूत्र बिंदु (सेंट्रोमियर), काइनेटोकोर, द्वितीयक संकीर्णन (NOR), सैटेलाइट (SAT), टेलोमियर, क्रोमोनीमा या मैट्रिक्स/पेलिकल पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी।</p>
 </div>
 
-<section class="notes-section">
-  <h2>डीएनए द्विकुंडलिनी — गहरे कक्षा नोट्स</h2>
-     <h3>1. अवधारणा</h3>
-     <p>DNA आनुवंशिक सूचना का संवाहक है। वाटसन व क्रिक (1953) के मॉडल के अनुसार दोनों रज्जुकें विपरीत दिशाओं (5'→3' व 3'→5') में चलती हैं और क्षार युग्मन द्वारा जुड़ी रहती हैं।</p>
-     <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> DNA में थायमीन (T) और RNA में यूरेसिल (U) होता है; G व C के बीच 3 हाइड्रोजन बंध होते हैं।</div>
-</section>
+<!-- गहरे शुद्ध हिंदी कक्षा नोट्स (360° Revision) -->
+<main class="notes-container">
+
+  <!-- 1. अवधारणा: गुणसूत्र की ज़रूरत क्यों है? -->
+  <section class="note-card">
+    <h2>1. अवधारणा: गुणसूत्र की ज़रूरत क्यों है? (DNA पैकेजिंग व न्यूक्लियोसोम मॉडल)</h2>
+    <p>जरा सोचिए—मनुष्य की केवल <strong>एक सूक्ष्म कोशिका</strong> के केंद्रक (जिसका व्यास कुछ ही माइक्रोमीटर होता है) के भीतर लगभग <span class="yellow-text">2.2 मीटर लंबा DNA</span> भरा होता है! यदि आप पतले ऊन के 2 मीटर लंबे धागे को एक छोटी-सी माचिस की डिब्बी में बिना उलझाए रखना चाहें, तो उसे पहले किसी रील (चरखी) पर कसकर लपेटना पड़ेगा।</p>
+    <p>बिल्कुल इसी तरह कोशिका अपने DNA को सुरक्षित रखने और विभाजन के समय बिना टूटे बराबर बाँटने के लिए <span class="pink-text">हिस्टोन प्रोटीन (Histone Proteins)</span> के चारों ओर लपेटकर मोटा और सघन कर देती है। इसी सघन पैकेजिंग का अंतिम रूप <strong>गुणसूत्र (Chromosome)</strong> कहलाता है।</p>
+
+    <h3>न्यूक्लियोसोम मॉडल (Nucleosome Model) — SSC का अत्यंत महत्वपूर्ण भाग</h3>
+    <ul>
+      <li><strong>हिस्टोन प्रोटीन:</strong> ये धनावेशित (क्षारीय) प्रोटीन होते हैं जिनमें <strong>लाइसिन (Lysine)</strong> और <strong>आर्जिनिन (Arginine)</strong> अमीनो अम्ल भरपूर होते हैं। ऋणावेशित DNA इन धनावेशित हिस्टोन से आसानी से चिपककर लिपट जाता है।</li>
+      <li><strong>हिस्टोन ऑक्टामर (Octamer):</strong> <strong>H2A, H2B, H3 और H4</strong>—इन चार हिस्टोन प्रोटीनों के दो-दो अणु मिलकर <strong>8 अणुओं की एक गेंद</strong> (ऑक्टामर) बनाते हैं।</li>
+      <li><strong>एक न्यूक्लियोसोम:</strong> इस ऑक्टामर के चारों ओर लगभग <span class="yellow-text">200 बेस पेयर (bp) DNA</span> लिपटा होता है और <strong>H1 हिस्टोन</strong> इसे बाहर से लॉक (लिंकर) करता है। यही संरचना <strong>'डोरी में पिरोए मोती' (Beads on a String)</strong> जैसी दिखती है।</li>
+    </ul>
+
+    <div class="flow-strip" aria-label="DNA पैकेजिंग क्रम">
+      <span class="flow-step">DNA द्विकुंडलिनी (2 nm)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">न्यूक्लियोसोम (11 nm)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">सोलेनॉइड / क्रोमैटिन तंतु (30 nm)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">लूपित डोमेन (300 nm)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">मध्यावस्था गुणसूत्र (1400 nm)</span>
+    </div>
+  </section>
+
+  <!-- 2. खोज व वैज्ञानिक इतिहास -->
+  <section class="note-card">
+    <h2>2. खोज व वैज्ञानिक इतिहास (एक नज़र में)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>वैज्ञानिक</th>
+            <th>वर्ष</th>
+            <th>मुख्य योगदान</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>विल्हेल्म हॉफमिस्टर</strong></td>
+            <td>1848</td>
+            <td>पौधों के पराग मातृ कोशिकाओं में सबसे पहले गुणसूत्रों को <strong>देखा</strong>।</td>
+          </tr>
+          <tr>
+            <td><strong>ई. स्ट्रैसबर्गर</strong></td>
+            <td>1875</td>
+            <td>कोशिका विभाजन के दौरान गुणसूत्रों के व्यवहार का विस्तार से वर्णन किया।</td>
+          </tr>
+          <tr>
+            <td><strong>डब्ल्यू. वाल्डेयर (Waldeyer)</strong></td>
+            <td>1888</td>
+            <td>इन अभिरंजित धागेनुमा संरचनाओं को <span class="badge">'क्रोमोसोम' (गुणसूत्र)</span> नाम दिया (अर्थ: रंगीन काय)।</td>
+          </tr>
+          <tr>
+            <td><strong>सटन और बोवेरी</strong></td>
+            <td>1902</td>
+            <td><strong>'वंशागति का गुणसूत्रीय सिद्धांत'</strong> (Chromosomal Theory of Inheritance) प्रस्तुत किया।</td>
+          </tr>
+          <tr>
+            <td><strong>टी. एच. मॉर्गन</strong></td>
+            <td>1910</td>
+            <td>फल मक्खी (<em>ड्रोसोफिला मेलानोगास्टर</em>) पर प्रयोग कर <strong>सहलग्नता (Linkage)</strong> व जीन की गुणसूत्रों पर स्थिति सिद्ध की।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. संरचना के सभी प्रमुख भाग -->
+  <section class="note-card">
+    <h2>3. गुणसूत्र की संरचना के सभी प्रमुख भाग</h2>
+    <ul>
+      <li><span class="pink-text">भगिनी अर्ध-गुणसूत्र (Sister Chromatids):</span> S-अवस्था में DNA प्रतिकृति के बाद प्रत्येक गुणसूत्र में दो बिल्कुल समान अनुदैर्ध्य प्रतियाँ होती हैं, जो गुणसूत्र बिंदु से जुड़ी रहती हैं।</li>
+      <li><span class="yellow-text">गुणसूत्र बिंदु / प्राथमिक संकीर्णन (Centromere / Primary Constriction):</span> वह सँकरा भाग जहाँ दोनों भगिनी अर्ध-गुणसूत्र आपस में जुड़े होते हैं। यही गुणसूत्र की आकृति (V, L, J, I) तय करता है।</li>
+      <li><span class="blue-text">काइनेटोकोर (Kinetochore):</span> सेंट्रोमियर के दोनों ओर स्थित प्रोटीन डिस्क। कोशिका विभाजन के समय <strong>तर्कु तंतु (Spindle fibres)</strong> इसी से जुड़कर अर्ध-गुणसूत्रों को विपरीत ध्रुवों पर खींचते हैं।</li>
+      <li><strong>द्वितीयक संकीर्णन व NOR (Secondary Constriction):</strong> कुछ गुणसूत्रों में प्राथमिक संकीर्णन के अतिरिक्त एक अन्य संकीर्णन होता है, जिसे <strong>केंद्रिका संगठन क्षेत्र (Nucleolar Organizer Region / NOR)</strong> कहते हैं—यह <strong>केंद्रिका</strong> के निर्माण में सहायक है।</li>
+      <li><strong>सैटेलाइट गुणसूत्र (SAT-Chromosome):</strong> द्वितीयक संकीर्णन के ऊपर स्थित छोटा गोल भाग <strong>सैटेलाइट</strong> कहलाता है। जिन गुणसूत्रों में यह होता है उन्हें <strong>SAT-गुणसूत्र</strong> कहते हैं (मानव में 13, 14, 15, 21 और 22 संख्या वाले गुणसूत्र)।</li>
+      <li><span class="yellow-text">टेलोमियर व टेलोमरेज़ एंज़ाइम (Telomere &amp; Telomerase):</span> गुणसूत्रों के अंतिम सुरक्षात्मक सिरे, जो उन्हें आपस में चिपकने या टूटने से बचाते हैं। उम्र बढ़ने के साथ टेलोमियर छोटे होते जाते हैं; <strong>टेलोमरेज़ एंज़ाइम</strong> इनकी लंबाई बनाए रखता है।</li>
+      <li><strong>छोटी भुजा (p-arm) व लंबी भुजा (q-arm):</strong> सेंट्रोमियर के ऊपर की छोटी भुजा को <strong>p-arm</strong> (फ्रेंच शब्द <em>petit</em> = छोटा) और नीचे की लंबी भुजा को <strong>q-arm</strong> कहते हैं।</li>
+    </ul>
+  </section>
+
+  <!-- 4. तुलना तालिका 1: सेंट्रोमियर की स्थिति के आधार पर गुणसूत्र के 4 प्रकार -->
+  <section class="note-card">
+    <h2>4. तुलना तालिका 1: सेंट्रोमियर की स्थिति के आधार पर गुणसूत्र के 4 प्रकार</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>प्रकार</th>
+            <th>सेंट्रोमियर की स्थिति</th>
+            <th>भुजाओं की लंबाई (p बनाम q)</th>
+            <th>एनाफ़ेज़ में आकृति</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. मेटासेंट्रिक (Metacentric)</strong></td>
+            <td>बिल्कुल <strong>मध्य में</strong></td>
+            <td>दोनों भुजाएँ बराबर (p = q)</td>
+            <td><span class="badge">V-आकार</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. सब-मेटासेंट्रिक (Sub-metacentric)</strong></td>
+            <td>मध्य से <strong>थोड़ा हटकर</strong></td>
+            <td>एक भुजा थोड़ी छोटी, एक लंबी (p &lt; q)</td>
+            <td><span class="badge">L-आकार</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. एक्रोसेंट्रिक (Acrocentric)</strong></td>
+            <td>किसी <strong>सिरे के निकट</strong></td>
+            <td>एक भुजा बहुत छोटी, एक बहुत लंबी</td>
+            <td><span class="badge warn">J-आकार</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. टीलोसेंट्रिक (Telocentric)</strong></td>
+            <td>बिल्कुल <strong>अंतिम सिरे पर</strong></td>
+            <td>केवल एक भुजा दिखाई देती है</td>
+            <td><span class="badge warn">I-आकार</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. तुलना तालिका 2: यूक्रोमैटिन बनाम हेटरोक्रोमैटिन व दैहिक बनाम लिंग गुणसूत्र -->
+  <section class="note-card">
+    <h2>5. तुलना तालिका 2: क्रोमैटिन के प्रकार तथा दैहिक बनाम लिंग गुणसूत्र</h2>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>यूक्रोमैटिन बनाम हेटरोक्रोमैटिन</h4>
+        <ul style="padding-left:18px; margin-top:6px;">
+          <li><strong>यूक्रोमैटिन:</strong> ढीला पैक, हल्का रंग लेने वाला और अनुलेखन में <strong>सक्रिय (Active)</strong>।</li>
+          <li><strong>हेटरोक्रोमैटिन:</strong> अत्यधिक सघन पैक, गहरा रंग लेने वाला और सामान्यतः <strong>निष्क्रिय (Inactive)</strong>।</li>
+        </ul>
+      </div>
+      <div class="compare-box">
+        <h4>दैहिक (Autosomes) बनाम लिंग गुणसूत्र (Allosomes)</h4>
+        <ul style="padding-left:18px; margin-top:6px;">
+          <li><strong>दैहिक गुणसूत्र (Autosomes):</strong> मानव में <strong>22 जोड़ी (44)</strong> — शरीर के सामान्य लक्षण तय करते हैं।</li>
+          <li><strong>लिंग गुणसूत्र (Allosomes):</strong> मानव में <strong>1 जोड़ी (2)</strong> — लिंग निर्धारण करते हैं (महिला: <strong>XX</strong>, पुरुष: <strong>XY</strong>)।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. विशेष गुणसूत्र व महत्वपूर्ण आँकड़े -->
+  <section class="note-card">
+    <h2>6. विशेष गुणसूत्र व विभिन्न जीवों में गुणसूत्र संख्या (महत्वपूर्ण आँकड़े)</h2>
+    <h3>विशेष गुणसूत्र (Giant Chromosomes)</h3>
+    <ul>
+      <li><strong>पॉलीटीन / लार ग्रंथि गुणसूत्र (Polytene Chromosome):</strong> कीटों (जैसे <em>ड्रोसोफिला</em>) की लार ग्रंथियों में पाए जाते हैं; ये अत्यंत मोटे होते हैं और इन पर पट्टियाँ व 'पफ़्स' दिखते हैं।</li>
+      <li><strong>लैंपब्रश गुणसूत्र (Lampbrush Chromosome):</strong> उभयचरों व पक्षियों के अंडाणुओं में पाए जाते हैं; इनकी आकृति लैंप साफ़ करने वाले ब्रश जैसी होती है।</li>
+    </ul>
+
+    <h3>विभिन्न जीवों में द्विगुणित (2n) गुणसूत्र संख्या</h3>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-val">46 (23 जोड़ी)</div><div><strong>मनुष्य</strong> (Human)</div></div>
+      <div class="stat-box"><div class="stat-val">48 (24 जोड़ी)</div><div><strong>चिंपैंजी / आलू</strong></div></div>
+      <div class="stat-box"><div class="stat-val">14 (7 जोड़ी)</div><div><strong>मटर</strong> (मेंडल का पौधा)</div></div>
+      <div class="stat-box"><div class="stat-val">42 (21 जोड़ी)</div><div><strong>गेहूँ</strong> (Wheat)</div></div>
+      <div class="stat-box"><div class="stat-val">8 (4 जोड़ी)</div><div><strong>ड्रोसोफिला</strong> (फल मक्खी)</div></div>
+      <div class="stat-box"><div class="stat-val">6 (3 जोड़ी)</div><div><strong>मच्छर</strong> (Mosquito)</div></div>
+    </div>
+  </section>
+
+  <!-- 7. परीक्षा में फँसाने वाले बिंदु (Exam Traps) -->
+  <section class="note-card">
+    <h2>7. परीक्षा में फँसाने वाले बिंदु (SSC CGL Exam Traps)</h2>
+    <div class="trap-box">
+      <strong>ध्यान रखने योग्य उच्च-स्तरीय बिंदु व आनुवंशिक विकार:</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>मध्यावस्था (Metaphase) सबसे स्पष्ट अवस्था:</strong> गुणसूत्रों की संख्या, आकार व संरचना का अध्ययन करने के लिए <strong>मध्यावस्था (Metaphase)</strong> सबसे उपयुक्त होती है।</li>
+        <li><strong>बार बॉडी (Barr Body):</strong> महिलाओं (XX) की दैहिक कोशिकाओं में निष्क्रिय दूसरा X-गुणसूत्र एक सघन बिंदु के रूप में दिखता है, जिसे <strong>बार बॉडी</strong> कहते हैं।</li>
+        <li><strong>फिलाडेल्फिया गुणसूत्र (Philadelphia Chromosome):</strong> गुणसूत्र 9 और 22 के बीच स्थानांतरण (Translocation) से बनता है और यह रक्त कैंसर (<strong>CML</strong>) से जुड़ा है।</li>
+        <li><strong>डाउन सिंड्रोम (Trisomy 21):</strong> 21वें गुणसूत्र की एक अतिरिक्त प्रति आने से कुल <strong>47 गुणसूत्र</strong> हो जाते हैं।</li>
+        <li><strong>टर्नर सिंड्रोम (Turner Syndrome):</strong> महिलाओं में एक X-गुणसूत्र कम होने से <strong>45, XO</strong> स्थिति बनती है।</li>
+        <li><strong>क्लाइनफेल्टर सिंड्रोम (Klinefelter Syndrome):</strong> पुरुषों में एक अतिरिक्त X-गुणसूत्र आने से <strong>47, XXY</strong> स्थिति बनती है।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. त्वरित आत्म-जाँच प्रश्नोत्तरी -->
+  <section class="note-card">
+    <h2>8. त्वरित आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h2>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. 'क्रोमोसोम' (गुणसूत्र) शब्द सबसे पहले किस वैज्ञानिक ने और किस वर्ष दिया था?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: डब्ल्यू. वाल्डेयर (Waldeyer)</strong> ने सन् <strong>1888</strong> में।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. न्यूक्लियोसोम के हिस्टोन ऑक्टामर में कौन-से चार हिस्टोन प्रोटीन शामिल होते हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: H2A, H2B, H3 और H4</strong> (प्रत्येक के 2-2 अणु मिलकर 8 अणुओं का ऑक्टामर बनाते हैं; <strong>H1</strong> बाहर से लॉक करता है)।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. सेंट्रोमियर बिल्कुल मध्य में होने पर गुणसूत्र की आकृति कैसी होती है और इसे क्या कहते हैं?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: मेटासेंट्रिक (Metacentric)</strong> गुणसूत्र, जो एनाफ़ेज़ में <strong>V-आकार</strong> का दिखाई देता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. डाउन सिंड्रोम किस गुणसूत्र की ट्राइसोमी (Trisomy) से होता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: 21वें गुणसूत्र</strong> की ट्राइसोमी (Trisomy 21) से, जिससे कुल <strong>47 गुणसूत्र</strong> हो जाते हैं।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. गुणसूत्र के अध्ययन के लिए कोशिका विभाजन की कौन-सी अवस्था सबसे उपयुक्त मानी जाती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: मध्यावस्था (Metaphase)</strong>, क्योंकि इसमें गुणसूत्र सर्वाधिक संघनित और स्पष्ट होते हैं।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>6. टर्नर सिंड्रोम और क्लाइनफेल्टर सिंड्रोम में गुणसूत्रों की कुल संख्या कितनी होती है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर: टर्नर सिंड्रोम</strong> में <strong>45 (XO)</strong> और <strong>क्लाइनफेल्टर सिंड्रोम</strong> में <strong>47 (XXY)</strong> गुणसूत्र होते हैं।
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <script>
-const PART_DETAILS = {
-       backbone: { title: "शर्करा-फॉस्फेट रीढ़", sub: "प्रतिसमानांतर बाहरी ढाँचा", desc: "डीऑक्सीराइबोज शर्करा और फॉस्फेट समूहों से बनी रीढ़।" },
-       basepairs: { title: "नाइट्रोजनी क्षार युग्म", sub: "A=T व G≡C हाइड्रोजन बंध", desc: "एडेनीन-थायमीन में दो और ग्वानीन-साइटोसीन में तीन हाइड्रोजन बंध होते हैं।" },
-       "major-groove": { title: "प्रमुख खाँच", sub: "चौड़ी खाँच", desc: "प्रोटीन व एंज़ाइमों के जुड़ने का क्षेत्र।" },
-       "minor-groove": { title: "गौण खाँच", sub: "संकरी खाँच", desc: "द्विकुंडलिनी की दूसरी खाँच।" }
-     };
-const svg = document.getElementById('main-svg');
-const infoTitle = document.getElementById('info-title');
-const infoSub = document.getElementById('info-sub');
-const infoDesc = document.getElementById('info-desc');
+  const PART_DETAILS = {
+    chromatid: {
+      title: "भगिनी अर्ध-गुणसूत्र (Sister Chromatids)",
+      sub: "DNA प्रतिकृति से बनी दो समान अनुदैर्ध्य प्रतियाँ",
+      desc: "कोशिका विभाजन की S-अवस्था में DNA द्विगुणित होने के बाद प्रत्येक गुणसूत्र में दो बिल्कुल समान भाग बन जाते हैं जिन्हें भगिनी अर्ध-गुणसूत्र कहते हैं। ये गुणसूत्र बिंदु पर जुड़े रहते हैं।"
+    },
+    "p-arm": {
+      title: "छोटी भुजा (p-arm)",
+      sub: "सेंट्रोमियर के ऊपर स्थित छोटा खंड (petit)",
+      desc: "सेंट्रोमियर गुणसूत्र को दो भुजाओं में बाँटता है। छोटी ऊपरी भुजा को p-arm कहते हैं (फ्रेंच शब्द 'petit' अर्थात छोटा)।"
+    },
+    "q-arm": {
+      title: "लंबी भुजा (q-arm)",
+      sub: "सेंट्रोमियर के नीचे स्थित लंबा खंड",
+      desc: "सेंट्रोमियर के नीचे स्थित लंबी भुजा को q-arm कहा जाता है। अधिकांश जीनों की संख्या लंबी भुजा में अधिक होती है।"
+    },
+    centromere: {
+      title: "गुणसूत्र बिंदु / प्राथमिक संकीर्णन (Centromere)",
+      sub: "दोनों अर्ध-गुणसूत्रों को जोड़ने वाला मुख्य सँकरा भाग",
+      desc: "यह गुणसूत्र का वह प्राथमिक संकीर्णित क्षेत्र है जहाँ दोनों भगिनी अर्ध-गुणसूत्र जुड़े होते हैं। सेंट्रोमियर की स्थिति ही गुणसूत्र का प्रकार (V, L, J, I) निर्धारित करती है।"
+    },
+    kinetochore: {
+      title: "काइनेटोकोर प्रोटीन डिस्क (Kinetochore)",
+      sub: "तर्कु तंतुओं (Spindle fibres) के जुड़ने का स्थान",
+      desc: "सेंट्रोमियर के दोनों ओर स्थित ये विशेष प्रोटीन संरचनाएँ होती हैं। कोशिका विभाजन के समय तर्कु तंतु इसी से जुड़कर अर्ध-गुणसूत्रों को विपरीत ध्रुवों की ओर खींचते हैं।"
+    },
+    secondary: {
+      title: "द्वितीयक संकीर्णन व NOR (Secondary Constriction)",
+      sub: "केंद्रिका संगठन क्षेत्र (Nucleolar Organizer Region)",
+      desc: "कुछ गुणसूत्रों में प्राथमिक संकीर्णन के अतिरिक्त एक अन्य सँकरा क्षेत्र होता है, जिसे NOR कहते हैं। यह कोशिका में केंद्रिका (Nucleolus) के निर्माण में मुख्य भूमिका निभाता है।"
+    },
+    satellite: {
+      title: "सैटेलाइट गुणसूत्र (SAT-Chromosome)",
+      sub: "द्वितीयक संकीर्णन के आगे का गोल भाग",
+      desc: "द्वितीयक संकीर्णन के ऊपर स्थित छोटे गोलाकार खंड को सैटेलाइट कहते हैं। मानव में 13, 14, 15, 21 और 22 संख्या वाले गुणसूत्र SAT-गुणसूत्र होते हैं।"
+    },
+    telomere: {
+      title: "टेलोमियर अंतिम सिरे (Telomere)",
+      sub: "गुणसूत्र की आयु व सुरक्षा कवच",
+      desc: "ये गुणसूत्रों के अंतिम सिरे होते हैं जो उन्हें टूटने या दूसरे गुणसूत्रों से चिपकने से बचाते हैं। टेलोमरेज़ एंज़ाइम इनकी लंबाई बनाए रखने में सहायक होता है।"
+    },
+    chromonema: {
+      title: "क्रोमोनीमा / क्रोमैटिन कुंडलन (Chromonema)",
+      sub: "DNA और हिस्टोन प्रोटीन का कुंडलित धागा",
+      desc: "प्रत्येक अर्ध-गुणसूत्र के भीतर DNA और हिस्टोन प्रोटीन से बना अत्यंत कुंडलित धागा क्रोमोनीमा कहलाता है, जिस पर जीन स्थित होते हैं।"
+    },
+    matrix: {
+      title: "मैट्रिक्स व पेलिकल (Matrix & Pellicle)",
+      sub: "आंतरिक तरल आधार व बाहरी आवरण",
+      desc: "मैट्रिक्स गुणसूत्र के भीतर भरा प्रोटीनयुक्त आधात्री पदार्थ है, जिसमें क्रोमोनीमा धँसा रहता है; तथा पेलिकल इसके चारों ओर का बाहरी आवरण है।"
+    }
+  };
 
-function showDefaultInfo() {
-  svg.classList.remove('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
-  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
-  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
-}
+  const svg = document.getElementById("chrom-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
 
-function focusPart(partId) {
-  const item = PART_DETAILS[partId];
-  if (!item) return;
-  svg.classList.add('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  infoTitle.textContent = item.title;
-  infoSub.textContent = item.sub;
-  infoDesc.textContent = item.desc;
-}
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप भगिनी अर्ध-गुणसूत्र, छोटी भुजा (p-arm), लंबी भुजा (q-arm), गुणसूत्र बिंदु (सेंट्रोमियर), काइनेटोकोर, द्वितीयक संकीर्णन (NOR), सैटेलाइट (SAT), टेलोमियर, क्रोमोनीमा या मैट्रिक्स/पेलिकल पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी।";
+  }
 
-document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    focusPart(el.dataset.part);
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
   });
-});
 
-document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
-svg.addEventListener('click', showDefaultInfo);
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
 
-const toggleBtn = document.getElementById('toggle-labels');
-const labelsLayer = document.getElementById('labels-layer');
-let labelsOn = true;
-toggleBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
-  toggleBtn.classList.toggle('active', labelsOn);
-});
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".qa-item").classList.toggle("open");
+    });
+  });
 </script>
 </body>
 </html>
+```
