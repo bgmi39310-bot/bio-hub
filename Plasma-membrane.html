@@ -1,21 +1,26 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>प्लाज़्मा झिल्ली (द्रव मोज़ेक मॉडल) (Plasma Membrane) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
+<title>प्लाज़्मा झिल्ली (द्रव मोज़ेक मॉडल) — इंटरैक्टिव 2D आरेख व गहरे हिंदी नोट्स</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     background: #0f172a;
     color: #f8fafc;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 14px 48px;
+    padding: 16px 14px 56px;
+    line-height: 1.65;
   }
+
+  /* शीर्षक पट्टी */
   header {
     width: 100%;
     max-width: 1160px;
@@ -23,101 +28,365 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e293b;
   }
-  header h1 { font-size: 20px; color: #38bdf8; }
-  header p { font-size: 13px; color: #94a3b8; }
-  .btn-group { display: flex; gap: 8px; }
+  header h1 {
+    font-size: clamp(19px, 3vw, 24px);
+    color: #38bdf8;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .btn {
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  .btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  }
+
+  /* आरेख कार्ड */
   .diagram-card {
     width: 100%;
     max-width: 1160px;
     background: #111827;
     border: 1px solid #334155;
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     overflow-x: auto;
   }
-  svg {
+  .diagram-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg#membrane-svg {
     width: 100%;
     height: auto;
-    min-width: 840px;
+    min-width: 860px;
     display: block;
     background: #ffffff;
     border-radius: 12px;
+    user-select: none;
   }
-  .organelle, .label-group {
+
+  /* SVG इंटरैक्शन व टच-टू-फ़ोकस हाइलाइट */
+  .mem-part, .label-group {
     cursor: pointer;
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
-  .label-group text { font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif; }
-  .label-hi { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-  .label-en { font-size: 11px; font-weight: 600; fill: #0284c7; }
-  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
-  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
-
-  svg.has-selection .organelle { opacity: 0.18; }
-  svg.has-selection .label-group { opacity: 0.3; }
-  .organelle.highlighted {
-    opacity: 1 !important;
-    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0284c7);
+  .label-group text {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
   }
-  .label-group.highlighted { opacity: 1 !important; }
-  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
-  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
-  .label-group.highlighted .label-hi { fill: #ea580c; }
-  .label-group.highlighted .label-en { fill: #c2410c; }
+  .label-hi {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .label-en {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #0369a1;
+  }
+  .leader-line {
+    stroke: #475569;
+    stroke-width: 1.6;
+    fill: none;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .leader-dot {
+    fill: #0f172a;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
 
+  svg.has-selection .mem-part {
+    opacity: 0.18;
+  }
+  svg.has-selection .label-group {
+    opacity: 0.25;
+  }
+  .mem-part.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 10px #facc15) drop-shadow(0 0 6px #0284c7);
+  }
+  .label-group.highlighted {
+    opacity: 1 !important;
+  }
+  .label-group.highlighted .leader-line {
+    stroke: #ea580c;
+    stroke-width: 3;
+  }
+  .label-group.highlighted .leader-dot {
+    fill: #ea580c;
+    r: 5.5;
+  }
+  .label-group.highlighted .label-hi {
+    fill: #ea580c;
+  }
+  .label-group.highlighted .label-en {
+    fill: #c2410c;
+  }
+
+  /* एकल सूचना पैनल */
   .info-panel {
     width: 100%;
     max-width: 1160px;
-    margin-top: 12px;
+    margin-top: 14px;
     background: #1e293b;
     border: 1px solid #334155;
     border-left: 5px solid #38bdf8;
-    border-radius: 12px;
-    padding: 14px 18px;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease;
   }
-  .info-panel h2 { font-size: 16.5px; color: #38bdf8; margin-bottom: 4px; }
-  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
-  .info-panel p { font-size: 14px; color: #e2e8f0; line-height: 1.65; }
+  .info-panel.is-active {
+    border-left-color: #facc15;
+  }
+  .info-panel h2 {
+    font-size: 17.5px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
 
-  .notes-section {
+  /* विस्तृत हिंदी कक्षा नोट्स */
+  .notes-container {
     width: 100%;
     max-width: 1160px;
-    margin-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .note-card {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 16px;
     padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
-  .notes-section h2 { font-size: 19px; color: #facc15; margin-bottom: 10px; }
-  .notes-section h3 { font-size: 15.5px; color: #38bdf8; margin-top: 14px; margin-bottom: 6px; }
-  .notes-section p { font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
-  .notes-section ul { padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.7; }
-  .notes-section li { margin-bottom: 7px; }
+  .note-card h2 {
+    font-size: 18.5px;
+    color: #facc15;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .note-card h3 {
+    font-size: 15.5px;
+    color: #38bdf8;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .note-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+  .note-card ul, .note-card ol {
+    padding-left: 22px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+  }
+  .note-card li {
+    margin-bottom: 7px;
+  }
+  .highlight-text { color: #facc15; font-weight: 700; }
+  .blue-text { color: #38bdf8; font-weight: 700; }
+  .green-text { color: #4ade80; font-weight: 700; }
+  .red-text { color: #f87171; font-weight: 700; }
+
+  /* तालिका */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 13.8px;
+    background: #0f172a;
+  }
+  thead {
+    background: #0284c7;
+    color: #ffffff;
+  }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  th { font-weight: 800; white-space: nowrap; }
+  tbody tr:hover { background: #172554; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+  }
+  .badge.atp {
+    background: rgba(250, 204, 21, 0.16);
+    color: #facc15;
+  }
+
+  /* तुलना ग्रिड */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .compare-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.8px;
+  }
+  .compare-box h4 {
+    color: #38bdf8;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+
+  /* परीक्षा में फँसाने वाले बिंदु */
   .trap-box {
     margin-top: 14px;
     background: #0f172a;
+    border: 1px solid #475569;
+    border-left: 5px solid #f87171;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .trap-box strong { color: #f87171; }
+
+  /* आत्म-जाँच प्रश्नोत्तरी (Accordion) */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .qa-item {
+    background: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #f87171;
-    border-radius: 10px;
-    padding: 12px 15px;
-    font-size: 13.5px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-question {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .qa-question:hover { background: #172033; }
+  .qa-icon {
+    color: #38bdf8;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    color: #facc15;
+  }
+  .qa-answer {
+    display: none;
+    padding: 10px 16px 14px;
+    font-size: 14px;
     color: #cbd5e1;
-    line-height: 1.65;
+    border-top: 1px dashed #334155;
+  }
+  .qa-item.open .qa-answer { display: block; }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 44px; }
+    .note-card { padding: 15px 14px; }
+    .info-panel { padding: 13px 14px; }
   }
 </style>
 </head>
@@ -125,8 +394,8 @@
 
 <header>
   <div>
-    <h1>प्लाज़्मा झिल्ली (द्रव मोज़ेक मॉडल) (Plasma Membrane)</h1>
-    <p>फॉस्फोलिपिड द्विपरत, प्रोटीन, कोलेस्ट्रॉल, परासरण व सक्रिय परिवहन — किसी भी भाग पर छूकर देखें</p>
+    <h1>प्लाज़्मा झिल्ली (द्रव मोज़ेक मॉडल) — Plasma Membrane</h1>
+    <p>फॉस्फोलिपिड द्विपरत, प्रोटीन, कोलेस्ट्रॉल, ग्लाइकोकेलिक्स व परिवहन तंत्र — किसी भी भाग पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">सभी दिखाएँ</button>
@@ -135,124 +404,571 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    
-    <rect x="250" y="210" width="640" height="200" rx="16" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2" pointer-events="none"/>
-    <g class="organelle" data-part="head">
-      <circle cx="310" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="334" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="358" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="382" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="406" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
-      <circle cx="730" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="754" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="778" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="802" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="826" cy="232" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
-      <circle cx="310" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="334" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="358" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="382" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="406" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
-      <circle cx="730" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="754" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="778" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="802" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="826" cy="388" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+  <div class="diagram-legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#38bdf8; border:1px solid #0369a1;"></span> जल-स्नेही शीर्ष</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> जल-विरोधी पूँछ</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#4ade80; border:1px solid #14532d;"></span> समाकलित / वाहक प्रोटीन</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f472b6; border:1px solid #831843;"></span> परिधीय प्रोटीन</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#fde047; border:1px solid #854d0e;"></span> कोलेस्ट्रॉल</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#9333ea;"></span> ग्लाइकोकेलिक्स</span>
+  </div>
+
+  <!-- विस्तृत 2D SVG द्रव मोज़ेक मॉडल -->
+  <svg id="membrane-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="headGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7dd3fc"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+      <linearGradient id="chanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#16a34a"/>
+        <stop offset="50%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#15803d"/>
+      </linearGradient>
+      <linearGradient id="carrierGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#86efac"/>
+        <stop offset="100%" stop-color="#166534"/>
+      </linearGradient>
+      <linearGradient id="periphGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f9a8d4"/>
+        <stop offset="100%" stop-color="#db2777"/>
+      </linearGradient>
+      <marker id="arrDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+      </marker>
+    </defs>
+
+    <!-- बाह्य व आंतरिक क्षेत्र लेबल -->
+    <rect x="215" y="42" width="710" height="44" rx="12" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5" pointer-events="none"/>
+    <text x="570" y="69" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1" pointer-events="none">
+      बाह्यकोशिकीय माध्यम (Extracellular Space — जलीय क्षेत्र)
+    </text>
+
+    <rect x="215" y="544" width="710" height="48" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" pointer-events="none"/>
+    <text x="570" y="573" text-anchor="middle" font-size="14" font-weight="800" fill="#334155" pointer-events="none">
+      अंतःकोशिकीय माध्यम / कोशिकाद्रव्य (Cytoplasm — जलीय क्षेत्र)
+    </text>
+
+    <!-- झिल्ली की पृष्ठभूमि पट्टी -->
+    <rect x="220" y="236" width="700" height="214" rx="22" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" pointer-events="none"/>
+
+    <!-- JS द्वारा उत्पन्न फॉस्फोलिपिड द्विपरत के कंटेनर -->
+    <g id="bilayer-tails" class="mem-part" data-part="tails"></g>
+    <g id="bilayer-heads" class="mem-part" data-part="heads"></g>
+
+    <!-- कोलेस्ट्रॉल अणु (वसा अम्ल की पूँछों के बीच फँसे पीले षट्कोणीय अणु) -->
+    <g class="mem-part" data-part="cholesterol">
+      <g transform="translate(308,302)">
+        <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#fde047" stroke="#854d0e" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="4" fill="#ca8a04"/>
+      </g>
+      <g transform="translate(390,378)">
+        <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#fde047" stroke="#854d0e" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="4" fill="#ca8a04"/>
+      </g>
+      <g transform="translate(658,312)">
+        <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#fde047" stroke="#854d0e" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="4" fill="#ca8a04"/>
+      </g>
+      <g transform="translate(838,376)">
+        <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#fde047" stroke="#854d0e" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="4" fill="#ca8a04"/>
+      </g>
     </g>
-    <g class="organelle" data-part="tails" stroke="#f59e0b" stroke-width="2.5" fill="none">
-      <path d="M306,243 Q302,275 307,306 M314,243 Q318,275 313,306 M330,243 Q326,275 331,306 M338,243 Q342,275 337,306 M354,243 Q350,275 355,306 M362,243 Q366,275 361,306"/>
-      <path d="M306,377 Q302,345 307,314 M314,377 Q318,345 313,314 M330,377 Q326,345 331,314 M338,377 Q342,345 337,314 M354,377 Q350,345 355,314 M362,377 Q366,345 361,314"/>
+
+    <!-- समाकलित / पार-झिल्ली चैनल प्रोटीन (Integral Channel Protein) -->
+    <g class="mem-part" data-part="channel">
+      <rect x="466" y="206" width="38" height="274" rx="18" fill="url(#chanGrad)" stroke="#14532d" stroke-width="2.6"/>
+      <rect x="526" y="206" width="38" height="274" rx="18" fill="url(#chanGrad)" stroke="#14532d" stroke-width="2.6"/>
+      <!-- मध्य खुला चैनल पथ -->
+      <rect x="504" y="216" width="22" height="254" fill="#ecfdf5" opacity="0.88" pointer-events="none"/>
+      <path d="M 515,180 L 515,500" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arrDark)"/>
+      <!-- परिवहन हो रहे आयन/अणु -->
+      <circle cx="515" cy="242" r="6" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+      <circle cx="515" cy="340" r="6" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+      <circle cx="515" cy="438" r="6" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
     </g>
-    <g class="organelle" data-part="integral">
-      <rect x="525" y="212" width="90" height="196" rx="28" fill="#4ade80" stroke="#14532d" stroke-width="2.5"/>
-      <line x1="570" y1="218" x2="570" y2="402" stroke="#14532d" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- अल्फा-हेलिक्स / वाहक प्रोटीन (Carrier Protein — सुसाध्य/सक्रिय परिवहन) -->
+    <g class="mem-part" data-part="carrier">
+      <path d="M 702,216 C 722,202 764,202 782,222 L 774,344 L 788,458 C 768,484 720,484 700,458 L 716,344 Z"
+            fill="url(#carrierGrad)" stroke="#14532d" stroke-width="2.6"/>
+      <!-- आंतरिक अल्फा-हेलिक्स कुंडली -->
+      <path d="M 730,240 C 756,255 724,275 752,295 C 724,315 756,335 730,355 C 756,375 724,395 752,415 C 724,435 748,448 742,456"
+            fill="none" stroke="#052e16" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- परिवहन तीर (नीचे से ऊपर सक्रिय परिवहन ATP सहित) -->
+      <path d="M 744,496 L 744,186" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrDark)"/>
+      <rect x="708" y="486" width="72" height="22" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/>
+      <text x="744" y="501" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e" pointer-events="none">ATP ऊर्जा</text>
     </g>
-    <g class="organelle" data-part="peripheral">
-      <ellipse cx="455" cy="232" rx="24" ry="12" fill="#f472b6" stroke="#831843" stroke-width="2"/>
-      <ellipse cx="680" cy="388" rx="26" ry="12" fill="#f472b6" stroke="#831843" stroke-width="2"/>
+
+    <!-- परिधीय प्रोटीन (Peripheral Proteins — बाहरी व भीतरी सतह पर ढीले जुड़े) -->
+    <g class="mem-part" data-part="peripheral">
+      <!-- बाहरी परिधीय प्रोटीन -->
+      <ellipse cx="350" cy="222" rx="44" ry="20" fill="url(#periphGrad)" stroke="#831843" stroke-width="2.4"/>
+      <!-- आंतरिक परिधीय प्रोटीन -->
+      <ellipse cx="614" cy="466" rx="46" ry="21" fill="url(#periphGrad)" stroke="#831843" stroke-width="2.4"/>
+      <ellipse cx="326" cy="468" rx="34" ry="16" fill="url(#periphGrad)" stroke="#831843" stroke-width="2.2"/>
     </g>
-    <g class="organelle" data-part="cholesterol">
-      <polygon points="432,310 448,300 456,315 440,325" fill="#fde047" stroke="#854d0e" stroke-width="2"/>
-      <polygon points="710,295 726,285 734,300 718,310" fill="#fde047" stroke="#854d0e" stroke-width="2"/>
+
+    <!-- ग्लाइकोकेलिक्स (Glycocalyx — कार्बोहाइड्रेट शृंखलाएँ: ग्लाइकोप्रोटीन व ग्लाइकोलिपिड) -->
+    <g class="mem-part" data-part="glycocalyx">
+      <!-- लिपिड से जुड़ी शृंखला (ग्लाइकोलिपिड) -->
+      <polyline points="266,232 252,198 268,166 250,136" fill="none" stroke="#9333ea" stroke-width="3.2" stroke-linecap="round"/>
+      <polyline points="252,198 228,176" fill="none" stroke="#9333ea" stroke-width="3"/>
+      <circle cx="250" cy="136" r="7" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+      <circle cx="268" cy="166" r="6.5" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+      <circle cx="228" cy="176" r="6.5" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+      <!-- प्रोटीन से जुड़ी शृंखला (ग्लाइकोप्रोटीन) -->
+      <polyline points="485,206 472,170 490,140 474,114" fill="none" stroke="#9333ea" stroke-width="3.2" stroke-linecap="round"/>
+      <polyline points="472,170 448,146" fill="none" stroke="#9333ea" stroke-width="3"/>
+      <circle cx="474" cy="114" r="7" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+      <circle cx="490" cy="140" r="6.5" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+      <circle cx="448" cy="146" r="6.5" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+      <!-- एक और लिपिड शृंखला दाईं ओर -->
+      <polyline points="852,232 864,194 846,162" fill="none" stroke="#9333ea" stroke-width="3.2" stroke-linecap="round"/>
+      <polyline points="864,194 888,170" fill="none" stroke="#9333ea" stroke-width="3"/>
+      <circle cx="846" cy="162" r="7" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+      <circle cx="888" cy="170" r="6.5" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
     </g>
-    <g class="organelle" data-part="glyco">
-      <path d="M555,212 L545,184 M570,212 L570,178 M585,212 L595,184" stroke="#9333ea" stroke-width="2.5"/>
-      <circle cx="545" cy="180" r="6" fill="#c084fc" stroke="#581c87" stroke-width="1.5"/>
-      <circle cx="570" cy="174" r="6" fill="#c084fc" stroke="#581c87" stroke-width="1.5"/>
-      <circle cx="595" cy="180" r="6" fill="#c084fc" stroke="#581c87" stroke-width="1.5"/>
+
+    <!-- कोशिका कंकाल तंतु (Cytoskeleton Filaments — भीतरी सहारा) -->
+    <g class="mem-part" data-part="cytoskeleton">
+      <path d="M 225,514 C 310,492 385,530 470,512 C 555,496 630,528 715,510 C 790,495 855,524 918,508"
+            fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 8"/>
+      <path d="M 235,526 C 325,538 415,506 520,528 C 615,542 735,508 905,524"
+            fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="326" y1="484" x2="326" y2="516" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+      <line x1="614" y1="487" x2="614" y2="518" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
     </g>
+
+    <!-- संकेतक रेखाएँ व हिंदी/अंग्रेज़ी लेबल -->
     <g id="labels-layer">
-      <g class="label-group" data-part="head"><polyline class="leader-line" points="310,232 210,145 180,145"/><circle class="leader-dot" cx="310" cy="232" r="3.5"/><text x="172" y="141" text-anchor="end" class="label-hi">ध्रुवीय शीर्ष (जल-स्नेही)</text><text x="172" y="156" text-anchor="end" class="label-en">Hydrophilic Head</text></g>
-      <g class="label-group" data-part="tails"><polyline class="leader-line" points="334,280 210,280 180,280"/><circle class="leader-dot" cx="334" cy="280" r="3.5"/><text x="172" y="276" text-anchor="end" class="label-hi">वसा अम्ल पूँछ (जल-विरोधी)</text><text x="172" y="291" text-anchor="end" class="label-en">Hydrophobic Tails</text></g>
-      <g class="label-group" data-part="peripheral"><polyline class="leader-line" points="455,232 210,395 180,395"/><circle class="leader-dot" cx="455" cy="232" r="3.5"/><text x="172" y="391" text-anchor="end" class="label-hi">परिधीय प्रोटीन</text><text x="172" y="406" text-anchor="end" class="label-en">Peripheral Protein</text></g>
-      <g class="label-group" data-part="glyco"><polyline class="leader-line" points="570,174 890,145 920,145"/><circle class="leader-dot" cx="570" cy="174" r="3.5"/><text x="928" y="141" text-anchor="start" class="label-hi">ग्लाइकोकेलिक्स (शर्करा शृंखला)</text><text x="928" y="156" text-anchor="start" class="label-en">Glycocalyx</text></g>
-      <g class="label-group" data-part="integral"><polyline class="leader-line" points="615,305 890,280 920,280"/><circle class="leader-dot" cx="615" cy="305" r="3.5"/><text x="928" y="276" text-anchor="start" class="label-hi">समाकलित वाहक प्रोटीन</text><text x="928" y="291" text-anchor="start" class="label-en">Integral Protein</text></g>
-      <g class="label-group" data-part="cholesterol"><polyline class="leader-line" points="734,300 890,395 920,395"/><circle class="leader-dot" cx="734" cy="300" r="3.5"/><text x="928" y="391" text-anchor="start" class="label-hi">कोलेस्ट्रॉल अणु</text><text x="928" y="406" text-anchor="start" class="label-en">Cholesterol</text></g>
+      <!-- बाईं ओर के लेबल -->
+      <g class="label-group" data-part="glycocalyx">
+        <polyline class="leader-line" points="250,136 185,120 165,120"/>
+        <circle class="leader-dot" cx="250" cy="136" r="3.5"/>
+        <text x="158" y="116" text-anchor="end" class="label-hi">ग्लाइकोकेलिक्स</text>
+        <text x="158" y="131" text-anchor="end" class="label-en">Glycocalyx (शर्करा)</text>
+      </g>
+
+      <g class="label-group" data-part="peripheral">
+        <polyline class="leader-line" points="306,222 185,205 165,205"/>
+        <circle class="leader-dot" cx="306" cy="222" r="3.5"/>
+        <text x="158" y="201" text-anchor="end" class="label-hi">परिधीय प्रोटीन</text>
+        <text x="158" y="216" text-anchor="end" class="label-en">Peripheral Protein</text>
+      </g>
+
+      <g class="label-group" data-part="heads">
+        <polyline class="leader-line" points="240,248 185,286 165,286"/>
+        <circle class="leader-dot" cx="240" cy="248" r="3.5"/>
+        <text x="158" y="282" text-anchor="end" class="label-hi">ध्रुवीय शीर्ष (जल-स्नेही)</text>
+        <text x="158" y="297" text-anchor="end" class="label-en">Hydrophilic Head</text>
+      </g>
+
+      <g class="label-group" data-part="tails">
+        <polyline class="leader-line" points="256,338 185,372 165,372"/>
+        <circle class="leader-dot" cx="256" cy="338" r="3.5"/>
+        <text x="158" y="368" text-anchor="end" class="label-hi">वसा अम्ल पूँछ (जल-विरोधी)</text>
+        <text x="158" y="383" text-anchor="end" class="label-en">Hydrophobic Tails</text>
+      </g>
+
+      <g class="label-group" data-part="cytoskeleton">
+        <polyline class="leader-line" points="245,516 185,516 165,516"/>
+        <circle class="leader-dot" cx="245" cy="516" r="3.5"/>
+        <text x="158" y="512" text-anchor="end" class="label-hi">कोशिका कंकाल आधार</text>
+        <text x="158" y="527" text-anchor="end" class="label-en">Cytoskeleton</text>
+      </g>
+
+      <!-- दाईं ओर के लेबल -->
+      <g class="label-group" data-part="channel">
+        <polyline class="leader-line" points="564,256 945,148 968,148"/>
+        <circle class="leader-dot" cx="564" cy="256" r="3.5"/>
+        <text x="976" y="144" text-anchor="start" class="label-hi">समाकलित चैनल प्रोटीन</text>
+        <text x="976" y="159" text-anchor="start" class="label-en">Integral Channel Protein</text>
+      </g>
+
+      <g class="label-group" data-part="cholesterol">
+        <polyline class="leader-line" points="672,312 945,260 968,260"/>
+        <circle class="leader-dot" cx="672" cy="312" r="3.5"/>
+        <text x="976" y="256" text-anchor="start" class="label-hi">कोलेस्ट्रॉल अणु</text>
+        <text x="976" y="271" text-anchor="start" class="label-en">Cholesterol Molecule</text>
+      </g>
+
+      <g class="label-group" data-part="carrier">
+        <polyline class="leader-line" points="782,368 945,382 968,382"/>
+        <circle class="leader-dot" cx="782" cy="368" r="3.5"/>
+        <text x="976" y="378" text-anchor="start" class="label-hi">वाहक प्रोटीन (अल्फा-हेलिक्स)</text>
+        <text x="976" y="393" text-anchor="start" class="label-en">Carrier / Active Transport</text>
+      </g>
+
+      <g class="label-group" data-part="peripheral">
+        <polyline class="leader-line" points="660,466 945,498 968,498"/>
+        <circle class="leader-dot" cx="660" cy="466" r="3.5"/>
+        <text x="976" y="494" text-anchor="start" class="label-hi">आंतरिक परिधीय प्रोटीन</text>
+        <text x="976" y="509" text-anchor="start" class="label-en">Peripheral Protein</text>
+      </g>
     </g>
-    
   </svg>
 </div>
 
+<!-- एकल सूचना पैनल -->
 <div class="info-panel" id="info-panel">
-  <h2 id="info-title">ऊपर किसी भी भाग या नाम पर छूकर देखें</h2>
-  <div class="sub-tag" id="info-sub">चयनित भाग का विवरण यहाँ दिखाई देगा</div>
-  <p id="info-desc">जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।</p>
+  <h2 id="info-title">ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें</h2>
+  <div class="sub-tag" id="info-sub">टच-टू-फ़ोकस मोड सक्रिय</div>
+  <p id="info-desc">जब आप फॉस्फोलिपिड शीर्ष, पूँछ, चैनल प्रोटीन, वाहक प्रोटीन, कोलेस्ट्रॉल, ग्लाइकोकेलिक्स या कोशिका कंकाल पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।</p>
 </div>
 
-<section class="notes-section">
-  <h2>प्लाज़्मा झिल्ली (द्रव मोज़ेक मॉडल) — गहरे कक्षा नोट्स</h2>
-    <h3>1. पहले यह समझो: झिल्ली की ज़रूरत क्यों है?</h3>
-    <p>कोशिका के अंदर जीवन के लिए आवश्यक जल, आयन, ग्लूकोज़ और एंज़ाइम मौजूद रहते हैं, जबकि बाहर का वातावरण बदलता रहता है। प्लाज़्मा झिल्ली एक अर्धपारगम्य सीमा की तरह काम करती है जो ज़रूरी अणुओं को भीतर आने-जाने देती है और हानिकारक पदार्थों को रोकती है।</p>
-    <h3>2. द्रव मोज़ेक मॉडल (1972 — सिंगर और निकोलसन) का मतलब क्या है?</h3>
+<!-- गहरे शुद्ध हिंदी कक्षा नोट्स -->
+<main class="notes-container">
+
+  <section class="note-card">
+    <h2>1. अवधारणा: कोशिका को प्लाज़्मा झिल्ली की ज़रूरत क्यों है?</h2>
+    <p>सोचिए—कोशिका के भीतर पानी, आयन, ग्लूकोज़, प्रोटीन और हज़ारों ज़रूरी रसायन भरे हुए हैं, जबकि बाहर का वातावरण लगातार बदलता रहता है। यदि कोशिका के चारों तरफ कोई सीमा न हो, तो भीतर का ज़रूरी सामान बाहर बह जाए और बाहर के हानिकारक पदार्थ अंदर आ जाएँ।</p>
+    <p>इसीलिए हर कोशिका के चारों ओर एक अति-सूक्ष्म, लचीली और बुद्धिमान सीमा होती है जिसे <strong>प्लाज़्मा झिल्ली (Plasma Membrane)</strong> कहते हैं। यह ईंट-पत्थर की कठोर दीवार नहीं, बल्कि एक <span class="highlight-text">चयनात्मक पारगम्य / अर्धपारगम्य (Selectively Permeable)</span> द्वारपाल है—जो तय करती है कि कौन-सा अणु अंदर आएगा, कौन-सा बाहर जाएगा और कितनी मात्रा में जाएगा।</p>
+  </section>
+
+  <section class="note-card">
+    <h2>2. द्रव मोज़ेक मॉडल (Fluid Mosaic Model — 1972) का असली अर्थ</h2>
+    <p>सन् <strong>1972</strong> में वैज्ञानिक <strong>एस. जे. सिंगर (S. J. Singer)</strong> और <strong>जी. निकोलसन (G. Nicolson)</strong> ने यह सर्वमान्य मॉडल दिया। इसके नाम के दो शब्दों में ही इसका पूरा रहस्य छिपा है:</p>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>'द्रव' (Fluid) क्यों कहा गया?</h4>
+        <p>क्योंकि लिपिड अणु पत्थर की तरह जमे नहीं रहते। वे अपनी ही परत में <strong>पार्श्व गति (Lateral movement)</strong> करते रहते हैं और कभी-कभी एक परत से दूसरी परत में पलटते हैं (<strong>फ्लिप-फ्लॉप गति</strong>, जो प्रोटीन में बहुत दुर्लभ है)। इसी लचीलेपन के कारण कोशिका वृद्धि, स्राव, एंडोसाइटोसिस और कोशिका विभाजन संभव होते हैं।</p>
+      </div>
+      <div class="compare-box">
+        <h4>'मोज़ेक' (Mosaic) क्यों कहा गया?</h4>
+        <p>जैसे फ़र्श पर विभिन्न रंग की टाइल्स सजाकर मोज़ेक पैटर्न बनाया जाता है, वैसे ही लिपिड के दोहरे समुद्र में <strong>समाकलित (Integral)</strong> और <strong>परिधीय (Peripheral)</strong> प्रोटीन कहीं धँसे हुए और कहीं सतह पर तैरते हुए पाए जाते हैं।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="note-card">
+    <h2>3. झिल्ली के मुख्य घटक और उनके कार्य</h2>
     <ul>
-      <li><strong>'द्रव' (Fluid):</strong> फॉस्फोलिपिड अणु स्थिर नहीं रहते; वे अपनी परत में पार्श्व गति (Lateral movement) करते हैं और कभी-कभी पलटते भी हैं (Flip-flop movement)। इसी लचीलेपन से कोशिका वृद्धि, स्राव और विभाजन होते हैं।</li>
-      <li><strong>'मोज़ेक' (Mosaic):</strong> लिपिड की दोहरी परत में समाकलित और परिधीय प्रोटीन टाइल्स या मोज़ेक की तरह व्यवस्थित रहते हैं।</li>
+      <li><span class="blue-text">फॉस्फोलिपिड द्विपरत (Phospholipid Bilayer):</span> प्रत्येक फॉस्फोलिपिड अणु में दो हिस्से होते हैं—<strong>ध्रुवीय शीर्ष (Hydrophilic Head)</strong> जो जल-स्नेही होता है और बाहर व अंदर के जलीय क्षेत्र की ओर रहता है, तथा <strong>वसा अम्ल की पूँछ (Hydrophobic Tail)</strong> जो जल-विरोधी होती है और भीतर की ओर छिपी रहती है। यही अंदरूनी जल-विरोधी परत जल में घुलनशील अणुओं को सीधे पार होने से रोकती है।</li>
+      <li><span class="green-text">समाकलित / पार-झिल्ली प्रोटीन (Integral / Transmembrane Proteins):</span> ये लिपिड परत के भीतर आंशिक या पूर्ण रूप से आर-पार धँसे रहते हैं। ये <strong>चैनल</strong> और <strong>वाहक</strong> के रूप में आयनों व ध्रुवीय अणुओं को पार करवाते हैं।</li>
+      <li><strong>परिधीय प्रोटीन (Peripheral Proteins):</strong> ये झिल्ली की बाहरी या भीतरी सतह से ढीले जुड़े होते हैं। ये एंज़ाइम, सिग्नलिंग और कंकाल से जुड़ाव का काम करते हैं।</li>
+      <li><span class="highlight-text">कोलेस्ट्रॉल (Cholesterol):</span> जंतु कोशिका की झिल्ली में ताप के अनुसार तरलता को संतुलित रखता है—अधिक गर्मी में झिल्ली को ज़्यादा बहने/ढीला होने से रोकता है और अत्यधिक ठंड में उसे कठोर जमने से बचाता है।</li>
+      <li><strong>ग्लाइकोकेलिक्स (Glycocalyx):</span> बाहरी सतह पर प्रोटीन या लिपिड से जुड़ी शर्करा (कार्बोहाइड्रेट) शृंखलाएँ क्रमशः <strong>ग्लाइकोप्रोटीन</strong> व <strong>ग्लाइकोलिपिड</strong> बनाती हैं। ये कोशिका की पहचान (Cell recognition) व प्रतिरक्षा में मुख्य भूमिका निभाती हैं।</li>
+      <li><strong>कोशिका कंकाल (Cytoskeleton):</strong> भीतरी सतह पर मौजूद सूक्ष्म तंतु झिल्ली को यांत्रिक सहारा और आकार प्रदान करते हैं।</li>
     </ul>
-    <h3>3. परिवहन: निष्क्रिय बनाम सक्रिय</h3>
-    <ul>
-      <li><strong>निष्क्रिय परिवहन (बिना ATP):</strong> सरल विसरण (O₂, CO₂), सुसाध्य विसरण (चैनल/वाहक प्रोटीन से) और परासरण (अर्धपारगम्य झिल्ली से जल की गति)।</li>
-      <li><strong>सक्रिय परिवहन (ATP खर्च करके):</strong> सांद्रता प्रवणता के विरुद्ध अणुओं को ले जाना, जैसे सोडियम-पोटैशियम पंप।</li>
-    </ul>
-    <div class="trap-box"><strong>परीक्षा में फँसाने वाले बिंदु:</strong> द्रव मोज़ेक मॉडल 1972 में सिंगर व निकोलसन ने दिया था। मनुष्य की RBC झिल्ली में लगभग 52% प्रोटीन और 40% लिपिड होते हैं। सक्रिय परिवहन में ATP ऊर्जा लगती है।</div>
-</section>
+  </section>
+
+  <section class="note-card">
+    <h2>4. झिल्ली के आर-पार परिवहन के तरीके (Transport Mechanisms)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>परिवहन का प्रकार</th>
+            <th>ऊर्जा (ATP)</th>
+            <th>दिशा (सांद्रता प्रवणता)</th>
+            <th>मुख्य तंत्र व उदाहरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>सरल विसरण (Simple Diffusion)</strong></td>
+            <td><span class="badge">नहीं लगती</span></td>
+            <td>अधिक → कम सांद्रता</td>
+            <td>छोटे व अध्रुवीय अणु (जैसे O₂, CO₂) सीधे लिपिड द्विपरत से निकल जाते हैं।</td>
+          </tr>
+          <tr>
+            <td><strong>सुसाध्य विसरण (Facilitated Diffusion)</strong></td>
+            <td><span class="badge">नहीं लगती</span></td>
+            <td>अधिक → कम सांद्रता</td>
+            <td>ध्रुवीय अणु (ग्लूकोज़, आयन) झिल्ली प्रोटीन (चैनल/वाहक) की मदद से पार होते हैं।</td>
+          </tr>
+          <tr>
+            <td><strong>परासरण (Osmosis)</strong></td>
+            <td><span class="badge">नहीं लगती</span></td>
+            <td>अधिक जल → कम जल</td>
+            <td>अर्धपारगम्य झिल्ली से <strong>जल के अणुओं</strong> की विशेष गति।</td>
+          </tr>
+          <tr>
+            <td><strong>सक्रिय परिवहन (Active Transport)</strong></td>
+            <td><span class="badge atp">ATP खर्च होती है</span></td>
+            <td>कम → अधिक (प्रवणता के विरुद्ध)</td>
+            <td>पंप प्रोटीन द्वारा अणुओं को उल्टी दिशा में भेजना; उदाहरण: <strong>Na⁺/K⁺ पंप</strong>।</td>
+          </tr>
+          <tr>
+            <td><strong>बल्क परिवहन (Bulk Transport)</strong></td>
+            <td><span class="badge atp">ATP खर्च होती है</span></td>
+            <td>थैलीनुमा पुटिकाओं (Vesicles) में</td>
+            <td><strong>एंडोसाइटोसिस</strong> (भीतर लेना: फैगोसाइटोसिस = ठोस, पिनोसाइटोसिस = तरल) तथा <strong>एक्सोसाइटोसिस</strong> (बाहर छोड़ना)।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>परासरण में तीन प्रकार के विलयन</h3>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>1. अल्पपरासारी विलयन (Hypotonic)</h4>
+        <p>बाहर जल अधिक (विलेय कम) होता है, इसलिए जल कोशिका के <strong>अंदर</strong> आता है और कोशिका <strong>फूल जाती है</strong>।</p>
+      </div>
+      <div class="compare-box">
+        <h4>2. समपरासारी विलयन (Isotonic)</h4>
+        <p>बाहर और अंदर सांद्रता बराबर होती है; जल की कुल शुद्ध गति शून्य रहती है और कोशिका का आकार <strong>समान</strong> रहता है।</p>
+      </div>
+      <div class="compare-box">
+        <h4>3. अतिपरासारी विलयन (Hypertonic)</h4>
+        <p>बाहर विलेय अधिक (जल कम) होता है, इसलिए जल कोशिका से <strong>बाहर</strong> निकल जाता है और कोशिका <strong>सिकुड़ जाती है</strong> (Plasmolysis)।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="note-card">
+    <h2>5. 360° त्वरित पुनरावृत्ति (Revision) व आत्म-जाँच प्रश्नोत्तरी</h2>
+
+    <h3>(क) महत्वपूर्ण आँकड़े व तथ्य</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>तथ्य / पैरामीटर</th>
+            <th>मान / विवरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>मॉडल का वर्ष व वैज्ञानिक</strong></td><td>1972 — एस. जे. सिंगर एवं जी. निकोलसन</td></tr>
+          <tr><td><strong>मनुष्य की RBC झिल्ली में संरचना</strong></td><td>लगभग <strong>52% प्रोटीन</strong> और <strong>40% लिपिड</strong></td></tr>
+          <tr><td><strong>झिल्ली की औसत मोटाई</strong></td><td>लगभग <strong>7 से 10 नैनोमीटर (nm)</strong></td></tr>
+          <tr><td><strong>लिपिड अणु का स्वभाव</strong></td><td>उभयधर्मी (Amphipathic — जल-स्नेही शीर्ष + जल-विरोधी पूँछ)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="trap-box">
+      <strong>परीक्षा में फँसाने वाले बिंदु (Exam Traps):</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>RBC का आँकड़ा:</strong> मनुष्य की लाल रक्त कणिका की झिल्ली में लिपिड से ज़्यादा <strong>प्रोटीन (52%)</strong> होता है और लिपिड लगभग <strong>40%</strong> होता है।</li>
+        <li><strong>परासरण बनाम विसरण:</strong> परासरण केवल <strong>जल के अणुओं</strong> के लिए और <strong>अर्धपारगम्य झिल्ली</strong> की उपस्थिति में ही लागू होता है।</li>
+        <li><strong>सक्रिय परिवहन:</strong> इसमें हमेशा <strong>ATP ऊर्जा</strong> खर्च होती है और यह सांद्रता प्रवणता के <strong>विरुद्ध</strong> चलता है (जैसे Na⁺/K⁺ पंप)।</li>
+        <li><strong>कोलेस्ट्रॉल:</strong> यह मुख्य रूप से <strong>जंतु कोशिका झिल्ली</strong> में तरलता संतुलित करता है।</li>
+      </ul>
+    </div>
+
+    <h3>(ख) आत्म-जाँच प्रश्नोत्तरी (उत्तर देखने के लिए प्रश्न पर क्लिक करें)</h3>
+    <div class="qa-list">
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>1. प्लाज़्मा झिल्ली का द्रव मोज़ेक मॉडल किसने और कब दिया था?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> सन् <strong>1972</strong> में <strong>एस. जे. सिंगर</strong> और <strong>जी. निकोलसन</strong> ने।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>2. मनुष्य की लाल रक्त कणिका (RBC) की प्लाज़्मा झिल्ली में प्रोटीन और लिपिड का प्रतिशत कितना होता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> लगभग <strong>52% प्रोटीन</strong> और <strong>40% लिपिड</strong>।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>3. फॉस्फोलिपिड का कौन-सा भाग जल-स्नेही और कौन-सा भाग जल-विरोधी होता है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> ध्रुवीय <strong>शीर्ष (Head) जल-स्नेही (Hydrophilic)</strong> होता है और वसा अम्ल की <strong>पूँछ (Tail) जल-विरोधी (Hydrophobic)</strong> होती है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>4. सक्रिय परिवहन और निष्क्रिय परिवहन में सबसे बड़ा अंतर क्या है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> सक्रिय परिवहन में <strong>ATP ऊर्जा खर्च</strong> होती है और अणु कम से अधिक सांद्रता (प्रवणता के विरुद्ध) जाते हैं, जबकि निष्क्रिय परिवहन बिना ATP के अधिक से कम सांद्रता की ओर होता है।
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-question" type="button">
+          <span>5. जंतु कोशिका झिल्ली में कोलेस्ट्रॉल का मुख्य कार्य क्या है?</span>
+          <span class="qa-icon">+</span>
+        </button>
+        <div class="qa-answer">
+          <strong>उत्तर:</strong> यह तापमान के अनुसार झिल्ली की <strong>तरलता (Fluidity)</strong> को संतुलित बनाए रखता है।
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <script>
-const PART_DETAILS = {
-      head: { title: "ध्रुवीय फॉस्फेट शीर्ष (Hydrophilic Head)", sub: "जल-स्नेही बाहरी व भीतरी सिरा", desc: "फॉस्फोलिपिड का शीर्ष भाग जल-स्नेही होता है और झिल्ली की बाहरी तथा भीतरी जलीय सतह की ओर रहता है।" },
-      tails: { title: "अध्रुवीय वसा अम्ल पूँछ (Hydrophobic Tails)", sub: "जल-विरोधी मध्य भाग", desc: "वसा अम्ल की पूँछ जल-विरोधी होती है और अंदर छिपकर ध्रुवीय अणुओं के सीधे प्रवेश को रोकती है।" },
-      integral: { title: "समाकलित प्रोटीन (Integral Protein)", sub: "झिल्ली के आर-पार फैली प्रोटीन", desc: "झिल्ली की द्विपरत में धँसी रहती है और आयनों व बड़े अणुओं के चैनल/वाहक परिवहन में मदद करती है।" },
-      peripheral: { title: "परिधीय प्रोटीन (Peripheral Protein)", sub: "सतह से जुड़ी प्रोटीन", desc: "झिल्ली की सतह पर जुड़ी रहती है और संकेतन व कोशिका कंकाल से जुड़ाव में भाग लेती है।" },
-      cholesterol: { title: "कोलेस्ट्रॉल (Cholesterol)", sub: "झिल्ली की तरलता संतुलित करता है", desc: "तापमान बदलने पर झिल्ली को न अधिक बहने देता है और न अधिक कठोर होने देता है।" },
-      glyco: { title: "ग्लाइकोकेलिक्स (Glycocalyx)", sub: "कार्बोहाइड्रेट शृंखलाएँ", desc: "कोशिका की पहचान, प्रतिरक्षा संकेतन और आपसी चिपकाव में सहायक होती हैं।" }
-    };
-const svg = document.getElementById('main-svg');
-const infoTitle = document.getElementById('info-title');
-const infoSub = document.getElementById('info-sub');
-const infoDesc = document.getElementById('info-desc');
+  // फॉस्फोलिपिड द्विपरत को SVG में स्वचालित रूप से बनाना
+  (function renderBilayer() {
+    const headsGroup = document.getElementById("bilayer-heads");
+    const tailsGroup = document.getElementById("bilayer-tails");
+    const NS = "http://www.w3.org/2000/svg";
 
-function showDefaultInfo() {
-  svg.classList.remove('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  infoTitle.textContent = "ऊपर किसी भी भाग या नाम पर छूकर देखें";
-  infoSub.textContent = "चयनित भाग का विवरण यहाँ दिखाई देगा";
-  infoDesc.textContent = "जिस हिस्से को छुएंगे, केवल उसी की जानकारी यहाँ दिखाई देगी और अन्य हिस्सों का विवरण छिपा रहेगा।";
-}
+    // चैनल प्रोटीन (462..568) और वाहक प्रोटीन (696..790) के लिए खाली स्थान छोड़कर x स्थितियाँ
+    const xPositions = [];
+    for (let x = 240; x <= 900; x += 28) {
+      if ((x > 452 && x < 576) || (x > 688 && x < 800)) continue;
+      xPositions.push(x);
+    }
 
-function focusPart(partId) {
-  const item = PART_DETAILS[partId];
-  if (!item) return;
-  svg.classList.add('has-selection');
-  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
-  infoTitle.textContent = item.title;
-  infoSub.textContent = item.sub;
-  infoDesc.textContent = item.desc;
-}
+    xPositions.forEach((x) => {
+      // ऊपरी जल-स्नेही शीर्ष
+      const topHead = document.createElementNS(NS, "circle");
+      topHead.setAttribute("cx", x);
+      topHead.setAttribute("cy", 246);
+      topHead.setAttribute("r", 11);
+      topHead.setAttribute("fill", "url(#headGrad)");
+      topHead.setAttribute("stroke", "#0369a1");
+      topHead.setAttribute("stroke-width", "1.8");
+      headsGroup.appendChild(topHead);
 
-document.querySelectorAll('[data-part]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    focusPart(el.dataset.part);
+      // निचला जल-स्नेही शीर्ष
+      const botHead = document.createElementNS(NS, "circle");
+      botHead.setAttribute("cx", x);
+      botHead.setAttribute("cy", 440);
+      botHead.setAttribute("r", 11);
+      botHead.setAttribute("fill", "url(#headGrad)");
+      botHead.setAttribute("stroke", "#0369a1");
+      botHead.setAttribute("stroke-width", "1.8");
+      headsGroup.appendChild(botHead);
+
+      // ऊपरी दो लहरदार जल-विरोधी पूँछें
+      [-4, 4].forEach((offset, idx) => {
+        const pathTop = document.createElementNS(NS, "path");
+        const dir = idx === 0 ? -3 : 3;
+        pathTop.setAttribute(
+          "d",
+          `M ${x + offset},257 C ${x + offset + dir},278 ${x + offset - dir},298 ${x + offset},326`
+        );
+        pathTop.setAttribute("fill", "none");
+        pathTop.setAttribute("stroke", "#f59e0b");
+        pathTop.setAttribute("stroke-width", "2.6");
+        pathTop.setAttribute("stroke-linecap", "round");
+        tailsGroup.appendChild(pathTop);
+
+        // निचली दो लहरदार जल-विरोधी पूँछें
+        const pathBot = document.createElementNS(NS, "path");
+        pathBot.setAttribute(
+          "d",
+          `M ${x + offset},429 C ${x + offset - dir},408 ${x + offset + dir},388 ${x + offset},360`
+        );
+        pathBot.setAttribute("fill", "none");
+        pathBot.setAttribute("stroke", "#f59e0b");
+        pathBot.setAttribute("stroke-width", "2.6");
+        pathBot.setAttribute("stroke-linecap", "round");
+        tailsGroup.appendChild(pathBot);
+      });
+    });
+  })();
+
+  // प्रत्येक भाग का विस्तृत हिंदी विवरण
+  const PART_DETAILS = {
+    heads: {
+      title: "ध्रुवीय शीर्ष — जल-स्नेही (Hydrophilic Head)",
+      sub: "फॉस्फोलिपिड का बाहरी व आंतरिक जलीय सतह की ओर वाला भाग",
+      desc: "यह फॉस्फेट समूह से बना आवेशित (ध्रुवीय) हिस्सा होता है जो पानी को आकर्षित करता है। इसीलिए यह हमेशा बाह्यकोशिकीय द्रव और भीतरी कोशिकाद्रव्य की ओर उन्मुख रहता है।"
+    },
+    tails: {
+      title: "वसा अम्ल की पूँछ — जल-विरोधी (Hydrophobic Tails)",
+      sub: "द्विपरत के भीतर छिपी हुई अध्रुवीय परत",
+      desc: "ये अध्रुवीय वसा अम्लों की दो शृंखलाएँ होती हैं जो पानी से दूर भागती हैं। भीतर छिपकर ये एक ऐसी बाधा बनाती हैं जो जल में घुलनशील ध्रुवीय अणुओं को सीधे पार करने से रोकती है।"
+    },
+    channel: {
+      title: "समाकलित चैनल प्रोटीन (Integral Channel Protein)",
+      sub: "पार-झिल्ली मार्ग — आयनों व ध्रुवीय अणुओं का परिवहन",
+      desc: "यह प्रोटीन झिल्ली के आर-पार फैला रहता है और इसके बीच में एक जलीय मार्ग (चैनल) होता है, जिससे होकर विशिष्ट आयन और छोटे ध्रुवीय अणु आसानी से सुसाध्य विसरण द्वारा निकल जाते हैं।"
+    },
+    carrier: {
+      title: "वाहक / अल्फा-हेलिक्स प्रोटीन (Carrier Protein)",
+      sub: "सक्रिय व सुसाध्य परिवहन (जैसे Na⁺/K⁺ पंप)",
+      desc: "यह प्रोटीन अणुओं को पकड़कर अपना आकार बदलता है और झिल्ली के पार पहुँचाता है। जब परिवहन कम से अधिक सांद्रता (प्रवणता के विरुद्ध) होता है, तो इसमें ATP ऊर्जा खर्च होती है।"
+    },
+    peripheral: {
+      title: "परिधीय प्रोटीन (Peripheral Protein)",
+      sub: "झिल्ली की सतह पर ढीले जुड़े प्रोटीन",
+      desc: "ये लिपिड द्विपरत के भीतर नहीं धँसते, बल्कि बाहरी या भीतरी सतह से जुड़े रहते हैं। ये एंज़ाइम, सिग्नलिंग और कोशिका कंकाल को झिल्ली से जोड़ने का कार्य करते हैं।"
+    },
+    cholesterol: {
+      title: "कोलेस्ट्रॉल अणु (Cholesterol Molecule)",
+      sub: "जंतु कोशिका झिल्ली का तरलता नियंत्रक (Fluidity Buffer)",
+      desc: "यह वसा अम्ल की पूँछों के बीच फँसा रहता है। अधिक तापमान पर यह झिल्ली को बहुत अधिक तरल या ढीला होने से रोकता है, और कम तापमान पर इसे कठोर जमने से बचाता है।"
+    },
+    glycocalyx: {
+      title: "ग्लाइकोकेलिक्स (Glycocalyx — शर्करा शृंखलाएँ)",
+      sub: "ग्लाइकोप्रोटीन व ग्लाइकोलिपिड — कोशिका की पहचान",
+      desc: "बाहरी सतह पर प्रोटीन या लिपिड से जुड़ी कार्बोहाइड्रेट की शाखित शृंखलाएँ कोशिका को सुरक्षा देती हैं और कोशिका की पहचान (Cell recognition) व प्रतिरक्षा में सहायता करती हैं।"
+    },
+    cytoskeleton: {
+      title: "कोशिका कंकाल आधार (Cytoskeleton Filaments)",
+      sub: "भीतरी सतह को यांत्रिक सहारा व आकार",
+      desc: "कोशिकाद्रव्य की ओर स्थित ये प्रोटीन तंतु प्लाज़्मा झिल्ली को भीतर से मज़बूत सहारा देते हैं, जिससे कोशिका का आकार स्थिर रहता है और झिल्ली गति कर पाती है।"
+    }
+  };
+
+  const svg = document.getElementById("membrane-svg");
+  const infoPanel = document.getElementById("info-panel");
+  const infoTitle = document.getElementById("info-title");
+  const infoSub = document.getElementById("info-sub");
+  const infoDesc = document.getElementById("info-desc");
+
+  function resetSelection() {
+    svg.classList.remove("has-selection");
+    infoPanel.classList.remove("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    infoTitle.textContent = "ऊपर आरेख के किसी भी भाग या नाम पर छूकर देखें";
+    infoSub.textContent = "टच-टू-फ़ोकस मोड सक्रिय";
+    infoDesc.textContent = "जब आप फॉस्फोलिपिड शीर्ष, पूँछ, चैनल प्रोटीन, वाहक प्रोटीन, कोलेस्ट्रॉल, ग्लाइकोकेलिक्स या कोशिका कंकाल पर छुएंगे, तो केवल उसी भाग की विस्तृत हिंदी जानकारी यहाँ दिखेगी और अन्य हिस्से हल्के हो जाएंगे।";
+  }
+
+  function focusPart(partId) {
+    const info = PART_DETAILS[partId];
+    if (!info) return;
+    svg.classList.add("has-selection");
+    infoPanel.classList.add("is-active");
+    document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add("highlighted"));
+    infoTitle.textContent = info.title;
+    infoSub.textContent = info.sub;
+    infoDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      focusPart(el.dataset.part);
+    });
   });
-});
 
-document.getElementById('clear-hl').addEventListener('click', showDefaultInfo);
-svg.addEventListener('click', showDefaultInfo);
+  document.getElementById("clear-hl").addEventListener("click", resetSelection);
+  svg.addEventListener("click", resetSelection);
 
-const toggleBtn = document.getElementById('toggle-labels');
-const labelsLayer = document.getElementById('labels-layer');
-let labelsOn = true;
-toggleBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
-  toggleBtn.textContent = labelsOn ? 'नाम: चालू' : 'नाम: बंद';
-  toggleBtn.classList.toggle('active', labelsOn);
-});
+  const toggleLabelsBtn = document.getElementById("toggle-labels");
+  const labelsLayer = document.getElementById("labels-layer");
+  let labelsVisible = true;
+  toggleLabelsBtn.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    labelsLayer.style.display = labelsVisible ? "inline" : "none";
+    toggleLabelsBtn.textContent = labelsVisible ? "नाम: चालू" : "नाम: बंद";
+    toggleLabelsBtn.classList.toggle("active", labelsVisible);
+  });
+
+  // आत्म-जाँच प्रश्नोत्तरी (Accordion)
+  document.querySelectorAll(".qa-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".qa-item");
+      item.classList.toggle("open");
+    });
+  });
 </script>
 </body>
 </html>
+```
