@@ -14,7 +14,7 @@
     padding: 20px 14px 48px;
   }
   .container {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
   }
   header {
@@ -154,27 +154,25 @@
 <div class="container">
   <header>
     <h1>Bio Hub — Interactive 2D Diagrams</h1>
-    <p>Sabhi 35 diagrams ke direct links • Search ya category se filter karein</p>
+    <p>Sabhi 49 diagrams ke direct links • Search ya category se filter karein</p>
   </header>
 
   <div class="controls">
     <input id="searchInput" class="search-box" type="text" placeholder="Topic ya Hindi/English naam se search karein..." />
     <div class="filter-group" id="filterGroup">
-      <button class="filter-btn active" data-cat="all">All (41)</button>
+      <button class="filter-btn active" data-cat="all">All (49)</button>
       <button class="filter-btn" data-cat="cell">Cell &amp; Genetics</button>
-      <button class="filter-btn" data-cat="botany">Botany</button>
-      <button class="filter-btn" data-cat="anatomy">Anatomy &amp; Systems</button>
+      <button class="filter-btn" data-cat="botany">Botany &amp; Ecology</button>
+      <button class="filter-btn" data-cat="anatomy">Anatomy &amp; Physiology</button>
     </div>
   </div>
 
-  <div class="stats" id="statsText">Showing 35 diagrams</div>
+  <div class="stats" id="statsText">Showing 49 diagrams</div>
   <div class="grid" id="cardsGrid"></div>
   <div class="empty" id="emptyState">Is search ya filter ke hisab se koi diagram nahi mila.</div>
 </div>
 
 <script>
-// Agar index.html bio-hub-main/ ke bahar root mein hai to "bio-hub-main/" rakhein;
-// agar index.html bio-hub-main/ ke andar hi hai to "" rakhein.
 const FOLDER_PREFIX = "";
 
 const DIAGRAMS = [
@@ -213,18 +211,26 @@ const DIAGRAMS = [
   { num: "33", cat: "anatomy", en: "Human Tongue & Taste Buds", hi: "जीभ व स्वाद कलिकाएँ", file: "Human-tongue.html" },
   { num: "34", cat: "anatomy", en: "Human Blood Cells", hi: "रक्त कणिकाएँ", file: "Human-blood-cell.html" },
   { num: "35", cat: "anatomy", en: "Human Excretory System", hi: "मानव उत्सर्जन तंत्र", file: "Human-excretory-systam.html" },
-  { num: "37", cat: "anatomy", en: "Human Lymphatic & Immune System", hi: "लसीका व प्रतिरक्षा तंत्र", file: "human-lymphatic-immune-system-2d.html" },
-  { num: "38", cat: "cell", en: "Human Cell Cycle", hi: "कोशिका चक्र", file: "human-cell-cycle-2d.html" },
-  { num: "39", cat: "botany", en: "Plant Tissue System", hi: "पादप ऊतक तंत्र", file: "plant-tissue-system-2d.html" },
-  { num: "40", cat: "botany", en: "Photosynthesis", hi: "प्रकाश संश्लेषण", file: "photosynthesis-2d.html" },
-  { num: "41", cat: "cell", en: "Human Fertilization & Embryonic Development", hi: "निषेचन व भ्रूण विकास", file: "human-fertilization-embryonic-development-2d.html" },
-  { num: "42", cat: "anatomy", en: "Structure of Nephron & Urine Formation", hi: "वृक्काणु व मूत्र निर्माण", file: "nephron-urine-formation-2d.html" }
+  { num: "36", cat: "anatomy", en: "Human Lymphatic & Immune System", hi: "लसीका व प्रतिरक्षा तंत्र", file: "human-lymphatic-immune-system-2d.html" },
+  { num: "37", cat: "cell", en: "Human Cell Cycle", hi: "मानव कोशिका चक्र", file: "human-cell-cycle-2d.html" },
+  { num: "38", cat: "botany", en: "Plant Tissue System", hi: "पादप ऊतक तंत्र", file: "plant-tissue-system-2d.html" },
+  { num: "39", cat: "botany", en: "Photosynthesis", hi: "प्रकाश संश्लेषण", file: "photosynthesis-2d.html" },
+  { num: "40", cat: "anatomy", en: "Human Fertilization & Embryonic Development", hi: "निषेचन व भ्रूण विकास", file: "human-fertilization-embryonic-development-2d.html" },
+  { num: "41", cat: "anatomy", en: "Structure of Nephron & Urine Formation", hi: "वृक्काणु व मूत्र निर्माण", file: "nephron-urine-formation-2d.html" },
+  { num: "42", cat: "cell", en: "Cellular Respiration (Glycolysis & Krebs)", hi: "कोशिकीय श्वसन", file: "cellular-respiration-2d.html" },
+  { num: "43", cat: "cell", en: "DNA Replication & Central Dogma", hi: "डीएनए प्रतिकृति व सेंट्रल डॉग्मा", file: "dna-replication-central-dogma-2d.html" },
+  { num: "44", cat: "anatomy", en: "Mechanism of Muscle Contraction", hi: "पेशी संकुचन की क्रियाविधि", file: "muscle-contraction-2d.html" },
+  { num: "45", cat: "anatomy", en: "Nerve Impulse & Synapse", hi: "तंत्रिका आवेग व सिनैप्स", file: "nerve-impulse-synapse-2d.html" },
+  { num: "46", cat: "cell", en: "Structure of Antibody (IgG)", hi: "प्रतिरक्षी की संरचना", file: "antibody-immunoglobulin-2d.html" },
+  { num: "47", cat: "anatomy", en: "Human Menstrual Cycle", hi: "मानव आर्तव चक्र", file: "human-menstrual-cycle-2d.html" },
+  { num: "48", cat: "botany", en: "Nitrogen Cycle", hi: "नाइट्रोजन चक्र", file: "nitrogen-cycle-2d.html" },
+  { num: "49", cat: "cell", en: "Structure of Bacteriophage (T4)", hi: "जीवाणुभोजी की संरचना", file: "bacteriophage-structure-2d.html" }
 ];
 
 const CAT_LABELS = {
   cell: "Cell & Genetics",
-  botany: "Botany",
-  anatomy: "Anatomy & Systems"
+  botany: "Botany & Ecology",
+  anatomy: "Anatomy & Physiology"
 };
 
 const grid = document.getElementById("cardsGrid");
