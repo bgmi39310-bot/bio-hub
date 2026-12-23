@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Five-Kingdom Biological Classification (पंच-जगत वर्गीकरण) — Detailed 2D Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+  header {
+    width: 100%;
+    max-width: 1160px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header p { font-size: 13px; color: #94a3b8; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .diagram-card {
+    width: 100%;
+    max-width: 1160px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .organelle, .label-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .label-group text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .label-en { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+  .label-hi { font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+  .leader-line { stroke: #334155; stroke-width: 1.5; fill: none; transition: stroke 0.25s, stroke-width 0.25s; }
+  .leader-dot { fill: #0f172a; transition: fill 0.25s, r 0.25s; }
+
+  svg.has-selection .organelle { opacity: 0.2; }
+  svg.has-selection .label-group { opacity: 0.35; }
+  .organelle.highlighted {
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 9px #facc15) drop-shadow(0 0 5px #0284c7);
+  }
+  .label-group.highlighted { opacity: 1 !important; }
+  .label-group.highlighted .leader-line { stroke: #ea580c; stroke-width: 3; }
+  .label-group.highlighted .leader-dot { fill: #ea580c; r: 5.5; }
+  .label-group.highlighted .label-en { fill: #ea580c; }
+  .label-group.highlighted .label-hi { fill: #c2410c; }
+
+  .info-panel {
+    width: 100%;
+    max-width: 1160px;
+    margin-top: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .info-panel h2 { font-size: 16px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .hi-sub { font-size: 14px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Five-Kingdom Classification (पंच-जगत वर्गीकरण — R.H. Whittaker, 1969)</h1>
+    <p>Monera, Protista, Fungi, Plantae &amp; Animalia — Cell Type, Wall &amp; Nutrition • Click to highlight</p>
+  </div>
+  <div class="btn-group">
+    <button id="clear-hl" class="btn">Show All</button>
+    <button id="toggle-labels" class="btn active">Labels: ON</button>
+  </div>
+</header>
+
+<div class="diagram-card">
+  <svg id="main-svg" viewBox="0 0 1140 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="treeTrunk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#94a3b8"/>
+        <stop offset="100%" stop-color="#475569"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Evolutionary Branching Lines from Ancestral Base -->
+    <g fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" pointer-events="none">
+      <path d="M 570,645 L 570,565"/>
+      <path d="M 570,565 L 345,515"/>
+      <path d="M 570,545 L 445,385"/>
+      <path d="M 570,505 L 570,225"/>
+      <path d="M 570,485 L 705,385"/>
+      <path d="M 570,465 L 795,515"/>
+    </g>
+
+    <!-- ================= 1. KINGDOM MONERA (Prokaryotic Rod Bacterium + Flagellum) ================= -->
+    <g class="organelle" data-part="monera">
+      <circle cx="345" cy="485" r="56" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+      <!-- Rod bacterium body -->
+      <rect x="315" y="471" width="54" height="28" rx="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.2"/>
+      <!-- Nucleoid DNA tangle (no nuclear membrane) -->
+      <path d="M 332,485 Q 340,476 346,485 T 356,485" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <!-- Flagellum -->
+      <path d="M 369,485 Q 382,475 390,485 T 402,485" fill="none" stroke="#334155" stroke-width="2"/>
+      <text x="345" y="525" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" pointer-events="none">Monera (मोनेरा)</text>
+    </g>
+
+    <!-- ================= 2. KINGDOM PROTISTA (Eukaryotic Unicellular Ciliate / Amoeba) ================= -->
+    <g class="organelle" data-part="protista">
+      <circle cx="445" cy="345" r="56" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      <!-- Oval protist cell with true nucleus & cilia -->
+      <ellipse cx="445" cy="338" rx="28" ry="19" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.2"/>
+      <!-- True membrane-bound nucleus -->
+      <circle cx="445" cy="338" r="7" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/>
+      <!-- Contractile vacuole -->
+      <circle cx="460" cy="332" r="3.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="445" y="385" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">Protista (प्रोटिस्टा)</text>
+    </g>
+
+    <!-- ================= 3. KINGDOM FUNGI (Mushroom Fruiting Body + Mycelium) ================= -->
+    <g class="organelle" data-part="fungi">
+      <circle cx="570" cy="175" r="64" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+      <!-- Stipe / stalk -->
+      <rect x="562" y="172" width="16" height="32" rx="5" fill="#fef9c3" stroke="#92400e" stroke-width="2"/>
+      <!-- Pileus / Cap -->
+      <path d="M 532,174 C 532,144 608,144 608,174 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2.2"/>
+      <!-- Hyphae / Mycelium threads below -->
+      <path d="M 552,204 Q 542,216 534,212 M 570,204 L 570,218 M 588,204 Q 598,216 606,212"
+            fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="570" y="230" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">Fungi (कवक)</text>
+    </g>
+
+    <!-- ================= 4. KINGDOM PLANTAE (Photosynthetic Green Plant) ================= -->
+    <g class="organelle" data-part="plantae">
+      <circle cx="705" cy="345" r="56" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+      <!-- Stem & green leaves -->
+      <line x1="705" y1="366" x2="705" y2="312" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 705,336 C 682,318 668,325 676,342 C 684,352 698,345 705,336 Z" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+      <path d="M 705,326 C 728,308 742,315 734,332 C 726,342 712,335 705,326 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+      <circle cx="705" cy="308" r="8" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+      <text x="705" y="385" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d" pointer-events="none">Plantae (पादप)</text>
+    </g>
+
+    <!-- ================= 5. KINGDOM ANIMALIA (Multicellular Heterotrophic Organism) ================= -->
+    <g class="organelle" data-part="animalia">
+      <circle cx="795" cy="485" r="56" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+      <!-- Stylized vertebrate/animal silhouette (head, torso, limbs) -->
+      <circle cx="782" cy="472" r="8" fill="#f472b6" stroke="#831843" stroke-width="1.8"/>
+      <ellipse cx="798" cy="486" rx="18" ry="11" fill="#ec4899" stroke="#831843" stroke-width="1.8"/>
+      <line x1="785" y1="495" x2="782" y2="508" stroke="#831843" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="810" y1="495" x2="813" y2="508" stroke="#831843" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 816,484 Q 826,476 828,484" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round"/>
+      <text x="795" y="525" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d" pointer-events="none">Animalia (जंतु)</text>
+    </g>
+
+    <!-- ================= CRITERIA COMPARISON HUB AT BOTTOM ================= -->
+    <g class="organelle" data-part="criteria">
+      <rect x="425" y="615" width="290" height="58" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <text x="570" y="638" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" pointer-events="none">Whittaker's 5 Criteria (वर्गीकरण के आधार)</text>
+      <text x="570" y="657" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569" pointer-events="none">Cell Structure • Thallus • Nutrition • Reproduction • Phylogeny</text>
+    </g>
+
+    <!-- ================= LEADER LINES & LABELS ================= -->
+    <g id="labels-layer">
+      <!-- LEFT SIDE -->
+      <g class="label-group" data-part="protista">
+        <polyline class="leader-line" points="392,332 235,235 195,235"/>
+        <circle class="leader-dot" cx="392" cy="332" r="3.5"/>
+        <text x="188" y="231" text-anchor="end" class="label-en">Kingdom Protista</text>
+        <text x="188" y="246" text-anchor="end" class="label-hi">प्रोटिस्टा (एककोशिकीय यूकैरियोट)</text>
+      </g>
+      <g class="label-group" data-part="monera">
+        <polyline class="leader-line" points="292,485 235,385 195,385"/>
+        <circle class="leader-dot" cx="292" cy="485" r="3.5"/>
+        <text x="188" y="381" text-anchor="end" class="label-en">Kingdom Monera</text>
+        <text x="188" y="396" text-anchor="end" class="label-hi">मोनेरा (प्रोकैरियोटिक जीवाणु)</text>
+      </g>
+      <g class="label-group" data-part="criteria">
+        <polyline class="leader-line" points="425,644 235,545 195,545"/>
+        <circle class="leader-dot" cx="425" cy="644" r="3.5"/>
+        <text x="188" y="541" text-anchor="end" class="label-en">Classification Criteria</text>
+        <text x="188" y="556" text-anchor="end" class="label-hi">कोशिका, पोषण व जातिवृत्त</text>
+      </g>
+
+      <!-- RIGHT SIDE -->
+      <g class="label-group" data-part="fungi">
+        <polyline class="leader-line" points="632,165 895,145 925,145"/>
+        <circle class="leader-dot" cx="632" cy="165" r="3.5"/>
+        <text x="932" y="141" text-anchor="start" class="label-en">Kingdom Fungi</text>
+        <text x="932" y="156" text-anchor="start" class="label-hi">कवक (काइटिन भित्ति • मृतोपजीवी)</text>
+      </g>
+      <g class="label-group" data-part="plantae">
+        <polyline class="leader-line" points="758,332 895,305 925,305"/>
+        <circle class="leader-dot" cx="758" cy="332" r="3.5"/>
+        <text x="932" y="301" text-anchor="start" class="label-en">Kingdom Plantae</text>
+        <text x="932" y="316" text-anchor="start" class="label-hi">पादप (सेल्यूलोज भित्ति • स्वपोषी)</text>
+      </g>
+      <g class="label-group" data-part="animalia">
+        <polyline class="leader-line" points="848,485 895,465 925,465"/>
+        <circle class="leader-dot" cx="848" cy="485" r="3.5"/>
+        <text x="932" y="461" text-anchor="start" class="label-en">Kingdom Animalia</text>
+        <text x="932" y="476" text-anchor="start" class="label-hi">जंतु (कोशिका भित्ति रहित • परपोषी)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="info-panel" id="info-panel">
+  <h2 id="info-en">Tap any kingdom or classification criterion above</h2>
+  <div class="hi-sub" id="info-hi">ऊपर किसी भी जगत या वर्गीकरण आधार पर क्लिक करें</div>
+  <p id="info-desc">R.H. Whittaker (1969) ke Five-Kingdom classification ke har kingdom ki mukhya visheshtayein yahan dikhengi.</p>
+</div>
+
+<script>
+const INFO = {
+  monera: { en: "Kingdom Monera (मोनेरा जगत)", hi: "प्रोकैरियोटिक एककोशिकीय जीव (Bacteria & Archaea)", desc: "Inmein **true nucleus aur membrane-bound organelles nahi hote**; cell wall peptidoglycan/polysaccharides ki bani hoti hai aur nutrition autotrophic (chemosynthetic/photosynthetic) ya heterotrophic ho sakta hai." },
+  protista: { en: "Kingdom Protista (प्रोटिस्टा जगत)", hi: "एककोशिकीय यूकैरियोटिक जीव", desc: "Chrysophytes, Dinoflagellates, Euglenoids, Slime moulds aur Protozoans ismein aate hain; **well-defined nucleus** aur eukaryotic organelles maujood hote hain." },
+  fungi: { en: "Kingdom Fungi (कवक जगत)", hi: "काइटिन (Chitin) कोशिका भित्ति युक्त परपोषी", desc: "Achlorophyllous eukaryotic organisms jinki cell wall **Chitin** aur polysaccharides ki hoti hai; ye saprophytic, parasitic ya symbiotic (mycorrhiza/lichens) hote hain." },
+  plantae: { en: "Kingdom Plantae (पादप जगत)", hi: "क्लोरोफिल युक्त बहुकोशिकीय स्वपोषी", desc: "Eukaryotic chlorophyll-containing organisms jinki cell wall **Cellulose** ki hoti hai; aamtaur par photosynthesis se apna bhojan banate hain (kuch insectivorous/parasitic apvad bhi hain)." },
+  animalia: { en: "Kingdom Animalia (जंतु जगत)", hi: "कोशिका भित्ति रहित बहुकोशिकीय परपोषी", desc: "Heterotrophic eukaryotic organisms jo bhojan ke liye direct ya indirect roop se paudhon/anya jeevon par nirbhar karte hain; **cell wall anupasthit** hoti hai." },
+  criteria: { en: "Whittaker's 5 Classification Criteria (1969)", hi: "वर्गीकरण के पाँच प्रमुख आधार", desc: "R.H. Whittaker ne **Cell structure (प्रोकैरियोटिक/यूकैरियोटिक)**, **Thallus organization**, **Mode of nutrition**, **Reproduction**, aur **Phylogenetic relationships** ke aadhar par 5 kingdoms banaye." }
+};
+
+const svg = document.getElementById('main-svg');
+
+function clearHighlight() {
+  svg.classList.remove('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.getElementById('info-en').textContent = "Tap any kingdom or classification criterion above";
+  document.getElementById('info-hi').textContent = "ऊपर किसी भी जगत या वर्गीकरण आधार पर क्लिक करें";
+  document.getElementById('info-desc').textContent = "R.H. Whittaker (1969) ke Five-Kingdom classification ke har kingdom ki mukhya visheshtayein yahan dikhengi.";
+}
+
+function selectPart(partId) {
+  const data = INFO[partId];
+  if (!data) return;
+  svg.classList.add('has-selection');
+  document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+  document.querySelectorAll(`[data-part="${partId}"]`).forEach(el => el.classList.add('highlighted'));
+  document.getElementById('info-en').textContent = data.en;
+  document.getElementById('info-hi').textContent = data.hi;
+  document.getElementById('info-desc').textContent = data.desc;
+}
+
+document.querySelectorAll('[data-part]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectPart(el.dataset.part);
+  });
+});
+
+document.getElementById('clear-hl').addEventListener('click', clearHighlight);
+svg.addEventListener('click', clearHighlight);
+
+const toggleBtn = document.getElementById('toggle-labels');
+const labelsLayer = document.getElementById('labels-layer');
+let labelsOn = true;
+toggleBtn.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'inline' : 'none';
+  toggleBtn.textContent = labelsOn ? 'Labels: ON' : 'Labels: OFF';
+  toggleBtn.classList.toggle('active', labelsOn);
+});
+</script>
+</body>
+</html>
