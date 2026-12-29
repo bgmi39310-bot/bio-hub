@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Blood Clotting Mechanism (रक्त का थक्का जमना) — Interactive Diagram &amp; SSC CGL Notes</title>
+<title>रक्त का थक्का जमना</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -124,8 +124,8 @@
 
 <header>
   <div>
-    <h1>Blood Clotting Mechanism (रक्त का थक्का जमना)</h1>
-    <p>Platelets, Thromboplastin, Prothrombin → Thrombin, Fibrinogen → Fibrin & Vitamin K</p>
+    <h1>रक्त का थक्का जमना</h1>
+    <p>किसी भी चरण पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">Show All</button>
@@ -134,54 +134,16 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    
-    <text x="570" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#475569" pointer-events="none">Blood Coagulation Cascade (रक्त स्कंदन क्रियाविधि)</text>
-    <g class="organelle" data-part="injury">
-      <rect x="440" y="65" width="260" height="62" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
-      <text x="570" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b" pointer-events="none">1. Tissue Injury &amp; Platelets</text>
-      <text x="570" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c" pointer-events="none">ऊतक क्षति व बिंबाणु (Platelets)</text>
-    </g>
-    <path d="M570,127 L570,168" stroke="#dc2626" stroke-width="3.5"/>
-    <g class="organelle" data-part="thromboplastin">
-      <rect x="430" y="168" width="280" height="62" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
-      <text x="570" y="195" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412" pointer-events="none">2. Thromboplastin + Ca²⁺</text>
-      <text x="570" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c" pointer-events="none">थ्रोम्बोप्लास्टिन व कैल्शियम आयन</text>
-    </g>
-    <path d="M570,230 L570,272" stroke="#ea580c" stroke-width="3.5"/>
-    <g class="organelle" data-part="thrombin">
-      <rect x="410" y="272" width="320" height="66" rx="14" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
-      <text x="570" y="300" text-anchor="middle" font-size="14" font-weight="800" fill="#854d0e" pointer-events="none">3. Prothrombin → Thrombin</text>
-      <text x="570" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a16207" pointer-events="none">प्रोथ्रोम्बिन → थ्रोम्बिन (Vitamin K सहायक)</text>
-    </g>
-    <path d="M570,338 L570,382" stroke="#ca8a04" stroke-width="3.5"/>
-    <g class="organelle" data-part="fibrin">
-      <rect x="410" y="382" width="320" height="66" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
-      <text x="570" y="410" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d" pointer-events="none">4. Fibrinogen → Fibrin Mesh</text>
-      <text x="570" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d" pointer-events="none">फाइब्रिनोजन → अघुलनशील फाइब्रिन जाल</text>
-    </g>
-    <path d="M570,448 L570,492" stroke="#16a34a" stroke-width="3.5"/>
-    <g class="organelle" data-part="clot">
-      <rect x="420" y="492" width="300" height="68" rx="16" fill="#fecaca" stroke="#991b1b" stroke-width="3.5"/>
-      <text x="570" y="522" text-anchor="middle" font-size="14.5" font-weight="800" fill="#7f1d1d" pointer-events="none">5. Blood Clot (RBCs Trapped)</text>
-      <text x="570" y="542" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b" pointer-events="none">रक्त का थक्का (Coagulum)</text>
-    </g>
-    <g class="organelle" data-part="vitk">
-      <rect x="780" y="275" width="160" height="58" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-      <text x="860" y="301" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1" pointer-events="none">Vitamin K</text>
-      <text x="860" y="319" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0c4a6e" pointer-events="none">लीवर में प्रोथ्रोम्बिन निर्माण</text>
-    </g>
-    <g class="organelle" data-part="heparin">
-      <rect x="200" y="275" width="165" height="58" rx="12" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
-      <text x="282" y="301" text-anchor="middle" font-size="13" font-weight="800" fill="#581c87" pointer-events="none">Heparin</text>
-      <text x="282" y="319" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8" pointer-events="none">थक्का-रोधी (Anti-coagulant)</text>
-    </g>
-    <g id="labels-layer">
-      <g class="label-group" data-part="injury"><polyline class="leader-line" points="440,96 220,96"/><circle class="leader-dot" cx="440" cy="96" r="3.5"/><text x="212" y="92" text-anchor="end" class="label-en">Platelets (Thrombocytes)</text><text x="212" y="107" text-anchor="end" class="label-hi">बिंबाणु / प्लेटलेट्स</text></g>
-      <g class="label-group" data-part="clot"><polyline class="leader-line" points="720,526 920,526"/><circle class="leader-dot" cx="720" cy="526" r="3.5"/><text x="928" y="522" text-anchor="start" class="label-en">Blood Clot (Coagulum)</text><text x="928" y="537" text-anchor="start" class="label-hi">थक्का व सीरम अलग होना</text></g>
-    </g>
-    
-  </svg>
+  <svg id="main-svg" viewBox="0 0 1140 825" xmlns="http://www.w3.org/2000/svg">
+<text x="570.0" y="32.0" text-anchor="middle" font-size="20" font-weight="700" fill="#831843">चोट से थक्के तक: 4 चरण</text>
+<g class="organelle" data-part="injury"><text x="280.0" y="265.0" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">1. वाहिका कटी, खून बहा</text><rect x="40" y="100" width="480" height="130" fill="#fee2e2"/><path d="M40,100 h200 M330,100 h190 M40,230 h480" fill="none" stroke="#7f1d1d" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" /><circle cx="80.0" cy="140.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="80.0" cy="140.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="135.0" cy="190.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="135.0" cy="190.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="190.0" cy="135.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="190.0" cy="135.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="240.0" cy="185.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="240.0" cy="185.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="300.0" cy="150.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="300.0" cy="150.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="360.0" cy="195.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="360.0" cy="195.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="420.0" cy="140.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="420.0" cy="140.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="480.0" cy="180.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="480.0" cy="180.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="275.0" cy="75.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="275.0" cy="75.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="300.0" cy="52.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="300.0" cy="52.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><path d="M285,115 L285,83" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><polygon points="285,70 292,83 278,83" fill="#dc2626"/></g>
+<g class="organelle" data-part="plug"><text x="860.0" y="265.0" text-anchor="middle" font-size="17" font-weight="700" fill="#5b21b6">2. प्लेटलेट जमा होकर अस्थायी डाट</text><rect x="620" y="100" width="480" height="130" fill="#fee2e2"/><path d="M620,100 h200 M910,100 h190 M620,230 h480" fill="none" stroke="#7f1d1d" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" /><circle cx="660.0" cy="150.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="660.0" cy="150.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="720.0" cy="195.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="720.0" cy="195.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="1040.0" cy="150.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="1040.0" cy="150.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="1075.0" cy="190.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="1075.0" cy="190.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="960.0" cy="195.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="960.0" cy="195.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><ellipse cx="825" cy="100" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="848" cy="94" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="872" cy="102" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="895" cy="96" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="910" cy="108" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="835" cy="116" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="860" cy="112" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="885" cy="120" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/></g>
+<g class="organelle" data-part="cascade"><text x="570.0" y="315.0" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">3. रासायनिक श्रृंखला</text><rect x="390" y="335" width="360" height="46" rx="12" fill="#ede9fe" stroke="#5b21b6" stroke-width="2.5"/><text x="570.0" y="364.0" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">घायल ऊतक + प्लेटलेट → थ्रोम्बोप्लास्टिन</text><path d="M570,382 L570,445" fill="none" stroke="#5b21b6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><polygon points="570,458 563,445 577,445" fill="#5b21b6"/><rect x="150" y="420" width="250" height="46" rx="12" fill="#fef9c3" stroke="#854d0e" stroke-width="2.5"/><text x="275.0" y="449.0" text-anchor="middle" font-size="16" font-weight="700" fill="#854d0e">प्रोथ्रोम्बिन (निष्क्रिय)</text><path d="M402,443 L727,443" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><polygon points="740,443 727,450 727,436" fill="#334155"/><rect x="742" y="420" width="250" height="46" rx="12" fill="#fde047" stroke="#854d0e" stroke-width="2.5"/><text x="867.0" y="449.0" text-anchor="middle" font-size="16" font-weight="700" fill="#854d0e">थ्रोम्बिन (सक्रिय)</text><text x="690.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#0369a1">+ Ca²⁺</text><path d="M867,468 L583,537" fill="none" stroke="#854d0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><polygon points="570,540 581,530 584,544" fill="#854d0e"/><rect x="150" y="525" width="250" height="46" rx="12" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5"/><text x="275.0" y="554.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">फाइब्रिनोजन (घुलनशील)</text><path d="M402,548 L727,548" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><polygon points="740,548 727,555 727,541" fill="#334155"/><rect x="742" y="525" width="250" height="46" rx="12" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.5"/><text x="867.0" y="554.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">फाइब्रिन (धागे)</text><text x="150.0" y="500.0" text-anchor="start" font-size="14" font-weight="700" fill="#166534">प्रोथ्रोम्बिन यकृत में विटामिन K से बनता है</text></g>
+<g class="organelle" data-part="clot"><rect x="330" y="640" width="480" height="130" fill="#fee2e2"/><path d="M330,640 h200 M620,640 h190 M330,770 h480" fill="none" stroke="#7f1d1d" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" /><path d="M520,620 L640,672 M540,672 L620,618 M505,645 L655,640 M530,625 L600,678 M560,615 L575,680 M515,665 L650,660" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="540.0" cy="640.0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="540.0" cy="640.0" r="5.8500000000000005" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="578.0" cy="652.0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="578.0" cy="652.0" r="5.8500000000000005" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="615.0" cy="636.0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="615.0" cy="636.0" r="5.8500000000000005" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="560.0" cy="625.0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="560.0" cy="625.0" r="5.8500000000000005" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="600.0" cy="665.0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="600.0" cy="665.0" r="5.8500000000000005" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><ellipse cx="525" cy="660" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="640" cy="655" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><ellipse cx="590" cy="630" rx="12" ry="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/><circle cx="370.0" cy="690.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="370.0" cy="690.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="430.0" cy="730.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="430.0" cy="730.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="720.0" cy="700.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="720.0" cy="700.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><circle cx="770.0" cy="735.0" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="770.0" cy="735.0" r="6.75" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/><text x="570.0" y="805.0" text-anchor="middle" font-size="17" font-weight="700" fill="#854d0e">4. फाइब्रिन जाल में रक्त कोशिकाएँ फँसीं = थक्का</text></g>
+<g id="labels-layer">
+
+</g>
+</svg>
 </div>
 
 <div class="info-panel" id="info-panel">
@@ -217,15 +179,7 @@
 </section>
 
 <script>
-const PART_DETAILS = {
-      injury: { en: "Tissue Injury & Platelets", hi: "ऊतक क्षति व बिंबाणु", desc: "चोट लगने पर रक्त वाहिका की दीवार टूटती है और Platelets (Thrombocytes) सक्रिय होकर एकत्र हो जाते हैं।" },
-      thromboplastin: { en: "Thromboplastin & Calcium (Ca²⁺)", hi: "थ्रोम्बोप्लास्टिन व Ca²⁺ आयन", desc: "क्षतिग्रस्त ऊतक और प्लेटलेट्स Thromboplastin छोड़ते हैं, जो Ca²⁺ की उपस्थिति में सक्रिय होकर अगले चरण को बढ़ाता है।" },
-      thrombin: { en: "Prothrombin → Thrombin", hi: "प्रोथ्रोम्बिन का थ्रोम्बिन में बदलना", desc: "निष्क्रिय Prothrombin (लीवर में बनता है) Thrombokinase और Ca²⁺ की मदद से सक्रिय Thrombin में बदल जाता है।" },
-      fibrin: { en: "Fibrinogen → Fibrin Mesh", hi: "फाइब्रिनोजन से फाइब्रिन जाल", desc: "Thrombin घुलनशील Fibrinogen प्रोटीन को अघुलनशील Fibrin के लंबे धागों (जाल) में बदल देता है।" },
-      clot: { en: "Blood Clot (Coagulum)", hi: "रक्त का थक्का", desc: "फाइब्रिन के जाल में RBCs और प्लेटलेट्स फँस जाते हैं और रक्तस्राव रुक जाता है।" },
-      vitk: { en: "Vitamin K (Phylloquinone)", hi: "विटामिन K", desc: "लीवर में प्रोथ्रोम्बिन और अन्य क्लॉटिंग कारकों के निर्माण के लिए आवश्यक विटामिन; कमी से रक्त देर से जमता है।" },
-      heparin: { en: "Heparin (Anti-coagulant)", hi: "हेपेरिन (प्रति-स्कंदक)", desc: "शरीर की रक्त वाहिकाओं के अंदर रक्त को जमने से रोकने वाला प्राकृतिक पदार्थ (लीवर/बेसोफिल्स से)।" }
-    };
+const PART_DETAILS = {"injury": {"title": "चोट", "sub": "रक्त वाहिका कटती है", "desc": "पहले वाहिका सिकुड़ती है ताकि खून कम बहे।", "en": "चोट", "hi": "रक्त वाहिका कटती है"}, "plug": {"title": "प्लेटलेट डाट", "sub": "प्लेटलेट चिपकती हैं", "desc": "प्लेटलेट की आयु लगभग 8-10 दिन होती है।", "en": "प्लेटलेट डाट", "hi": "प्लेटलेट चिपकती हैं"}, "cascade": {"title": "थक्का जमने की श्रृंखला", "sub": "थ्रोम्बोप्लास्टिन → थ्रोम्बिन → फाइब्रिन", "desc": "Ca²⁺ और विटामिन K ज़रूरी हैं; हीमोफीलिया में थक्का कारक की कमी होती है।", "en": "थक्का जमने की श्रृंखला", "hi": "थ्रोम्बोप्लास्टिन → थ्रोम्बिन → फाइब्रिन"}, "clot": {"title": "थक्का", "sub": "फाइब्रिन का जाल", "desc": "थक्का हटने के बाद बचा पीला द्रव सीरम है (प्लाज़्मा में से फाइब्रिनोजन निकला हुआ)।", "en": "थक्का", "hi": "फाइब्रिन का जाल"}};
 const svg = document.getElementById('main-svg');
 const infoEn = document.getElementById('info-en');
 const infoHi = document.getElementById('info-hi');
