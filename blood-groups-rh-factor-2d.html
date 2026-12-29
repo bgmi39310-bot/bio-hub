@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Human Blood Groups & Rh Factor (मानव रक्त समूह व Rh कारक) — Interactive Diagram &amp; SSC CGL Notes</title>
+<title>रक्त समूह और Rh कारक</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -124,8 +124,8 @@
 
 <header>
   <div>
-    <h1>Human Blood Groups & Rh Factor (मानव रक्त समूह व Rh कारक)</h1>
-    <p>ABO System (A, B, AB, O), Antigens, Antibodies & Universal Donor/Recipient</p>
+    <h1>रक्त समूह और Rh कारक</h1>
+    <p>किसी भी समूह पर छूकर देखें</p>
   </div>
   <div class="btn-group">
     <button id="clear-hl" class="btn">Show All</button>
@@ -134,45 +134,29 @@
 </header>
 
 <div class="diagram-card">
-  <svg id="main-svg" viewBox="0 0 1140 680" xmlns="http://www.w3.org/2000/svg">
-    
-    <text x="570" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#475569" pointer-events="none">ABO Blood Groups (Karl Landsteiner, 1900) &amp; Rh Factor</text>
-    <g class="organelle" data-part="groupA">
-      <circle cx="290" cy="240" r="85" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>
-      <text x="290" y="232" text-anchor="middle" font-size="28" font-weight="800" fill="#991b1b" pointer-events="none">A</text>
-      <text x="290" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7f1d1d" pointer-events="none">Antigen A • Anti-B</text>
-      <text x="290" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#991b1b" pointer-events="none">समूह A</text>
-    </g>
-    <g class="organelle" data-part="groupB">
-      <circle cx="480" cy="240" r="85" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
-      <text x="480" y="232" text-anchor="middle" font-size="28" font-weight="800" fill="#1e3a8a" pointer-events="none">B</text>
-      <text x="480" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" pointer-events="none">Antigen B • Anti-A</text>
-      <text x="480" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a" pointer-events="none">समूह B</text>
-    </g>
-    <g class="organelle" data-part="groupAB">
-      <circle cx="670" cy="240" r="85" fill="#f3e8ff" stroke="#7e22ce" stroke-width="4"/>
-      <text x="670" y="232" text-anchor="middle" font-size="28" font-weight="800" fill="#581c87" pointer-events="none">AB</text>
-      <text x="670" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b21a8" pointer-events="none">A &amp; B • No Antibody</text>
-      <text x="670" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#581c87" pointer-events="none">सर्वग्राही (Recipient)</text>
-    </g>
-    <g class="organelle" data-part="groupO">
-      <circle cx="860" cy="240" r="85" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
-      <text x="860" y="232" text-anchor="middle" font-size="28" font-weight="800" fill="#14532d" pointer-events="none">O</text>
-      <text x="860" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" pointer-events="none">No Antigen • Anti-A,B</text>
-      <text x="860" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#14532d" pointer-events="none">सर्वदाता (Donor)</text>
-    </g>
-    <g class="organelle" data-part="rh">
-      <rect x="260" y="405" width="620" height="120" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
-      <text x="570" y="442" text-anchor="middle" font-size="18" font-weight="800" fill="#92400e" pointer-events="none">Rh Factor (Rhesus Antigen — 1940)</text>
-      <text x="570" y="468" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f" pointer-events="none">Rh⁺ (Rh एंटीजन उपस्थित)  •  Rh⁻ (Rh एंटीजन अनुपस्थित)</text>
-      <text x="570" y="495" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309" pointer-events="none">Erythroblastosis Fetalis: Rh⁻ माता व Rh⁺ भ्रूण की स्थिति में दूसरी गर्भावस्था के दौरान जोखिम</text>
-    </g>
-    <g id="labels-layer">
-      <g class="label-group" data-part="groupO"><text x="860" y="360" text-anchor="middle" class="label-en">O⁻ Universal Donor</text></g>
-      <g class="label-group" data-part="groupAB"><text x="670" y="360" text-anchor="middle" class="label-en">AB⁺ Universal Recipient</text></g>
-    </g>
-    
-  </svg>
+  <svg id="main-svg" viewBox="0 0 1140 900" xmlns="http://www.w3.org/2000/svg">
+<text x="570.0" y="38.0" text-anchor="middle" font-size="19" font-weight="700" fill="#831843">RBC पर एंटीजन (पहचान-पत्र), प्लाज़्मा में एंटीबॉडी (पहरेदार)</text>
+<g class="organelle" data-part="groupA"><rect x="20" y="60" width="260" height="390" rx="18" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="150.0" y="95.0" text-anchor="middle" font-size="24" font-weight="700" fill="#7f1d1d">समूह A</text><circle cx="150.0" cy="235.0" r="68" fill="#ef4444" stroke="#7f1d1d" stroke-width="4"/><circle cx="150.0" cy="235.0" r="34" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/><text x="150.0" y="244.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">A</text><polygon points="0,-13 11,7 -11,7" transform="translate(150,154) rotate(0)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(207,178) rotate(45)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(231,235) rotate(90)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(207,292) rotate(135)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(150,316) rotate(180)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(93,292) rotate(225)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(69,235) rotate(270)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(93,178) rotate(315)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><g transform="translate(55,140) rotate(-30)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#0369a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/><path d="M5,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/></g><g transform="translate(245,140) rotate(35)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#0369a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/><path d="M5,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/></g><g transform="translate(52,335) rotate(-140)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#0369a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/><path d="M5,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/></g><g transform="translate(248,335) rotate(140)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#0369a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/><path d="M5,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/></g><text x="150.0" y="400.0" text-anchor="middle" font-size="16" font-weight="700" fill="#111">A एंटीजन</text><text x="150.0" y="427.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">anti-B एंटीबॉडी</text></g>
+<g class="organelle" data-part="groupB"><rect x="300" y="60" width="260" height="390" rx="18" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="430.0" y="95.0" text-anchor="middle" font-size="24" font-weight="700" fill="#7f1d1d">समूह B</text><circle cx="430.0" cy="235.0" r="68" fill="#ef4444" stroke="#7f1d1d" stroke-width="4"/><circle cx="430.0" cy="235.0" r="34" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/><text x="430.0" y="244.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">B</text><rect x="-9" y="-9" width="18" height="18" transform="translate(430,154) rotate(0)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(487,178) rotate(45)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(511,235) rotate(90)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(487,292) rotate(135)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(430,316) rotate(180)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(373,292) rotate(225)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(349,235) rotate(270)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(373,178) rotate(315)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><g transform="translate(335,140) rotate(-30)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#a16207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-21 L-12,-12 L-5,-21" fill="none" stroke="#a16207" stroke-width="3.5"/><path d="M5,-21 L12,-12 L19,-21" fill="none" stroke="#a16207" stroke-width="3.5"/></g><g transform="translate(525,140) rotate(35)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#a16207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-21 L-12,-12 L-5,-21" fill="none" stroke="#a16207" stroke-width="3.5"/><path d="M5,-21 L12,-12 L19,-21" fill="none" stroke="#a16207" stroke-width="3.5"/></g><g transform="translate(332,335) rotate(-140)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#a16207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-21 L-12,-12 L-5,-21" fill="none" stroke="#a16207" stroke-width="3.5"/><path d="M5,-21 L12,-12 L19,-21" fill="none" stroke="#a16207" stroke-width="3.5"/></g><g transform="translate(528,335) rotate(140)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#a16207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-21 L-12,-12 L-5,-21" fill="none" stroke="#a16207" stroke-width="3.5"/><path d="M5,-21 L12,-12 L19,-21" fill="none" stroke="#a16207" stroke-width="3.5"/></g><text x="430.0" y="400.0" text-anchor="middle" font-size="16" font-weight="700" fill="#111">B एंटीजन</text><text x="430.0" y="427.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">anti-A एंटीबॉडी</text></g>
+<g class="organelle" data-part="groupAB"><rect x="580" y="60" width="260" height="390" rx="18" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="710.0" y="95.0" text-anchor="middle" font-size="24" font-weight="700" fill="#7f1d1d">समूह AB</text><circle cx="710.0" cy="235.0" r="68" fill="#ef4444" stroke="#7f1d1d" stroke-width="4"/><circle cx="710.0" cy="235.0" r="34" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/><text x="710.0" y="244.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">AB</text><polygon points="0,-13 11,7 -11,7" transform="translate(710,154) rotate(0)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(767,178) rotate(45)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(791,235) rotate(90)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(767,292) rotate(135)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(710,316) rotate(180)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(653,292) rotate(225)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><polygon points="0,-13 11,7 -11,7" transform="translate(629,235) rotate(270)" fill="#facc15" stroke="#854d0e" stroke-width="2"/><rect x="-9" y="-9" width="18" height="18" transform="translate(653,178) rotate(315)" fill="#38bdf8" stroke="#075985" stroke-width="2"/><text x="710.0" y="400.0" text-anchor="middle" font-size="16" font-weight="700" fill="#111">A और B दोनों</text><text x="710.0" y="427.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">कोई एंटीबॉडी नहीं</text></g>
+<g class="organelle" data-part="groupO"><rect x="860" y="60" width="260" height="390" rx="18" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="990.0" y="95.0" text-anchor="middle" font-size="24" font-weight="700" fill="#7f1d1d">समूह O</text><circle cx="990.0" cy="235.0" r="68" fill="#ef4444" stroke="#7f1d1d" stroke-width="4"/><circle cx="990.0" cy="235.0" r="34" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/><text x="990.0" y="244.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">O</text><g transform="translate(895,140) rotate(-30)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#a16207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-21 L-12,-12 L-5,-21" fill="none" stroke="#a16207" stroke-width="3.5"/><path d="M5,-21 L12,-12 L19,-21" fill="none" stroke="#a16207" stroke-width="3.5"/></g><g transform="translate(1085,140) rotate(35)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#0369a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/><path d="M5,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/></g><g transform="translate(892,335) rotate(-140)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#a16207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-21 L-12,-12 L-5,-21" fill="none" stroke="#a16207" stroke-width="3.5"/><path d="M5,-21 L12,-12 L19,-21" fill="none" stroke="#a16207" stroke-width="3.5"/></g><g transform="translate(1088,335) rotate(140)"><path d="M0,18 L0,0 L-12,-13 M0,0 L12,-13" fill="none" stroke="#0369a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/><path d="M5,-22 v9 h14 v-9" fill="none" stroke="#0369a1" stroke-width="3.5"/></g><text x="990.0" y="400.0" text-anchor="middle" font-size="16" font-weight="700" fill="#111">कोई एंटीजन नहीं</text><text x="990.0" y="427.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">anti-A और anti-B</text></g>
+<text x="570.0" y="492.0" text-anchor="middle" font-size="19" font-weight="700" fill="#831843">कौन किसे खून दे सकता है (तीर देने वाले से लेने वाले की ओर)</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+<path d="M528,559 L394,620" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M612,559 L746,620" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M570,586 L570,692" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M392,659 L526,720" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M748,659 L614,720" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<g class="organelle" data-part="groupO"><circle cx="570.0" cy="540.0" r="40" fill="#fecaca" stroke="#991b1b" stroke-width="3"/><text x="570.0" y="548.0" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">O</text></g>
+<g class="organelle" data-part="groupA"><circle cx="350.0" cy="640.0" r="40" fill="#fecaca" stroke="#991b1b" stroke-width="3"/><text x="350.0" y="648.0" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">A</text></g>
+<g class="organelle" data-part="groupB"><circle cx="790.0" cy="640.0" r="40" fill="#fecaca" stroke="#991b1b" stroke-width="3"/><text x="790.0" y="648.0" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">B</text></g>
+<g class="organelle" data-part="groupAB"><circle cx="570.0" cy="740.0" r="40" fill="#fecaca" stroke="#991b1b" stroke-width="3"/><text x="570.0" y="748.0" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">AB</text></g>
+<text x="660.0" y="545.0" text-anchor="start" font-size="17" font-weight="700" fill="#166534">O = सर्वदाता</text><text x="660.0" y="748.0" text-anchor="start" font-size="17" font-weight="700" fill="#166534">AB = सर्वग्राही</text>
+<g class="organelle" data-part="rh"><rect x="180" y="800" width="780" height="80" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/><text x="570.0" y="832.0" text-anchor="middle" font-size="18" font-weight="700" fill="#4c1d95">Rh कारक: RBC पर Rh एंटीजन है तो +, नहीं है तो −</text><text x="570.0" y="862.0" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">Rh− माँ और Rh+ शिशु: अगले गर्भ में ख़तरा (एरिथ्रोब्लास्टोसिस फीटेलिस)</text></g>
+<g id="labels-layer">
+
+</g>
+</svg>
 </div>
 
 <div class="info-panel" id="info-panel">
@@ -211,13 +195,7 @@
 </section>
 
 <script>
-const PART_DETAILS = {
-      groupA: { en: "Blood Group A", hi: "रक्त समूह A", desc: "RBC की सतह पर Antigen A होता है और प्लाज़्मा में Anti-B एंटीबॉडी होती है। यह A और O से रक्त ले सकता है।" },
-      groupB: { en: "Blood Group B", hi: "रक्त समूह B", desc: "RBC पर Antigen B और प्लाज़्मा में Anti-A एंटीबॉडी। यह B और O से रक्त ले सकता है।" },
-      groupAB: { en: "Blood Group AB (Universal Recipient)", hi: "रक्त समूह AB (सर्वग्राही)", desc: "RBC पर Antigen A और B दोनों होते हैं, लेकिन प्लाज़्मा में कोई एंटीबॉडी नहीं होती—इसलिए किसी से भी रक्त ले सकता है।" },
-      groupO: { en: "Blood Group O (Universal Donor)", hi: "रक्त समूह O (सर्वदाता)", desc: "RBC पर कोई एंटीजन नहीं होता, पर प्लाज़्मा में Anti-A व Anti-B दोनों एंटीबॉडी होती हैं—इसलिए सबको रक्त दे सकता है।" },
-      rh: { en: "Rh Factor & Erythroblastosis Fetalis", hi: "Rh कारक (रीसस बंदर में खोजा गया)", desc: "यदि Rh⁻ माता का गर्भ Rh⁺ शिशु हो, तो दूसरी गर्भावस्था में एंटीबॉडी बनने से शिशु की RBCs नष्ट होने का खतरा (Erythroblastosis fetalis) हो सकता है।" }
-    };
+const PART_DETAILS = {"groupA": {"title": "रक्त समूह A", "sub": "एंटीजन A, anti-B", "desc": "A और O से ले सकता है; A और AB को दे सकता है।", "en": "रक्त समूह A", "hi": "एंटीजन A, anti-B"}, "groupB": {"title": "रक्त समूह B", "sub": "एंटीजन B, anti-A", "desc": "B और O से ले सकता है; B और AB को दे सकता है।", "en": "रक्त समूह B", "hi": "एंटीजन B, anti-A"}, "groupAB": {"title": "रक्त समूह AB", "sub": "दोनों एंटीजन, कोई एंटीबॉडी नहीं", "desc": "सबसे ले सकता है (सर्वग्राही)।", "en": "रक्त समूह AB", "hi": "दोनों एंटीजन, कोई एंटीबॉडी नहीं"}, "groupO": {"title": "रक्त समूह O", "sub": "कोई एंटीजन नहीं", "desc": "सबको दे सकता है (सर्वदाता, O−); केवल O से लेता है।", "en": "रक्त समूह O", "hi": "कोई एंटीजन नहीं"}, "rh": {"title": "Rh कारक", "sub": "रीसस बंदर से पहचान", "desc": "आधान से पहले ABO के साथ Rh भी मिलाया जाता है।", "en": "Rh कारक", "hi": "रीसस बंदर से पहचान"}};
 const svg = document.getElementById('main-svg');
 const infoEn = document.getElementById('info-en');
 const infoHi = document.getElementById('info-hi');
